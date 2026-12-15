@@ -1,0 +1,44 @@
+{
+  "unity": "6000.6.10f1",
+  "scene": "Assets/FordRobotics/Showcase.unity",
+  "passed": true,
+  "pieces": 134,
+  "instances": 1478,
+  "colliders": 1282,
+  "hulls": 6387,
+  "materials": 41,
+  "albedos": 14,
+  "normalMaps": 10,
+  "metallicSmoothnessMaps": 10,
+  "triangles": [
+    2251192,
+    309556,
+    156236
+  ],
+  "walked": [
+    "entrance_lobby",
+    "forum",
+    "ground_gallery",
+    "level_2_bridge",
+    "level_3_bridge",
+    "level_4_bridge",
+    "fly_lab",
+    "teaching_lab",
+    "team_studio",
+    "research_hall",
+    "east_gallery",
+    "west_instruction",
+    "collaboration",
+    "lab_gallery",
+    "ford_gallery",
+    "ford_lounge"
+  ],
+  "sha256": {
+    "LOD0.glb": "01f2cdb7994f513b01802b2ff0af8a5a84cf07b8045887a646be87a0e154d064",
+    "LOD1.glb": "3008ec5611eaa4cfe0396243b57b6a4eb5bb216c6a4e592859c515f63487d474",
+    "LOD2.glb": "ce79f988c8fb655ff01011cbf3e85a108a94c2faf9ed3dfda3c076512d3ae600",
+    "collision.glb": "9a4a591f1b84791eaecf0f2cb354c530068889d44a592b957e52f7d42837ad8f",
+    "site.glb": "ab6b4f29de4d034be6dd37a7fea68dcebdec31444eafc88dab65d10089c32554",
+    "FordRobotics.unitypackage": "92c64d5b5982bb50506b2380dede66d5e4a1d79d30ec901d9a4eaa35e27baa12"
+  }
+}

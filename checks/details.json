@@ -1,0 +1,83 @@
+{
+ "passed": true,
+ "levels_of_detail": [
+  {
+   "lod": 0,
+   "rails": {
+    "flights": 18,
+    "sloped_rail_ends": 72,
+    "turns": 9
+   },
+   "elevators": {
+    "shafts": 2,
+    "slab_voids": 6,
+    "closed_landings": 6,
+    "accessible_cars": 2
+   },
+   "pbr_materials": [
+    "floor",
+    "satin",
+    "panel",
+    "wall",
+    "stone",
+    "oak",
+    "fabric",
+    "fabric_teal",
+    "fabric_maize",
+    "fabric_blue"
+   ],
+   "furniture_placements": 253,
+   "furniture_triangles": 1952596
+  },
+  {
+   "lod": 1,
+   "rails": {
+    "flights": 18,
+    "sloped_rail_ends": 72,
+    "turns": 9
+   },
+   "elevators": {
+    "shafts": 2,
+    "slab_voids": 6,
+    "closed_landings": 6,
+    "accessible_cars": 2
+   },
+   "pbr_materials": [
+    "floor",
+    "panel",
+    "wall",
+    "satin",
+    "stone",
+    "oak",
+    "fabric"
+   ],
+   "furniture_placements": 253,
+   "furniture_triangles": 125656
+  },
+  {
+   "lod": 2,
+   "rails": {
+    "flights": 18,
+    "sloped_rail_ends": 72,
+    "turns": 9
+   },
+   "elevators": {
+    "shafts": 2,
+    "slab_voids": 6,
+    "closed_landings": 6,
+    "accessible_cars": 2
+   },
+   "pbr_materials": [
+    "floor",
+    "panel",
+    "wall",
+    "satin",
+    "stone",
+    "oak",
+    "fabric"
+   ],
+   "furniture_placements": 253,
+   "furniture_triangles": 44900
+  }
+ ]
+}

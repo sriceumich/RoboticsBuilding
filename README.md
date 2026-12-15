@@ -1,0 +1,158 @@
+# Ford Motor Company Robotics Building
+
+University of Michigan · North Campus · Ann Arbor
+
+**Sean Rice** · University of Michigan · [Citation](CITATION.cff) · [CC BY-NC 4.0](LICENSE) · Version 1.0.0
+
+![Maize stair, elevator lobby and glazed south façade viewed from the atrium](views/atrium.png)
+
+[Exterior](views/south.png) · [Entry](views/entrance.png) · [East portal](views/portal.png) · [Aerial](views/aerial.png) · [Café](views/cafe.png) · [Stair](views/stair.png) · [Elevator](views/elevator.png) · [Office](views/office.png) · [Lounge](views/lounge.png)
+
+## Open the building
+
+| Environment | Start here |
+|---|---|
+| [Unity 6](Unity/README.md) | Import [FordRobotics.unitypackage](Unity/FordRobotics.unitypackage) into a Built-In Render Pipeline project and open `Assets/FordRobotics/Showcase.unity`. Convert Standard materials for URP or HDRP. |
+| [Unreal Engine](Unreal/README.md) | Open [RoboticsBuilding.uproject](Unreal/RoboticsBuilding.uproject) in 5.5. For 5.8, associate a copy with that editor. The default map is [Building](Unreal/Content/FRB/Building.umap). |
+| Blender | Open [Ford_Robotics.blend](Ford_Robotics.blend). Expand **Ford Robotics Building** in the Outliner. Hide the roof, upper floors and ceiling collections to expose the interior. |
+| AssetGen and Sculta | Use [the assembly manifest](engine_check.json), [the recipe](modules.json) or [editable solid batches](sculta/). |
+
+The four floors share **134 modules across 1,478 placements**. A single edit to a shared mesh updates all its instances. Make the mesh single-user to change only one copy. The context collection, lights and cameras belong to the presentation. The separate [site model](site.glb) contains the illustrative base, landscaping and paths.
+
+| Model | Building triangles | Intended use |
+|---|---:|---|
+| [LOD0](LOD0.glb) | 2,251,192 | Close views of the stair, furniture, workstations and elevator interiors |
+| [LOD1](LOD1.glb) | 309,556 | General walkthroughs |
+| [LOD2](LOD2.glb) | 156,236 | Distant views and lighter simulations |
+
+![Curved south elevation of the building kit](views/south.png)
+
+### Interior details
+
+| [South elevator](views/elevator.png) | [Forum stair](views/stair.png) |
+|---|---|
+| ![Open cab at level one](views/elevator.png) | ![Handrail returns around the glass landing](views/stair.png) |
+| [Café furniture](views/cafe.png) | [Office furniture](views/office.png) |
+| ![Oak-legged chairs along the glass](views/cafe.png) | ![Task chair and workstation](views/office.png) |
+
+The two elevator banks use `L1/lifts` through `L4/lifts`. Each bank has four shaft sections, four landing assemblies and one car. The south car opens on L1 and the north car opens on L2. The intermediate slabs have real openings. The other six landings have closed doors and collision. **The elevators are static.** To move a car in a simulation, coordinate car movement with the open and closed landing assemblies, their collision and navigation.
+
+The 253 furniture placements use 13 reusable modules. High detail includes curved shells, upholstered lumbar supports, twin casters, table pedestals, padded lounge seating, mobile files and desk accessories. [Surface sources](textures/SOURCES.md) document the scanned materials and their intended use.
+
+## Load the kit
+
+For the engine, load [engine_check.json](engine_check.json) with plan ID `ford_robotics` and finish `realistic`. Keep paths relative to this directory. The building occupies a bounding box of approximately 100.66 × 69.49 m, with the roof deck at 18.44 m and the top of the roof enclosure at 22.10 m. It is offset from the structural grid origin. Apply the lot transform from [plot_source.py](plot_source.py) once to the whole assembly.
+
+| Use | File |
+|---|---|
+| Complete geometry | [Full detail](LOD0.glb) · [Medium](LOD1.glb) · [Distance](LOD2.glb) |
+| Independent convex collision | [collision.glb](collision.glb) |
+| Assembly recipe and local assets | [modules.json](modules.json) · [pieces](pieces/) |
+| Slab outlines, holes, bounds and test regions | [placement.json](placement.json) |
+| AssetGen entry and realistic catalogue | [library_entries.json](library_entries.json) · [realistic_catalogue.json](realistic_catalogue.json) |
+| Geometry for Sculta | [Scene sources](sculta/) · [Batch index](checks/sculta.json) |
+
+### Individual levels
+
+Load the pieces below at their saved transforms to stack them. Each floor includes the flights that rise from it. All five files together reproduce the full building. Use only one copy of the Entrance marker when combining them.
+
+| Level | Elevation | Main features | Cutaway |
+|---|---:|---|---|
+| [L1](levels/L1.glb) | 0 m | Entry, atrium, fly lab, teaching spaces, café, research tank and garage bays | [View](views/level_1.png) |
+| [L2](levels/L2.glb) | 5.18 m | Gallery, instructional labs, research suites and offices | [View](views/level_2.png) |
+| [L3](levels/L3.glb) | 9.60 m | Gallery, teaching and collaboration areas, research suites and offices | [View](views/level_3.png) |
+| [L4](levels/L4.glb) | 14.02 m | Ford office and lab layout based on the fourth sheet | [View](views/level_4.png) |
+| [Roof](levels/roof.glb) | 18.44 m | Deck, parapet, service enclosure, cowls and the lower service roof | [View](views/aerial.png) |
+
+## Rebuild and edit
+
+Run these commands inside the extracted directory. The assembly and verification scripts use the Python 3 standard library. The first command checks both rebuilt files against their originals, including the binary mesh buffers and embedded textures.
+
+```sh
+python3 -B rebuild.py --out rebuilt.glb --collision-out rebuilt_collision.glb --verify
+python3 -B verify.py
+python3 -B load_layout.py ford_robotics > layout.json
+python3 -B rebuild.py --out ground_open.glb --collision-out ground_hulls.glb --hide roof L2/ L3/ L4/ L1/ceiling
+```
+
+The minimum visual rebuild needs `rebuild.py`, `modules.json` and `pieces/`. For physics, retain `collision.glb` as the reusable source of convex hull meshes. The two original full models serve as references for `--verify`.
+
+To make a variant, copy `modules.json` to `variant.json` in the same directory. Edit the placement list to move, rotate, remove or repeat a supplied module. Use `--root .` for a recipe kept in a different directory. The recipe stores the hash and triangle count of each piece. Use the geometry sources to change a mesh definition.
+
+```sh
+python3 -B rebuild.py --modules variant.json --out variant.glb --collision-out variant_hulls.glb
+```
+
+- Placement `xyz` uses metres, X east, Y north, Z up. The yaw `rz` is counterclockwise in degrees about Z. Each glTF maps position to `[x, z, -y]` with the same rotation about +Y. Apply the module pivot once.
+- Groups use a floor prefix and a role such as `L1/partitions`, `L3/facade`, `L4/furniture` or `roof`. The rebuild filter accepts prefixes. The portable layout reader takes exact group names.
+- The GLB entrance anchor and route targets use glTF coordinates. The original walk probes, slab polygons, lower LODs and catalogue bounds remain tied to the recorded layout. Recompute those when an edit changes them. Rebuild the engine navigation surface after physical edits.
+- `rooms` in the engine test manifest describes 16 walk test regions. The architectural partitions are in the kit. The test regions are a sample of the interior.
+
+### Building tools
+
+The placement and lot readers implement the existing toolkit interfaces. The catalogue is local to this kit. The following command requests a 110 × 80 m lot in the Unity XZ frame.
+
+```sh
+echo '{"use":"plan/ford_robotics","width_m":110,"depth_m":80,"front":[0,1],"storeys":4}' | python3 -B plot_source.py > lot.json
+```
+
+To use the shared catalogue reader, pass this folder as its `root` and request `finish="realistic"`. For the AssetGen smoke test set `ASSETGEN_SRC` to the installed AssetGen source and `BUILDING_TOOLKIT` to the existing building toolkit, then run `python3 -B verify.py --engine`. The test reads the local entry without modifying the production asset library. The Unity test used the existing KitCheck project in isolation.
+
+### Sculta and authoring
+
+Sculta 0.4.6 has a 200,000-face inspection limit. The exporter inspects the five levels in 16 sections. Use the 67 strict source batches under `sculta/` for editing individual solids. The batches share an origin and reference local shape files. They retain the geometry and material tints. Use the engine GLBs for the scanned surface maps.
+
+```sh
+sculta inspect --json pieces/lift_south_car.glb
+cd sculta
+sculta eval --scene --strict --allow-import-dir "$PWD" --out ../first_batch.glb L1_01.sculta
+```
+
+For procedural changes, use Python with NumPy and Shapely 2.1 or newer. The tested versions were NumPy 2.5.5 and Shapely 2.2.0. Use a fresh directory for a new engine build. Keep the supplied release and its checks together.
+
+```sh
+python3 -B build.py --out ../frb_variant
+```
+
+[Fabric](fabric.py) defines major outlines, stair flights, storeys, glazing and the roof. [Partitions](partitions.py) defines internal wall runs and portals. [Elevators](lifts.py) defines the two cores and the car interiors. [Furniture](furniture.py) and [seating](seating.py) define the removable interior modules. [Geometry](geometry.py) handles material and GLB output. [Campus](campus.py) builds the optional display site. [Sculta export](sculta_parts.py) regenerates level files and batch sources from the local kit. [Preview](preview.py) imports the exported model in Blender. The sky is packed in the supplied blend. The original HDR is also in `textures/`. To change the lighting, set `FRB_SKY` to another HDR file.
+
+## Verification
+
+| Check | Result |
+|---|---|
+| [Independent rebuild](checks/rebuild.json) | The full visual model and 6,387 collision hulls rebuilt byte for byte. Edited and repeated placement tests passed. |
+| [Native Unity import](Unity/verification.json) | Unity 6000.6.10f1 imported the package in a fresh project and reopened the scene. The 1,282 static mesh colliders combine the source hulls per piece. All 16 test paths completed. |
+| [Unreal 5.5.4](Unreal/Checks/UE5.5.4.json) and [5.8.0](Unreal/Checks/UE5.8.0.json) | The editors reopened independent copies and verified transforms, three mesh levels, collision, materials and cameras. The installed 5.8 build includes CARLA. |
+| [Unity KitCheck](checks/unity/report.json) | All 134 loose modules imported cleanly. All 3,126 reachable samples had collision support. The 16 routes completed with no body hits or unsupported samples. |
+| [Walk checks](checks/walk.json) | All 234 ordinary portals connected within their respective storeys at 0.32 m clearance radius. The 82 main stair treads and three turning landings matched collision geometry. |
+| [Detail checks](checks/details.json) | All 72 inclined rail endpoints met adjoining rails at every LOD. The shaft openings, cab approaches and closed landing collision passed. |
+| [Sculta](checks/sculta.json) | 58,326 solids passed strict evaluation. |
+| [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 144 files. |
+| [Blender](checks/blender.json) | Reopened with packed resources, shared meshes and 14 cameras. |
+
+**For stair contact, use the collision surface.** KitCheck interpolates long steering segments across stair turns. One interpolated point fell 1.38 m below the surface. A direct check there measured a tread at 5.18 m and the navigation surface at 5.21 m. Enabling [height mesh](checks/height_mesh.json) reduced offsets on nine routes while leaving the interpolation peak unchanged. The [checked tread centres](checks/walk.json) are in glTF XYZ metres.
+
+The authoring checks below use NumPy, Shapely and the Khronos glTF validator. Sculta is required to regenerate the solid batches. Run from an unmodified checkout.
+
+```sh
+python3 -B check_walk.py
+python3 -B check_details.py
+blender -b --factory-startup Ford_Robotics.blend --python-exit-code 1 -P check_blend.py
+npm install --no-save --no-package-lock gltf-validator@2.0.0-dev.3.10
+node validate.cjs
+sha256sum -c SHA256SUMS
+```
+
+## Scope and references
+
+This architectural reconstruction uses the four 2021 U-M composite floor plans AC-01 through AC-04 and their 30 ft structural grid. The supplied drawing set has SHA-256 `6d1aa7dec95fad9f339a9cdf022953fa8197e9fb38cadafa346a804437a968fb`. Modeled slab area is 12,409.37 m² after stair, atrium and lift openings. The [university description](https://robotics.umich.edu/about/facilities/ford-robotics-building/) lists 134,000 ft² for the building. These areas are useful as a scale check and use different measurement conventions.
+
+The [audio tour](https://audio.robotics.umich.edu/), [tour map](https://audio.robotics.umich.edu/tourmap/), [atrium photograph](https://audio.robotics.umich.edu/100-atrium.html), supplied footage and [Sketchfab preview](https://sketchfab.com/3d-models/u-m-ford-motor-company-robotics-building-8b228b54b3bc4ccfa75c5d8cb872b4da) informed the exterior, lab locations and stair design. The package excludes the original drawings, footage and BINZ files.
+
+Heights, wall thicknesses, façade divisions, roof equipment, finish choices and room contents are approximations. Some openings are widened for traversal. The kit is intended for visualization and simulation. Do not rely on it for construction or physical navigation.
+
+## License and citation
+
+Sean Rice created and owns this stack. It is released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for non-commercial use with attribution. See [LICENSE](LICENSE) and the [third-party material notices](textures/SOURCES.md).
+
+Suggested credit is **Sean Rice, University of Michigan. RoboticsBuilding, version 1.0.0 (2026).** [Repository](https://github.com/sriceumich/RoboticsBuilding) · [Machine-readable citation](CITATION.cff). Include the license link and describe your changes when sharing an adaptation.

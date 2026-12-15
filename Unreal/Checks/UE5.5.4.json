@@ -1,0 +1,19 @@
+{
+  "engine": "5.5.4",
+  "map": "/Game/FRB/Building",
+  "module_recipe_sha256": "7f477673ccfecfc96ba1909eb97faed1285529c1ac3011e8b3ad98ee237bea33",
+  "building_placements": 1478,
+  "building_meshes": 134,
+  "collision_hulls": 6387,
+  "building_triangles_by_lod": [
+    2251192,
+    309556,
+    156236
+  ],
+  "site_placements": 386,
+  "site_meshes": 7,
+  "materials": 41,
+  "textures": 19,
+  "cameras": 3,
+  "passed": true
+}

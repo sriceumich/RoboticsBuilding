@@ -1,0 +1,363 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+// Editor-only builder. The exported package contains ordinary Unity assets and no code.
+public static class ExportFord
+{
+    const string Root = "Assets/FordRobotics";
+    static string Stage => Environment.GetEnvironmentVariable("FORD_STAGE");
+    static string Input(string filename) => Path.Combine(Stage, filename);
+    static readonly Dictionary<string, Material> Materials = new();
+    static readonly Dictionary<string, Texture2D> Textures = new();
+    static readonly Dictionary<string, GameObject> Groups = new();
+    static readonly Dictionary<string, GameObject> Parts = new();
+
+#pragma warning disable 0649  // JsonUtility fills these tables.
+    [Serializable] class StreamRef { public int offset, count, stride; }
+    [Serializable] class Primitive { public StreamRef positions, normals, uv, tangents, indices; public string material; }
+    [Serializable] class Model { public string name; public Primitive[] prims; }
+    [Serializable] class Placement { public string name, group; public int mesh; public float[] xyz, quat; }
+    [Serializable] class Source { public string file; public Model[] meshes; public Placement[] nodes; }
+    [Serializable] class Hulls { public int[] parts; }
+    [Serializable] class Finish
+    {
+        public string name, albedo, normal, orm, ao;
+        public float[] tint, emission;
+        public bool transparent;
+        public float metal, roughness, scale, strength;
+    }
+    [Serializable] class Package { public Source[] scenes; public Finish[] materials; public Hulls[] hulls; }
+#pragma warning restore 0649
+
+    static Texture2D Raw(string path)
+    {
+        var image = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+        if (!image.LoadImage(File.ReadAllBytes(Input(path)))) throw new InvalidDataException(path);
+        return image;
+    }
+
+    static Texture2D Texture(string source, string kind, Finish f)
+    {
+        if (string.IsNullOrEmpty(source)) return null;
+        string key = kind + "_" + Path.GetFileNameWithoutExtension(source);
+        if (kind == "Mask") key += "_" + f.metal.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)
+                                + "_" + f.roughness.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture);
+        if (Textures.TryGetValue(key, out var existing)) return existing;
+        string path = Root + "/Textures/" + key + (kind == "Mask" ? ".png" : Path.GetExtension(source));
+        if (kind == "Mask")
+        {
+            // Standard reads metallic from R, occlusion from G and smoothness from A.
+            var raw = Raw(source);
+            var img = new Texture2D(raw.width, raw.height, TextureFormat.RGBA32, false, true);
+            var px = raw.GetPixels32();
+            Object.DestroyImmediate(raw);
+            for (int i = 0; i < px.Length; ++i)
+            {
+                var p = px[i];
+                px[i] = new Color32((byte)Mathf.RoundToInt(p.b * f.metal), p.r, 0,
+                                    (byte)Mathf.RoundToInt(255 - p.g * f.roughness));
+            }
+            img.SetPixels32(px);
+            img.Apply();
+            File.WriteAllBytes(path, img.EncodeToPNG());
+            Object.DestroyImmediate(img);
+        }
+        else File.Copy(Input(source), path, true);
+        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+        var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+        ti.textureType = kind == "Normal" ? TextureImporterType.NormalMap : TextureImporterType.Default;
+        ti.alphaIsTransparency = false;
+        ti.sRGBTexture = kind == "Color";
+        ti.maxTextureSize = 4096;
+        ti.wrapMode = TextureWrapMode.Repeat;
+        ti.filterMode = FilterMode.Trilinear;
+        ti.anisoLevel = 8;
+        ti.mipmapEnabled = true;
+        ti.textureCompression = TextureImporterCompression.CompressedHQ;
+        ti.SaveAndReimport();
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        if (!tex) throw new Exception("Missing texture " + path);
+        return Textures[key] = tex;
+    }
+
+    static void FinishAsset(Finish f)
+    {
+        var shader = Shader.Find("Standard");
+        if (!shader) throw new Exception("Standard is missing");
+        var color = new Color(f.tint[0], f.tint[1], f.tint[2], f.tint[3]).gamma;
+        var mat = new Material(shader) { name = f.name, color = color, enableInstancing = true };
+        mat.SetFloat("_Metallic", f.metal);
+        mat.SetFloat("_Glossiness", 1 - f.roughness);
+        if (f.transparent)
+        {
+            mat.SetFloat("_Mode", 3);
+            mat.SetOverrideTag("RenderType", "Transparent");
+            mat.SetInt("_SrcBlend", (int)BlendMode.One);
+            mat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            mat.SetInt("_ZWrite", 0);
+            mat.EnableKeyword("_ALPHAPREMULTIPLY_ON");
+            mat.renderQueue = (int)RenderQueue.Transparent;
+        }
+        if (f.emission.Any(v => v > 0))
+        {
+            mat.EnableKeyword("_EMISSION");
+            mat.SetColor("_EmissionColor", new Color(f.emission[0], f.emission[1], f.emission[2]).gamma);
+            mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+        }
+        mat.mainTexture = Texture(f.albedo, "Color", f);
+        if (!string.IsNullOrEmpty(f.normal))
+        {
+            mat.SetTexture("_BumpMap", Texture(f.normal, "Normal", f));
+            mat.SetFloat("_BumpScale", f.scale);
+            mat.EnableKeyword("_NORMALMAP");
+        }
+        var mask = Texture(f.orm, "Mask", f);
+        if (mask)
+        {
+            mat.SetTexture("_MetallicGlossMap", mask);
+            mat.SetFloat("_GlossMapScale", 1);
+            mat.EnableKeyword("_METALLICGLOSSMAP");
+        }
+        if (!string.IsNullOrEmpty(f.ao))
+        {
+            var occlusion = f.orm == f.ao ? mask : Texture(f.ao, "Mask", f);
+            mat.SetTexture("_OcclusionMap", occlusion);
+            mat.SetFloat("_OcclusionStrength", f.strength);
+        }
+        AssetDatabase.CreateAsset(mat, Root + "/Materials/" + f.name + ".mat");
+        Materials.Add(f.name, mat);
+    }
+
+    static BinaryReader Open(Source scene) => new BinaryReader(File.OpenRead(Input(scene.file)));
+    static Vector3 Vector(BinaryReader b) => new Vector3(-b.ReadSingle(), b.ReadSingle(), b.ReadSingle());
+
+    static Mesh MeshAsset(string key, BinaryReader b, Primitive[] prims, bool physics = false)
+    {
+        var count = prims.Sum(p => p.positions.count);
+        var vertices = new Vector3[count];
+        var normals = physics ? null : new Vector3[count];
+        var tangents = physics ? null : new Vector4[count];
+        var uv = physics ? null : new Vector2[count];
+        var subsets = new List<int[]>();
+        bool recalculate = false;
+        int at = 0;
+        foreach (var p in prims)
+        {
+            b.BaseStream.Position = p.positions.offset;
+            for (int j = 0; j < p.positions.count; ++j) vertices[at+j] = Vector(b);
+            if (!physics)
+            {
+                if (p.normals.count != p.positions.count || p.uv.count != p.positions.count)
+                    throw new Exception(key + " has incomplete normals or UVs");
+                b.BaseStream.Position = p.normals.offset;
+                for (int j = 0; j < p.normals.count; ++j) normals[at+j] = Vector(b);
+                b.BaseStream.Position = p.uv.offset;
+                for (int j = 0; j < p.uv.count; ++j) uv[at+j] = new Vector2(b.ReadSingle(), 1 - b.ReadSingle());
+                if (p.tangents.count != p.positions.count) recalculate = true;
+                else
+                {
+                    b.BaseStream.Position = p.tangents.offset;
+                    for (int j = 0; j < p.tangents.count; ++j)
+                        tangents[at+j] = new Vector4(-b.ReadSingle(), b.ReadSingle(), b.ReadSingle(), b.ReadSingle());
+                }
+            }
+            b.BaseStream.Position = p.indices.offset;
+            var indices = new int[p.indices.count];
+            for (int j = 0; j < indices.Length; ++j)
+                indices[j] = at + (p.indices.stride == 4 ? b.ReadInt32() : b.ReadUInt16());
+            for (int j = 0; j < indices.Length; j += 3)
+                (indices[j+1],indices[j+2]) = (indices[j+2],indices[j+1]);
+            subsets.Add(indices);
+            at += p.positions.count;
+        }
+        var mesh = new Mesh {name = key, indexFormat = count > 65534 ? IndexFormat.UInt32 : IndexFormat.UInt16};
+        mesh.vertices = vertices;
+        if (physics) mesh.triangles = subsets.SelectMany(x => x).ToArray();
+        else
+        {
+            mesh.normals = normals;
+            mesh.uv = uv;
+            mesh.subMeshCount = subsets.Count;
+            for (int i = 0; i < subsets.Count; ++i) mesh.SetTriangles(subsets[i], i, false);
+            if (recalculate) mesh.RecalculateTangents();
+            else mesh.tangents = tangents;
+        }
+        mesh.RecalculateBounds();
+        string dir = physics ? "/Collision/" : "/Meshes/";
+        AssetDatabase.CreateAsset(mesh, Root + dir + key + ".asset");
+        return mesh;
+    }
+
+    static Renderer AddRenderer(GameObject obj, Mesh mesh, Model model)
+    {
+        obj.AddComponent<MeshFilter>().sharedMesh = mesh;
+        var rend = obj.AddComponent<MeshRenderer>();
+        rend.sharedMaterials = model.prims.Select(p => Materials[p.material]).ToArray();
+        return rend;
+    }
+
+    static GameObject Save(GameObject instance, string path)
+    {
+        var saved = PrefabUtility.SaveAsPrefabAsset(instance, Root + "/" + path + ".prefab", out bool ok);
+        Object.DestroyImmediate(instance);
+        if (!ok || saved == null) throw new Exception("Couldn't save " + path);
+        return saved;
+    }
+
+    static void Pieces(Package data)
+    {
+        var readers = data.scenes.Select(Open).ToArray();
+        try
+        {
+            for (int i = 0; i < data.scenes[0].meshes.Length; ++i)
+            {
+                string key = data.scenes[0].meshes[i].name;
+                var obj = new GameObject(key);
+                var lod = obj.AddComponent<LODGroup>();
+                var levels = new LOD[3];
+                float[] thresholds = { .034f, .011f, .00001f };
+                for (int l = 0; l < 3; ++l)
+                {
+                    var part = data.scenes[l].meshes[i];
+                    var child = new GameObject("LOD" + l);
+                    child.transform.SetParent(obj.transform, false);
+                    var mesh = MeshAsset(key + "_LOD" + l, readers[l], part.prims);
+                    levels[l] = new LOD(thresholds[l], new[]{ AddRenderer(child, mesh, part) });
+                }
+                lod.SetLODs(levels);
+                lod.RecalculateBounds();
+                var proxies = data.hulls[i].parts;
+                if (proxies.Length > 0)
+                {
+                    // One static collision mesh per reusable piece, including all original hull faces.
+                    var tris = proxies.SelectMany(j => data.scenes[3].meshes[j].prims).ToArray();
+                    var collider = obj.AddComponent<MeshCollider>();
+                    collider.sharedMesh = MeshAsset(key + "_hulls", readers[3], tris, true);
+                }
+                Parts[key] = Save(obj, "Pieces/" + key);
+            }
+            foreach (var part in data.scenes[4].meshes)
+            {
+                var obj = new GameObject(part.name);
+                var mesh = MeshAsset("Site_" + part.name, readers[4], part.prims);
+                AddRenderer(obj, mesh, part);
+                if (part.name == "Hayward_plaza") obj.AddComponent<MeshCollider>().sharedMesh = mesh;
+                Parts["plot/" + part.name] = Save(obj, "Landscape/" + part.name);
+            }
+        }
+        finally { foreach (var stream in readers) stream.Dispose(); }
+    }
+
+    static GameObject Assemble(Source src, bool site)
+    {
+        Groups.Clear();
+        var root = new GameObject(site ? "HaywardSite" : "FordRobotics");
+        foreach (var row in src.nodes)
+        {
+            var parent = root;
+            string pathname = "";
+            foreach (string label in row.group.Split(new[]{'/'}, StringSplitOptions.RemoveEmptyEntries))
+            {
+                pathname += "/" + label;
+                if (!Groups.TryGetValue(pathname, out var group))
+                {
+                    group = new GameObject(label);
+                    group.transform.SetParent(parent.transform, false);
+                    Groups[pathname] = group;
+                }
+                parent = group;
+            }
+            GameObject clone;
+            if (row.mesh < 0)
+            {
+                clone = new GameObject(row.name);
+                clone.transform.SetParent(parent.transform, false);
+            }
+            else
+            {
+                string key = (site ? "plot/" : "") + src.meshes[row.mesh].name;
+                clone = (GameObject)PrefabUtility.InstantiatePrefab(Parts[key],parent.transform);
+                clone.name = row.name;
+            }
+            clone.transform.localPosition = new Vector3(-row.xyz[0], row.xyz[1], row.xyz[2]);
+            clone.transform.localRotation = new Quaternion(row.quat[0], -row.quat[1], -row.quat[2], row.quat[3]);
+            if (row.mesh >= 0)
+            {
+                PrefabUtility.RecordPrefabInstancePropertyModifications(clone);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(clone.transform);
+            }
+        }
+        return Save(root, root.name);
+    }
+
+    static void CameraView(string name, Vector3 position, Vector3 target, float fov, bool main)
+    {
+        var camera = new GameObject(name).AddComponent<Camera>();
+        camera.transform.position = position;
+        camera.transform.LookAt(target);
+        camera.fieldOfView = fov;
+        camera.nearClipPlane = main ? .3f : .05f;
+        camera.farClipPlane = 1000;
+        camera.enabled = main;
+        camera.allowHDR = true;
+        if (main) camera.tag = "MainCamera";
+    }
+
+    static void Showcase(Package data)
+    {
+        var building = Assemble(data.scenes[0],false);
+        var site = Assemble(data.scenes[4],true);
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        PrefabUtility.InstantiatePrefab(building);
+        PrefabUtility.InstantiatePrefab(site);
+        var sun = new GameObject("Afternoon").AddComponent<Light>();
+        sun.type = LightType.Directional;
+        sun.shadows = LightShadows.Soft;
+        sun.intensity = 1.28f;
+        sun.color = new Color(1f,.945f,.865f);
+        sun.transform.rotation = Quaternion.LookRotation(new Vector3(-.59f,-.85f,-.79f));
+        RenderSettings.sun = sun;
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = new Color(.86f,.92f,1);
+        RenderSettings.ambientEquatorColor = new Color(.68f,.71f,.75f);
+        RenderSettings.ambientGroundColor = new Color(.58f,.56f,.53f);
+        var sky = new Material(Shader.Find("Skybox/Procedural"));
+        sky.SetFloat("_AtmosphereThickness",.78f);
+        sky.SetColor("_GroundColor",new Color(.55f,.57f,.61f));
+        AssetDatabase.CreateAsset(sky,Root+"/Materials/Daylight.mat");
+        RenderSettings.skybox = sky;
+        RenderSettings.reflectionIntensity = .76f;
+        CameraView("South",new Vector3(-94,61,131),new Vector3(-30,6,-6),30,true);
+        CameraView("Atrium",new Vector3(-1.56f,1.6f,18.34f),new Vector3(-16.74f,4.35f,10.02f),55,false);
+        CameraView("Portal",new Vector3(-108,4.3f,50),new Vector3(-47,8.3f,2),39,false);
+        if (!EditorSceneManager.SaveScene(scene, Root + "/Showcase.unity")) throw new Exception("Scene save failed");
+    }
+
+    public static void Run()
+    {
+        if (AssetDatabase.IsValidFolder(Root)) throw new InvalidOperationException("Use a fresh scratch project");
+        var data = JsonUtility.FromJson<Package>(File.ReadAllText(Input("table.json")));
+        EditorSettings.serializationMode = SerializationMode.ForceBinary;
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        foreach (string dir in new[]{"Meshes", "Collision", "Materials", "Textures", "Pieces", "Landscape"})
+            Directory.CreateDirectory(Root + "/" + dir);
+        AssetDatabase.Refresh();
+        foreach (var finish in data.materials) FinishAsset(finish);
+        Debug.Log("FRB materials " + Materials.Count);
+        Pieces(data);
+        Debug.Log("FRB modules " + Parts.Count);
+        Showcase(data);
+        AssetDatabase.SaveAssets();
+        var options = new UnityEditor.AssetPackage.ExportPackageParameters(
+            Root, Input("FordRobotics.unitypackage"), "", ExportPackageOptions.Recurse);
+        UnityEditor.AssetPackage.Package.Export(options);
+        Debug.Log("FRB package exported");
+    }
+}

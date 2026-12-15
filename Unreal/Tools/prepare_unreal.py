@@ -1,0 +1,173 @@
+"""Convert the supplied modular GLBs to intermediate FBXs in a scratch Unreal project.
+
+Run in Blender background mode. No Blender add-ons or third-party Python packages
+are needed. The module names, material slots and convex hulls come from the kit.
+"""
+import bpy
+import hashlib
+import json
+import math
+import sys
+sys.dont_write_bytecode = True
+from pathlib import Path
+
+import numpy as np
+
+kit = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(kit))
+from rebuild import read_glb
+
+args = sys.argv[sys.argv.index('--') + 1:]
+destination = Path(args[0]).resolve() / 'Intermediate' / 'FRB'
+destination.mkdir(parents=True, exist_ok=True)
+recipe = json.loads((kit / 'modules.json').read_text())
+collision = read_glb((kit / 'collision.glb').read_bytes())
+material_data = {}
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.unit_settings.system = 'METRIC'
+scene.unit_settings.scale_length = 0.01
+hulls = {}
+for node in collision[0]['nodes']:
+    tags = node['extras']
+    hulls.setdefault(tags['module'], {})[tags['hull']] = node['mesh']
+
+
+def data(gl, index):
+    doc, binary = gl
+    acc = doc['accessors'][index]
+    view = doc['bufferViews'][acc['bufferView']]
+    dims = {'SCALAR':1, 'VEC2':2, 'VEC3':3, 'VEC4':4}[acc['type']]
+    dtype = {5126:'<f4', 5125:'<u4', 5123:'<u2', 5121:'u1'}[acc['componentType']]
+    return np.frombuffer(binary, dtype=dtype, count=dims*acc['count'],
+                         offset=view.get('byteOffset',0)+acc.get('byteOffset',0)).reshape((-1, dims))
+
+
+def cm(vec):
+    return vec[:, [0, 2, 1]] * np.array([100, -100, 100], dtype='f')
+
+
+def texture(gl, ref, kind):
+    doc, binary = gl
+    img = doc['images'][doc['textures'][ref['index']]['source']]
+    bv = doc['bufferViews'][img['bufferView']]
+    pos = bv.get('byteOffset',0)
+    raw = binary[pos:pos+bv['byteLength']]
+    filename = 'T_'+kind+'_'+hashlib.sha256(raw).hexdigest()[:14]+('.png' if img['mimeType']=='image/png' else '.jpg')
+    p = destination / filename
+    if not p.exists():
+        p.write_bytes(raw)
+    return filename
+
+
+def material(gl, index):
+    mat = gl[0]['materials'][index]
+    name = mat['name']
+    pbr = mat['pbrMetallicRoughness']
+    row = dict(rgba=pbr.get('baseColorFactor',[1,1,1,1]), rough=pbr.get('roughnessFactor',1),
+               metal=pbr.get('metallicFactor',1), emissive=mat.get('emissiveFactor',[0,0,0]))
+    for key, ref, kind in [('color',pbr.get('baseColorTexture'),'BC'),
+                            ('normal',mat.get('normalTexture'),'N'),
+                            ('orm',pbr.get('metallicRoughnessTexture'),'ORM')]:
+        if ref:
+            row[key] = texture(gl, ref, kind)
+    if name in material_data:
+        assert row == material_data[name], name
+    else:
+        material_data[name] = row
+    return bpy.data.materials.get(name) or bpy.data.materials.new(name)
+
+
+def mesh_object(label, gl, index, visual):
+    info = gl[0]['meshes'][index]
+    vertices, normals, uvs, indices, mats, slots = [], [], [], [], [], []
+    count = 0
+    for prim in info['primitives']:
+        attrs = prim['attributes']
+        v = cm(data(gl, attrs['POSITION']))
+        idx = data(gl, prim['indices']).reshape(-1,3).astype('i')
+        if visual:
+            uv = data(gl,attrs['TEXCOORD_0'])[idx.flatten()].copy()
+            uv[:,1] = 1.0 - uv[:,1]
+            uvs.append(uv)
+            normals.append(cm(data(gl, attrs['NORMAL']))*.01)
+            slots.append(np.full(len(idx),len(mats),dtype='i'))
+            mats.append(material(gl, prim['material']))
+        vertices.append(v)
+        indices.append(idx+count)
+        count += len(v)
+    mesh = bpy.data.meshes.new(label)
+    v = np.concatenate(vertices)
+    f = np.concatenate(indices)
+    mesh.vertices.add(len(v))
+    mesh.vertices.foreach_set('co',v.flatten())
+    mesh.loops.add(f.size)
+    mesh.loops.foreach_set('vertex_index',f.flatten())
+    mesh.polygons.add(len(f))
+    mesh.polygons.foreach_set('loop_start',np.arange(0,f.size,3,dtype='i'))
+    mesh.update()
+    if visual:
+        for mat in mats: mesh.materials.append(mat)
+        mesh.polygons.foreach_set('material_index',np.concatenate(slots))
+        mesh.uv_layers.new(name='UVMap').data.foreach_set('uv',np.concatenate(uvs).flatten())
+        mesh.polygons.foreach_set('use_smooth',np.ones(len(f),dtype=bool))
+        mesh.normals_split_custom_set_from_vertices(np.concatenate(normals).tolist())
+        mesh.update()
+    obj = bpy.data.objects.new(label,mesh)
+    scene.collection.objects.link(obj)
+    obj.select_set(True)
+    return obj
+
+
+def export(name, source, idx, lod):
+    main = 'SM_'+name
+    vis = mesh_object(main, source, idx, True)
+    bpy.context.view_layer.objects.active = vis
+    placed = [vis]
+    if lod == 0:
+        for i,h in hulls.get(name,{}).items():
+            placed.append(mesh_object(f'UCX_{main}_{i:03}',collision,h,False))
+    dest = destination / f'{main}_{lod}.fbx'
+    result = bpy.ops.export_scene.fbx(filepath=str(dest), use_selection=True,
+              apply_unit_scale=True, use_mesh_modifiers=False, apply_scale_options='FBX_SCALE_NONE',
+              object_types={'MESH'}, use_custom_props=False, axis_forward='-Y',axis_up='Z',
+              bake_anim=False, mesh_smooth_type='FACE', use_tspace=False)
+    assert 'FINISHED' in result
+    row = dict(file=dest.name, materials=[m.name for m in vis.data.materials],
+               triangles=len(vis.data.polygons),hulls=len(placed)-1,
+               bounds=[list(x) for x in vis.bound_box])
+    for ob in placed:
+        mesh=ob.data
+        bpy.data.objects.remove(ob,do_unlink=True)
+        bpy.data.meshes.remove(mesh)
+    return row
+
+names = list(recipe['library'])
+if '--test' in args:
+    names=[n for n in ('slab_1','frb_fins_1712_4420','forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518') if n in names]
+result = {name:[] for name in names}
+for name in names:
+    gl = read_glb((kit / recipe['library'][name]['file']).read_bytes())
+    result[name].append(export(name,gl,0,0))
+for lod in (1,2):
+    gl = read_glb((kit/f'LOD{lod}.glb').read_bytes())
+    lookup = {m['name']:i for i,m in enumerate(gl[0]['meshes'])}
+    for name in names:
+        result[name].append(export(name,gl,lookup[name],lod))
+
+items = [p for p in recipe['placements'] if p['module'] in result]
+site = read_glb((kit / 'site.glb').read_bytes())
+for idx, m in enumerate(site[0]['meshes']):
+    label = 'Site_' + m['name']
+    result[label] = [export(label, site, idx, 0)]
+for node in site[0]['nodes']:
+    if 'mesh' not in node: continue
+    x, y, z = node['translation']
+    a, b, c, d = node['rotation']
+    assert abs(a)+abs(c) < 1e-6 and node.get('scale',[1,1,1]) == [1,1,1]
+    items.append(dict(module='Site_'+site[0]['meshes'][node['mesh']]['name'],
+                      group='Site', xyz=[x,-z,y], rz=math.degrees(2*math.atan2(b,d))))
+doc = dict(modules=result,materials=material_data,placements=items,
+           entrance=recipe['entrance'],sha256=hashlib.sha256((kit/'modules.json').read_bytes()).hexdigest())
+(destination/'stage.json').write_text(json.dumps(doc,indent=1)+'\n')
+print('FRB_EXPORT',len(items),len(names),len(material_data))

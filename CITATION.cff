@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use the RoboticsBuilding kit in your work, please cite it as below."
+type: software
+title: "RoboticsBuilding: University of Michigan Ford Motor Company Robotics Building Kit"
+abstract: >-
+  A modular reconstruction of the University of Michigan Ford Motor Company Robotics
+  Building in Ann Arbor. The kit includes four furnished floors, the glazed atrium,
+  stairs and elevator cores, three levels of detail, collision geometry and a
+  repeatable assembly recipe. It provides editable Blender and Sculta assets,
+  glTF models and native Unity and Unreal Engine packages for visualization and
+  robotics simulation.
+authors:
+  - family-names: "Rice"
+    given-names: "Sean"
+    affiliation: "University of Michigan"
+version: "1.0.0"
+date-released: 2026-12-15
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/sriceumich/RoboticsBuilding"
+url: "https://github.com/sriceumich/RoboticsBuilding"
+keywords:
+  - University of Michigan
+  - Ford Motor Company Robotics Building
+  - modular architecture
+  - robotics simulation
+  - digital reconstruction
+  - Blender
+  - glTF
+  - Unity
+  - Unreal Engine

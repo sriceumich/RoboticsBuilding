@@ -1,0 +1,73 @@
+{
+ "asset_id": "KIT_UM_FORD_ROBOTICS",
+ "plan_id": "ford_robotics",
+ "category": "buildings/education/robotics",
+ "family": "university",
+ "style": "modern_campus",
+ "building_type": "research_building",
+ "region": "michigan",
+ "roles": [
+  "research",
+  "teaching"
+ ],
+ "tags": [
+  "interior",
+  "kit_assembled",
+  "realistic",
+  "robotics"
+ ],
+ "ok": true,
+ "display_name": "University of Michigan • Ford Motor Company Robotics Building",
+ "front": "street",
+ "path": ".",
+ "files": {
+  "glb": "LOD0.glb",
+  "glb_low": "LOD1.glb",
+  "glb_lod2": "LOD2.glb"
+ },
+ "bounds": {
+  "min": [
+   -18.03854,
+   -25.90676,
+   -0.24
+  ],
+  "max": [
+   82.62522,
+   43.58654,
+   22.0975
+  ],
+  "size": [
+   100.66376,
+   69.4933,
+   22.3375
+  ]
+ },
+ "tris": [
+  2251192,
+  309556,
+  156236
+ ],
+ "storeys": 4,
+ "sockets": [
+  {
+   "name": "Entrance",
+   "location": [
+    -5.450577,
+    -21.245234999999997,
+    0
+   ]
+  }
+ ],
+ "socket_points": {
+  "Entrance": [
+   -5.450577,
+   -21.245234999999997,
+   0
+  ]
+ },
+ "finish": "realistic",
+ "collision": "convex",
+ "ucx": "collision.glb",
+ "placement": "placement.json",
+ "modules": "modules.json"
+}

@@ -1,0 +1,54 @@
+{
+  "placements": 1478,
+  "meshes": 134,
+  "materials": 36,
+  "images": 19,
+  "triangles": 2251192,
+  "unique_modules": 134,
+  "hulls": 6387,
+  "matched_visual": true,
+  "matched_collision": true,
+  "lods": [
+    2251192,
+    309556,
+    156236
+  ],
+  "edited_placement_matched": true,
+  "ground_cutaway": {
+    "placements": 251,
+    "meshes": 59,
+    "materials": 31,
+    "images": 19,
+    "triangles": 620700,
+    "hulls": 892
+  },
+  "sha256": {
+    "engine_check.json": "268f7f17a4edf37a91a444ef62b77f0b33b82d84adc6fb4b9bcfbdec68cd99ed",
+    "modules.json": "7f477673ccfecfc96ba1909eb97faed1285529c1ac3011e8b3ad98ee237bea33",
+    "placement.json": "19ec5d8096cf9b059401fffa466e330724ca3e46edba0535a372ec2dc37392bb",
+    "LOD0.glb": "01f2cdb7994f513b01802b2ff0af8a5a84cf07b8045887a646be87a0e154d064",
+    "LOD1.glb": "3008ec5611eaa4cfe0396243b57b6a4eb5bb216c6a4e592859c515f63487d474",
+    "LOD2.glb": "ce79f988c8fb655ff01011cbf3e85a108a94c2faf9ed3dfda3c076512d3ae600",
+    "collision.glb": "9a4a591f1b84791eaecf0f2cb354c530068889d44a592b957e52f7d42837ad8f"
+  },
+  "assetgen": {
+    "orientations": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -3,
+        -4
+      ]
+    ],
+    "overlap_rejected": true,
+    "undersize_rejected": true,
+    "entrance_socket": true,
+    "realistic_layout_matched": true
+  }
+}

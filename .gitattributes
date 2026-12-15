@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.jpg binary
+*.png binary
+*.unitypackage binary
+*.uasset binary
+*.umap binary
+*.zip binary
+*.hdr binary

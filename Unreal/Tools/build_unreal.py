@@ -1,0 +1,210 @@
+"""Build /Game/FRB in a clean editor project after prepare_unreal.py."""
+import json
+from pathlib import Path
+
+import unreal as ue
+
+data = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_intermediate_dir())) / 'FRB'
+stage = json.loads((data / 'stage.json').read_bytes())
+root = '/Game/FRB'
+assets = ue.AssetToolsHelpers.get_asset_tools()
+levels = ue.get_editor_subsystem(ue.LevelEditorSubsystem)
+actors = ue.get_editor_subsystem(ue.EditorActorSubsystem)
+editor = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
+mel = ue.MaterialEditingLibrary
+mp = ue.MaterialProperty
+textures = {}
+
+
+def props(obj, **values):
+    for key, val in values.items():
+        obj.set_editor_property(key, val)
+    return obj
+
+
+def import_asset(file, dest, name, factory, options=None):
+    task = props(ue.AssetImportTask(), filename=str(data / file), destination_path=dest,
+                 destination_name=name, automated=True, save=False, options=options,
+                 factory=factory, replace_existing=False)
+    assets.import_asset_tasks([task])
+    imported = task.get_objects()
+    assert len(imported) == 1, (file, imported)
+    return imported[0]
+
+
+def texture(file, kind):
+    if file not in textures:
+        tex = import_asset(file, root+'/Textures', Path(file).stem, ue.TextureFactory())
+        if kind == 'normal':
+            # The kit uses glTF's +Y normal convention. Unreal uses -Y.
+            props(tex, srgb=False, compression_settings=ue.TextureCompressionSettings.TC_NORMALMAP,
+                  flip_green_channel=True)
+        elif kind == 'orm':
+            props(tex, srgb=False, compression_settings=ue.TextureCompressionSettings.TC_MASKS)
+        else:
+            props(tex, srgb=True, compression_settings=ue.TextureCompressionSettings.TC_DEFAULT)
+        textures[file] = tex
+    return textures[file]
+
+
+def material(name, row):
+    mat = assets.create_asset('M_'+name, root+'/Materials', ue.Material, ue.MaterialFactoryNew())
+    if row['rgba'][3] < 1:
+        props(mat, blend_mode=ue.BlendMode.BLEND_TRANSLUCENT, two_sided=True,
+              translucency_lighting_mode=ue.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+
+    def node(typ, x, y, **values):
+        obj = mel.create_material_expression(mat, typ, x, y)
+        return props(obj, **values)
+
+    def parameter(key, y, val):
+        if isinstance(val,list):
+            return node(ue.MaterialExpressionVectorParameter, -560, y,
+                        parameter_name=key, default_value=ue.LinearColor(*val))
+        return node(ue.MaterialExpressionScalarParameter, -560, y,
+                    parameter_name=key, default_value=val)
+
+    def sample(key, y, sampler):
+        return node(ue.MaterialExpressionTextureSampleParameter2D, -940, y,
+                    texture=texture(row[key],key), parameter_name=key.capitalize(),
+                    sampler_type=sampler)
+
+    def connect(target, src, y=0, tex=None, channel=''):
+        if tex:
+            mult = node(ue.MaterialExpressionMultiply, -250, y)
+            assert mel.connect_material_expressions(src,'',mult,'A')
+            assert mel.connect_material_expressions(tex,channel,mult,'B')
+            src = mult
+        assert mel.connect_material_property(src,'',target)
+
+    st = ue.MaterialSamplerType
+    color = sample('color', -450, st.SAMPLERTYPE_COLOR) if 'color' in row else None
+    orm = sample('orm', -80, st.SAMPLERTYPE_MASKS) if 'orm' in row else None
+    connect(mp.MP_BASE_COLOR, parameter('Tint',-450,row['rgba']), -350, color)
+    connect(mp.MP_METALLIC, parameter('Metallic',-180,row['metal']), -140, orm, 'B')
+    connect(mp.MP_ROUGHNESS, parameter('Roughness',0,row['rough']), 40, orm, 'G')
+    if orm:
+        assert mel.connect_material_property(orm, 'R', mp.MP_AMBIENT_OCCLUSION)
+    if 'normal' in row:
+        connect(mp.MP_NORMAL, sample('normal', 320, st.SAMPLERTYPE_NORMAL))
+    if row['rgba'][3] < 1:
+        connect(mp.MP_OPACITY, parameter('Opacity',280,row['rgba'][3]))
+    if any(row['emissive']):
+        connect(mp.MP_EMISSIVE_COLOR, parameter('Emission',490,row['emissive']+[1]))
+    mel.recompile_material(mat)
+    return mat
+
+
+def mesh(name, lod, row):
+    options = props(ue.FbxImportUI(), automated_import_should_detect_type=False,
+                    mesh_type_to_import=ue.FBXImportType.FBXIT_STATIC_MESH,
+                    import_mesh=True, import_textures=False, import_materials=False,
+                    import_as_skeletal=False)
+    props(options.get_editor_property('static_mesh_import_data'),
+          combine_meshes=True, auto_generate_collision=False,
+          one_convex_hull_per_ucx=True, generate_lightmap_u_vs=False,
+          normal_import_method=ue.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
+    dest = root+'/Meshes' if lod == 0 else '/Game/Staging/LOD'+str(lod)
+    obj = import_asset(row['file'], dest, 'SM_'+name, ue.FbxFactory(), options)
+    slots = obj.static_materials
+    assert len(slots) == len(row['materials']), (name, lod, len(slots), row['materials'])
+    for index,slot in enumerate(slots):
+        obj.set_material(index, materials[str(slot.material_slot_name)])
+    for index,slot in enumerate(slots):
+        assert obj.get_material(index) == materials[str(slot.material_slot_name)]
+    return obj
+
+
+def build_module(name, rows):
+    obj = mesh(name,0,rows[0])
+    for i,row in enumerate(rows[1:],1):
+        source = mesh(name,i,row)
+        assert editor.set_lod_from_static_mesh(obj,i,source,0,True) == i
+        for section in range(source.get_num_sections(0)):
+            idx = editor.get_lod_material_slot(source,0,section)
+            name_ = source.static_materials[idx].material_slot_name
+            desired = obj.get_material_index(name_)
+            assert desired >= 0, (name,i,section,name_)
+            if editor.get_lod_material_slot(obj,i,section) != desired:
+                editor.set_lod_material_slot(obj,desired,i,section)
+    if len(rows)>1:
+        assert editor.set_lod_screen_sizes(obj,[1.0,0.10,0.028])
+    hulls = editor.get_convex_collision_count(obj)
+    assert hulls == rows[0]['hulls'], (name, hulls,rows[0]['hulls'])
+    for lod,row in enumerate(rows):
+        slots = [editor.get_lod_material_slot(obj,lod,i) for i in range(obj.get_num_sections(lod))]
+        actual = [str(obj.static_materials[j].material_slot_name) for j in slots]
+        assert sorted(actual) == sorted(row['materials']), (name,lod,actual,row['materials'])
+        assert obj.get_num_triangles(lod) > 0
+    ue.log('FRB_MODULE '+str((name,hulls,[obj.get_num_triangles(i) for i in range(len(rows))])))
+    return obj
+
+
+def spawn(cls, label, folder, xyz, rot=ue.Rotator()):
+    pos = ue.Vector(*xyz)
+    actor = actors.spawn_actor_from_class(cls,pos,rot)
+    actor.set_actor_location_and_rotation(pos,rot,False,True)
+    actor.set_actor_label(label)
+    actor.set_folder_path('FRB/'+folder)
+    return actor
+
+
+def place(i,p):
+    x,y,z = p['xyz']
+    obj = meshes[p['module']]
+    label = f"FRB_{i:04}_{p['module']}"
+    pos = ue.Vector(x*100,-y*100,z*100)
+    rot = ue.Rotator(yaw=-p['rz'])
+    actor = actors.spawn_actor_from_object(obj,pos,rot)
+    actor.set_actor_location_and_rotation(pos,rot,False,True)
+    actor.set_actor_label(label)
+    actor.set_folder_path('FRB/'+p['group'])
+    component = actor.static_mesh_component
+    if p['group'] == 'Site':
+        component.set_collision_enabled(ue.CollisionEnabled.NO_COLLISION)
+
+
+def presentation():
+    sun = spawn(ue.DirectionalLight,'Southwest sunlight','Light',(0,0,4700),
+                ue.Rotator(pitch=-39,yaw=-59))
+    key = sun.get_component_by_class(ue.DirectionalLightComponent)
+    key.set_mobility(ue.ComponentMobility.MOVABLE)
+    props(key, atmosphere_sun_light=True, intensity=8.0, light_source_angle=1.25)
+    spawn(ue.SkyAtmosphere,'Clear daylight','Light',(0,0,0))
+    sky = spawn(ue.SkyLight,'Sky fill','Light',(0,0,4500))
+    fill = sky.get_component_by_class(ue.SkyLightComponent)
+    fill.set_mobility(ue.ComponentMobility.MOVABLE)
+    props(fill, real_time_capture=True, intensity=1.0)
+    for i,pos in enumerate(((355,1640,390),(1210,1120,730),(1950,650,1050))):
+        lamp = spawn(ue.PointLight,'Atrium fill '+str(i+1),'Light',pos)
+        light = lamp.get_component_by_class(ue.PointLightComponent)
+        light.set_mobility(ue.ComponentMobility.MOVABLE)
+        props(light, intensity=1700., attenuation_radius=1480., source_radius=48.,
+              cast_shadows=False, use_temperature=True, temperature=4350.)
+    for label,pos,aim,fov in [
+        ('Atrium',(156,1834,160),(1674,1002,435),87.),
+        ('Entrance',(-5100,7700,650),(1300,400,780),57.),
+        ('South',(9400,13100,6100),(3000,-600,600),49.5)]:
+        rot = ue.MathLibrary.find_look_at_rotation(ue.Vector(*pos),ue.Vector(*aim))
+        cam = spawn(ue.CameraActor,label,'Cameras',pos,rot)
+        props(cam.get_component_by_class(ue.CameraComponent), field_of_view=fov)
+    spawn(ue.PlayerStart,'South approach','Cameras',pos,rot)
+    viewport = ue.get_editor_subsystem(ue.UnrealEditorSubsystem)
+    viewport.set_level_viewport_camera_info(ue.Vector(*pos),rot)
+
+
+if not editor:
+    raise RuntimeError('Launch the full editor with -ExecutePythonScript.')
+if ue.EditorAssetLibrary.does_directory_exist(root):
+    raise RuntimeError('Use a fresh scratch project. /Game/FRB already exists.')
+assert levels.new_level(root+'/Building')
+materials = {name:material(name,row) for name,row in stage['materials'].items()}
+assert ue.EditorAssetLibrary.save_loaded_assets(list(textures.values())+list(materials.values()),False)
+meshes = {name:build_module(name,rows) for name,rows in stage['modules'].items()}
+assert ue.EditorAssetLibrary.save_loaded_assets(list(meshes.values()),False)
+for i,p in enumerate(stage['placements']):
+    place(i,p)
+presentation()
+actors.clear_actor_selection_set()
+assert levels.save_current_level()
+ue.log('FRB_SAVED '+str((len(meshes),len(stage['placements']))))

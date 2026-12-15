@@ -1,0 +1,209 @@
+"""Blender batch import and daylight photography of the exported kit."""
+import bpy, sys, os
+from mathutils import Vector
+from pathlib import Path
+from math import radians
+ROOT=Path(__file__).resolve().parent
+OUT=Path(os.getenv('FRB_PHOTOS',ROOT/'views'))
+OUT.mkdir(parents=True,exist_ok=True)
+fast=bool(os.getenv('FAST'))
+targets=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['south','atrium','portal','level_1']
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+sc.render.engine='CYCLES'
+sc.cycles.samples=7 if fast else 36
+sc.cycles.use_denoising=True
+sc.cycles.max_bounces=7
+sc.cycles.transparent_max_bounces=18
+sc.cycles.diffuse_bounces=3
+sc.cycles.sample_clamp_indirect=5
+sc.cycles.adaptive_threshold=.035
+sc.view_settings.view_transform='AgX'
+sc.view_settings.look='AgX - Medium High Contrast'
+sc.render.resolution_percentage=100
+sc.render.image_settings.file_format='PNG'
+sc.render.image_settings.color_mode='RGB'
+sc.render.filepath='//views/south.png'
+prefs=bpy.context.preferences.addons['cycles'].preferences
+for backend in ('OPTIX','CUDA','HIP','METAL'):
+    try:
+        prefs.compute_device_type=backend
+        prefs.refresh_devices()
+        if not any(d.type==backend for d in prefs.devices):continue
+        for d in prefs.devices:d.use=d.type==backend
+        sc.cycles.device='GPU'
+        break
+    except (TypeError,RuntimeError):pass
+def collection(name,parent):
+    c=bpy.data.collections.new(name)
+    parent.children.link(c)
+    return c
+site=collection('Context • optional',sc.collection)
+lights=collection('Daylight and lighting',sc.collection)
+cameras=collection('Views',sc.collection)
+structure=collection('Ford Robotics Building',sc.collection)
+groups={'':structure}
+def group(label):
+    if label not in groups:
+        prefix,_,child=label.rpartition('/')
+        groups[label]=collection(label,group(prefix))
+    return groups[label]
+def move(obj,col):
+    if col not in list(obj.users_collection):col.objects.link(obj)
+    for old in list(obj.users_collection):
+        if old!=col:old.objects.unlink(obj)
+def import_file(file):
+    before=set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(ROOT/file),merge_vertices=False,import_pack_images=True)
+    return sorted(set(bpy.data.objects)-before,key=lambda o:o.name)
+objects=import_file('LOD0.glb')
+for o in objects:
+    move(o,group(o.get('group','anchors')))
+for o in import_file('site.glb'):move(o,site)
+for c in list(bpy.data.collections):
+    if c not in (lights,cameras) and not len(c.objects) and not len(c.children):bpy.data.collections.remove(c)
+def plane():
+    bpy.ops.mesh.primitive_plane_add(size=8500,location=(0,0,-.73))
+    o=bpy.context.object
+    move(o,site)
+    o.name='Presentation • ground'
+    m=bpy.data.materials.new('Stone background')
+    m.use_nodes=True
+    m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.68,.681,.665,1)
+    o.data.materials.append(m)
+plane()
+def look(o,pos,at):
+    o.location=pos
+    o.rotation_euler=(Vector(at)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
+def lamp(name,kind,pos,at,power,colour,size,indoor=False):
+    data=bpy.data.lights.new(name,kind)
+    data.energy=power
+    data.color=colour
+    if kind=='SUN':data.angle=radians(size)
+    elif kind=='AREA':data.shape='DISK';data.size=size
+    else:data.shadow_soft_size=size
+    o=bpy.data.objects.new(name,data)
+    lights.objects.link(o)
+    look(o,pos,at)
+    o['interior']=indoor
+    if indoor:o.visible_glossy=False
+    return o
+sky=bpy.data.worlds.new('Partly cloudy')
+sc.world=sky
+sky.use_nodes=True
+n=sky.node_tree.nodes.new
+connect=sky.node_tree.links.new
+bg=sky.node_tree.nodes.get('Background')
+path=Path(os.getenv('FRB_SKY',ROOT/'textures/kloofendal_48d_partly_cloudy_puresky_4k.hdr'))
+if path.is_file():
+    env=n('ShaderNodeTexEnvironment')
+    env.image=bpy.data.images.load(str(path))
+    clip=n('ShaderNodeVectorMath')
+    clip.operation='MINIMUM'
+    clip.inputs[1].default_value=(7,7,7)
+    connect(env.outputs[0],clip.inputs[0])
+    connect(clip.outputs[0],bg.inputs[0])
+else:bg.inputs[0].default_value=(.66,.773,.93,1)
+bg.inputs[1].default_value=.68
+sun=lamp('Afternoon','SUN',(-27,-53,38),(0,0,0),3.45,(1,.88,.72),3.8)
+for x,y,h,size in [(3,-18,10,9),(14,-16,11,10),(27,-11,11,10),(40,-8,13,7),(-5,-3,7,6)]:
+    lamp('Atrium bounce','AREA',(x,y,h),(x,y,0),1050,(1,.895,.74),size,True)
+for x,y in [(3,-9),(14,-3),(24,-3),(31,-3),(39,-3),(49,-3)]:
+    for z in [0,5.18,9.6,14.02]:lamp('Gallery','AREA',(x,y,z+3.84),(x,y,z),210,(1,.887,.752),3.1,True)
+for x,y,z in [(13.83,.0,0),(14.16,20.425,5.18)]:
+    lamp('Cab diffuser','AREA',(x,y+1.14,z+2.48),(x,y+.58,z),84,(1,.91,.83),1.35,True)
+    lamp('Lobby downlight','AREA',(x,y-1.35,z+2.94),(x,y,z+1.25),88,(1,.96,.92),1.58,True)
+lamp('Office softbox','AREA',(50.0,19.53,3.09),(50.3,20.86,.75),170,(.95,.97,1.),2.48,True)
+# Approximate coated glass in Cycles, with daylight transmission through the two glass faces.
+for mat in bpy.data.materials:
+    if not mat.node_tree:continue
+    base=mat.name.partition('.')[0]
+    p=next((n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+    if not p:continue
+    node=mat.node_tree.nodes.new
+    wire=mat.node_tree.links.new
+    if base in ('vision','glass','glass_clear','frit'):
+        values={'vision':(.27,(.78,.895,.982,1)), 'glass':(.14,(.91,.97,.985,1)),
+                'glass_clear':(.043,(.978,.994,1,1)), 'frit':(.34,(.754,.865,.946,1))}
+        ratio,col=values[base]
+        p.inputs['Metallic'].default_value=.87
+        p.inputs['Roughness'].default_value=.105 if base!='frit' else .22
+        p.inputs['Alpha'].default_value=1
+        p.inputs['Base Color'].default_value=(.36,.565,.752,1)
+        trans=node('ShaderNodeBsdfTransparent')
+        trans.inputs[0].default_value=col
+        out=next(nn for nn in mat.node_tree.nodes if nn.type=='OUTPUT_MATERIAL')
+        mix=node('ShaderNodeMixShader')
+        mix.inputs[0].default_value=ratio
+        wire(trans.outputs[0],mix.inputs[1]);wire(p.outputs[0],mix.inputs[2]);wire(mix.outputs[0],out.inputs[0])
+    elif base=='light':
+        p.inputs['Emission Strength'].default_value=6
+    elif base in ('floor','fin','steel','aluminium','white','maize','panel','oak') and not fast:
+        bev=node('ShaderNodeBevel')
+        bev.samples=3
+        bev.inputs['Radius'].default_value=.004
+        if p.inputs['Normal'].is_linked:
+            wire(p.inputs['Normal'].links[0].from_socket,bev.inputs['Normal'])
+        wire(bev.outputs[0],p.inputs['Normal'])
+views={
+ 'office':((51.52,18.99,1.12),(50.06,20.61,.64),28,0,1.53),
+ 'cafe':((17.62,-14.93,1.29),(21.2,-17.25,.63),32,0,1.59),
+ 'lounge':((7.31,-11.73,1.34),(4.84,-9.58,.77),35,0,1.6),
+ 'elevator':((15.18,-4.13,1.52),(13.62,.58,1.43),34,0,1.47),
+ 'stair':((19.78,-10.69,6.68),(15.02,-12.49,3.52),23,0,1.55),
+ 'south':((94,-131,61),(30,6,6),39,0,1.74),
+ 'atrium':((1.56,-18.34,1.6),(16.74,-10.02,4.35),19,0,1.60),
+ 'portal':((108,-50,4.3),(47,-2,8.3),28,0,1.89),
+ 'entrance':((-51,-77,6.5),(13,-4,7.8),33,0,1.9),
+ 'level_1':((33,-46,105),(32,9,0),40,134,1.46),
+ 'aerial':((-52,-122,46),(28,5,7),41,0,1.77),
+}
+for i in (2,3,4):views[f'level_{i}']=views['level_1']
+cams={}
+for name,(pos,at,mm,scale,aspect) in views.items():
+    data=bpy.data.cameras.new(name)
+    data.lens=mm
+    data.clip_end=1500
+    data.clip_start=.045
+    if scale:data.type='ORTHO';data.ortho_scale=scale
+    o=bpy.data.objects.new(name,data)
+    cameras.objects.link(o)
+    look(o,pos,at);cams[name]=o
+def compose(name):
+    sc.camera=cams[name]
+    w=980 if fast else 2160
+    sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
+    inside=name in ('atrium','stair','elevator','cafe','lounge','office')
+    cut=name.startswith('level_')
+    for o in objects:
+        label=o.get('group','')
+        o.hide_render=cut and (not label.startswith('L'+name[-1]+'/') or label.endswith('ceiling'))
+    for o in lights.objects:
+        if o.get('interior'):o.hide_render=cut
+    sc.view_settings.exposure=.52 if inside else .13
+    sc.render.filepath=str(OUT/(name+'.png'))
+    bg.inputs[1].default_value=.97 if inside else .86
+    sun.data.energy=2.6 if inside else 3.15
+    look(sun,(43,-45,45) if name in ('atrium','portal') else (-31,-55,45),(0,0,0))
+for name in targets:
+    compose(name)
+    bpy.ops.render.render(write_still=True)
+if not fast:
+    compose('south')
+    sc.render.filepath='//views/south.png'
+    sc.cycles.device='CPU'
+    bpy.ops.object.select_all(action='DESELECT')
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            if area.type=='VIEW_3D':
+                v=area.spaces.active
+                v.clip_end=2000
+                v.region_3d.view_distance=97
+                v.region_3d.view_location=(30,7,7)
+                v.region_3d.view_rotation=cams['south'].rotation_euler.to_quaternion()
+                v.shading.color_type='MATERIAL'
+                v.overlay.show_extras=False
+                v.overlay.show_floor=False
+    bpy.ops.file.pack_all()
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Ford_Robotics.blend'),compress=True)

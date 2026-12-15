@@ -1,0 +1,6 @@
+Metal 024 (Metal024)
+Source: https://ambientcg.com/a/Metal024
+Author(s): ambientCG (Lennart Demes)
+Licence: CC0 1.0 Universal - https://creativecommons.org/publicdomain/zero/1.0/
+Publisher's licence page: https://docs.ambientcg.com/license/
+Fetched by tools/carla/texhd/tex_fetch.py on 2026-11-21
