@@ -6,9 +6,10 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using FordRobotics;
 using Object = UnityEngine.Object;
 
-// Editor-only builder. The exported package contains ordinary Unity assets and no code.
+// Editor-only builder. Only the two runtime behaviours ship with the scenes.
 public static class ExportFord
 {
     const string Root = "Assets/FordRobotics";
@@ -21,7 +22,7 @@ public static class ExportFord
 
 #pragma warning disable 0649  // JsonUtility fills these tables.
     [Serializable] class StreamRef { public int offset, count, stride; }
-    [Serializable] class Primitive { public StreamRef positions, normals, uv, tangents, indices; public string material; }
+    [Serializable] class Primitive { public StreamRef positions, normals, uv, tangents, indices; public string material; public bool twoSided; }
     [Serializable] class Model { public string name; public Primitive[] prims; }
     [Serializable] class Placement { public string name, group; public int mesh; public float[] xyz, quat; }
     [Serializable] class Source { public string file; public Model[] meshes; public Placement[] nodes; }
@@ -30,8 +31,8 @@ public static class ExportFord
     {
         public string name, albedo, normal, orm, ao;
         public float[] tint, emission;
-        public bool transparent;
-        public float metal, roughness, scale, strength;
+        public bool transparent, cutout;
+        public float metal, roughness, scale, strength, cutoff;
     }
     [Serializable] class Package { public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
 #pragma warning restore 0649
@@ -73,7 +74,7 @@ public static class ExportFord
         AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
         var ti = (TextureImporter)AssetImporter.GetAtPath(path);
         ti.textureType = kind == "Normal" ? TextureImporterType.NormalMap : TextureImporterType.Default;
-        ti.alphaIsTransparency = false;
+        ti.alphaIsTransparency = f.cutout && kind == "Color";
         ti.sRGBTexture = kind == "Color";
         ti.maxTextureSize = 4096;
         ti.wrapMode = TextureWrapMode.Repeat;
@@ -95,6 +96,14 @@ public static class ExportFord
         var mat = new Material(shader) { name = f.name, color = color, enableInstancing = true };
         mat.SetFloat("_Metallic", f.metal);
         mat.SetFloat("_Glossiness", 1 - f.roughness);
+        if (f.cutout)
+        {
+            mat.SetFloat("_Mode", 1);
+            mat.SetFloat("_Cutoff", f.cutoff);
+            mat.SetOverrideTag("RenderType", "TransparentCutout");
+            mat.EnableKeyword("_ALPHATEST_ON");
+            mat.renderQueue = (int)RenderQueue.AlphaTest;
+        }
         if (f.transparent)
         {
             mat.SetFloat("_Mode", 3);
@@ -174,6 +183,8 @@ public static class ExportFord
                 indices[j] = at + (p.indices.stride == 4 ? b.ReadInt32() : b.ReadUInt16());
             for (int j = 0; j < indices.Length; j += 3)
                 (indices[j+1],indices[j+2]) = (indices[j+2],indices[j+1]);
+            // Standard culls back faces. Keep foliage visible from either side, including shadow passes.
+            if (p.twoSided) indices = indices.Concat(indices.Reverse()).ToArray();
             subsets.Add(indices);
             at += p.positions.count;
         }
@@ -294,7 +305,38 @@ public static class ExportFord
                 PrefabUtility.RecordPrefabInstancePropertyModifications(clone.transform);
             }
         }
+        if (!site) WireLifts(root);
         return Save(root, root.name);
+    }
+
+    static void WireLifts(GameObject root)
+    {
+        var parts = root.GetComponentsInChildren<LODGroup>().Select(p => p.transform).ToArray();
+        Transform Piece(string module) => parts.Single(t => t.name.EndsWith("_" + module, StringComparison.Ordinal));
+        Transform Door(Transform floor, string module) => parts.Single(t =>
+            t.name.EndsWith("_" + module, StringComparison.Ordinal) && Vector3.Distance(floor.position,t.position) < .7f);
+        FordLiftSystem.Bank Setup(string label, float depth)
+        {
+            string prefix = "lift_" + label.ToLowerInvariant();
+            var car = Piece(prefix + "_car");
+            var floors = Enumerable.Range(1,4).Select(i => Piece(prefix + "_landing_" + i)).ToArray();
+            var bank = new FordLiftSystem.Bank {
+                label = label, car = car, landings = floors, depth = depth,
+                initialFloor = 1 + Array.FindIndex(floors, f => Vector3.Distance(car.position,f.position) < .05f),
+                left = floors.Select(f => Door(f,"lift_door_left")).ToArray(),
+                right = floors.Select(f => Door(f,"lift_door_right")).ToArray(),
+                cabLeft = Door(car,"lift_cab_door_left"), cabRight = Door(car,"lift_cab_door_right")
+            };
+            foreach (var t in bank.left.Concat(bank.right).Concat(new[] {car, bank.cabLeft, bank.cabRight}))
+            {
+                var body = t.gameObject.AddComponent<Rigidbody>();
+                body.isKinematic = true;
+                body.useGravity = false;
+            }
+            LightRoom(label + " elevator", car.TransformPoint(0, 2.45f, -depth * .5f), 3.4f, .64f).SetParent(car,true);
+            return bank;
+        }
+        root.AddComponent<FordLiftSystem>().banks = new[]{Setup("South",2.78f),Setup("North",3.54f)};
     }
 
     static void CameraView(string name, Vector3 position, Vector3 target, float fov, bool main)
@@ -310,7 +352,7 @@ public static class ExportFord
         if (main) camera.tag = "MainCamera";
     }
 
-    static void LightRoom(string room, Vector3 centre, float radius, float intensity)
+    static Transform LightRoom(string room, Vector3 centre, float radius, float intensity)
     {
         var light = new GameObject(room + " Fill").AddComponent<Light>();
         light.transform.position = centre;
@@ -319,6 +361,7 @@ public static class ExportFord
         light.intensity = intensity;
         light.range = radius;
         light.shadows = LightShadows.None;
+        return light.transform;
     }
 
     static void Showcase(Package data)
@@ -327,7 +370,23 @@ public static class ExportFord
         var site = Assemble(data.scenes[4],true);
         var taller = Assemble(data.scenes[0],false,data.roof);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
-        var baseline = PrefabUtility.InstantiatePrefab(building);
+        var baseline = (GameObject)PrefabUtility.InstantiatePrefab(building);
+        var walker = new GameObject("Walk and Ride");
+        var controller = walker.AddComponent<CharacterController>();
+        controller.height = 1.74f;
+        controller.radius = .245f;
+        controller.center = Vector3.up * .87f;
+        controller.skinWidth = .016f;
+        controller.minMoveDistance = 0;
+        controller.stepOffset = .30f;
+        var player = walker.AddComponent<FordWalk>();
+        void Connect(GameObject buildingObject)
+        {
+            player.lifts = buildingObject.GetComponent<FordLiftSystem>();
+            player.entrance = buildingObject.transform.Find("Entrance");
+            player.transform.position = player.lifts.banks[0].Lobby(1);
+        }
+        Connect(baseline);
         PrefabUtility.InstantiatePrefab(site);
         var sun = new GameObject("Afternoon").AddComponent<Light>();
         sun.type = LightType.Directional;
@@ -376,7 +435,7 @@ public static class ExportFord
 
         // Separate scenes keep inactive collision, NavMesh sources and lighting out of each other's layout.
         Object.DestroyImmediate(baseline);
-        PrefabUtility.InstantiatePrefab(taller);
+        Connect((GameObject)PrefabUtility.InstantiatePrefab(taller));
         LightRoom("Upper Flight",new Vector3(8.22f,16.03f,8.65f),7.1f,.46f);
         var south = Camera.main;
         south.tag = "Untagged";
@@ -389,7 +448,7 @@ public static class ExportFord
 
     public static void Run()
     {
-        if (AssetDatabase.IsValidFolder(Root)) throw new InvalidOperationException("Use a fresh scratch project");
+        if (AssetDatabase.IsValidFolder(Root + "/Meshes")) throw new InvalidOperationException("Use a fresh scratch project");
         var data = JsonUtility.FromJson<Package>(File.ReadAllText(Input("table.json")));
         EditorSettings.serializationMode = SerializationMode.ForceBinary;
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);

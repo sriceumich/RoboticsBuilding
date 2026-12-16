@@ -3,8 +3,9 @@ import shapely as sh
 from partitions import xy, PX, Z, SLAB
 
 # ID, plan extents, entrance centre and floor with an open car
-BANKS=[('south',348,377,513,542,361,1),('north',350,374,319,355,364,2)]
+BANKS=[('south',348,377,513,542,361,1),('north',350,374,319,355,362,2)]
 CLEAR=1.2
+TRAVEL=.62
 HEIGHT=2.31
 
 def cutouts():
@@ -19,7 +20,20 @@ def indicator(m,number,x,y,z,scale=1.):
         dx,dz,w,h=segments[idx]
         m.box('display',(x+dx*.028*scale,y-.008,z+dz*.051*scale),(w*scale,.005,h*scale),solid=False)
 
-def landing(m,a,b,h,i,opened):
+def leaf(m,sign,cabin):
+    """A leaf pivots at the opening centre. Its placement slides along X."""
+    w=CLEAR/2
+    y=.214 if cabin else .038
+    m.box('satin',(sign*(w/2+.001),y,HEIGHT/2),(w-.004,.048,HEIGHT-.009))
+    if m.lod<2:
+        m.box('seal',(sign*.003,y,HEIGHT/2),(.005,.043,HEIGHT-.016),solid=False)
+        face=1 if cabin else -1
+        m.box('steel',(sign*w/2,y+face*.027,.055),(w-.008,.007,.099),solid=False)
+        # Narrow folded return on the meeting edge.
+        m.box('aluminium',(sign*.012,y+face*.026,HEIGHT/2),(.011,.005,HEIGHT-.019),solid=False)
+
+
+def landing(m,a,b,h,i):
     w=CLEAR/2
     # Recessed reveals and full-width spandrel, with a continuous walkable sill.
     m.box('wall',((a+b)/2,0,(h+HEIGHT)/2),(b-a,.15,h-HEIGHT))
@@ -28,14 +42,9 @@ def landing(m,a,b,h,i,opened):
         m.box('satin',(s*(w+.061),.014,HEIGHT/2),(.122,.241,HEIGHT),solid=False)
         m.box('graphite',(s*(w+.127),-.083,HEIGHT/2),(.012,.016,HEIGHT),solid=False)
         m.box('satin',(s*(w-.007),.103,HEIGHT/2),(.016,.098,HEIGHT),solid=False)
-        if not opened:
-            m.box('satin',(s*(w/2+.001),.038,HEIGHT/2),(w-.004,.053,HEIGHT-.009))
         if not m.lod:
             L,R=(l,-w-.133) if s<0 else (w+.133,r)
             m.box('graphite',((L+R)/2,-.084,.054),(R-L,.018,.108),solid=False)
-            if not opened:
-                m.box('seal',(s*.003,.035,HEIGHT/2),(.005,.04,HEIGHT-.016),solid=False)
-                m.box('steel',(s*w/2,.009,.055),(w-.008,.007,.099),solid=False)
             m.box('black',(s*(w+.059),-.109,1.55),(.071,.009,.119),solid=False)
             m.box('light',(s*(w+.059),-.115,1.55),(.029,.005,.074),solid=False)
     m.box('satin',(0,.012,HEIGHT+.073),(CLEAR+.244,.242,.146),solid=False)
@@ -49,14 +58,14 @@ def landing(m,a,b,h,i,opened):
         for s in (-1,1):
             if (i==4 and s==1) or (i==1 and s==-1):continue
             z=1.1+s*.076
-            for material,y,r in [('seal',-.119,.037),('display' if opened else 'trim',-.123,.029),('satin',-.126,.023)]:
+            for material,y,r in [('seal',-.119,.037),('trim',-.123,.029),('satin',-.126,.023)]:
                 m.rod(material,(x,y,z),(x,y-.004,z),r,16)
             for d in (-1,1):
                 m.beam('black',(x,-.131,z+s*.006),(x+d*.011,-.131,z-s*.006),.003,.003)
         for j in range(5):
             m.box('dark',(0,-.025+.042*j,.0006),(CLEAR,.006,.0012),solid=False)
 
-def car(m,depth,floor):
+def car(m,depth):
     w=.952
     h=2.61
     front=.176
@@ -90,9 +99,14 @@ def car(m,depth,floor):
         m.rod('steel',(x,rear-.16,.92),(x,rear-.059,.92),.018)
     m.box('graphite',(.874,front+.46,1.33),(.023,.266,.82),solid=False)
     for j in range(4):
-        m.rod('display' if j==floor-1 else 'satin',(.849,front+.46,1.046+j*.102),(.865,front+.46,1.046+j*.102),.03,16)
+        m.rod('satin',(.849,front+.46,1.046+j*.102),(.865,front+.46,1.046+j*.102),.03,16)
 
 def build(k):
+    # The same rest poses are used for both the still model and the live scenes.
+    for cabin,prefix in [(False,'lift_door_'),(True,'lift_cab_door_')]:
+        for sign,side in [(-1,'left'),(1,'right')]:
+            leaf(k.part(prefix+side),sign,cabin)
+
     for name,x0,x1,y0,y1,x,stop in BANKS:
         a,b,d=(x0-x)*PX,(x1-x)*PX,(y1-y0)*PX
         for i,z in enumerate(Z[:-1],1):
@@ -101,7 +115,7 @@ def build(k):
             prefix='lift_'+name
             group=f'L{i}/lifts'
             m=k.part(prefix+f'_landing_{i}')
-            landing(m,a,b,h,i,i==stop)
+            landing(m,a,b,h,i)
             k.place(m.name,pos,group=group)
             m=k.part(prefix+('_base' if i==1 else '_shaft'))
             if not m.count:
@@ -117,5 +131,11 @@ def build(k):
             k.place(m.name,pos,group=group)
             if i==stop:
                 m=k.part(prefix+'_car')
-                car(m,d,i)
+                car(m,d)
                 k.place(m.name,pos,group=group)
+
+            for sign,side in [(-1,'left'),(1,'right')]:
+                pos_leaf=(pos[0]+(sign*TRAVEL if i==stop else 0),pos[1],z)
+                k.place('lift_door_'+side,pos_leaf,group=group)
+                if i==stop:
+                    k.place('lift_cab_door_'+side,pos_leaf,group=group)

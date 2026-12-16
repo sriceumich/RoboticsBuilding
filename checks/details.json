@@ -12,7 +12,10 @@
     "shafts": 2,
     "slab_voids": 6,
     "closed_landings": 6,
-    "accessible_cars": 2
+    "accessible_cars": 2,
+    "sliding_panels": 20,
+    "travel_m": 0.62,
+    "car_sweeps": 2
    },
    "bay_1": {
     "room": "Garage 1230",
@@ -45,8 +48,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 1957516
+   "furniture_placements": 251,
+   "furniture_triangles": 1938560
   },
   {
    "lod": 1,
@@ -59,7 +62,10 @@
     "shafts": 2,
     "slab_voids": 6,
     "closed_landings": 6,
-    "accessible_cars": 2
+    "accessible_cars": 2,
+    "sliding_panels": 20,
+    "travel_m": 0.62,
+    "car_sweeps": 2
    },
    "bay_1": {
     "room": "Garage 1230",
@@ -89,8 +95,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 126360
+   "furniture_placements": 251,
+   "furniture_triangles": 124588
   },
   {
    "lod": 2,
@@ -103,7 +109,10 @@
     "shafts": 2,
     "slab_voids": 6,
     "closed_landings": 6,
-    "accessible_cars": 2
+    "accessible_cars": 2,
+    "sliding_panels": 20,
+    "travel_m": 0.62,
+    "car_sweeps": 2
    },
    "bay_1": {
     "room": "Garage 1230",
@@ -133,8 +142,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 44840
+   "furniture_placements": 251,
+   "furniture_triangles": 44552
   }
  ]
 }

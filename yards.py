@@ -300,30 +300,8 @@ def garden_retaining(k):
         p=berm(rng.uniform(.28,.7),.09+.83*((i*.618)%1))
         rock(m,'mars_stone' if i%3 else 'yard_gravel',p,r,1204+i,i<14)
     place(k,m)
-    m=k.part('garden_prairie_clump')
-    rng=Random(101)
-    for j in range((24,9,3)[k.lod]):
-        a=2*pi*rng.random()
-        r=rng.uniform(.13,.39)
-        h=rng.uniform(.23,.55)
-        # Closed tapered blades, with the base skirt buried just into the grade.
-        d=np.array([cos(a),sin(a),0])
-        v=np.array([-d[1],d[0],0])
-        lo=.16*r*d+[0,0,-.16]
-        mid=.41*r*d+[0,0,.64*h]
-        top=r*d+[0,0,h]
-        def tri(p):
-            return [p-.021*v,p+.021*v,p-.012*d]
-        A,B=tri(lo),tri(mid)
-        faces=[A[::-1]]
-        for i in range(3):
-            faces.extend(rectangle(A[i-1],A[i],B[i],B[i-1]))
-            faces.append([B[i-1],B[i],top])
-        m.add('green' if j%3 else 'yard_grass',faces)
-    rng=Random(1804)
-    for i in range(124):
-        x,y,z=berm(rng.uniform(.19,.89),(i+.5)/124)
-        place(k,m,(x,y),z,rng.random()*360)
+    # Textured garden grasses are placed on this berm by campus.py.
+    # Keep the test course itself free of decorative collision.
 
 def garden_poles(k):
     m=k.part('garden_capture_mast')

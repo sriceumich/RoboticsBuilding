@@ -4,13 +4,35 @@ Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5
 
 [Usage and attribution](../LICENSE)
 
+## Ride the elevators
+
+Open either map and press **Play**. The first-person visitor starts on Level 1 facing the south elevator. The north car starts on Level 2. The four Blueprints in **Content / FRB / Runtime** are editable in the Blueprint Editor. The maps need no extra modules or input setup.
+
+1. Click the game viewport to capture the mouse. Use the mouse to look around and **W A S D** to walk.
+2. When the car is on another floor, stand in front of the doors and press **E**. Wait for the car to stop and the doors to open.
+3. Step fully inside. Press **1**, **2**, **3** or **4** on the number row. The doors close before travel. Step clear of the threshold if they reopen.
+4. Wait for the doors to open, then back out with **S** or turn around and walk out.
+
+Each **FRB / Elevators** controller drives a moving car, two car door leaves and four pairs of landing doors. Collision follows the meshes. The visitor rides on the car floor. The controls serve a single local player and accept one trip at a time.
+
+### Navigation for simulations
+
+Both maps build a Recast navigation mesh at runtime. Two **FRB / Navigation** exclusion volumes keep the shafts out of automatic floor routes even when a car is docked. For a walking agent, end the approach 135 cm in front of the landing. Wait for navigation generation to finish before querying paths. The following positions are Unreal centimetres relative to the original map origin.
+
+| Bank | Approach X | Approach Y | Floor Z for levels 1 through 4 |
+|---|---:|---:|---|
+| South | 1382.85 | 135.00 | 0, 518, 960, 1402 |
+| North | 1393.77 | -1907.60 | 0, 518, 960, 1402 |
+
+Automatic cross-floor travel needs a separate agent controller to call the elevator, board, select a floor and resume navigation after exiting. To reuse these controls in another project, migrate the map and **Runtime** folder together, select **BP_FRBVisit** as the game mode and enable dynamic Recast generation.
+
 ## Eigen Café
 
 Open **FRB / Cameras** in the Outliner of either map and pilot a camera to explore the first-floor café.
 
-- **Eigen Cafe** looks toward the service counter from the atrium.
+- **Eigen Cafe** looks into the shop from the atrium. Five shelving bays and a two-sided island hold packaged snacks.
 - **Eigen market** shows the two stocked cases facing the interior aisle.
-- **Cafe store** shows the two microwaves, coffee brewers and condiment station on the atrium side of the market.
+- **Cafe store** shows the two microwaves, coffee brewers and condiment station outside the market facing the atrium tables.
 - **Window study counter** looks along the long white counter with seats facing the glass.
 
 Find the display cases under **FRB / L1 / eigen** by searching for `eigen_merchandiser`. The appliance counter is a separate `eigen_coffee_station` module. **FRB / L1 / eigen_windows** contains 20 counter sections, 40 chairs and six removable study sets. The counters stand 75.9 cm above the floor.
@@ -33,21 +55,21 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 | Map | Building placements | Meshes used | Collision hulls | LOD0 triangles | LOD1 triangles | LOD2 triangles |
 |---|---:|---:|---:|---:|---:|---:|
-| [Building](Content/FRB/Building.umap) | 1,766 | 212 | 7,620 | 2,804,564 | 408,848 | 189,924 |
-| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,762 | 211 | 7,620 | 2,757,192 | 408,192 | 189,832 |
+| [Building](Content/FRB/Building.umap) | 1,668 | 216 | 7,697 | 2,827,048 | 404,432 | 186,924 |
+| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,664 | 215 | 7,697 | 2,779,676 | 403,776 | 186,832 |
 
 ## Explore and reuse
 
 - The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
-- Each map has 19 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
-- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 368 optional actors share 17 meshes and add 1,015,378 triangles of scenery. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
+- Each map has 19 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**.
+- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 1,183 optional actors share 17 meshes and add 5,396,488 triangles of scenery. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`.
 - Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
-- Both maps use dynamic lighting. The lift assemblies and robots are static models.
+- Both maps use dynamic lighting. The robots are static. Leaf and grass materials use double-sided alpha masks with a 0.4 cutoff.
 
 ## Regenerate after editing the kit
 
-The included native assets can be used on their own. To rebuild from the [default recipe](../modules.json) and the [roof-height variant](../variants/roof_height.json) in the full repository, run the following from this directory with Blender 5.2 and Unreal Engine 5.5.4. Set `UE_CMD` to the full path of your UnrealEditor-Cmd executable. The importer uses a fresh scratch project so existing map edits stay intact.
+The included native assets can be used on their own. To rebuild from the [default recipe](../modules.json) and the [roof-height variant](../variants/roof_height.json) in the full repository, run the following from this directory with Blender 5.2 and Unreal Engine 5.5.4. Set `UE_CMD` to the full path of your UnrealEditor-Cmd executable. The importer copies your saved Blueprint assets into a fresh scratch project so existing map edits stay intact.
 
 ```bash
 set -e
@@ -57,7 +79,7 @@ cp RoboticsBuilding.uproject "$scratch/"
 cp -R Config "$scratch/"
 sed -i 's|/Game/FRB/Building|/Engine/Maps/Entry|g' "$scratch/Config/DefaultEngine.ini"
 blender -b --factory-startup --python-exit-code 1 -P Tools/prepare_unreal.py -- "$scratch"
-for task in build_unreal check_unreal; do
+for task in build_unreal add_navigation check_unreal; do
   "$UE_CMD" "$scratch/RoboticsBuilding.uproject" -RenderOffscreen -nullrhi -unattended \
     -nop4 -NoSound -NoSplash -noraytracing -nosourcecontrol -NoLiveCoding \
     "-ExecutePythonScript=$PWD/Tools/$task.py"
@@ -68,6 +90,10 @@ cat "$scratch/Intermediate/FRB/check.json"
 Check the report before copying the resulting `Content/FRB` into a new project with this directory's configuration. The staging FBXs are temporary. The conversion preserves module pivots and UVs, converts metres to centimetres, reflects the Y axis and negates yaw. Each placement label includes its zero-based index in the corresponding recipe.
 
 ## Verification
+
+The [ride checks](Checks/Rides.json) use a separate test project and the saved map assets. They simulate keyboard input and check the landing and car doors on each frame. The south route goes from Level 1 to 4 and back to 2. The driver then moves the visitor to the north lobby on Level 1, calls the car from Level 2 and rides to 3 and back to 2. It checks navigation at all eight lobbies and inside the shafts.
+
+To repeat the ride tests on Linux with a source-built editor and its C++ toolchain, run `python3 Tools/test_rides.py "$UE_CMD"` once for each engine version. The [driver source](Tools/PlayTest/FRBRun.cpp) is compiled in a temporary project. It is separate from both playable maps.
 
 Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The café checks verify the orientation of the retail cases and appliance counter, the floor beneath each camera and the first half of each sightline. The editor also traces the centre of every study counter section, checks that the chairs face the glass and confirms that the detailed appliance and window counter meshes keep their imported normals. The reports record coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
 

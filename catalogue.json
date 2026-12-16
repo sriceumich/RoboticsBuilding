@@ -13,12 +13,12 @@
     "LOD1.glb",
     "LOD2.glb"
    ],
-   "placements": 1766,
-   "unique_assets": 212,
+   "placements": 1668,
+   "unique_assets": 216,
    "triangles": [
-    2804564,
-    408848,
-    189924
+    2827048,
+    404432,
+    186924
    ],
    "storeys": 4,
    "size_m": [
@@ -1255,6 +1255,42 @@
    "hulls": 1,
    "sha256": "0853e8c12261fcc4966526366c2dff1e90f9441d3f8cac589e31f161b7c5a038"
   },
+  "lift_door_left": {
+   "file": "pieces/lift_door_left.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 4,
+   "triangles": 48,
+   "hulls": 1,
+   "sha256": "3ef4a0c3f101276b830f3078b436925bb749d8abb5bba5ef5fb9aeef8d82d5b8"
+  },
+  "lift_door_right": {
+   "file": "pieces/lift_door_right.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 4,
+   "triangles": 48,
+   "hulls": 1,
+   "sha256": "fc7a4736557b0bdf0015945e05cea80d5b0ecd8ac22b45588f1d09a008547e8d"
+  },
+  "lift_cab_door_left": {
+   "file": "pieces/lift_cab_door_left.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 4,
+   "triangles": 48,
+   "hulls": 1,
+   "sha256": "9fd4074790af820dbc7a8428e7106a5175e1c04e5638f7d77d092aab3ea22ef8"
+  },
+  "lift_cab_door_right": {
+   "file": "pieces/lift_cab_door_right.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 4,
+   "triangles": 48,
+   "hulls": 1,
+   "sha256": "f22ba8d4fce60cf8c893e18744767de82ca46e224b63453e0f26db2848e1f486"
+  },
   "lift_south_landing_1": {
    "file": "pieces/lift_south_landing_1.glb",
    "kind": "architecture",
@@ -1262,7 +1298,7 @@
    "parts": 33,
    "triangles": 552,
    "hulls": 4,
-   "sha256": "5ed61ac16a6d5f5a28236280e9c0af04f06724efc8faf58868c3099af36942e0"
+   "sha256": "4765a552cd0232a753498a532d9edbf02cf06de086de3ca9f896d3d35fade50d"
   },
   "lift_south_base": {
    "file": "pieces/lift_south_base.glb",
@@ -1280,16 +1316,16 @@
    "parts": 43,
    "triangles": 1120,
    "hulls": 8,
-   "sha256": "a33f267a73bf98c9ec636e2c2bb4d43fccbf2d20fa18fea91a1201f79a6c0ea7"
+   "sha256": "bedaab04681d5955ad57ee27a56ba0a1386e307da201165a3ff6d6bc88846dfc"
   },
   "lift_south_landing_2": {
    "file": "pieces/lift_south_landing_2.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 47,
-   "triangles": 876,
-   "hulls": 6,
-   "sha256": "18598c9ba6a420ad1044c70e4d38ba349f894e8d4794bc0022ed882125490d63"
+   "parts": 41,
+   "triangles": 804,
+   "hulls": 4,
+   "sha256": "40c3eadedca9ccf4b179f3c93e1a0df973117c29b5bff8b3db21584ad4834916"
   },
   "lift_south_shaft": {
    "file": "pieces/lift_south_shaft.glb",
@@ -1304,28 +1340,28 @@
    "file": "pieces/lift_south_landing_3.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 47,
-   "triangles": 876,
-   "hulls": 6,
-   "sha256": "96703f63a4f3d765c0a2defb6d5925c01101c049027949aa720b3e1602cc3412"
+   "parts": 41,
+   "triangles": 804,
+   "hulls": 4,
+   "sha256": "f91dd14a767c4414430cf256394ceb4b1e99151266f6ac53bc6016cada507a68"
   },
   "lift_south_landing_4": {
    "file": "pieces/lift_south_landing_4.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 41,
-   "triangles": 648,
-   "hulls": 6,
-   "sha256": "765d335bcaced3f2401163d95ad04caca45e8262901d233b02b122e6e8d59cf0"
+   "parts": 35,
+   "triangles": 576,
+   "hulls": 4,
+   "sha256": "a1373b4e340b55d8dd93465a71491d2f24561ed512544cad97fef7ee8a81d9a9"
   },
   "lift_north_landing_1": {
    "file": "pieces/lift_north_landing_1.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 39,
-   "triangles": 624,
-   "hulls": 6,
-   "sha256": "0ccbbd3581b042c0e2b08a70232476a5fad326c0b1e90fbce92120607cd4ea58"
+   "parts": 33,
+   "triangles": 552,
+   "hulls": 4,
+   "sha256": "fb9103439f520eab07589c2d5364336a6d7b8d26b1557f23e3c86cab08d5d6bd"
   },
   "lift_north_base": {
    "file": "pieces/lift_north_base.glb",
@@ -1334,7 +1370,7 @@
    "parts": 12,
    "triangles": 256,
    "hulls": 0,
-   "sha256": "854d39a18b1dc2bd794dee6e32f075f504fc36a49b409cb15127454cc6309613"
+   "sha256": "667ce7c499b9a9c64883ca9136fd736418d076272960b40ee7306731ff56b8d3"
   },
   "lift_north_landing_2": {
    "file": "pieces/lift_north_landing_2.glb",
@@ -1343,7 +1379,7 @@
    "parts": 41,
    "triangles": 804,
    "hulls": 4,
-   "sha256": "5b7c49e8efe715978ae24b7a029c274daf1981b946b9529e680db9fabe1745b4"
+   "sha256": "3ce45310288e3f31fb2c72c85a197cc0a80e823cdb00f614f505934237f1a249"
   },
   "lift_north_shaft": {
    "file": "pieces/lift_north_shaft.glb",
@@ -1352,7 +1388,7 @@
    "parts": 12,
    "triangles": 256,
    "hulls": 0,
-   "sha256": "812dd9513c20c20f5abd6fe7774ad6f005d72dd86f9b972fa5939cee0b87ae86"
+   "sha256": "450666e27e67e90a71292ae1f4606fa1fdff031ccc11ca67f4d44c5994f6a7d3"
   },
   "lift_north_car": {
    "file": "pieces/lift_north_car.glb",
@@ -1361,43 +1397,52 @@
    "parts": 43,
    "triangles": 1120,
    "hulls": 8,
-   "sha256": "e5ccfe43c8f09a8e06457e688cdce51a9bbb0ecd6dc931189101cff14417c51f"
+   "sha256": "eec17f3582d9e1636bfb95ba9434b2e9143b42417301a499fdeef6e3bfb8a9ae"
   },
   "lift_north_landing_3": {
    "file": "pieces/lift_north_landing_3.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 47,
-   "triangles": 876,
-   "hulls": 6,
-   "sha256": "1d767458f2f23a51aea1e8bdc5af05907f6b3b2abca942e82a32e034d981220a"
+   "parts": 41,
+   "triangles": 804,
+   "hulls": 4,
+   "sha256": "5c1685d7dee36fe3671db05862d9beb592a7bfdbbedac4daf2b435b1aca1c640"
   },
   "lift_north_landing_4": {
    "file": "pieces/lift_north_landing_4.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 41,
-   "triangles": 648,
-   "hulls": 6,
-   "sha256": "505d13cf5495fbaf4e43cfdef70ff1f5dd68092450180be58fb75aa0a66aa0cf"
-  },
-  "cafe_servery": {
-   "file": "pieces/cafe_servery.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 272,
-   "triangles": 18956,
+   "parts": 35,
+   "triangles": 576,
    "hulls": 4,
-   "sha256": "4dd604b02c92afe710bfd89c10e828a5885c2ae5edd099f84614f60d1c6bf6d2"
+   "sha256": "9ea481c7d6a50c82ce03b26a6dfc2fafd6a6d4c34826c051c1154da7f1455a2b"
   },
   "eigen_storefront": {
    "file": "pieces/eigen_storefront.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 145,
-   "triangles": 5980,
+   "parts": 171,
+   "triangles": 11876,
    "hulls": 10,
-   "sha256": "737a42ec24c9a7f9c139b0822d737e6c656fe36ce8a38e1cc932b656595faf39"
+   "sha256": "e20e4ead4725bdc41d509e6c92c991e7f41657fede5a7fb41fc9c6063bdbe886"
+  },
+  "eigen_snack_bay": {
+   "file": "pieces/eigen_snack_bay.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 514,
+   "triangles": 10128,
+   "hulls": 11,
+   "sha256": "bcf0c2c73ac8d2826096d729de4b745fa2f5e25e1097fa2511681808d09b4f7f"
+  },
+  "eigen_snack_island": {
+   "file": "pieces/eigen_snack_island.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 369,
+   "triangles": 7068,
+   "hulls": 9,
+   "sha256": "603586ea50ee48846622b436aef04c439358dcbf806451684506d42923aab3de"
   },
   "eigen_merchandiser": {
    "file": "pieces/eigen_merchandiser.glb",
@@ -1920,15 +1965,6 @@
    "triangles": 3816,
    "hulls": 14,
    "sha256": "efba5ad648abc5d28708b9ad4593ebb8e2cae03763a2cda1b46b2743447c5b50"
-  },
-  "garden_prairie_clump": {
-   "file": "pieces/garden_prairie_clump.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 24,
-   "triangles": 240,
-   "hulls": 0,
-   "sha256": "44541aa4dc7caeb0cc0ca69164fedc8910b3b44a070c658f34e7d127c4caf9c2"
   },
   "garden_capture_mast": {
    "file": "pieces/garden_capture_mast.glb",

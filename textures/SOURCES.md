@@ -23,3 +23,7 @@ The scans and environment below retain their [CC0 terms](https://creativecommons
 The supplied JPEGs are the engine inputs. A name without a suffix denotes sRGB base color. The suffix `_n` denotes a tangent-space OpenGL normal. The `_mr` images use green for roughness and a white blue channel so that the glTF metallic factor controls metalness. Import both data maps as linear. The kit uses 1,024 px maps and 2,048 px base colors for terrazzo and polished concrete. Source scans were color adjusted and resampled for distribution. The UV repeats and normal strengths are adjustable in [geometry.py](../geometry.py).
 
 The lobby display and Eigen Café signs use extruded letter outlines from the DejaVu Sans family. See the [font notice](DejaVu.txt). The original kit's [license](../LICENSE) applies separately. No third-party furniture models are required.
+
+## Campus plants
+
+The Anchor flora generator supplied the OF2 Norway maple, silver birch, Norway spruce, boxwood and common lilac. Its GR library supplied the mature and ripe tufted hair grass. These seven models and their bark, stem and leaf maps are owner-generated kit assets. The kit license and attribution apply to them. The full source records, species, sizes and fingerprints are in the repository under `planting/`. The scene uses clipped, two-sided foliage and shared meshes at landscape scale.

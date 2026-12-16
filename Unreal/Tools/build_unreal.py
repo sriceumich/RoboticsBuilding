@@ -49,7 +49,11 @@ def texture(file, kind):
 
 def material(name, row):
     mat = assets.create_asset('M_'+name, root+'/Materials', ue.Material, ue.MaterialFactoryNew())
-    if row['rgba'][3] < 1:
+    if row.get('double_sided'):
+        props(mat,two_sided=True)
+    if 'cutoff' in row:
+        props(mat,blend_mode=ue.BlendMode.BLEND_MASKED,opacity_mask_clip_value=row['cutoff'])
+    elif row['rgba'][3] < 1:
         props(mat, blend_mode=ue.BlendMode.BLEND_TRANSLUCENT, two_sided=True,
               translucency_lighting_mode=ue.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
 
@@ -90,7 +94,9 @@ def material(name, row):
         n = row.get('normal_scale',1.)
         connect(mp.MP_NORMAL, parameter('NormalScale',320,[n,n,1.,1.]),
                 320, sample('normal',320,st.SAMPLERTYPE_NORMAL))
-    if row['rgba'][3] < 1:
+    if 'cutoff' in row:
+        connect(mp.MP_OPACITY_MASK,parameter('Coverage',280,row['rgba'][3]),280,color,'A')
+    elif row['rgba'][3] < 1:
         connect(mp.MP_OPACITY, parameter('Opacity',280,row['rgba'][3]))
     if any(row['emissive']):
         connect(mp.MP_EMISSIVE_COLOR, parameter('Emission',490,row['emissive']+[1]))
@@ -166,6 +172,42 @@ def place(i,p):
     if p['group'] == 'Site':
         component.set_collision_enabled(ue.CollisionEnabled.NO_COLLISION)
 
+    return actor
+
+
+def connect_lifts(placements, instances):
+    """Bind one controller per shaft to the moving actors from this recipe."""
+    controller = ue.load_asset(root+'/Runtime/BP_FRBLift')
+    assert controller
+    for bank in ('south','north'):
+        key = 'lift_'+bank+'_car'
+        row,car = next((p,a) for p,a in zip(placements,instances) if p['module']==key)
+        x,y,z = row['xyz']
+        origin = ue.Vector(x*100,-y*100,0)
+        controller_actor = actors.spawn_actor_from_object(controller,origin,ue.Rotator())
+        controller_actor.set_actor_location_and_rotation(origin,ue.Rotator(),False,True)
+        controller_actor.set_actor_label(bank.title()+' lift')
+        controller_actor.set_folder_path('FRB/Elevators')
+        moving = {'Car':car}
+        for p,a in zip(placements,instances):
+            name = p['module']
+            if not name.startswith(('lift_cab_door_','lift_door_')):
+                continue
+            if abs(p['xyz'][1]-y) > .01:
+                continue
+            side = name.rsplit('_',1)[-1].title()
+            key = 'Cab'+side if name.startswith('lift_cab') else side+p['group'][1]
+            assert key not in moving and abs(p['xyz'][0]-x) < .63
+            moving[key] = a
+        assert len(moving)==11
+        for name,a in moving.items():
+            comp = a.static_mesh_component
+            comp.set_mobility(ue.ComponentMobility.MOVABLE)
+            comp.set_collision_enabled(ue.CollisionEnabled.QUERY_AND_PHYSICS)
+            controller_actor.set_editor_property(name,a)
+        props(controller_actor,Height=z*100,Destination=z*100,Opening=62.,
+              Depth=278. if bank=='south' else 354.)
+
 
 def presentation(roof_height):
     sun = spawn(ue.DirectionalLight,'Southwest sunlight','Light',(0,0,4700),
@@ -207,14 +249,14 @@ def presentation(roof_height):
             props(lens, constrain_aspect_ratio=True, aspect_ratio=stage['camera_aspects'][label])
         if label == 'South':
             start, facing = pos, rot
-    spawn(ue.PlayerStart,'South approach','Cameras',start,facing)
+    spawn(ue.PlayerStart,'South lift lobby','Cameras',(1382.8518,195.,92.),ue.Rotator(yaw=-90.))
     viewport = ue.get_editor_subsystem(ue.UnrealEditorSubsystem)
     viewport.set_level_viewport_camera_info(ue.Vector(*start),facing)
 
 
 if not editor:
     raise RuntimeError('Launch the full editor with -ExecutePythonScript.')
-if ue.EditorAssetLibrary.does_directory_exist(root):
+if ue.EditorAssetLibrary.does_directory_exist(root+'/Meshes'):
     raise RuntimeError('Use a fresh scratch project. /Game/FRB already exists.')
 assert levels.new_level(root+'/Building')
 materials = {name:material(name,row) for name,row in stage['materials'].items()}
@@ -224,8 +266,8 @@ assert ue.EditorAssetLibrary.save_loaded_assets(list(meshes.values()),False)
 
 
 def populate(placements, roof_height):
-    for i,p in enumerate(placements):
-        place(i,p)
+    instances = [place(i,p) for i,p in enumerate(placements)]
+    connect_lifts(placements,instances)
     presentation(roof_height)
     actors.clear_actor_selection_set()
     assert levels.save_current_level()

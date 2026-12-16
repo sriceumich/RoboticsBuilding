@@ -22,6 +22,7 @@ public static class CheckFord
 #pragma warning disable 0649
     [Serializable] class Target { public string name; public float[] xyz; }
     [Serializable] class Placement { public string name, group, module; public float[] xyz, quat; }
+    [Serializable] class Cutout { public string name; public float cutoff; }
     [Serializable] class Expected
     {
         public int[] triangles;
@@ -29,6 +30,8 @@ public static class CheckFord
         public float[] start;
         public Target[] targets;
         public Placement[] layout;
+        public int sitePlacements, siteTriangles;
+        public Cutout[] cutouts;
     }
 #pragma warning restore 0649
     [Serializable] class Report
@@ -38,6 +41,7 @@ public static class CheckFord
         public bool passed;
         public float flightCeilingMetres;
         public int cameras;
+        public int sitePlacements, siteTriangles, cutoutMaterials;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public int[] triangles = new int[3];
         public List<string> walked = new();
@@ -85,7 +89,7 @@ public static class CheckFord
         finally { handle.Remove(); }
     }
 
-    static void Render(Camera camera, string path)
+    public static void Render(Camera camera, string path)
     {
         Require(camera, "Camera missing");
         QualitySettings.shadows = ShadowQuality.All;
@@ -180,8 +184,17 @@ public static class CheckFord
             }
         }
         Require(report.instances == e.instances && report.triangles.SequenceEqual(e.triangles),"Incomplete LOD geometry");
+        var cutouts = e.cutouts.ToDictionary(c => c.name);
         foreach (var renderer in GameObject.Find("HaywardSite").GetComponentsInChildren<MeshRenderer>())
+        {
+            var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+            ++report.sitePlacements;
+            for (int j = 0; j < mesh.subMeshCount; ++j)
+                report.siteTriangles += (int)(mesh.GetIndexCount(j) / 3);
             foreach (var mat in renderer.sharedMaterials) mats.Add(mat);
+        }
+        Require(report.sitePlacements == e.sitePlacements && report.siteTriangles == e.siteTriangles,
+                "Site placement or double-sided face count changed");
         foreach (var mat in mats)
         {
             Require(mat && mat.shader && mat.shader.name == "Standard" && mat.shader.isSupported,"Missing material or unsupported shader");
@@ -189,7 +202,17 @@ public static class CheckFord
             if (mat.mainTexture) ++report.albedos;
             if (mat.GetTexture("_BumpMap")) ++report.normalMaps;
             if (mat.GetTexture("_MetallicGlossMap")) ++report.metallicSmoothnessMaps;
+            if (cutouts.TryGetValue(mat.name,out var mask))
+            {
+                var ti = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(mat.mainTexture)) as TextureImporter;
+                Require(ti && ti.alphaIsTransparency
+                     && UnityEngine.Experimental.Rendering.GraphicsFormatUtility.HasAlphaChannel(mat.mainTexture.graphicsFormat)
+                     && mat.IsKeywordEnabled("_ALPHATEST_ON") && mat.renderQueue == (int)RenderQueue.AlphaTest
+                     && Mathf.Abs(mask.cutoff - mat.GetFloat("_Cutoff")) < .001f, "Missing foliage alpha mask " + mat.name);
+                ++report.cutoutMaterials;
+            }
         }
+        Require(report.cutoutMaterials == e.cutouts.Length,"Missing cutout material");
         Require(report.albedos == e.albedos && report.normalMaps == e.normalMaps
                 && report.metallicSmoothnessMaps == e.metallicSmoothnessMaps && report.materials == e.materials,
                 "Material or texture binding count changed");

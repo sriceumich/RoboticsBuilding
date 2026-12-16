@@ -20,7 +20,7 @@ SOURCE = Path(__file__).resolve().parent
 KIT = SOURCE.parent.parent
 PACKAGE = "FordRobotics.unitypackage"
 UNITY_VERSION = "6000.6.10f1"
-MODULES = ("ai", "physics", "imageconversion", "jsonserialize")
+MODULES = ("ai", "physics", "imageconversion", "jsonserialize", "imgui")
 INPUTS = ("LOD0.glb", "LOD1.glb", "LOD2.glb", "collision.glb", "site.glb")
 ROOF = KIT / "variants/roof_height.json"
 NOTICES = {
@@ -31,7 +31,7 @@ NOTICES = {
 }
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
-            "window_study_counter")
+            "window_study_counter", "south_lobby", "elevator_ride")
 
 
 def save(path, obj):
@@ -118,6 +118,7 @@ def stage(out):
             data = dict(name=name, tint=p.get("baseColorFactor", [1, 1, 1, 1]),
                         metal=p.get("metallicFactor", 1), roughness=p.get("roughnessFactor", 1),
                         transparent=mat.get("alphaMode", "OPAQUE") == "BLEND",
+                        cutout=mat.get("alphaMode") == "MASK", cutoff=mat.get("alphaCutoff", .5),
                         emission=mat.get("emissiveFactor", [0, 0, 0]), albedo=image(p.get("baseColorTexture")),
                         normal=image(mat.get("normalTexture")), orm=image(mr), ao=image(occ),
                         scale=mat.get("normalTexture", {}).get("scale", 1),
@@ -150,7 +151,8 @@ def stage(out):
             for prim in mesh["primitives"]:
                 attrs = prim["attributes"]
                 require(prim.get("mode", 4) == 4, "Expected triangle list")
-                prims.append(dict(positions=stream(attrs["POSITION"], "VEC3"),
+                two_sided = bool(doc["materials"][prim["material"]].get("doubleSided", False)) if index == 4 else False
+                prims.append(dict(positions=stream(attrs["POSITION"], "VEC3"), twoSided=two_sided,
                                   normals=stream(attrs.get("NORMAL"), "VEC3"),
                                   tangents=stream(attrs.get("TANGENT"), "VEC4"),
                                   uv=stream(attrs.get("TEXCOORD_0"), "VEC2"),
@@ -203,9 +205,16 @@ def stage(out):
         palette = {p['material'] for scene in table[:3] for i in set(indices)
                    for p in scene['meshes'][i]['prims']}
         palette.update(p['material'] for mesh in table[4]['meshes'] for p in mesh['prims'])
+        site = table[4]
+        site_tris = sum(p["indices"]["count"] // 3 * (2 if p["twoSided"] else 1)
+                        for node in site["nodes"] if node["mesh"] >= 0
+                        for p in site["meshes"][node["mesh"]]["prims"])
         layout = [dict(name=r['name'], group=r['group'], module=models['meshes'][r['mesh']]['name'],
                        xyz=r['xyz'], quat=r['quat']) for r in placed]
         return dict(triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
+                    sitePlacements=len(site["nodes"]), siteTriangles=site_tris,
+                    cutouts=[dict(name=k, cutoff=materials[k]["cutoff"]) for k in sorted(palette)
+                             if materials[k]["cutout"]],
                     colliders=sum(bool(hull_sets[i]) for i in indices), hulls=sum(len(hull_sets[i]) for i in indices),
                     start=walk['start'], targets=[dict(name=n, xyz=p) for n,p in zip(walk['target_rooms'],walk['targets'])],
                     materials=len(palette), albedos=sum(bool(materials[k]['albedo']) for k in palette),
@@ -225,7 +234,9 @@ def run_editor(editor, project, method, stage_dir):
     (project / "ProjectSettings/ProjectVersion.txt").write_text(f"m_EditorVersion: {UNITY_VERSION}\n")
     save(project / "Packages/manifest.json", {"dependencies": {"com.unity.modules." + m: "1.0.0" for m in MODULES}})
     script = "ExportFord" if method == "Build" else "CheckFord"
-    shutil.copy2(SOURCE / (script + ".cs"), project / "Assets/Editor")
+    if method == "Build":
+        shutil.copytree(SOURCE / "Runtime", project / "Assets/FordRobotics/Runtime")
+        shutil.copy2(SOURCE / "ExportFord.cs", project / "Assets/Editor")
     log = project.parent / (method + ".log")
     env = dict(os.environ, FORD_STAGE=str(stage_dir.resolve()))
     args = [str(editor), "-batchmode", "-quit", "-projectPath", str(project.resolve())]
@@ -237,9 +248,21 @@ def run_editor(editor, project, method, stage_dir):
         subprocess.run([*args, "-importPackage", str((stage_dir / PACKAGE).resolve()), "-logFile", str(import_log)],
                        env=env, check=True, cwd=project)
         require((project / 'Assets/FordRobotics/Showcase.unity').is_file(), 'Package import did not finish')
+        for src in (SOURCE / "Runtime").glob("*.cs"):
+            require(src.read_bytes() == (project / "Assets/FordRobotics/Runtime" / src.name).read_bytes(),
+                    f"Missing or changed runtime script {src.name}")
+        shutil.copy2(SOURCE / "CheckFord.cs", project / "Assets/Editor")
+        shutil.copy2(SOURCE / "RideFord.cs", project / "Assets/Editor")
     args += ["-executeMethod", f"{script}.Run", "-logFile", str(log)]
     print(method, "editor log", log, flush=True)
     subprocess.run(args, env=env, check=True, cwd=project)
+    if method == "Check":
+        # RideFord enters Play Mode, exercises both scenes and exits asynchronously.
+        ride_log = project.parent / "Ride.log"
+        print("Play Mode editor log", ride_log, flush=True)
+        subprocess.run([str(editor), "-batchmode", "-projectPath", str(project.resolve()),
+                        "-executeMethod", "RideFord.Run", "-logFile", str(ride_log)],
+                       env=env, check=True, cwd=project, timeout=300)
 
 
 def compact(package):
@@ -259,6 +282,13 @@ def collect(data, hashes, output):
     report = json.loads((data / "verification.json").read_bytes())
     alternate = json.loads((data / "verification_roof.json").read_bytes())
     require(report['passed'] and alternate['passed'], 'Unity checks failed')
+    for scene in (report, alternate):
+        name = Path(scene["scene"]).stem
+        rides = json.loads((data / f"{name}.rides.json").read_bytes())
+        require(rides["passed"] and rides["scene"] == name and rides["occupiedTrips"] == 8
+                and rides["walkingExits"] == 8 and rides["reopened"] == 2 and rides["emptyCalls"] == 1,
+                "Incomplete Play Mode checks for " + name)
+        scene["playMode"] = rides
     alternate['recipe_sha256'] = (data / 'roof_recipe.sha256').read_text(encoding='ascii')
     require(sha256(ROOF.read_bytes()).hexdigest() == alternate['recipe_sha256'], 'Roof recipe changed during export')
     for filename, digest in hashes.items():

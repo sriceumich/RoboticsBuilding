@@ -1,0 +1,153 @@
+{
+  "version": "1.1.4",
+  "driver": "Tools/PlayTest/FRBRun.cpp",
+  "renderer": "NullRHI",
+  "fixed_step_hz": 60,
+  "units": "cm",
+  "south_route": [
+    1,
+    4,
+    2
+  ],
+  "north_call_from": 2,
+  "north_route": [
+    1,
+    3,
+    2
+  ],
+  "transfer": "The test repositions the visitor between banks.",
+  "runs": [
+    {
+      "engine": "5.5.4",
+      "map": "Building",
+      "map_sha256": "b8e9ca658d4a499b68dcc3819848d2647afe5734e9fe7f7bfbffbe5fa0ebdec3",
+      "nav_lobbies": 8,
+      "nav_shaft_points_excluded": 8,
+      "nav_probes": 24,
+      "door_leaf_samples": 30640,
+      "max_delta_from_90cm_rider_offset": 3.7389,
+      "arrivals": [
+        {
+          "bank": "South",
+          "pawn_z": 1491.86,
+          "car_z": 1402.0
+        },
+        {
+          "bank": "South",
+          "pawn_z": 608.92,
+          "car_z": 518.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 1049.89,
+          "car_z": 960.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 608.95,
+          "car_z": 518.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "engine": "5.5.4",
+      "map": "RoofHeight",
+      "map_sha256": "75ca90cb2b4235f2dd19f0c4d9d206ef62bd59f37ab209c3fa135c93771f2762",
+      "nav_lobbies": 8,
+      "nav_shaft_points_excluded": 8,
+      "nav_probes": 24,
+      "door_leaf_samples": 30330,
+      "max_delta_from_90cm_rider_offset": 3.7389,
+      "arrivals": [
+        {
+          "bank": "South",
+          "pawn_z": 1491.86,
+          "car_z": 1402.0
+        },
+        {
+          "bank": "South",
+          "pawn_z": 608.92,
+          "car_z": 518.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 1049.89,
+          "car_z": 960.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 608.95,
+          "car_z": 518.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "engine": "5.8.0",
+      "map": "Building",
+      "map_sha256": "b8e9ca658d4a499b68dcc3819848d2647afe5734e9fe7f7bfbffbe5fa0ebdec3",
+      "nav_lobbies": 8,
+      "nav_shaft_points_excluded": 8,
+      "nav_probes": 24,
+      "door_leaf_samples": 30340,
+      "max_delta_from_90cm_rider_offset": 3.7389,
+      "arrivals": [
+        {
+          "bank": "South",
+          "pawn_z": 1491.86,
+          "car_z": 1402.0
+        },
+        {
+          "bank": "South",
+          "pawn_z": 608.92,
+          "car_z": 518.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 1049.89,
+          "car_z": 960.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 608.95,
+          "car_z": 518.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "engine": "5.8.0",
+      "map": "RoofHeight",
+      "map_sha256": "75ca90cb2b4235f2dd19f0c4d9d206ef62bd59f37ab209c3fa135c93771f2762",
+      "nav_lobbies": 8,
+      "nav_shaft_points_excluded": 8,
+      "nav_probes": 24,
+      "door_leaf_samples": 30330,
+      "max_delta_from_90cm_rider_offset": 3.7389,
+      "arrivals": [
+        {
+          "bank": "South",
+          "pawn_z": 1491.86,
+          "car_z": 1402.0
+        },
+        {
+          "bank": "South",
+          "pawn_z": 608.92,
+          "car_z": 518.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 1049.89,
+          "car_z": 960.0
+        },
+        {
+          "bank": "North",
+          "pawn_z": 608.95,
+          "car_z": 518.0
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import numpy as np
 import shapely as sh
 from fabric import assemble,slab
 from partitions import Z,xy
-from lifts import BANKS,cutouts
+from lifts import BANKS,TRAVEL,cutouts
 from geometry import ROOT,dump,rot
 from rebuild import read_glb
 
@@ -53,14 +53,32 @@ def rail_check(kit):
     return dict(flights=2*len(stair),sloped_rail_ends=8*len(stair),turns=len(stair))
 
 def lift_check(kit):
+    """Check each opening with the actual sliding panels in both end positions."""
     placements={p['module']:p for p in kit.placements}
+    panels=[p for p in kit.placements if p['module'].startswith(('lift_door_','lift_cab_door_'))]
+    assert len(panels)==20
+    passage=sh.box(-.32,-.3,.32,1.45)
+
+    def blocked(key,offset=0):
+        for hull in kit.parts[key].hulls:
+            pts=hull.reshape(-1,3)
+            if pts[:,2].max()<.06 or pts[:,2].min()>1.95:continue
+            if passage.intersects(sh.MultiPoint(pts[:,:2]+[offset,0]).convex_hull):
+                return True
+        return False
+
     for bank,hole in zip(BANKS,cutouts()):
         name,x0,x1,y0,y1,x,stop=bank
         prefix='lift_'+name
-        cab=placements[prefix+'_car']
-        assert np.allclose(cab['xyz'],(*xy(x,y1),Z[stop-1]))
+        centre=xy(x,y1)
+        car=prefix+'_car'
+        assert np.allclose(placements[car]['xyz'],(*centre,Z[stop-1]))
+        assert not blocked(car)
+        # The swept car body and its closed doors must fit between the slab edges.
+        for key in (car,'lift_cab_door_left','lift_cab_door_right'):
+            low,high=kit.parts[key].bounds()
+            assert hole.contains(sh.box(*(low[:2]+centre),*(high[:2]+centre)))
         for level in range(1,5):
-            # Cutout and collision use the same shaft perimeter with 1 mm snap.
             void=hole.buffer(-.002)
             if level==1:assert slab(level).covers(void)
             else:
@@ -68,17 +86,23 @@ def lift_check(kit):
                 for hull in kit.parts['slab_'+str(level)].hulls:
                     assert sh.MultiPoint(hull.reshape(-1,3)[:,:2]).convex_hull.disjoint(void)
             landing=prefix+f'_landing_{level}'
-            assert np.allclose(placements[landing]['xyz'],(*xy(x,y1),Z[level-1]))
-            # Test a 64 cm wide corridor through the doorway and into the car.
-            passage=sh.box(-.32,-.3,.32,1.45)
-            blocked=False
-            for key in [landing]+([prefix+'_car'] if stop==level else []):
-                for hull in kit.parts[key].hulls:
-                    pts=hull.reshape(-1,3)
-                    if max(pts[:,2])<.06 or min(pts[:,2])>1.95:continue
-                    blocked|=bool(passage.intersects(sh.MultiPoint(pts[:,:2]).convex_hull))
-            assert blocked==(level!=stop),(bank,level)
-    return dict(shafts=2,slab_voids=6,closed_landings=6,accessible_cars=2)
+            position=np.array([*centre,Z[level-1]])
+            assert np.allclose(placements[landing]['xyz'],position)
+            assert not blocked(landing)
+            doors=[p for p in panels if np.linalg.norm(position-p['xyz'])<=TRAVEL+.001]
+            expected=['lift_door_']
+            if level==stop:expected.append('lift_cab_door_')
+            assert len(doors)==len(expected)*2
+            for kind in expected:
+                for side,sign in [('left',-1),('right',1)]:
+                    key=kind+side
+                    row,=(p for p in doors if p['module']==key)
+                    offset=sign*TRAVEL if level==stop else 0
+                    assert np.allclose(row['xyz'],position+[offset,0,0]) and row['rz']==0
+                    assert blocked(key) and not blocked(key,sign*TRAVEL)
+                    assert blocked(key,offset)==(level!=stop)
+    return dict(shafts=2,slab_voids=6,closed_landings=6,accessible_cars=2,
+                sliding_panels=len(panels),travel_m=TRAVEL,car_sweeps=2)
 
 def bay_1_check(kit):
     """Bay 1 is the single garage between the west end wall and Garage 1250."""
@@ -103,7 +127,7 @@ def main():
         assert all('metallicRoughnessTexture' in m['pbrMetallicRoughness'] for m in materials)
         assert all('TANGENT' in p['attributes'] for m in gl['meshes'] for p in m['primitives'])
         furniture=[row for row in kit.placements if row['group'].endswith('/furniture')]
-        assert len(furniture)==252
+        assert len(furniture)==251
         results.append(dict(lod=lod,rails=rail_check(kit),elevators=lift_check(kit),bay_1=bay_1_check(kit),
            pbr_materials=[m['name'] for m in materials],furniture_placements=len(furniture),
            furniture_triangles=sum(kit.parts[row['module']].count for row in furniture)))

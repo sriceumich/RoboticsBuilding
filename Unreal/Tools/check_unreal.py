@@ -17,6 +17,12 @@ for key,row in stage['materials'].items():
     mat = ue.load_asset(root+'/Materials/M_'+key)
     assert isinstance(mat,ue.Material)
     materials[key] = mat
+    if row.get('double_sided'):
+        assert mat.get_editor_property('two_sided'), key
+    if 'cutoff' in row:
+        assert mat.get_editor_property('blend_mode') == ue.BlendMode.BLEND_MASKED, key
+        assert abs(mat.get_editor_property('opacity_mask_clip_value')-row['cutoff']) < .001, key
+        assert 'color' in row, key
     for kind in ('color','normal','orm'):
         if kind not in row: continue
         path = Path(row[kind]).stem
@@ -182,13 +188,60 @@ def measure_shaft(world, top_cm):
     return hits
 
 
+def check_elevators(world, actors):
+    for asset in ('BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
+        assert ue.EditorAssetLibrary.load_blueprint_class(root+'/Runtime/'+asset), asset
+    bounds = actors['Building navigation']
+    assert isinstance(bounds,ue.NavMeshBoundsVolume)
+    assert bounds.get_actor_bounds(False)[1].x > 7500.
+    results = {}
+    for bank,start in [('South',1),('North',2)]:
+        controller = actors[bank+' lift']
+        origin = controller.get_actor_location()
+        zone = actors[bank+' shaft exclusion']
+        assert isinstance(zone,ue.NavModifierVolume)
+        assert 'NavArea_Null' in zone.get_editor_property('area_class').get_name()
+        center,extent = zone.get_actor_bounds(False)
+        assert abs(center.x-origin.x) < .1 and center.y+extent.y > origin.y
+        assert center.z-extent.z < 0. and center.z+extent.z > 1820.
+        car = controller.get_editor_property('Car')
+        height = car.get_actor_location().z
+        assert abs(height-controller.get_editor_property('Height')) < .01
+        assert abs(height-controller.get_editor_property('Destination')) < .01
+        moving = [car]
+        for side,direction in [('Left',-1),('Right',1)]:
+            for leaf,z,amount in [('Cab'+side,height,62.)]+[
+                (side+str(i),level,62. if i==start else 0.)
+                for i,level in enumerate((0.,518.,960.,1402.),1)]:
+                door = controller.get_editor_property(leaf)
+                loc = door.get_actor_location()
+                assert abs(loc.x-origin.x-direction*amount) < .05, (bank,leaf)
+                assert abs(loc.y-origin.y) < .05 and abs(loc.z-z) < .05, (bank,leaf)
+                moving.append(door)
+        assert len({a.get_actor_label() for a in moving}) == 11
+        for part in moving:
+            mesh = part.static_mesh_component
+            assert mesh.get_editor_property('mobility') == ue.ComponentMobility.MOVABLE
+            assert mesh.get_collision_enabled() != ue.CollisionEnabled.NO_COLLISION
+        # Test the doorway on both sides of the join. At rest only the
+        # landing with a car should leave the passage clear.
+        for i,z in enumerate((0.,518.,960.,1402.),1):
+            for x in (origin.x-25.,origin.x+25.):
+                for detailed in (False,True):
+                    hit = trace(world,(x,origin.y+40.,z+115.),(x,origin.y-40.,z+115.),detailed)
+                    assert bool(hit and hit.to_tuple()[0]) == (i != start), (bank,i,x,detailed)
+        results[bank] = dict(start_floor=start, moving_parts=len(moving),
+                             landing_pairs=4, cabin_pairs=1, doorway_checks=16, shaft_nav_area="Null")
+    return results
+
+
 def check_map(path, placements, top_cm):
     world = ue.EditorLoadingAndSavingUtils.load_map(path)
     assert world is not None
     all_actors = ue.GameplayStatics.get_all_actors_of_class(world,ue.Actor)
     by_label = {a.get_actor_label():a for a in all_actors}
     assert len([a for a in all_actors if isinstance(a,ue.StaticMeshActor)]) == len(placements)
-    for key in ['South','Entrance','Atrium','South approach','Southwest sunlight','Sky fill']:
+    for key in ['South','Entrance','Atrium','South lift lobby','Southwest sunlight','Sky fill']:
         assert key in by_label, key
 
     cameras = [a for a in all_actors if isinstance(a,ue.CameraActor)]
@@ -233,7 +286,11 @@ def check_map(path, placements, top_cm):
             if hulls[name]:
                 assert comp.get_collision_enabled() != ue.CollisionEnabled.NO_COLLISION, name
 
-    return dict(map=path, flight_shaft_cm=measure_shaft(world,top_cm),
+    return dict(map=path, elevators=check_elevators(world,by_label),
+                masked_materials=sum('cutoff' in r for r in stage['materials'].values()),
+                double_sided_materials=sum(bool(r.get('double_sided')) for r in stage['materials'].values()),
+                site_triangles=sum(triangles[p['module']][0] for p in placements if p['group']=='Site'),
+                flight_shaft_cm=measure_shaft(world,top_cm),
                 robot_garden_cm=measure_garden(world,placements),
                 eigen_cafe_cm=measure_cafe(world,placements,by_label),
                 study_counter_cm=measure_windows(world,placements,by_label),

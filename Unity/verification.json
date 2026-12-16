@@ -4,18 +4,21 @@
   "passed": true,
   "flightCeilingMetres": 13.780000686645508,
   "cameras": 18,
-  "pieces": 212,
-  "instances": 1766,
-  "colliders": 1424,
-  "hulls": 7620,
-  "materials": 53,
-  "albedos": 23,
-  "normalMaps": 18,
+  "sitePlacements": 1183,
+  "siteTriangles": 10748698,
+  "cutoutMaterials": 7,
+  "pieces": 216,
+  "instances": 1668,
+  "colliders": 1450,
+  "hulls": 7697,
+  "materials": 64,
+  "albedos": 37,
+  "normalMaps": 33,
   "metallicSmoothnessMaps": 18,
   "triangles": [
-    2804564,
-    408848,
-    189924
+    2827048,
+    404432,
+    186924
   ],
   "walked": [
     "entrance_lobby",
@@ -43,10 +46,22 @@
     "ford_gallery",
     "ford_lounge"
   ],
+  "playMode": {
+    "scene": "Showcase",
+    "occupiedTrips": 8,
+    "emptyCalls": 1,
+    "reopened": 2,
+    "walkingExits": 8,
+    "openPaths": 10,
+    "closedChecks": 37,
+    "movingSamples": 228,
+    "maxHeightError": 0.015999913215637207,
+    "passed": true
+  },
   "packaged_notices_sha256": {
     "LICENSE.txt": "ff664bdcf214def3ccf4a532a68aa5350c0c4af3e2dcac495bd9628eb16346f8",
-    "CITATION.txt": "ec5c457d9a39a156bb9269edbfedc82f41689fc7bf315defbee396349ee23a06",
-    "Textures/SOURCES.txt": "f082040baeab159990a363e55ce1dd802d6c0f735b764485425f820f54cbf9eb",
+    "CITATION.txt": "4cb04106f9085eb9c5fd3d6a336198656f6faf8ca87721e40ac72fcceb3cea55",
+    "Textures/SOURCES.txt": "8ddee0c421af1c361b3655c2594cdca3d3bc1089d5f96a7586785814a7949d9e",
     "Textures/Sky.txt": "ecb834f223d7177ec631d81c586c38c198eedb873495bfc31c333e3bcf6ae41b",
     "Textures/DejaVu.txt": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c",
     "Textures/Metal024.txt": "a80464280ed74e4e511981e3a02d31c4289a4de363690a083dea3e151be1bd29",
@@ -59,18 +74,21 @@
     "passed": true,
     "flightCeilingMetres": 18.200000762939453,
     "cameras": 18,
-    "pieces": 212,
-    "instances": 1762,
-    "colliders": 1420,
-    "hulls": 7620,
-    "materials": 53,
-    "albedos": 23,
-    "normalMaps": 18,
+    "sitePlacements": 1183,
+    "siteTriangles": 10748698,
+    "cutoutMaterials": 7,
+    "pieces": 216,
+    "instances": 1664,
+    "colliders": 1446,
+    "hulls": 7697,
+    "materials": 64,
+    "albedos": 37,
+    "normalMaps": 33,
     "metallicSmoothnessMaps": 18,
     "triangles": [
-      2757192,
-      408192,
-      189832
+      2779676,
+      403776,
+      186832
     ],
     "walked": [
       "entrance_lobby",
@@ -98,14 +116,26 @@
       "ford_gallery",
       "ford_lounge"
     ],
-    "recipe_sha256": "489a81c6c49e37abbe81c6bada09932e76bc7eb76136c70e73f2280e887d8419"
+    "playMode": {
+      "scene": "RoofHeight",
+      "occupiedTrips": 8,
+      "emptyCalls": 1,
+      "reopened": 2,
+      "walkingExits": 8,
+      "openPaths": 10,
+      "closedChecks": 37,
+      "movingSamples": 228,
+      "maxHeightError": 0.015999913215637207,
+      "passed": true
+    },
+    "recipe_sha256": "ad47bc9e31579b12106efeaf8882b6bc72153839f25c28d12266d6386a8ae470"
   },
   "sha256": {
-    "LOD0.glb": "c1a871eef0cddb4a3f3192f1933137e5f617c5f59fc14d661615cccaa40fb7c1",
-    "LOD1.glb": "886a8aab1ca46440fa5c4e736c65d3872a71f03401756178062fd5939cc8f819",
-    "LOD2.glb": "e80d2db1032ad07b7739ac8c0c67262d5a05f690d11d8ec3383773ff6d7a7152",
-    "collision.glb": "7bb48bfa15574ad06696cf7424054bcd2f5ecc44a295fa6f92fe4c34734af5c9",
-    "site.glb": "ddbed058bc12986fe18b4816805f45859d3731b1f75c5a460c5625b711ae86d7",
-    "FordRobotics.unitypackage": "d4443d3fe85b168c78da5d0f776b14eb5a4e08003a83a1e5f80b5e6092bf703a"
+    "LOD0.glb": "cd0e836d33d221c65c72c216244e7c0a089721efaa37e0bc65434f9f080836a0",
+    "LOD1.glb": "ecf5402f8e927149256196c7f13b36221dfde67c2d6627cc067249da5ad1a8d5",
+    "LOD2.glb": "7e02f28e200792c1479103965be92b048edc11c3f4f839a861f30349d2ba0213",
+    "collision.glb": "9755852ad4304550c2ed036f817d9f2e01ed3ea35b624e3021b568eb5ec3ad18",
+    "site.glb": "ce8610a56e35b20eee1976a7217e0a2111b250d2deddf84770126d8f9d83cb9e",
+    "FordRobotics.unitypackage": "2df9c7a4b206caf72c51c78d4eadfa6ae5c62a1830ad7ba5464730d491ba16d6"
   }
 }

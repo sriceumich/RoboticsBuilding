@@ -31,9 +31,9 @@
   "LOD2.glb"
  ],
  "triangles": [
-  2804564,
-  408848,
-  189924
+  2827048,
+  404432,
+  186924
  ],
  "levels": [
   {
@@ -2585,7 +2585,7 @@
    "ford_lounge"
   ]
  },
- "collision_hulls": 7620,
+ "collision_hulls": 7697,
  "modules": "modules.json",
  "collision": "collision.glb",
  "walk_regions": [

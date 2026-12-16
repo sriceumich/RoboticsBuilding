@@ -2,18 +2,45 @@
 
 Sean Rice · University of Michigan · [Usage and license](../LICENSE) · [How to cite](../README.md#how-to-cite)
 
+For a fresh project, download the [Unity project ZIP](RoboticsBuilding-Unity.zip), extract it and open its **RoboticsBuilding** folder in Unity Hub with Unity 6000.6.10f1. The project opens **Showcase** on first launch. See the [fresh project checks](project-check.json). Press **Play** to start walking. Both scenes are in the build list.
+
+### Existing Unity project
+
 Import [FordRobotics.unitypackage](FordRobotics.unitypackage) into a **Built-In Render Pipeline** project using **Assets → Import Package → Custom Package**. Select the entire package and open one of the scenes in `Assets/FordRobotics/`.
 
 If you use the kit in your work, please credit Sean Rice, University of Michigan. The [license](../LICENSE) includes additional permission for University of Michigan use. After import, you’ll find the suggested credit in `ATTRIBUTION.txt`, the full terms in `LICENSE.txt` and the citation in `CITATION.txt`. The `Textures` folder includes the [source credits](../textures/SOURCES.md) as `SOURCES.txt` alongside the font and material notices.
 
-| Scene | Building prefab | Fly Lab | Opening camera |
+| Scene | Building prefab | Fly Lab | Editor camera |
 |---|---|---|---|
 | `Showcase.unity` | `FordRobotics.prefab` | Three storeys with 13.78 m from the ground floor to the slab under office 4020 | South |
 | `RoofHeight.unity` | `FordRoboticsRoofHeight.prefab` | Four storeys with 18.20 m from the ground floor to the underside of the roof | Flight Shaft |
 
 Both scenes include the glass-fronted control office (1002) beside the Fly Lab (1010). Expand `L1/control_1002` in the Hierarchy to edit the desks, equipment rack and overhead services. The two scenes share the same library of parts. Use one scene or building prefab at a time so that the two layouts and their colliders don’t overlap.
 
-To switch views, disable the active camera component and enable a camera from the table. Leave the camera GameObjects enabled.
+## Walk and ride
+
+Press **Play** in either scene and focus the Game view. You start in front of the open south elevator on level 1. Walk inside with **W**, stop clear of the doors and press **2**. The cabin carries you to level 2. When the doors open, back out with **S** or turn around and walk out.
+
+| Action | Controls |
+|---|---|
+| Walk and look around | **WASD** to move. Hold the right mouse button and drag, or use the arrow keys to look. |
+| Call a car from a landing | Press **E** at a closed door or click **Call elevator**. |
+| Choose a destination from inside | Press **1–4** on the keyboard or number pad, or click a level on the panel. |
+| Return to a first-floor lobby | Press **F1** for south or **F2** for north, or click the lobby buttons. |
+| Return to the building entrance | Press **Home** or click **Entrance**. |
+| Hide or show the movement shortcuts | Press **Tab**. |
+
+Both elevators serve all four levels. The north car starts on level 2, so you can try calling it from level 1. If a character blocks the sill as the doors close, they reopen. Step fully inside and choose the destination again.
+
+| [South lobby](south_lobby.png) | [Inside the moving car](elevator_ride.png) |
+|---|---|
+| ![Open south elevator on level 1](south_lobby.png) | ![Closed cabin doors during a ride](elevator_ride.png) |
+
+These Play Mode camera captures omit the on-screen controls.
+
+## Explore the cameras
+
+For a fixed view during Play, disable the **Walk and Ride** GameObject before starting. Disable the active camera component and enable a camera from the table. Leave the camera GameObjects enabled.
 
 | Area | Cameras |
 |---|---|
@@ -50,15 +77,23 @@ The research water tank is in **Bay 1** on the first floor (Garage 1230). Search
 - Expand the building hierarchy by storey and trade. Each placement links to a reusable prefab in `Pieces/`. Edit one prefab to update all matching placements, or override a single instance. The standalone landscape modules are under `Landscape/`.
 - Each building piece has a three-level `LODGroup`. Use `LODGroup.ForceLOD(0)` for a close-up, `ForceLOD(2)` for the coarsest mesh and `ForceLOD(-1)` to restore automatic switching.
 - The two outdoor test areas, the café and the lab equipment stay in the building prefab. The laboratory robots and treadmill are static models.
-- Static `MeshCollider` shapes combine the source hull faces per piece, independently of visual LOD. Use the `Entrance` transform as a spawn reference. Lift cars and shafts are geometry. Supply your own movement and lift controls.
-- The package uses Unity meshes, textures and Standard materials, with no runtime scripts or glTF importer dependency. Standard uses metallic in red and smoothness in alpha. URP and HDRP projects require material conversion.
+- Each `MeshCollider` combines the source hull faces for one piece, independently of visual LOD. Lift cars and sliding doors carry kinematic rigidbodies. The building prefab includes `FordLiftSystem`. The scenes also include `FordWalk` on **Walk and Ride**. Keep the `Runtime` folder when importing.
+- The package uses Unity meshes, textures and Standard materials without a glTF importer. Standard uses metallic in red and smoothness in alpha. The foliage uses alpha cutouts and triangles facing both ways. URP and HDRP projects require material conversion.
+
+### Using the elevators in a simulation
+
+The building’s `FordLiftSystem.banks` array holds south at index 0 and north at index 1. Call `bank.Request(3)` to send a car to level 3. The method accepts floors 1 through 4 and returns false when the car is busy or the number is invalid. Wait for `bank.Ready && bank.Floor == 3` before boarding. The same method dispatches a car with a passenger inside. Riders using Unity's `CharacterController` move with the cabin.
+
+The lift system builds a NavMesh from the building colliders on Play. As a car departs, its floor leaves the walking mesh and the landing closes to agents. The path into the cabin reopens at the destination once the doors are fully open. For an autonomous agent, handle the call, boarding and destination request in your route logic. A single NavMesh path does not schedule a ride. Turn off **Build Navigation** on `FordLiftSystem` if your project manages navigation itself.
 
 These counts include both outdoor courses and exclude the optional landscape prefab.
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,766 | 2,804,564 | 408,848 | 189,924 | 1,424 |
-| Roof height | 1,762 | 2,757,192 | 408,192 | 189,832 | 1,420 |
+| Showcase | 1,668 | 2,827,048 | 404,432 | 186,924 | 1,450 |
+| Roof height | 1,664 | 2,779,676 | 403,776 | 186,832 | 1,446 |
+
+The optional **HaywardSite** adds 1,183 placements and 10,748,698 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
 
 ## Rebuild and verify
 
@@ -72,6 +107,13 @@ Use `--output /path/to/results` to keep a separate build. The builder reads the 
 
 For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. They also compare every imported notice byte for byte with its source file. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 24 navigation routes, including the market, window counter and separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script and notice byte for byte with its source. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 24 navigation routes, including the market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
+
+The clean-import test enters Play Mode in each scene. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)
+
+
+### Rebuild the Unity Hub archive
+
+After exporting the package, run `python3 -B Unity/Source/pack_project.py` from the repository root. It preserves asset GUIDs, adds both scenes to the build list and includes a first-launch editor helper in the standalone project. The importable package leaves your existing startup scene alone.

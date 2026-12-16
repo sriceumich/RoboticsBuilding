@@ -1,0 +1,39 @@
+{
+  "placements": 1183,
+  "plant_count": 1155,
+  "instances": {
+    "hairgrass_low": 384,
+    "boxwood": 45,
+    "hairgrass": 319,
+    "ripe_low": 128,
+    "ripe": 107,
+    "spruce": 7,
+    "spruce_small": 4,
+    "birch": 23,
+    "lilac": 115,
+    "maple": 23
+  },
+  "masked_assets": [
+    "birch",
+    "boxwood",
+    "hairgrass",
+    "lilac",
+    "maple",
+    "ripe",
+    "spruce"
+  ],
+  "heights_m": {
+    "hairgrass_low": 0.41,
+    "boxwood": 0.81,
+    "hairgrass": 0.71,
+    "ripe_low": 0.36,
+    "ripe": 0.63,
+    "spruce": 4.1,
+    "spruce_small": 2.55,
+    "birch": 10.8,
+    "lilac": 1.85,
+    "maple": 12.8
+  },
+  "sha256": "ce8610a56e35b20eee1976a7217e0a2111b250d2deddf84770126d8f9d83cb9e",
+  "passed": true
+}

@@ -1,7 +1,7 @@
 """Eigen Café, servery 1011. The frame follows the AC-01 counter beside prep 1009.
 
-The front desk, canopy, pickup plaque and menu wall follow the Michigan
-Robotics photograph. The merchandise and equipment layouts are illustrative.
+The market holds packaged food and coolers. Hot drinks and microwaves
+are outside the shop. Stock and shelf layouts are illustrative.
 """
 from math import cos, sin, pi
 import json
@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from geometry import Part, ROOT, rot
 from partitions import xy
-from seating import Frame, espresso, pastries, spindle, round_box
+from seating import Frame, spindle, round_box
 
 # DejaVu Sans outlines, em units. These are solids, not external font references.
 WORDS = json.loads((ROOT/'eigen_lettering.json').read_bytes())
@@ -29,16 +29,16 @@ def title(m,word,mat,center,size,east=False,depth=.009):
 
 
 def envelope(m):
-    """Walk-in kiosk at the eastern return. The main pickup window faces north."""
+    """Walk-in kiosk at the eastern return. Two aisles open toward the atrium."""
     b=m.box
-    # The column behind the pickup wall is shared with the building.
+    # The column behind the display wall is shared with the building.
     b('white',(4.94,-1.81,3.123),(9.88,3.83,.186))
     b('oak',(4.94,-.037,3.373),(9.88,.26,.67))
     b('oak',(9.777,-1.902,3.373),(.198,3.674,.67))
     b('trim',(4.88,-1.93,3.26),(9.72,3.55,.124),solid=False)
     b('wall',(4.83,-3.665,1.52),(10.03,.125,3.04))
     # West jamb against the prep suite. A narrow partial wall keeps the
-    # employee aisle connected to the shop behind the counter.
+    # cross aisle open to the self-checkout.
     b('oak',(.095,-.734,1.519),(.168,1.621,3.038))
     b('oak',(5.932,-.997,1.519),(.426,2.148,3.038))
     b('oak',(9.017,-.081,1.519),(1.721,.312,3.038))
@@ -85,7 +85,7 @@ def envelope(m):
                 m.rod('dark',(x,y,2.939),(x,y,2.962),.042,16)
                 m.rod('light',(x,y,2.937),(x,y,2.94),.025,12)
     b('oak',(5.246,-.297,2.129),(.922,.038,.234),solid=False)
-    title(m,'PICKUP','dark',(5.247,-.278,2.129),.156)
+    title(m,'SNACKS','dark',(5.247,-.278,2.129),.156)
     for z in (2.046,2.212):
         m.rod('black',(5.61,-.297,z),(5.745,-.297,z),.016,12)
     # Slatted wood and glazed service shutter face east.
@@ -96,21 +96,11 @@ def envelope(m):
         b('oak',(7.973-j*.145,-.076,2.66),(.034,.065,.45),solid=False)
 
 
-def menu(m):
-    """Rust-coloured wall with radiating stripes and three backlit menu boards."""
+def backdrop(m):
+    """Rust-coloured wall and stripe pattern above the snack bays."""
     b=m.box
     b('cranberry',(2.73,-3.584,1.679),(5.83,.041,2.701),solid=False)
-    for x in (1.137,2.588,4.039):
-        b('black',(x,-3.489,2.034),(1.438,.151,.78),solid=False)
-        b('white',(x,-3.411,2.034),(1.395,.007,.738),solid=False)
-        if not m.lod:
-            for s in (-1,1):
-                a=x+.331*s
-                b('blue',(a,-3.405,2.303),(.57,.012,.075),solid=False)
-                for j in range(7):
-                    width=.34+.066*((j+int(x))%3)
-                    b('charcoal',(a+.27-width/2,-3.403,2.21-j*.072),(width,.01,.013),solid=False)
-                    b('cranberry',(a-.243,-3.403,2.21-j*.072),(.061,.01,.015),solid=False)
+    title(m,'Eigen Café','white',(2.875,-3.534,2.602),.358)
     if not m.lod:
         region=sh.box(-.13,.356,5.623,3.002)
         for x,z in ((.483,1.32),(4.872,2.28)):
@@ -126,43 +116,49 @@ def menu(m):
                 m.add('orange',tri[:,:,[0,2,1]]*[1,-1,1]+[0,-3.555,0])
 
 
-def counter(m):
-    """Register, refrigerated bakery case and espresso pickup on the same line."""
+def rack(m, island=False):
+    """Open shelving with pouch rows, paper cartons and shallow bar trays."""
     b=m.box
-    for l,r in [(-.011,1.612),(2.969,5.718)]:
-        x=(l+r)/2
-        b('graphite',(x,-1.735,.497),(r-l,.803,.994))
-        b('white',(x,-1.728,1.018),(r-l+.024,.86,.048),solid=False)
-        if m.lod<2:
-            b('satin',(x,-1.319,.048),(r-l,.031,.095),solid=False)
-    b('charcoal',(4.261,-1.28,.574),(2.196,.122,.805),solid=False)
-    title(m,'Eigen Café','oak',(4.261,-1.219,.587),.311,False,.016)
-    b('dark',(2.29,-1.731,.299),(1.356,.869,.598))
-    b('glass_clear',(2.29,-1.305,.928),(1.315,.026,.668))
-    b('black',(2.29,-1.714,1.294),(1.36,.873,.065),solid=False)
-    for x in (1.638,2.942):
-        b('black',(x,-1.731,.925),(.057,.868,.695),solid=False)
-    for x in (.486,1.191):
-        b('dark',(x,-1.728,1.15),(.244,.241,.216),solid=False)
-        b('black',(x,-1.698,1.316),(.331,.093,.183),solid=False)
-        if not m.lod:
-            b('screen',(x,-1.649,1.316),(.309,.009,.16),solid=False)
-            b('teal',(x,-1.641,1.34),(.18,.009,.033),solid=False)
+    rows=4 if island else 6
+    h=.196+.306*rows
+    b('charcoal',(0,0,.07),(1.30,.41,.14))
+    b('oak',(0,-.206,h/2),(1.35,.045,h))
+    for sign in (-1,1):
+        b('oak',(sign*.66,0,h/2),(.035,.423,h))
+    b('oak',(0,0,h),(1.357,.446,.056))
     if not m.lod:
-        espresso(Frame(m,(5.974,-1.732,0)))
-        pastries(Frame(m,(1.251,-1.597,-.389),np.diag([.625,1.,.97])))
-    else:
-        b('steel',(4.321,-1.726,1.298),(1.066,.532,.512),solid=False)
-    for z in (.612,.917):
-        b('steel',(2.29,-1.652,z),(1.261,.61,.02),solid=False)
-        if m.lod==1:
-            for i in range(6):
-                b('oak',(1.77+i*.206,-1.644,z+.059),(.153,.229,.098),solid=False)
-        if not m.lod:
-            b('light',(2.29,-1.354,z+.279),(1.261,.042,.009),solid=False)
-            for j in range(6):
-                b('white',(1.773+j*.206,-1.332,z+.041),(.102,.015,.056),solid=False)
-    menu(m)
+        b('light',(0,.174,h-.033),(1.256,.031,.012),solid=False)
+    colours=('maize','cranberry','teal','green','orange','blue','white')
+    for row in range(rows):
+        z=.161+row*.306
+        b('graphite',(0,0,z),(1.284,.415,.029))
+        if m.lod==2:continue
+        b('steel',(0,.21,z+.017),(1.283,.013,.041),solid=False)
+        b('dark',(0,.218,z+.017),(1.278,.005,.03),solid=False)
+        for i in range(10):
+            x=(i-4.5)*.123
+            colour=colours[(row*2+i//2+int(island))%len(colours)]
+            base=z+.0145
+            if not m.lod:
+                b('white',(x,.222,z+.016),(.065,.006,.022),solid=False)
+            if m.lod:
+                b(colour,(x,.028,base+.11),(.108,.288,.22),solid=False)
+            elif row in (1,3,5):
+                snack(m,x,base,colour,y=.14)
+                for y in (-.108,.013):
+                    b(colour,(x,y,base+.094),(.094,.092,.188),solid=False)
+            elif row==2:
+                b('oak',(x,.022,base+.038),(.112,.327,.076),solid=False)
+                for j in range(5):
+                    b(colour,(x,-.092+j*.059,base+.126),(.091,.046,.156),solid=False)
+                    b('white',(x,-.068+j*.059,base+.126),(.055,.004,.034),solid=False)
+            else:
+                b(colour,(x,.004,base+.119),(.107,.318,.238),solid=False)
+                b('white',(x,.164,base+.127),(.09,.004,.077),solid=False)
+                b('oak',(x,.167,base+.132),(.058,.004,.021),solid=False)
+                b('satin',(x,.163,base+.025),(.097,.004,.012),solid=False)
+    if island:
+        b('white',(0,0,h+.041),(1.364,.449,.028),solid=False)
 
 
 def market_return(m):
@@ -180,7 +176,7 @@ def market_return(m):
     for y in (-.447,-3.156):
         b('trim',(9.154,y,1.287),(.018,.086,.134),solid=False)
     if m.lod:return
-    # The service alcove repeats the orange rays on the menu wall.
+    # The service alcove repeats the orange rays on the display wall.
     for cy,cz in [(-1.008,2.28),(-2.933,1.525)]:
         for i in range(19):
             a=i*2*pi/19
@@ -193,20 +189,20 @@ def market_return(m):
         b('steel',(9.535,y,.932),(.656,.013,.035),solid=False)
 
 
-def snack(m,x,z,color):
+def snack(m,x,z,color,y=.562):
     """Puffed foil pouch with crimped seams and a small paper label."""
     from seating import loft
     rings=[]
     for level,half,depth in [(0,.047,.009),(.014,.048,.011),(.044,.049,.036),
                               (.126,.051,.043),(.19,.049,.012),(.204,.048,.007)]:
-        rings.append([(x+half*cos(j*pi/6),.562+depth*sin(j*pi/6)+.018*level,z+level)
+        rings.append([(x+half*cos(j*pi/6),y+depth*sin(j*pi/6)+.018*level,z+level)
                       for j in range(12)])
     loft(m,color,rings)
     for h in (.007,.2):
-        m.box('satin',(x,.562,z+h),(.099,.016,.009),solid=False)
-    m.box('white',(x,.608,z+.124),(.065,.006,.038),solid=False)
-    m.box('oak',(x,.607,z+.086),(.037,.007,.012),solid=False)
-    m.box('dark',(x,.612,z+.125),(.041,.003,.007),solid=False)
+        m.box('satin',(x,y,z+h),(.099,.016,.009),solid=False)
+    m.box('white',(x,y+.046,z+.124),(.065,.006,.038),solid=False)
+    m.box('oak',(x,y+.045,z+.086),(.037,.007,.012),solid=False)
+    m.box('dark',(x,y+.05,z+.125),(.041,.003,.007),solid=False)
 
 
 def cooler(m):
@@ -290,13 +286,22 @@ def build(k):
     # The long counter spans grid x=262..318 and rotates with the glazing.
     origin=np.array((*xy(262,722),0.))
     def put(key,x=0.,y=0.,yaw=0.):
-        group='L1/furniture' if key=='cafe_servery' else 'L1/eigen'
+        group='L1/eigen'
         k.place(key,origin+rot(8.5)@[x,y,0.],8.5+yaw,group=group)
-    counter(k.part('cafe_servery'))
-    envelope(k.part('eigen_storefront'))
+    storefront=k.part('eigen_storefront')
+    envelope(storefront)
+    backdrop(storefront)
+    rack(k.part('eigen_snack_bay'))
+    rack(k.part('eigen_snack_island'),island=True)
     cooler(k.part('eigen_merchandiser'))
     checkout(k.part('eigen_kiosk'))
-    put('cafe_servery')
+    # A two-sided gondola leaves two entrances and a cross aisle behind it.
+    for x in (1.49,2.865,4.24):
+        put('eigen_snack_bay',x,-3.297)
+    for x,angle in ((.451,-90),(5.465,90)):
+        put('eigen_snack_bay',x,-1.216,angle)
+    for offset,angle in ((-.232,90),(.232,-90)):
+        put('eigen_snack_island',2.865+offset,-1.207,angle)
     put('eigen_storefront')
     import eigen_appliances, eigen_window
     market_return(k.part('eigen_market_return'))

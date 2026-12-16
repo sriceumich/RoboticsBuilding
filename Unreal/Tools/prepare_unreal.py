@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import sys
+import shutil
 sys.dont_write_bytecode = True
 from pathlib import Path
 
@@ -20,6 +21,9 @@ from rebuild import read_glb
 args = sys.argv[sys.argv.index('--') + 1:]
 destination = Path(args[0]).resolve() / 'Intermediate' / 'FRB'
 destination.mkdir(parents=True, exist_ok=True)
+# The content-only Blueprints are authored kit assets shared by both maps.
+runtime = destination.parents[1] / 'Content' / 'FRB' / 'Runtime'
+shutil.copytree(kit / 'Unreal' / 'Content' / 'FRB' / 'Runtime', runtime)
 recipe = json.loads((kit / 'modules.json').read_text())
 collision = read_glb((kit / 'collision.glb').read_bytes())
 material_data = {}
@@ -71,6 +75,10 @@ def material(gl, index):
                             ('orm',pbr.get('metallicRoughnessTexture'),'ORM')]:
         if ref:
             row[key] = texture(gl, ref, kind)
+    if mat.get('doubleSided'):
+        row['double_sided'] = True
+    if mat.get('alphaMode') == 'MASK':
+        row['cutoff'] = mat.get('alphaCutoff', .5)
     if 'normal' in row:
         row['normal_scale'] = mat['normalTexture'].get('scale', 1.)
     if name in material_data:
@@ -88,6 +96,12 @@ def mesh_object(label, gl, index, visual):
         attrs = prim['attributes']
         v = cm(data(gl, attrs['POSITION']))
         idx = data(gl, prim['indices']).reshape(-1,3).astype('i')
+        # Some plant blade tips have coincident points on a UV seam.
+        # FBX drops these zero-area triangles. Keep the stage count in sync.
+        if visual and label.startswith('SM_Site_'):
+            a,b,c = v[idx].transpose(1,0,2)
+            idx = idx[np.any(np.cross(b-a,c-a) != 0,axis=1)]
+            assert len(idx), (label,'Empty site material')
         if visual:
             uv = data(gl,attrs['TEXCOORD_0'])[idx.flatten()].copy()
             uv[:,1] = 1.0 - uv[:,1]
@@ -148,7 +162,7 @@ names = list(recipe['library'])
 if '--test' in args:
     names=[n for n in names if n in ('slab_1','slab_4','roof_deck','frb_fins_1712_4420',
                                      'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
-           or n.startswith(('eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
+           or n.startswith(('lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
            or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
 result = {name:[] for name in names}
 for name in names:

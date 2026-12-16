@@ -5,9 +5,52 @@ from math import sin,cos,pi
 from random import Random
 from fabric import outline,front,xy,span,segments,Z
 from geometry import Kit,GLB,ROOT,COLORS,rot
-from yards import footprints
-COLORS.update(turf=('73834e',.85,0,1,'Plaster007'),earth=('534638',.93,0),asphalt=('55575a',.83,0,1,'Plaster007'),
-              straw=('b1a459',.77,0),leaves=('687333',.83,0),base=('a4a7a5',.74,0))
+from yards import footprints, berm
+from rebuild import import_piece
+COLORS.update(asphalt=('55575a',.83,0,1,'Plaster007'),base=('a4a7a5',.74,0))
+
+# Each size shares its mesh across placements. The source models remain in
+# metres in planting/. Bake uniform sizes into the mesh for rigid-only loaders.
+HEIGHTS={'maple':12.8,'birch':10.8,'spruce':4.1,'spruce_small':2.55,
+         'lilac':1.85,'boxwood':.81,'hairgrass':.71,'ripe':.63,
+         'hairgrass_low':.41,'ripe_low':.36}
+
+
+def load_plant(gl, key, images):
+    species=key.split('_')[0]
+    source=ROOT/'planting'/(species+'.glb')
+    generator=gl.doc['asset']
+    import_piece(species,source.read_bytes(),gl.doc,gl.bin,images)
+    gl.doc['asset']=generator
+    mesh=gl.doc['meshes'][-1]
+    mesh['name']=key
+    acc=gl.doc['accessors']
+    positions={p['attributes']['POSITION'] for p in mesh['primitives']}
+    scale=HEIGHTS[key]/max(acc[i]['max'][1] for i in positions)
+    for i in positions:
+        a=acc[i]
+        view=gl.doc['bufferViews'][a['bufferView']]
+        assert a['componentType']==5126 and a['type']=='VEC3' and 'byteStride' not in view
+        pts=np.frombuffer(gl.bin,'<f4',count=3*a['count'],
+                          offset=view['byteOffset']+a.get('byteOffset',0)).reshape(-1,3)
+        pts*=scale
+        a.update(min=pts.min(0).tolist(),max=pts.max(0).tolist())
+    return len(gl.doc['meshes'])-1
+
+
+def plant(k,rng,key,point):
+    k.part(key)
+    k.place(key,point,rng.uniform(-180,180),group='planting')
+
+
+def drift(k,rng,point,low=False):
+    # Different growth stages share a root zone on slopes. Sink roots slightly
+    # into the triangulated landform to accommodate local changes in grade.
+    x,y,z=point
+    plant(k,rng,('ripe' if rng.random()<.26 else 'hairgrass')+('_low' if low else ''),
+          (x,y,z-(.015 if low else .032)))
+
+
 def garden_verge(k):
     """Illustrative roadside, ground cover and spruce planting outside the course."""
     from yards import garden, rock, hill
@@ -35,44 +78,18 @@ def garden_verge(k):
         p=grade(rng.uniform(.09,.94),rng.uniform(.04,.95))
         rock(m,'yard_gravel' if i%3==0 else 'stone',p,rng.uniform(.095,.52),825+i)
     k.place(m.name,(0,0,0),group='plot')
-    # Low planted rows. Group blades in one mesh for editor performance.
-    m=k.part('Garden_grasses')
-    for j in range(44):
-        for i in range(10):
-            p=np.asarray(grade((i+rng.uniform(.14,.86))/10,(j+rng.uniform(.07,.93))/44))
-            for n in range(8):
-                a=2*pi*rng.random()
-                v=np.array([cos(a),sin(a),0])
-                w=np.array([-v[1],v[0],0])*rng.uniform(.012,.028)
-                root=p+rng.uniform(.01,.064)*v-[0,0,.058]
-                tip=p+v*rng.uniform(.08,.195)+[0,0,rng.uniform(.095,.275)]
-                mid=(tip+root)/2+[0,0,.056]
-                faces=[[root-w,root+w,mid+w],[root-w,mid+w,mid-w],[mid-w,mid+w,tip]]
-                m.add(rng.choice(('leaves','green','straw','green')),faces+[tri[::-1] for tri in faces])
-    k.place(m.name,(0,0,0),group='plot')
-    for variant,height in enumerate((2.9,3.7,2.2)):
-        m=k.part('Garden_spruce_'+str(variant))
-        m.rod('earth',(0,0,-.2),(0,0,height),.057,8)
-        for j in range(128):
-            angle=j*2.39996+rng.uniform(-.22,.22)
-            direction=np.array([cos(angle),sin(angle),0])
-            cross=np.array([-direction[1],direction[0],0])
-            t=(j+.5)/128
-            length=height*(.32-.27*t)*rng.uniform(.67,1.15)
-            root=np.array([0,0,.24+t*(height-.24)])
-            for q in range(7):
-                f=(q+.36)/7
-                mid=root+length*f*(direction+[0,0,-.41+.55*f])
-                r=length*(1.22-f)*rng.uniform(.18,.36)
-                tip=mid+direction*r+[0,0,.21*r]
-                low=mid-[0,0,.31*r]
-                for sign in (-1,1):
-                    branch=tip+sign*r*cross
-                    face=[[low,tip,branch],[low,branch,mid],[mid,branch,tip]]
-                    m.add(rng.choice(('green','green','leaves','charcoal')),face+[tri[::-1] for tri in face])
-    for i in range(10):
-        pt=grade(.27+.16*sin(i*4),.055+.063*i)
-        k.place('Garden_spruce_'+str(i%3),pt,i*137,group='plot')
+    # The roadside has smaller grasses in staggered drifts. The taller
+    # tussocks sit on the crest behind the concrete retaining wall.
+    for j in range(50):
+        for i in range(11):
+            u=(i+rng.uniform(.1,.9))/11
+            v=(j+rng.uniform(.07,.93))/50
+            drift(k,rng,grade(u,v),low=(u<.58 or v>.74))
+        for i in range(5):
+            drift(k,rng,berm((i+rng.uniform(.19,.9))/5,(j+rng.random())/50))
+    for i in range(11):
+        plant(k,rng,'spruce_small' if i%3==1 else 'spruce',
+              grade(.275+.115*sin(i*4),.046+.052*i))
 
     # A short return road and a stand of deciduous trees close the end of
     # the garden view. Keep the whole roadside on the optional site mesh.
@@ -95,39 +112,50 @@ def garden_verge(k):
         m.rod('dark',(*p,6.13),(*garden(-15.4,t),6.13),.047,10)
         m.box('dark',(*garden(-15.3,t),6.14),(.61,.245,.12),-15,False)
         m.box('light',(*garden(-15.3,t),6.08),(.52,.195,.024),-15,False)
+    # Across the road the trees screen the horizon at eye level. Leave
+    # the pedestrian approach and the gap for the cross street open.
+    pad('yard_grass',-30,-21.1,-26,23,.08)
+    pad('yard_grass',-30,-21.1,-44,-36,.08)
     k.place(m.name,(0,0,0),group='plot')
-    for i,h in enumerate((8.3,11.1,9.6)):
-        m=k.part('Garden_canopy_'+str(i))
-        m.rod('earth',(0,0,-.12),(0,0,h*.83),.179,9)
-        for j in range(27):
-            a=j*2.4+rng.uniform(-.24,.24)
-            v=np.array([cos(a),sin(a),0])
-            root=np.array([0,0,(.21+.022*j)*h])
-            tip=root+v*rng.uniform(.19,.30)*h*(1-.024*j)+[0,0,.174*h]
-            m.rod('earth',root,tip,.048,6)
-            # Short ascending twigs carry irregular, overlapping sprays.
-            # Draw both sides for engines that cull backs of leaves.
-            for q in range(15):
-                b=q*2.4+rng.random()
-                radial=np.array([cos(b),sin(b),rng.uniform(-.51,.86)])
-                twig=tip+radial*rng.uniform(.27,1.08)
-                m.rod('earth',tip,twig,.013,4)
-                colour=rng.choice(('green','leaves','leaves','turf','straw' if i==1 else 'green'))
-                for leaf in range(24):
-                    c=leaf*2.4+rng.uniform(-.4,.4)
-                    direction=np.array([cos(c),sin(c),rng.uniform(-.81,.66)])
-                    start=tip+(twig-tip)*rng.uniform(.31,1)+direction*rng.uniform(.08,.31)
-                    width=np.array([-sin(c),cos(c),rng.uniform(-.46,.46)])*rng.uniform(.055,.142)
-                    end=start+direction*rng.uniform(.22,.53)
-                    mid=(start+end)/2+[0,0,rng.uniform(.01,.12)]
-                    tris=[[start,mid-width,end],[start,end,mid+width]]
-                    m.add(colour if leaf%4 else 'green',tris+[tri[::-1] for tri in tris])
-    for j in range(13):
-        p=garden(-20.2+j*2.22,rng.uniform(-42.7,-37.62))
-        k.place('Garden_canopy_'+str(j%3),(*p,.078),j*73,group='plot')
-    for j in range(3):
-        p=garden(-5.8-2.06*j,-25.6+.65*j)
-        k.place('Garden_canopy_'+str(j%3),(*p,.08),j*91,group='plot')
+    # The north edge sits beyond the access path at the far end of the course.
+    pad('yard_grass',-23,7,41,50,.082)
+    for j in range(9):
+        p=garden(-21+3.25*j,45+rng.uniform(-2.3,2.32))
+        plant(k,rng,'maple' if j%3 else 'birch',(*p,.078))
+        for kx in (-1.09,.01,1.1):
+            plant(k,rng,'lilac',(*garden(-21+3.25*j+kx,42+rng.uniform(-.2,.77)),.079))
+    for j in range(14):
+        p=garden(-24+rng.uniform(-1.95,1.75),-24+3.39*j)
+        plant(k,rng,'birch' if j%3==1 else 'maple',(*p,.076))
+    for j in range(36):
+        p=garden(-22+rng.uniform(-1.12,.18),-25+1.32*j)
+        plant(k,rng,'lilac' if j%3 else 'boxwood',(*p,.076))
+    for j in range(9):
+        p=garden(-19.8+j*3.27,rng.uniform(-42.3,-38.34))
+        plant(k,rng,'birch' if j%3 else 'maple',(*p,.081))
+    for j in range(4):
+        p=garden(-8.65-1.04*j,-24.3+.95*j)
+        plant(k,rng,'lilac',(*p,.066))
+
+
+def eastern_grove(k):
+    """Illustrative tree line behind Mars Yard, clear of the rover course."""
+    rng=Random(7142)
+    m=k.part('East_verge')
+    band=sh.Polygon([(69,30.46),(80,33.9),(91.7,37.5),(103.5,34.3),
+                     (96,17),(99,14.6),(112,35),(100,46),(69,40)])
+    m.plate('yard_grass',band,-.715,.028,False)
+    k.place(m.name,(0,0,0),group='plot')
+    for i in range(10):
+        plant(k,rng,'maple' if i%3==1 else 'birch',
+              (70.8+3.78*i,38.7+rng.uniform(-.65,1.17),.025))
+    for i in range(4):
+        plant(k,rng,'birch' if i%2 else 'maple',(99.7+2.28*i,19.5+4.37*i,.024))
+    for j in range(120):
+        p=(rng.uniform(69.4,107.4),rng.uniform(31.7,40.5),.027)
+        if band.buffer(-.56).contains(sh.Point(*p[:2])):
+            plant(k,rng,'lilac' if j%4 else 'boxwood',p)
+
 
 def build():
     k=Kit()
@@ -209,28 +237,29 @@ def build():
         if reserve.distance(a)<2.12:continue
         k.place(m.name,(a.x-(b.y-a.y)*39,a.y+(b.x-a.x)*39,-.022),np.degrees(np.arctan2(b.y-a.y,b.x-a.x)),group='plot')
     rng=Random(42)
-    for j in range(4):
-        m=k.part('Tuft_'+str(j))
-        for i in range(56):
-            a=rng.random()*2*pi
-            v=np.array([cos(a),sin(a),0])
-            q=np.array([-sin(a),cos(a),0])
-            p=v*rng.uniform(.01,.127)
-            top=p+v*rng.uniform(.12,.441)+[0,0,rng.uniform(.22,.621)]
-            mid=(top+p)/2+[0,0,.106]
-            w=q*rng.uniform(.011,.023)
-            side=[[p+w,p-w,mid+w],[mid+w,p-w,mid-w],[mid+w,mid-w,top]]
-            m.add(rng.choice(['leaves','leaves','straw']),side+[f[::-1] for f in side])
-    for j in range(630):
-        u=facade.interpolate(rng.uniform(18,98))
-        pos=sh.Point(u.x+rng.uniform(-.66,.66),u.y-rng.uniform(.4,2.78))
-        if grass.contains(pos) and not reserve.contains(pos):k.place('Tuft_'+str(j%4),(pos.x,pos.y,.019),j*74,group='plot')
+    # Plant only on lawn, with open routes to both entrance aprons.
+    beds=grass.buffer(-.23).difference(reserve)
+    for j in range(135):
+        pos=facade.interpolate(10+.73*j)
+        for lane in range(3):
+            x=pos.x+rng.uniform(-.22,.22)
+            y=pos.y-.83-.57*lane+rng.uniform(-.19,.19)
+            if not beds.contains(sh.Point(x,y)):continue
+            if j%11 in (3,4,5,6) and lane==1:
+                plant(k,rng,'boxwood',(x,y,.018))
+            else:
+                drift(k,rng,(x,y,.019),low=lane>0)
     garden_verge(k)
+    eastern_grove(k)
     gl=GLB()
     meshes={name:gl.mesh(name,m.faces) for name,m in k.parts.items() if m.count}
+    images={}
+    for key in HEIGHTS:
+        meshes[key]=load_plant(gl,key,images)
     for i,p in enumerate(k.placements):
         key=p['module']
-        gl.node(f'Plot_{i:03d}_{key}',meshes[key],p['xyz'],p['rz'],group='plot')
+        gl.node(f'Plot_{i:04d}_{key}',meshes[key],p['xyz'],p['rz'],group=p['group'])
+    print(len(k.placements),'campus placements,',sum(p['group']=='planting' for p in k.placements),'plants')
     gl.save(ROOT/'site.glb')
 if __name__=='__main__':
     build()

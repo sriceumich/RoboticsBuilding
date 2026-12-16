@@ -14,7 +14,7 @@ sc.render.engine='CYCLES'
 sc.cycles.samples=7 if fast else 36
 sc.cycles.use_denoising=True
 sc.cycles.max_bounces=7
-sc.cycles.transparent_max_bounces=18
+sc.cycles.transparent_max_bounces=192
 sc.cycles.diffuse_bounces=3
 sc.cycles.sample_clamp_indirect=5
 sc.cycles.adaptive_threshold=.035
@@ -156,6 +156,7 @@ lamp('Coffee counter','AREA',(13.31,-20.03,2.41),(12.58,-20.04,1.18),51,(1,.919,
 lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
 views={
  'garden_elevation':((-15.01,47.96,11.65),(-3.76,12,4.07),24.48,0,1.905),
+ 'verge':((-16.5,17.1,1.52),(-19.2,11.5,1.26),35,0,1.81),
  'garden_axis':((-12.6,.25,1.55),(-11.37,12.6,.88),21,0,1.72),
  'mars_course':((90.3,14.23,1.34),(93.23,25.16,.61),24,0,1.77),
  'concrete':((23.52,-15.27,.575),(23.92,-15.83,0),38,0,1.6),
@@ -175,7 +176,7 @@ views={
  'coolers':((16.48,-16.03,1.57),(12.2,-19.57,1.64),26,0,1.64),
  'eigen_market':((9.53,-18.32,1.46),(11.41,-20.83,1.21),18.5,0,1.65),
  'window_counter':((26.68,-17.1,1.49),(19.27,-20.34,1.07),25,0,1.75),
- 'approach':((-16,-31,1.73),(-2,-19,3.76),25,0,1.67),
+ 'approach':((-15.3,-30.4,1.73),(-2,-19,3.76),25,0,1.67),
  'east_doors':((81,-10,1.75),(60,1.48,3.89),27,0,1.65),
  'forum':((30.1,-10.87,1.61),(14.9,-11.5,3.51),24,0,1.66),
  'office':((51.52,18.99,1.12),(50.06,20.61,.64),28,0,1.53),
@@ -217,8 +218,12 @@ def compose(name):
     bg.inputs[1].default_value=.97 if inside else .86
     sun.data.energy=2.6 if inside else 3.15
     direction=(43,-45,45) if name in ('atrium','portal') else (-31,-55,45)
+    if name in ('verge','garden','garden_axis'):
+        direction=(-11,-39,68)
+        sun.data.energy=4.
+        sc.view_settings.exposure=.53
     if name=='garden_elevation':
-        direction=(-52,12,29)
+        direction=(-32,9,47)
         sun.data.energy=4.2
         sc.view_settings.exposure=.35
     look(sun,direction,(0,0,0))

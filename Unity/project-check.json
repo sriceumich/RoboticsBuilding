@@ -1,0 +1,37 @@
+{
+  "version": "1.1.4",
+  "unity": "6000.6.10f1",
+  "startup": "Showcase",
+  "build_scenes": [
+    "Showcase",
+    "RoofHeight"
+  ],
+  "project_sha256": "021a798ac2231b0ad6cf8b297f9f72298965213289c177a42ffe64e5daf102c2",
+  "package_sha256": "2df9c7a4b206caf72c51c78d4eadfa6ae5c62a1830ad7ba5464730d491ba16d6",
+  "play_mode": [
+    {
+      "scene": "Showcase",
+      "occupiedTrips": 8,
+      "emptyCalls": 1,
+      "reopened": 2,
+      "walkingExits": 8,
+      "openPaths": 10,
+      "closedChecks": 37,
+      "movingSamples": 228,
+      "maxHeightError": 0.015999913215637207,
+      "passed": true
+    },
+    {
+      "scene": "RoofHeight",
+      "occupiedTrips": 8,
+      "emptyCalls": 1,
+      "reopened": 2,
+      "walkingExits": 8,
+      "openPaths": 10,
+      "closedChecks": 37,
+      "movingSamples": 228,
+      "maxHeightError": 0.015999913215637207,
+      "passed": true
+    }
+  ]
+}

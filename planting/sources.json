@@ -1,0 +1,86 @@
+{
+  "spruce": {
+    "asset": "trees/OF2_picea_abies_s1_a100_v4",
+    "species": "Picea abies",
+    "common": "Norway spruce",
+    "licence": "own_generated",
+    "credit": "Trees grown with the owner's Anchor engine flora generator; species documents and textures ours",
+    "lod": 2,
+    "triangles": 37503,
+    "fbx_sha256": "52b89f32f377aeb62a762729b091d3accfebaef5944ccb9642b58d209ae6ede8",
+    "glb_sha256": "9d22d1f044213af7c347639017b9ea100e9866d43664b2cb653260faf1cfa2ba",
+    "result_sha256": "e513bfcc98f1eccbb19365a79afedde7fbddaec88b2ee846e0dd1b3f9c3ca15e"
+  },
+  "maple": {
+    "asset": "trees/OF2_acer_platanoides_s1_a100",
+    "species": "Acer platanoides",
+    "common": "Norway maple",
+    "licence": "own_generated",
+    "credit": "Trees grown with the owner's Anchor engine flora generator; species documents and textures ours",
+    "lod": 1,
+    "triangles": 57842,
+    "fbx_sha256": "93d3a6efbf534d766e0a730fd41c1985bd8e37e92268a11b2a2ffbf69519abbb",
+    "glb_sha256": "da99e63e148a690f0bdc351e5bd8d9bc79af871ccb7d1a737e124c3b530d3a4d",
+    "result_sha256": "083a3d18cbacad3c640da1d3a55715d6fe64c47e6754a31ff1aa5bbf9dcfad07"
+  },
+  "birch": {
+    "asset": "trees/OF2_betula_pendula_s2_a100_v4",
+    "species": "Betula pendula",
+    "common": "Silver birch",
+    "licence": "own_generated",
+    "credit": "Trees grown with the owner's Anchor engine flora generator; species documents and textures ours",
+    "lod": 2,
+    "triangles": 29478,
+    "fbx_sha256": "f0222fb341003aec3c8c63ba51b2f63622022ece19703678d39d84f5456bd926",
+    "glb_sha256": "21119298de1723db04ee52345ece37fe36aa10574987428dbb2e46b78a022ee5",
+    "result_sha256": "f38eee155fc22a35baf068e88e5e14a968ff8eba61b25f082ddf1ef114060bac"
+  },
+  "boxwood": {
+    "asset": "plants/OF2_buxus_sempervirens_s2_a100_v4",
+    "species": "Buxus sempervirens",
+    "common": "Box",
+    "licence": "own_generated",
+    "credit": "Trees grown with the owner's Anchor engine flora generator; species documents and textures ours",
+    "lod": 2,
+    "triangles": 17676,
+    "fbx_sha256": "e16d7b329998c4e7ba2370488bcb37e2da022584bcf61e4f3fec92ade952988e",
+    "glb_sha256": "1045eb2ff05a4ed8f51ac1bb3ce1b89f1048e83c512177ca1e7f8ba2ca5b049b",
+    "result_sha256": "3ea5587ea582223be0899f8eefd10032bb6429f4550a3dcf2b1410efd40c61f7"
+  },
+  "lilac": {
+    "asset": "plants/OF2_syringa_vulgaris_s1_a100_v4",
+    "species": "Syringa vulgaris",
+    "common": "Lilac",
+    "licence": "own_generated",
+    "credit": "Trees grown with the owner's Anchor engine flora generator; species documents and textures ours",
+    "lod": 2,
+    "triangles": 8204,
+    "fbx_sha256": "955d964079fafcd2fccb45e58bfc1f9aba192ea5aae4cb71bd17197c89a6de12",
+    "glb_sha256": "e0591f8b718c4fdea341e4d5fb17f1ec15b1a9575965085945a95cb4e1a5cb0a",
+    "result_sha256": "4b7d5013e3a3962a2c29233f17c7246aecf25fdea22ca4f94046f5a6e6f060b8"
+  },
+  "hairgrass": {
+    "asset": "grasses/GR_deschampsia_cespitosa_mature_s1_v2",
+    "species": "Deschampsia cespitosa",
+    "common": "Tufted hair-grass",
+    "licence": "own_generated",
+    "credit": "grown with the owner's Anchor engine; graph, documents, textures and cards ours",
+    "lod": 2,
+    "triangles": 1269,
+    "fbx_sha256": "27a9701eed005d245d65996d5134b20f706e0c6305071ebee9dc478489fa51f6",
+    "glb_sha256": "0bf4abe610bf6cec326a4fede4d94e4cbc94d77cd0ecd3d4b72de8a6e9e36299",
+    "result_sha256": "595043c5e9f23f6a3399f6517467dba0353679dfed1baa8624d1f10b2cb5870a"
+  },
+  "ripe": {
+    "asset": "grasses/GR_deschampsia_cespitosa_ripe_s2_v2",
+    "species": "Deschampsia cespitosa",
+    "common": "Tufted hair-grass",
+    "licence": "own_generated",
+    "credit": "grown with the owner's Anchor engine; graph, documents, textures and cards ours",
+    "lod": 2,
+    "triangles": 1278,
+    "fbx_sha256": "567616429fbfaf51954f69a8ea72d95c61926b4a812e879993c52cbb2025875c",
+    "glb_sha256": "5b2323ca2b1a59ad0086531bbfd3273604d474c2253aef956d73e06ab11deccf",
+    "result_sha256": "e9d35e0ec01c46c202d0c541b306f73fe53d6b460fb589bbc96d838bd037054f"
+  }
+}

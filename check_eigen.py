@@ -23,6 +23,12 @@ def check_layout(recipe, files):
     shop, = find('storefront')
     kiosk, = find('kiosk')
     coffee, = find('coffee_station')
+    bays, island = find('snack_bay'),find('snack_island')
+    assert len(bays)==5 and len(island)==2
+    assert np.dot(rot(island[0]['rz'])[:2,1],rot(island[1]['rz'])[:2,1])<-.999
+    assert np.dot(place(coffee)-place(shop),rot(shop['rz'])[:2,0])>9
+    assert all(np.dot(place(row)-place(shop),rot(shop['rz'])[:2,0])<6
+               for row in bays+island)
     cases = find('merchandiser')
     assert len(cases)==2
     outward = rot(shop['rz'])[:2,0]
@@ -60,6 +66,7 @@ def check_layout(recipe, files):
     # Sample the centre of every writing surface away from the power outlet.
     samples=[place(row)+rot(row['rz'])[:2,1]*.52 for row in tops]
     return samples, dict(files=files, inward_cases=len(cases), outward_appliance_station=True,
+                interior_snack_bays=len(bays), island_faces=len(island),
                 window_worktops=len(tops), window_facing_seats=len(seats))
 
 
