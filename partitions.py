@@ -18,14 +18,24 @@ def xy(x, y):
     return ((x - 234.4) * PX, (542 - y) * PX)
 
 
-def frame(kit, level, position, yaw, width):
+def frame(kit, level, position, yaw, width, glass=False):
     """Independent door set. The lintel stays solid at all levels of detail."""
     h = round(Z[level] - Z[level-1] - SLAB, 3)
     name = f'portal_{round(width*1000)}_{round(h*1000)}'
+    if glass: name += '_transom'
     if name not in kit.parts:
         m = kit.part(name)
         clear = 2.22
-        m.box('wall', (0, 0, (h+clear)/2), (width, .146, h-clear))
+        top = (3.08 if level == 1 else 2.8) if glass else clear
+        m.box('wall', (0, 0, (h+top)/2), (width, .146, h-top))
+        if glass:
+            m.box('glass_clear',(0,0,(clear+top)/2),(width,.022,top-clear))
+            m.box('aluminium',(0,0,top-.024),(width,.12,.048),solid=False)
+            for s in (-1,1):
+                m.box('aluminium',(s*(width-.054)/2,0,(clear+top)/2),
+                      (.054,.135,top-clear),solid=False)
+            if width>1.8:
+                m.box('aluminium',(0,0,(clear+top)/2),(.044,.11,top-clear),solid=False)
         for side in (-1, 1):
             x = side * (width/2 - .0275)
             m.box('aluminium', (x, 0, clear/2), (.055, .179, clear))
@@ -37,7 +47,7 @@ def frame(kit, level, position, yaw, width):
             for side in (-1, 1):
                 m.box('trim', (side*(width/2+.016), 0, clear/2),
                       (.036, .176, clear), solid=False)
-            if m.lod == 0:
+            if m.lod == 0 and not glass:
                 m.box('blue', (0, -.085, 2.36), (.174, .036, .15), solid=False)
                 m.box('maize', (-.062, -.105, 2.36), (.018, .009, .121), solid=False)
                 for j in range(2):
@@ -88,7 +98,7 @@ class Wing:
             ctr, w = center*PX, gap*PX
             assert d <= ctr-w/2 and ctr+w/2 <= length, (p,q,center,gap)
             panel(d, ctr-w/2-d)
-            frame(self.kit, self.level, (*point(ctr), self.z), yaw, w)
+            frame(self.kit, self.level, (*point(ctr), self.z), yaw, w, glass)
             d = ctr+w/2
         panel(d, length-d)
 
@@ -228,6 +238,9 @@ def lab_core(kit, i):
     H(336,568,651)
     V(706,295,316)
     if i in (2,3):
+        # Enclose 2171 and 3171 at the east end of the commons.
+        V(666,336,376)
+        H(376,666,706,699,glass=True)
         H(295,262,320)
         V(262,290,295)
         V(295,295,400,336,370)
@@ -236,7 +249,9 @@ def lab_core(kit, i):
         H(400,220.1,295)
         V(468,334,376)
         H(376,430,468,437,glass=True)
-        H(334,468,568,475,561,glass=True)
+        # AC-02 / AC-03 stair between collaborative spaces 2247 and 3245.
+        H(295,468,568,561 if i==2 else 475,glass=True)
+        H(334,468,568,*([475,561] if i==2 else [475]),glass=True)
         V(739,295,316)
         H(295,706,739,712,glass=True)
         H(295,759,822)
@@ -248,6 +263,11 @@ def lab_core(kit, i):
             # AC-03 shows two adjoining research labs instead of the
             # second floor's two small support rooms below 2284.
             H(348,759,822,790)
+    else:
+        # 4288 and 4284 open towards the north office.
+        V(759,369,401)
+        V(791,369,401)
+        H(369,759,822,765.5,815.5,glass=True)
     H(401,759,822)
 
 
@@ -284,13 +304,13 @@ def ground_labs(kit):
     V(515,315,376)
     V(681,232,376,(246,PAIR),334)
     H(293,681,706)
-    V(706,293,376,306,369)
+    V(706,293,376,306)
     H(319,706,822,(750,PAIR),glass=True)
     V(739,319,376,340,359)
     H(339,681,706)
     H(347,706,739)
     H(376,706,739)
-    H(376,430,706,(504,PAIR),(526,PAIR),glass=True)
+    H(376,430,706,(504,PAIR),(526,PAIR),700,glass=True)
     H(376,739,822,(750,PAIR))
     w = Wing(kit,1,'ground_teaching',399,399)
     H,V = w.hwall,w.vwall
@@ -342,7 +362,7 @@ def executive_floor(kit):
     w = Wing(kit,4,'upper_suites',399,399)
     H,V = w.hwall,w.vwall
     # Project rooms and the central laboratory suite.
-    H(295,486,568,496,glass=True)
+    H(295,486,568,glass=True)
     V(486,295,335)
     H(335,486,568,glass=True)
     V(568,336,399,358)
@@ -356,7 +376,6 @@ def executive_floor(kit):
     V(399,399,542)
     V(569,399,542)
     V(653,399,542)
-    H(490,399,653,479,633)
     V(739,399,542,437,535)
     H(542,399,739,427,594,glass=True)
     V(689,399,454,413)
@@ -388,6 +407,7 @@ def east_core(kit, i):
     V(790,453,522)
     V(825,401,423,(412,PAIR))
     if i == 4:
+        H(488,759,790)  # 4320 / 4330
         H(436,825,856,841,glass=True)
         V(856,436,480)
 

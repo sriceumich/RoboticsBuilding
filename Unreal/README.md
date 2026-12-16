@@ -4,6 +4,25 @@ Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5
 
 [Usage and attribution](../LICENSE)
 
+## Walk through the glazed doors
+
+Press **Play** and approach a Walk Lab entrance from either side. The paired glass leaves open automatically. Use **W A S D** to walk through. The four pairs serve the atrium, the Robot Garden and the two connections between 1020, 1100 and 11C2.
+
+The editor starts with doors open to match the source layout. Unoccupied pairs close when the session starts. A pawn within 2.25 m opens a pair in 0.85 seconds. The leaves stay open while the pawn is within 2.65 m. After the approach clears, the controller waits 1.3 seconds before closing. The hinges keep their positions, and collision follows each leaf.
+
+- To inspect a pair in the editor, open **FRB / Doors / L1** in the Outliner. Select **Walk Lab - walk_atrium** and click **Close Doors** or **Open Doors** in Details. The other controllers are **walk_storage**, **walk_passage** and **walk_garden**.
+- Each **BP_FRBDoor** binds two movable meshes in **FRB / L1 / swing**. The 89 other glazed leaves under **open_doors** stay in their open positions.
+- Recast updates the tiles around a moving pair. A closed pair blocks a direct navigation route. For a custom agent, use Pawn collision, approach from the same floor and query the route again after opening. The supplied visitor needs no setup.
+
+### Cameras and window details
+
+In **FRB / Cameras**, pilot **Walk Lab doors** to look through the atrium opening. Choose **Close Doors** on **Walk Lab - walk_atrium** to inspect the paired leaves. **Storage doors** looks toward room 1100. Return the pair to its open pose before saving if you want to preserve the original arrangement.
+
+- **Robot glass** frames the graphics on the lab glazing. **FRB / L1 / graphics** contains 8 removable pieces, including robot illustrations and room labels.
+- **Window blinds** looks toward the shade assemblies. The **blinds** folders on levels 1 through 4 contain 538 fixed shades. Their heights illustrate different positions. The shades and graphics have no blocking collision.
+- **Tracked robot** shows the crawler in the garage. **RC pair** shows the two small research vehicles in the Walk Lab.
+- **Commons stair** shows the two flights and middle landing connecting levels 2 and 3. Find the stair under **FRB / L2 / stairs** and the upper guard under **FRB / L3 / rails**.
+
 ## Change a classroom or lab layout
 
 Press **Play** in either map and click the game viewport. Walk with **W A S D** and look around with the mouse. Inside a room listed below, the display shows its number, name and active layout. Tap **L** to change that room. For example, in **1050** each press takes you from **Lecture** to **Team pods**, then **Two studios**, then back to **Lecture**.
@@ -14,7 +33,7 @@ To compare presets in the editor, pilot **Room 1050 view** in the Outliner under
 
 For a wider shot of the entire class, pilot **Classroom 1050** or **Classroom 1060**. Other close views include **Rehabilitation**, **Gait platform**, **Instruction**, **Electronics**, **Fabrication**, **ROAHM**, **Manipulation**, **Underwater**, **Zoetic** and **Insect scale**.
 
-The five Blueprints in **Content / FRB / Runtime** are editable in the Blueprint Editor. **BP_FRBRoom** references 245 movable actors across the building. The maps store the presets, boundaries and controls. No data import or input setup is required.
+The six Blueprints in **Content / FRB / Runtime** are editable in the Blueprint Editor. **BP_FRBRoom** references 245 movable actors across the building. The maps store the presets, boundaries and controls. No data import or input setup is required.
 
 | Level | Room | Use | Presets in order |
 |---|---|---|---|
@@ -111,13 +130,13 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 | Map | Building placements | Meshes used | Collision hulls | LOD0 triangles | LOD1 triangles | LOD2 triangles |
 |---|---:|---:|---:|---:|---:|---:|
-| [Building](Content/FRB/Building.umap) | 1,989 | 247 | 8,161 | 4,169,560 | 674,136 | 361,284 |
-| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,985 | 246 | 8,161 | 4,122,188 | 673,480 | 361,192 |
+| [Building](Content/FRB/Building.umap) | 2,746 | 323 | 8,450 | 4,705,688 | 797,776 | 405,044 |
+| [RoofHeight](Content/FRB/RoofHeight.umap) | 2,742 | 322 | 8,450 | 4,658,316 | 797,120 | 404,952 |
 
 ## Explore and reuse
 
 - The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
-- Each map has 66 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**.
+- Each map has 73 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**.
 - Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 1,062 optional actors share 17 meshes and add 3,295,159 triangles of scenery. Seven spruces around the Robot Garden reach 1.85 or 2.45 m. Across the rear drive, 13 maples and 11 birches reach 6.4 and 5.4 m respectively. The south frontage and Mars Yard remain open. Tree locations are approximate. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`.
 - Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
@@ -125,7 +144,7 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 ## Regenerate after editing the kit
 
-The included native assets can be used on their own. To rebuild from the [default recipe](../modules.json), the [roof-height variant](../variants/roof_height.json) and the [room presets](../rooms/layouts.json) in the full repository, run the following from this directory with Blender 5.2 and Unreal Engine 5.5.4. Set `UE_CMD` to the full path of your UnrealEditor-Cmd executable. The importer copies your saved Blueprint assets into a fresh scratch project so existing map edits stay intact.
+The included native assets can be used on their own. To rebuild from the [default recipe](../modules.json), the [roof-height variant](../variants/roof_height.json), the [room presets](../rooms/layouts.json) and the [door schedule](../doors/doors.json) in the full repository, run the following from this directory with Blender 5.2 and Unreal Engine 5.5.4. Set `UE_CMD` to the full path of your UnrealEditor-Cmd executable. The importer copies your saved Blueprint assets into a fresh scratch project so existing map edits stay intact.
 
 ```bash
 set -e
@@ -147,11 +166,13 @@ Check the report before copying the resulting `Content/FRB` into a new project w
 
 ## Verification
 
+The [door checks](Checks/Doors.json) drive the visitor through each pair in both directions. The test measures every hinge during movement, traces collision on both leaves, checks the short navigation route across each threshold and verifies that a pair stays open while occupied and closes after departure. The two atrium passes start 2.75 m from the doors and proceed without stopping. The editor separately tests both Details actions. It compares the collision surface and visible geometry of all 22 treads and the middle landing on the Commons stair.
+
 The [layout checks](Checks/Layouts.json) exercise the **L** key in every room on each map. The driver checks the room caption, active preset, visitor position, navigation at the clear spot and all movable actor transforms. It holds the key to detect repeated switches, tries a switch outside the rooms and confirms that only the selected room changes. Each editor also cycles and resets every room through the Details panel actions and verifies that furniture in the other rooms and the building stay in place. In 1060, three vertical traces check that desk surfaces and collision move together and reveal clear floor at the previous locations. In 1140, collision traces check the taper on the platform and the floor immediately beyond the walkway handrail.
 
-The [ride checks](Checks/Rides.json) use a separate test project and the saved map assets. They simulate keyboard input and check the landing and car doors on each frame. The south route goes from Level 1 to 4 and back to 2. The driver then moves the visitor to the north lobby on Level 1, calls the car from Level 2 and rides to 3 and back to 2. It checks navigation at all eight lobbies and inside the shafts.
+The [ride checks](Checks/Rides.json) use a separate test project and the saved map assets. They simulate keyboard input and check the landing and car doors on each frame. The south route goes from Level 1 to 4 and back to 2. The driver then moves the visitor to the north lobby on Level 1, calls the car from Level 2 and rides to 3 and back to 2. It checks navigation at all eight lobbies and inside the shafts. The visitor then climbs the Commons stair from level 2 to 3, turns and walks back down.
 
-To repeat the ride and room tests on Linux with a source-built editor and its C++ toolchain, run `python3 Tools/test_rides.py "$UE_CMD"` once for each engine version. The [driver source](Tools/PlayTest/FRBRun.cpp) is compiled in a temporary project. It is separate from both playable maps.
+To repeat the door, ride and room tests on Linux with a source-built editor and its C++ toolchain, run `python3 Tools/test_rides.py "$UE_CMD"` once for each engine version. The [driver source](Tools/PlayTest/FRBRun.cpp) is compiled in a temporary project. It is separate from both playable maps.
 
 Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The exhibit checks trace the top of the MABEL case and the heights of the café register counter, pastry case and pickup ledge. Both collision and visual traces reach the floor in the staff passage beside the counter. The café checks verify the orientation of the retail cases and appliance counter, the floor beneath each camera and the first half of each sightline. The editor also traces the centre of every study counter section, checks that the chairs face the glass and confirms that the detailed appliance and window counter meshes keep their imported normals. The reports record coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
 

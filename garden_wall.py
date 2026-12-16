@@ -58,7 +58,17 @@ def panel(m, kind, w, h):
         bank(0,h,False)
     else:
         sill=3.19
-        if kind in ('double','single'):
+        if kind=='walk':
+            # Clear paired door below the continuous clerestory.
+            for side in (-1,1):
+                box('aluminium',0,1.082,.18,2.164,.055,side*(w-.055)/2,True)
+            box('aluminium',0,2.192,.18,.056,solid=True)
+            box('glass_clear',0,2.705,.021,.97,solid=True)
+            box('aluminium',0,2.705,.11,.97,.046)
+            for side in (-1,1):
+                box('aluminium',0,2.705,.18,.97,.055,side*(w-.055)/2)
+            box('steel',0,.003,.17,.006)
+        elif kind in ('double','single'):
             entries.doors(m,w,sill,'garden_pair' if kind=='double' else 'service_leaf')
         else:
             bank(0,sill,False)

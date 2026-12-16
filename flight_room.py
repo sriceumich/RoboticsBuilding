@@ -32,7 +32,7 @@ def boundaries(k):
     ground=Wing(k,1,'fly_lab_ground',*NORTH)
     ground.run(NORTH,(231,631),glass=True)
     ground.run((231,631),(239,638))
-    ground.run((239,638),END,(11.5,15.4),glass=True)
+    ground.run((239,638),END,(13.3,15.4),glass=True)
     ground.run((172.68,691.60),(158,705))
     # Control Room 1002 looks into 1010. The opening at the stair return
     # leads directly into the flight bay, without crossing the lab bench.

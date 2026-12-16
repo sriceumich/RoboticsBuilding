@@ -1,22 +1,22 @@
 {
  "version": "sculta 0.4.6",
  "strict": true,
- "components": 100469,
+ "components": 115715,
  "batches": [
   {
    "source": "L1_01.sculta",
    "parts": 900,
-   "triangles": 13324
+   "triangles": 13056
   },
   {
    "source": "L1_02.sculta",
    "parts": 900,
-   "triangles": 17916
+   "triangles": 18272
   },
   {
    "source": "L1_03.sculta",
    "parts": 900,
-   "triangles": 17356
+   "triangles": 17000
   },
   {
    "source": "L1_04.sculta",
@@ -26,17 +26,17 @@
   {
    "source": "L1_05.sculta",
    "parts": 900,
-   "triangles": 20952
+   "triangles": 21024
   },
   {
    "source": "L1_06.sculta",
    "parts": 900,
-   "triangles": 52796
+   "triangles": 53056
   },
   {
    "source": "L1_07.sculta",
    "parts": 900,
-   "triangles": 30960
+   "triangles": 30700
   },
   {
    "source": "L1_08.sculta",
@@ -46,32 +46,32 @@
   {
    "source": "L1_09.sculta",
    "parts": 900,
-   "triangles": 42376
+   "triangles": 42456
   },
   {
    "source": "L1_10.sculta",
    "parts": 900,
-   "triangles": 55944
+   "triangles": 55924
   },
   {
    "source": "L1_11.sculta",
    "parts": 900,
-   "triangles": 122460
+   "triangles": 122400
   },
   {
    "source": "L1_12.sculta",
    "parts": 900,
-   "triangles": 26660
+   "triangles": 27252
   },
   {
    "source": "L1_13.sculta",
    "parts": 900,
-   "triangles": 48448
+   "triangles": 52264
   },
   {
    "source": "L1_14.sculta",
    "parts": 900,
-   "triangles": 40556
+   "triangles": 41308
   },
   {
    "source": "L1_15.sculta",
@@ -81,107 +81,132 @@
   {
    "source": "L1_16.sculta",
    "parts": 900,
-   "triangles": 31172
+   "triangles": 37216
   },
   {
    "source": "L1_17.sculta",
    "parts": 900,
-   "triangles": 15432
+   "triangles": 10944
   },
   {
    "source": "L1_18.sculta",
    "parts": 900,
-   "triangles": 57952
+   "triangles": 51772
   },
   {
    "source": "L1_19.sculta",
    "parts": 900,
-   "triangles": 61468
+   "triangles": 61448
   },
   {
    "source": "L1_20.sculta",
    "parts": 900,
-   "triangles": 60588
+   "triangles": 60576
   },
   {
    "source": "L1_21.sculta",
    "parts": 900,
-   "triangles": 61448
+   "triangles": 61480
   },
   {
    "source": "L1_22.sculta",
    "parts": 900,
-   "triangles": 61336
+   "triangles": 61312
   },
   {
    "source": "L1_23.sculta",
    "parts": 900,
-   "triangles": 61264
+   "triangles": 61376
   },
   {
    "source": "L1_24.sculta",
    "parts": 900,
-   "triangles": 61080
+   "triangles": 61172
   },
   {
    "source": "L1_25.sculta",
    "parts": 900,
-   "triangles": 42300
+   "triangles": 48720
   },
   {
    "source": "L1_26.sculta",
    "parts": 900,
-   "triangles": 38920
+   "triangles": 33576
   },
   {
    "source": "L1_27.sculta",
    "parts": 900,
-   "triangles": 49712
+   "triangles": 55052
   },
   {
    "source": "L1_28.sculta",
    "parts": 900,
-   "triangles": 37408
+   "triangles": 38144
   },
   {
    "source": "L1_29.sculta",
    "parts": 900,
-   "triangles": 65448
+   "triangles": 60484
   },
   {
    "source": "L1_30.sculta",
    "parts": 900,
-   "triangles": 43324
+   "triangles": 48708
   },
   {
    "source": "L1_31.sculta",
    "parts": 900,
-   "triangles": 42864
+   "triangles": 35768
   },
   {
    "source": "L1_32.sculta",
    "parts": 900,
-   "triangles": 28444
+   "triangles": 35484
   },
   {
    "source": "L1_33.sculta",
    "parts": 900,
-   "triangles": 49292
+   "triangles": 43208
   },
   {
    "source": "L1_34.sculta",
    "parts": 900,
-   "triangles": 113292
+   "triangles": 98856
   },
   {
    "source": "L1_35.sculta",
    "parts": 900,
-   "triangles": 74000
+   "triangles": 82664
   },
   {
    "source": "L1_36.sculta",
-   "parts": 232,
-   "triangles": 13144
+   "parts": 900,
+   "triangles": 47744
+  },
+  {
+   "source": "L1_37.sculta",
+   "parts": 900,
+   "triangles": 36544
+  },
+  {
+   "source": "L1_38.sculta",
+   "parts": 900,
+   "triangles": 48496
+  },
+  {
+   "source": "L1_39.sculta",
+   "parts": 900,
+   "triangles": 35264
+  },
+  {
+   "source": "L1_40.sculta",
+   "parts": 900,
+   "triangles": 30376
+  },
+  {
+   "source": "L1_41.sculta",
+   "parts": 641,
+   "triangles": 26196
   },
   {
    "source": "L2_01.sculta",
@@ -221,122 +246,142 @@
   {
    "source": "L2_08.sculta",
    "parts": 900,
-   "triangles": 20244
+   "triangles": 19060
   },
   {
    "source": "L2_09.sculta",
    "parts": 900,
-   "triangles": 40556
+   "triangles": 40672
   },
   {
    "source": "L2_10.sculta",
    "parts": 900,
-   "triangles": 41740
+   "triangles": 38932
   },
   {
    "source": "L2_11.sculta",
    "parts": 900,
-   "triangles": 39368
+   "triangles": 41176
   },
   {
    "source": "L2_12.sculta",
    "parts": 900,
-   "triangles": 39672
+   "triangles": 39992
   },
   {
    "source": "L2_13.sculta",
    "parts": 900,
-   "triangles": 47232
+   "triangles": 48028
   },
   {
    "source": "L2_14.sculta",
    "parts": 900,
-   "triangles": 69396
+   "triangles": 69652
   },
   {
    "source": "L2_15.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38080
   },
   {
    "source": "L2_16.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38104
   },
   {
    "source": "L2_17.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38248
   },
   {
    "source": "L2_18.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38056
   },
   {
    "source": "L2_19.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38056
   },
   {
    "source": "L2_20.sculta",
    "parts": 900,
-   "triangles": 38020
+   "triangles": 38272
   },
   {
    "source": "L2_21.sculta",
    "parts": 900,
-   "triangles": 34940
+   "triangles": 31840
   },
   {
    "source": "L2_22.sculta",
    "parts": 900,
-   "triangles": 39444
+   "triangles": 45512
   },
   {
    "source": "L2_23.sculta",
    "parts": 900,
-   "triangles": 30192
+   "triangles": 28564
   },
   {
    "source": "L2_24.sculta",
    "parts": 900,
-   "triangles": 40088
+   "triangles": 45820
   },
   {
    "source": "L2_25.sculta",
    "parts": 900,
-   "triangles": 36472
+   "triangles": 30148
   },
   {
    "source": "L2_26.sculta",
    "parts": 900,
-   "triangles": 30144
+   "triangles": 37136
   },
   {
    "source": "L2_27.sculta",
    "parts": 900,
-   "triangles": 38208
+   "triangles": 36412
   },
   {
    "source": "L2_28.sculta",
    "parts": 900,
-   "triangles": 35100
+   "triangles": 34784
   },
   {
    "source": "L2_29.sculta",
    "parts": 900,
-   "triangles": 44600
+   "triangles": 40632
   },
   {
    "source": "L2_30.sculta",
-   "parts": 240,
-   "triangles": 11000
+   "parts": 900,
+   "triangles": 39056
+  },
+  {
+   "source": "L2_31.sculta",
+   "parts": 900,
+   "triangles": 47556
+  },
+  {
+   "source": "L2_32.sculta",
+   "parts": 900,
+   "triangles": 24964
+  },
+  {
+   "source": "L2_33.sculta",
+   "parts": 900,
+   "triangles": 14880
+  },
+  {
+   "source": "L2_34.sculta",
+   "parts": 498,
+   "triangles": 8424
   },
   {
    "source": "L3_01.sculta",
    "parts": 900,
-   "triangles": 11448
+   "triangles": 11484
   },
   {
    "source": "L3_02.sculta",
@@ -371,112 +416,132 @@
   {
    "source": "L3_08.sculta",
    "parts": 900,
-   "triangles": 20752
+   "triangles": 19004
   },
   {
    "source": "L3_09.sculta",
    "parts": 900,
-   "triangles": 39992
+   "triangles": 41740
   },
   {
    "source": "L3_10.sculta",
    "parts": 900,
-   "triangles": 41740
+   "triangles": 39652
   },
   {
    "source": "L3_11.sculta",
    "parts": 900,
-   "triangles": 40164
+   "triangles": 39388
   },
   {
    "source": "L3_12.sculta",
    "parts": 900,
-   "triangles": 39008
+   "triangles": 40248
   },
   {
    "source": "L3_13.sculta",
    "parts": 900,
-   "triangles": 54692
+   "triangles": 55680
   },
   {
    "source": "L3_14.sculta",
    "parts": 900,
-   "triangles": 55400
+   "triangles": 52804
   },
   {
    "source": "L3_15.sculta",
    "parts": 900,
-   "triangles": 37672
+   "triangles": 39344
   },
   {
    "source": "L3_16.sculta",
    "parts": 900,
-   "triangles": 31584
+   "triangles": 33144
   },
   {
    "source": "L3_17.sculta",
    "parts": 900,
-   "triangles": 41332
+   "triangles": 40392
   },
   {
    "source": "L3_18.sculta",
    "parts": 900,
-   "triangles": 31916
+   "triangles": 32108
   },
   {
    "source": "L3_19.sculta",
    "parts": 900,
-   "triangles": 39732
+   "triangles": 39796
   },
   {
    "source": "L3_20.sculta",
    "parts": 900,
-   "triangles": 32716
+   "triangles": 33400
   },
   {
    "source": "L3_21.sculta",
    "parts": 900,
-   "triangles": 50800
+   "triangles": 49744
   },
   {
    "source": "L3_22.sculta",
    "parts": 900,
-   "triangles": 36024
+   "triangles": 36952
   },
   {
    "source": "L3_23.sculta",
    "parts": 900,
-   "triangles": 45424
+   "triangles": 44704
   },
   {
    "source": "L3_24.sculta",
    "parts": 900,
-   "triangles": 37708
+   "triangles": 36752
   },
   {
    "source": "L3_25.sculta",
    "parts": 900,
-   "triangles": 32672
+   "triangles": 33184
   },
   {
    "source": "L3_26.sculta",
    "parts": 900,
-   "triangles": 41352
+   "triangles": 41128
   },
   {
    "source": "L3_27.sculta",
    "parts": 900,
-   "triangles": 43128
+   "triangles": 48592
   },
   {
    "source": "L3_28.sculta",
-   "parts": 566,
-   "triangles": 29008
+   "parts": 900,
+   "triangles": 42752
+  },
+  {
+   "source": "L3_29.sculta",
+   "parts": 900,
+   "triangles": 46820
+  },
+  {
+   "source": "L3_30.sculta",
+   "parts": 900,
+   "triangles": 31204
+  },
+  {
+   "source": "L3_31.sculta",
+   "parts": 900,
+   "triangles": 14744
+  },
+  {
+   "source": "L3_32.sculta",
+   "parts": 659,
+   "triangles": 11152
   },
   {
    "source": "L4_01.sculta",
    "parts": 900,
-   "triangles": 11468
+   "triangles": 11488
   },
   {
    "source": "L4_02.sculta",
@@ -506,32 +571,32 @@
   {
    "source": "L4_07.sculta",
    "parts": 900,
-   "triangles": 36704
+   "triangles": 36868
   },
   {
    "source": "L4_08.sculta",
    "parts": 900,
-   "triangles": 56304
+   "triangles": 54368
   },
   {
    "source": "L4_09.sculta",
    "parts": 900,
-   "triangles": 49172
+   "triangles": 60704
   },
   {
    "source": "L4_10.sculta",
    "parts": 900,
-   "triangles": 38804
+   "triangles": 39280
   },
   {
    "source": "L4_11.sculta",
    "parts": 900,
-   "triangles": 40992
+   "triangles": 40380
   },
   {
    "source": "L4_12.sculta",
    "parts": 900,
-   "triangles": 39992
+   "triangles": 41352
   },
   {
    "source": "L4_13.sculta",
@@ -541,70 +606,85 @@
   {
    "source": "L4_14.sculta",
    "parts": 900,
-   "triangles": 114164
+   "triangles": 90724
   },
   {
    "source": "L4_15.sculta",
    "parts": 900,
-   "triangles": 55352
+   "triangles": 67408
   },
   {
    "source": "L4_16.sculta",
    "parts": 900,
-   "triangles": 33524
+   "triangles": 50740
   },
   {
    "source": "L4_17.sculta",
    "parts": 900,
-   "triangles": 35772
+   "triangles": 35032
   },
   {
    "source": "L4_18.sculta",
-   "parts": 677,
-   "triangles": 25664
+   "parts": 900,
+   "triangles": 32756
+  },
+  {
+   "source": "L4_19.sculta",
+   "parts": 900,
+   "triangles": 30552
+  },
+  {
+   "source": "L4_20.sculta",
+   "parts": 900,
+   "triangles": 14508
+  },
+  {
+   "source": "L4_21.sculta",
+   "parts": 764,
+   "triangles": 13044
   },
   {
    "source": "roof_01.sculta",
    "parts": 900,
-   "triangles": 11472
+   "triangles": 11476
   },
   {
    "source": "roof_02.sculta",
-   "parts": 654,
-   "triangles": 9692
+   "parts": 653,
+   "triangles": 9680
   }
  ],
  "levels": {
   "L1": {
-   "placements": 604,
-   "meshes": 160,
+   "placements": 738,
+   "meshes": 197,
    "materials": 45,
    "images": 40,
-   "triangles": 1654656,
-   "inspected_sections": 10
+   "triangles": 1862312,
+   "inspected_sections": 11
   },
   "L2": {
-   "placements": 500,
-   "meshes": 74,
+   "placements": 722,
+   "meshes": 114,
    "materials": 39,
    "images": 19,
-   "triangles": 951448,
+   "triangles": 1076988,
    "inspected_sections": 6
   },
   "L3": {
-   "placements": 495,
-   "meshes": 73,
+   "placements": 718,
+   "meshes": 113,
    "materials": 38,
    "images": 16,
-   "triangles": 908444,
+   "triangles": 1030092,
    "inspected_sections": 6
   },
   "L4": {
-   "placements": 369,
-   "meshes": 54,
+   "placements": 547,
+   "meshes": 94,
    "materials": 35,
    "images": 15,
-   "triangles": 633848,
+   "triangles": 715140,
    "inspected_sections": 4
   },
   "roof": {
@@ -612,7 +692,7 @@
    "meshes": 6,
    "materials": 11,
    "images": 3,
-   "triangles": 21164,
+   "triangles": 21156,
    "inspected_sections": 1
   }
  }

@@ -4,6 +4,7 @@
   {
    "lod": 0,
    "rails": {
+    "commons_rail_segments": 12,
     "flights": 24,
     "sloped_rail_ends": 96,
     "turns": 12
@@ -48,12 +49,13 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 575,
-   "furniture_triangles": 3227884
+   "furniture_placements": 579,
+   "furniture_triangles": 3277380
   },
   {
    "lod": 1,
    "rails": {
+    "commons_rail_segments": 6,
     "flights": 24,
     "sloped_rail_ends": 96,
     "turns": 12
@@ -96,12 +98,13 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 575,
-   "furniture_triangles": 398548
+   "furniture_placements": 579,
+   "furniture_triangles": 401164
   },
   {
    "lod": 2,
    "rails": {
+    "commons_rail_segments": 6,
     "flights": 24,
     "sloped_rail_ends": 96,
     "turns": 12
@@ -144,8 +147,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 575,
-   "furniture_triangles": 217268
+   "furniture_placements": 579,
+   "furniture_triangles": 218060
   }
  ]
 }

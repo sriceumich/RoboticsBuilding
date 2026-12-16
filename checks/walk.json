@@ -12,25 +12,25 @@
    "level": 1,
    "portals": 52,
    "connected": 52,
-   "component_m2": 2274.64
+   "component_m2": 2242.45
   },
   {
    "level": 2,
-   "portals": 66,
-   "connected": 66,
-   "component_m2": 1856.98
+   "portals": 68,
+   "connected": 68,
+   "component_m2": 1823.69
   },
   {
    "level": 3,
-   "portals": 65,
-   "connected": 65,
-   "component_m2": 1844.11
+   "portals": 66,
+   "connected": 66,
+   "component_m2": 1784.52
   },
   {
    "level": 4,
-   "portals": 53,
-   "connected": 53,
-   "component_m2": 2129.83
+   "portals": 52,
+   "connected": 52,
+   "component_m2": 2089.01
   }
  ],
  "maize_stairs": [

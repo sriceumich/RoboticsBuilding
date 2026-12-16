@@ -9,7 +9,7 @@ import shapely as sh
 from geometry import Kit,rot,BOX,ROOT,Part
 import json
 from partitions import xy,PX,Z
-import lifts,entries,flight_stair,flight_room,garden_wall
+import commons,lifts,entries,flight_stair,flight_room,garden_wall
 
 # Survey of the south curtain-wall baseline and west recess taken off AC-02.
 SOUTH=[(70,774),(153,776),(235,772),(318,762),(402,746),(486,724),
@@ -54,13 +54,13 @@ def envelope(i):
         sections.append((kind,divide(pts,pitch) if pitch else pts))
     if lower:
         run('base',[(191,144),(204,175),(220,230)])
-        # AC-01 has a single door, a double vestibule and a further
-        # single door. The high glazing continues over all three openings.
+        # AC-01 has a single door, a double vestibule and a second
+        # pair opening out of the Walk Lab. The high glazing continues over all three openings.
         for start,end,kind in [(230,260,'plinth'),(260,271,'vent'),(271,283,'single'),
                                (283,378,'sill'),(378,396,'double'),(396,499,'sill'),
-                               (499,512,'vent'),(512,524,'single'),(524,542,'plinth')]:
+                               (499,510,'vent'),(510,526,'walk'),(526,542,'plinth')]:
             line=west(start,end)
-            run('west_'+kind,[line[0],line[-1]] if kind in ('single','double') else line)
+            run('west_'+kind,[line[0],line[-1]] if kind in ('single','double','walk') else line)
         run('west_plinth',west(542,621))
     else:
         for line in (west(230,542),west(542,621)):
@@ -108,6 +108,7 @@ def slab(i, roof_height=False):
         p=p.difference(sh.Polygon([xy(*a) for a in opening]))
         # Both observation walkways stay on the floor side of the cut.
         p=p.difference(flight_stair.cutout())
+        if i>=3:p=p.difference(commons.opening(i))
         if i<=3 or roof_height:
             p=p.difference(flight_room.aperture())
         for shaft in lifts.cutouts():p=p.difference(shaft)
@@ -486,4 +487,11 @@ def assemble(lod=0):
     atrium.build(k)
     mabel.build(k)
     yards.build(k)
+    import field_robots,doors,glazing
+    field_robots.build(k)
+    k.place('garage_tracks',(*xy(501,296),0),20,'L1/garage')
+    k.place('walk_rc_pair',(*xy(211,540),0),28,'L1/walk_lab')
+    commons.build(k)
+    doors.build(k)
+    glazing.build(k)
     return k

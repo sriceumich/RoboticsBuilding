@@ -27,7 +27,7 @@ public static class CheckFord
     [Serializable] class Expected
     {
         public int[] triangles;
-        public int roomCount, layoutCount, movablePieces;
+        public int doorPairs, roomCount, layoutCount, movablePieces;
         public int instances, pieces, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public float[] start;
         public Target[] targets;
@@ -42,7 +42,7 @@ public static class CheckFord
         public string scene;
         public bool passed;
         public float flightCeilingMetres, mabelCaseDistanceMetres;
-        public int roomCount, layoutCount, movablePieces;
+        public int doorPairs, roomCount, layoutCount, movablePieces;
         public int cameras;
         public int sitePlacements, siteTriangles, cutoutMaterials;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
@@ -104,6 +104,13 @@ public static class CheckFord
         // Frame the café as in the model cameras, the west wall at 40:21 and both shafts identically.
         var (width, height) = camera.name switch
         {
+            "Walk Entry" => (1920, 1222),
+            "Robot Glass" => (1920, 1208),
+            "Blinds" => (1920, 1280),
+            "Tracks" => (1920, 1306),
+            "RC Pair" => (1920, 1074),
+            "Storage Doors" => (1920, 1186),
+            "Commons Stair" => (1920, 1352),
             "MABEL" => (1740, 1200),
             "Robots" => (2100, 1200),
             "Flight Shaft" => (1440, 1440),
@@ -181,6 +188,22 @@ public static class CheckFord
         report.movablePieces = assigned.Count;
         Require(report.roomCount == e.roomCount && report.layoutCount == e.layoutCount &&
                 report.movablePieces == e.movablePieces, "Room presets lost during import");
+        var doors = b.GetComponent<FordSwingDoors>();
+        Require(doors && doors.pairs.Length == e.doorPairs, "Missing swing door assemblies");
+        foreach (var pair in doors.pairs)
+        {
+            Require(pair.leaves.Length == 2, "Missing leaf " + pair.label);
+            foreach (var leaf in pair.leaves)
+            {
+                var hinge = leaf.hinge;
+                Require(hinge && hinge.IsChildOf(b.transform) && assigned.Add(hinge) &&
+                        hinge.GetComponent<Rigidbody>().isKinematic && hinge.GetComponent<MeshCollider>().enabled,
+                        "Invalid swing door hinge " + pair.label);
+                Require(Mathf.Abs(Quaternion.Angle(leaf.ClosedRotation,hinge.localRotation)-90) < .01f,
+                        "Incorrect swing angle " + pair.label);
+            }
+            ++report.doorPairs;
+        }
         report.pieces = AssetDatabase.FindAssets("t:Prefab",new[]{Root+"/Pieces"}).Length;
         Require(report.pieces == e.pieces,"Module count changed");
         var mats = new HashSet<Material>();
@@ -258,7 +281,8 @@ public static class CheckFord
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
         foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Eigen Market", "Window Study Counter",
-                                    "MABEL", "Robots", "Room 1060", "Walk Lab", "Fly Lab", "Fly Office",
+                                    "MABEL", "Robots", "Room 1060", "Walk Entry", "Walk Lab", "Fly Lab", "Fly Office",
+                                    "Robot Glass", "Blinds", "Tracks", "RC Pair", "Storage Doors", "Commons Stair",
                                     "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
                                     "East Doors", "Coffee Station", "Forum"})
         {
@@ -274,7 +298,8 @@ public static class CheckFord
             }
             ++report.cameras;
             if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Eigen Market"
-                || name == "MABEL" || name == "Robots"
+                || name == "MABEL" || name == "Robots" || name == "Robot Glass" || name == "Blinds"
+                || name == "Tracks" || name == "RC Pair" || name == "Storage Doors" || name == "Commons Stair"
                 || name == "Window Study Counter" || name == "Coffee Station" || name == "Walk Lab" || name == "Robot Garden"
                 || name == "West Facade" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
                 Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));

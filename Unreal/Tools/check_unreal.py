@@ -237,7 +237,7 @@ def measure_shaft(world, top_cm):
 
 
 def check_elevators(world, actors):
-    for asset in ('BP_FRBRoom','BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
+    for asset in ('BP_FRBDoor','BP_FRBRoom','BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
         assert ue.EditorAssetLibrary.load_blueprint_class(root+'/Runtime/'+asset), asset
     bounds = actors['Building navigation']
     assert isinstance(bounds,ue.NavMeshBoundsVolume)
@@ -281,6 +281,91 @@ def check_elevators(world, actors):
         results[bank] = dict(start_floor=start, moving_parts=len(moving),
                              landing_pairs=4, cabin_pairs=1, doorway_checks=16, shaft_nav_area="Null")
     return results
+
+
+def check_walk_details(world, placements, actors):
+    """Check the two stair flights, fixed open doors and removable dressing."""
+    static_leaves = blinds = graphics = 0
+    for i,p in enumerate(placements):
+        folder = p['group'].rsplit('/',1)[-1]
+        if folder not in ('blinds','graphics','open_doors'):
+            continue
+        name = p['module']
+        actor = actors[f'FRB_{i:04}_{name}']
+        assert actor.static_mesh_component.mobility == ue.ComponentMobility.STATIC
+        if folder == 'open_doors':
+            assert hulls[name]>0
+            static_leaves += 1
+        else:
+            assert hulls[name]==0
+            blinds += int(folder=='blinds')
+            graphics += int(folder=='graphics')
+    steps = []
+    for x,y,expected in stage['commons_treads_cm']:
+        heights = []
+        for detail in (False,True):
+            hit = trace(world,(x,y,expected+33),(x,y,expected-15),detail)
+            assert hit and hit.to_tuple()[0], (x,y,expected,detail)
+            top = hit.to_tuple()[5].z
+            assert abs(top-expected)<.2, (x,y,expected,top,detail)
+            heights.append(round(top,2))
+        steps.append(heights)
+    assert len(steps)==23
+    assert max(abs((a[0]-b[0])-442./24.) for a,b in zip(steps,steps[1:]))<.06
+    assert static_leaves and blinds and graphics
+    return dict(fixed_open=static_leaves,shades=blinds,graphics=graphics,
+                stair_tops_cm=steps)
+
+
+def check_doors(world, path, actors):
+    """Exercise both Details actions and trace each leaf across the threshold."""
+    index = 'roof_index' if path.endswith('RoofHeight') else 'index'
+    schedule = stage['doors']
+    report = {}
+    claimed = set()
+    for pair in schedule['doors']:
+        key = pair['id']
+        ctrl = actors['Walk Lab - '+key]
+        assert str(ctrl.get_folder_path()) == 'FRB/Doors/L'+str(pair['level'])
+        read = ctrl.get_editor_property
+        assert read('DoorID') == key and key not in report
+        for label,value in [('TriggerRadius',100*schedule['open_radius']),
+                            ('ReleaseRadius',100*schedule['hold_radius']),
+                            ('HoldTime',schedule['hold_seconds']),('TravelRate',1./schedule['travel_seconds'])]:
+            assert abs(read(label)-value) < .0001, (key,label)
+        x,y,z = pair['center']
+        center = ctrl.get_actor_location()
+        assert max(abs(center.x-100*x),abs(center.y+100*y),abs(center.z-100*z-90)) < .05
+        leaves = []
+        for side,leaf in zip(('Left','Right'),pair['leaves']):
+            i = leaf[index]
+            actor = read(side+'Leaf')
+            assert i not in claimed and actor == actors[f"FRB_{i:04}_{leaf['module']}"]
+            claimed.add(i)
+            component = actor.static_mesh_component
+            assert component.mobility == ue.ComponentMobility.MOVABLE
+            assert component.get_collision_enabled() == ue.CollisionEnabled.QUERY_AND_PHYSICS
+            assert hulls[leaf['module']] > 0
+            leaves.append((leaf,actor))
+        assert len(leaves)==2
+        theta = radians(pair['yaw'])
+        nx,ny = -sin(theta),-cos(theta)
+        for state in ['closed','open']:
+            ctrl.call_method('CloseDoors' if state=='closed' else 'OpenDoors')
+            assert read('Progress') == int(state=='open')
+            for leaf,actor in leaves:
+                hx,hy,hz = leaf['xyz']
+                loc = actor.get_actor_location()
+                assert max(abs(loc.x-100*hx),abs(loc.y+100*hy),abs(loc.z-100*hz)) < .05
+                assert abs((actor.get_actor_rotation().yaw+leaf[state]+180)%360-180) < .001
+                px,py = center.x+.43*(loc.x-center.x), center.y+.43*(loc.y-center.y)
+                a = px-45*nx,py-45*ny,center.z
+                b = px+45*nx,py+45*ny,center.z
+                hit = trace(world,a,b,False)
+                assert bool(hit and hit.to_tuple()[0]) == (state=='closed'), (key,state,leaf['module'])
+        report[key] = dict(leaves=[leaf['module'] for leaf,actor in leaves],
+                           hinge_positions_fixed=True,closed_blocks=True,open_clear=True)
+    return dict(sha256=stage['door_sha256'],pairs=report,leaves=len(claimed))
 
 
 def check_rooms(world, path, actors):
@@ -427,6 +512,8 @@ def check_map(path, placements, top_cm):
                 robot_garden_cm=measure_garden(world,placements),
                 trees=check_trees(placements),
                 layouts=check_rooms(world,path,by_label),
+                doors=check_doors(world,path,by_label),
+                walk_details=check_walk_details(world,placements,by_label),
                 exhibits_cm=measure_exhibits(world,placements),
                 eigen_cafe_cm=measure_cafe(world,placements,by_label),
                 study_counter_cm=measure_windows(world,placements,by_label),

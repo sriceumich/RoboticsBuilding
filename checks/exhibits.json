@@ -8,10 +8,10 @@
    "models": {
     "LOD0.glb": {
      "triangles": {
-      "walk_biped": 10368,
-      "walk_yellow": 20696,
+      "walk_biped": 14288,
+      "walk_yellow": 27872,
       "walk_teal": 7956,
-      "walk_mobile_arm": 37168,
+      "walk_mobile_arm": 60832,
       "fly_demonstrator": 28896,
       "mabel_biped": 90736,
       "mabel_vitrine": 4820
@@ -22,10 +22,10 @@
     },
     "LOD1.glb": {
      "triangles": {
-      "walk_biped": 676,
-      "walk_yellow": 1144,
+      "walk_biped": 828,
+      "walk_yellow": 1456,
       "walk_teal": 572,
-      "walk_mobile_arm": 2416,
+      "walk_mobile_arm": 3136,
       "fly_demonstrator": 8448,
       "mabel_biped": 2148,
       "mabel_vitrine": 192
@@ -39,7 +39,7 @@
       "walk_biped": 676,
       "walk_yellow": 1144,
       "walk_teal": 572,
-      "walk_mobile_arm": 2416,
+      "walk_mobile_arm": 2512,
       "fly_demonstrator": 1536,
       "mabel_biped": 2148,
       "mabel_vitrine": 192
@@ -57,10 +57,10 @@
    "models": {
     "variants/roof_height.glb": {
      "triangles": {
-      "walk_biped": 10368,
-      "walk_yellow": 20696,
+      "walk_biped": 14288,
+      "walk_yellow": 27872,
       "walk_teal": 7956,
-      "walk_mobile_arm": 37168,
+      "walk_mobile_arm": 60832,
       "fly_demonstrator": 28896,
       "mabel_biped": 90736,
       "mabel_vitrine": 4820

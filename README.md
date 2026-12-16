@@ -2,13 +2,13 @@
 
 RoboticsBuilding is a 3D model of the Ford Motor Company Robotics Building on the University of Michigan’s North Campus in Ann Arbor. You can use the whole building for a simulation or take individual rooms, stairs and test courses into your own scene.
 
-Sean Rice · University of Michigan · Version 1.2.0 · [How to cite](#how-to-cite) · [Usage and attribution](#license)
+Sean Rice · University of Michigan · Version 1.3.0 · [How to cite](#how-to-cite) · [Usage and attribution](#license)
 
 You’re welcome to use this model for University of Michigan business, including sponsored work. Other universities and research departments are welcome to use it for noncommercial research, teaching and publications. Please [credit Sean Rice, University of Michigan](#how-to-cite). [Full terms](LICENSE)
 
 ![View down the atrium toward Eigen Café, the maize stair and the glass lab walls](views/atrium_wide.png)
 
-[Exterior](views/south.png) · [Robot Garden elevation](views/garden_elevation.png) · [Entry](views/entrance.png) · [East portal](views/portal.png) · [Aerial](views/aerial.png) · [MABEL](#mabel-in-the-atrium) · [Walk Lab robots](views/robots.png) · [Eigen Café](#eigen-café) · [Stair](views/stair.png) · [Ride the elevators](#ride-the-elevators) · [Office](views/office.png) · [Lounge](views/lounge.png)
+[Exterior](views/south.png) · [Robot Garden elevation](views/garden_elevation.png) · [Entry](views/entrance.png) · [East portal](views/portal.png) · [Aerial](views/aerial.png) · [MABEL](#mabel-in-the-atrium) · [Walk Lab doors](#walk-lab-1020) · [Robots](views/robots.png) · [Eigen Café](#eigen-café) · [Stair](views/stair.png) · [Ride the elevators](#ride-the-elevators) · [Office](views/office.png) · [Lounge](views/lounge.png)
 
 ## Open the building
 
@@ -21,13 +21,13 @@ You’re welcome to use this model for University of Michigan business, includin
 | Blender | Open [Ford_Robotics.blend](Ford_Robotics.blend). The Text Editor includes `LICENSE` and `CITATION.cff`. Expand **Ford Robotics Building** in the Outliner. Hide the roof, upper floors and ceiling collections to expose the interior. |
 | AssetGen and Sculta | Use [the assembly manifest](engine_check.json), [the recipe](modules.json) or [editable solid batches](sculta/). |
 
-The four floors and two outdoor courses share **247 modules across 1,989 placements**. A single edit to a shared mesh updates all its instances. Make the mesh single-user to change only one copy. The context collection, lights and cameras belong to the presentation. The separate [site model](site.glb) contains the illustrative base, landscaping and paths.
+The four floors and two outdoor courses share **323 modules across 2,746 placements**. A single edit to a shared mesh updates all its instances. Make the mesh single-user to change only one copy. The context collection, lights and cameras belong to the presentation. The separate [site model](site.glb) contains the illustrative base, landscaping and paths.
 
 | Model | Building triangles | Intended use |
 |---|---:|---|
-| [LOD0](LOD0.glb) | 4,169,560 | Close views of the robots, stair, café and elevator interiors |
-| [LOD1](LOD1.glb) | 674,136 | General walkthroughs |
-| [LOD2](LOD2.glb) | 361,284 | Distant views and lighter simulations |
+| [LOD0](LOD0.glb) | 4,705,688 | Close views of the robots, stair, café and elevator interiors |
+| [LOD1](LOD1.glb) | 797,776 | General walkthroughs |
+| [LOD2](LOD2.glb) | 405,044 | Distant views and lighter simulations |
 
 ![Curved south elevation of the building kit](views/south.png)
 
@@ -112,7 +112,7 @@ python3 -B rebuild.py --modules variants/roof_height.json --out high.glb --colli
 
 ![The curved Robot Garden elevation with three window bands, the obstacle course and the planted bank](views/garden_elevation.png)
 
-The **Robot Garden elevation** looks south along the west wall. Three bands of windows end before the corners. Below them, a single door, a double-door vestibule and a second single door face the course. The model follows AC-01 for these openings and uses a reference photograph for the metal seams, limestone panels, vents and high windows.
+The **Robot Garden elevation** looks south along the west wall. Three bands of windows end before the corners. Below them, a single door, a double-door vestibule and the paired Walk Lab doors face the course. The model follows AC-01 for these openings and uses a reference photograph for the metal seams, limestone panels, vents and high windows.
 
 The northern end of the course has a two-bar obstacle over uneven sand. Past the curved steps, a scored ramp rises beside the gravel. The metal cap on the obstacle extends 7 mm above its collision surface in the detailed model. The terrain, obstacle dimensions and planting are visual estimates. The roadside and trees are in the optional site model and have no collision.
 
@@ -130,6 +130,18 @@ The [planting notes](planting/PLACEMENT.md) compare U-M’s aerial and ground ph
 
 The [site generator](campus.py) places 1,034 plants using the bundled meshes and textures. The [planting records](planting/sources.json) identify each source asset. To change the layout, edit the placement loops in `campus.py` and run `python3 -B campus.py` to regenerate `site.glb`. All required meshes are in this repository.
 
+### Walk Lab 1020
+
+In Unity and Unreal, press **Play** and walk up to the glazed doors beside **1020**. They open from either side. You can continue through robot storage **1100** to the passage or take the other pair to the Robot Garden. All four pairs operate in both building layouts.
+
+| [Atrium entrance](views/walk_doors.png) | [Robot storage](views/storage_doors.png) |
+|---|---|
+| ![Closed glazed doors with a 1020 sign](views/walk_doors.png) | ![Open path through the control and storage room](views/storage_doors.png) |
+| [Rosie on the lab glass](views/robot_glass.png) | [Office blinds](views/blinds.png) |
+| ![Rosie rover silhouette and caption](views/robot_glass.png) | ![Roller shades above an office desk](views/blinds.png) |
+
+The [drawing review](doors/README.md) covers the four floor plans, conference rooms, glazing and the [stair between 2247 and 3245](views/commons_stair.png). It distinguishes the four working pairs from open interior leaves and explains which details were estimated. The [door schedule](doors/doors.json) includes hinge positions and both sets of placement indices.
+
 ### Ground floor
 
 The Hayward entrance has two angled banks of four glazed leaves. The smaller east vestibule turns under the cantilever, with separate openings along the limestone wall. The [atrium](views/forum.png) has white bands set into [polished aggregate concrete](views/concrete.png), overhead panels and a maize stair with mirrored fins.
@@ -144,7 +156,13 @@ The [Walk Lab](https://audio.robotics.umich.edu/120-walk-lab.html) holds two qua
 
 [See the quadruped up close](views/quadruped.png) or select the `quadruped`, `biped` and `manipulator` cameras in Blender.
 
-The treadmill deck stands 4 mm above the floor. The lab doors and robot poses are static. The detailed models share the simpler collision shapes used for walking. See the [lab from the atrium](views/walk_view.png) or [open the floor plan](views/level_1.png).
+The treadmill deck stands 4 mm above the floor. The robot poses are static. The detailed models share the simpler collision shapes used for walking. See the [lab from the atrium](views/walk_view.png) or [open the floor plan](views/level_1.png).
+
+The paired [research cars](views/rc_pair.png) in 1020 have different sensor decks. A [tracked research vehicle](views/tracks.png) sits in garage 1250. These [models](field_robots.py) and the updated manipulator, biped and quadruped use the supplied close-ups as visual references.
+
+| [Research cars](views/rc_pair.png) | [Garage 1250](views/tracks.png) |
+|---|---|
+| ![Two compact research platforms with different sensor decks](views/rc_pair.png) | ![Yellow tracked platform in the garage](views/tracks.png) |
 
 ### MABEL in the atrium
 
@@ -190,7 +208,7 @@ The [10,000-gallon research water tank](https://robotics.umich.edu/news/2025/new
 
 The car and landing doors are separate sliding panels under `L1/lifts` through `L4/lifts`. Unity and Unreal include the [elevator controls](#ride-the-elevators). Blender and glTF use the starting positions for modeling.
 
-The 252 placements in the furniture groups use 13 reusable modules. High detail includes curved shells, upholstered lumbar supports, twin casters, table pedestals, padded lounge seating, mobile files and desk accessories. [Surface sources](textures/SOURCES.md) document the scanned materials and their intended use.
+The furniture and room groups include 579 placements of 47 reusable modules. High detail includes curved shells, upholstered lumbar supports, twin casters, table pedestals, padded lounge seating, mobile files and desk accessories. [Surface sources](textures/SOURCES.md) document the scanned materials and their intended use.
 
 ## Load the kit
 
@@ -253,7 +271,7 @@ To use the shared catalogue reader, pass this folder as its `root` and request `
 
 ### Sculta and authoring
 
-Sculta 0.4.6 has a 200,000-face inspection limit. The exporter inspects the five levels in 27 sections. Use the 114 strict source batches under `sculta/` for editing individual solids. The batches share an origin and reference local shape files. They retain the geometry and material tints. Use the engine GLBs for the scanned surface maps.
+Sculta 0.4.6 has a 200,000-face inspection limit. The exporter inspects the five levels in 28 sections. Use the 130 strict source batches under `sculta/` for editing individual solids. The batches share an origin and reference local shape files. They retain the geometry and material tints. Use the engine GLBs for the scanned surface maps.
 
 ```sh
 sculta inspect --json pieces/lift_south_car.glb
@@ -275,24 +293,26 @@ python3 -B build.py --out ../frb_variant
 |---|---|
 | [Room layouts](checks/rooms.json) | All 99 arrangements passed the room boundary, collision and clear-point checks. Both Blender scenes passed 1,470 furniture transform checks in total. |
 | [Unreal layout tests](Unreal/Checks/Layouts.json) | The four runs tested 396 layout switches across the two engine versions and two maps. |
-| [Independent rebuild](checks/rebuild.json) | Both layouts and their 8,161 collision hulls per layout rebuilt byte for byte. Edited and repeated placement tests passed. |
+| [Independent rebuild](checks/rebuild.json) | Both layouts and their 8,450 collision hulls per layout rebuilt byte for byte. Edited and repeated placement tests passed. |
 | [Unity project](Unity/project-check.json) | A clean launch opened Showcase with both scenes in the build list. Each scene passed eight occupied rides and walk-offs, one empty-car call and two door obstruction tests. |
 | [Campus vegetation](checks/planting.json) | All seven source models have embedded two-sided leaf masks. Projected crowns clear the garden path and the rear drive by at least 1.38 m. |
 | [Native Unity import](Unity/verification.json) | Unity 6000.6.10f1 imported the package in a fresh project and reopened both scenes. All 35 test paths completed in each scene. The room controls move the colliders with the furniture. |
 | [Unreal 5.5.4](Unreal/Checks/UE5.5.4.json) and [5.8.0](Unreal/Checks/UE5.8.0.json) | The editors reopened independent copies and verified transforms, three mesh levels, collision, materials and cameras. The [keyboard ride tests](Unreal/Checks/Rides.json) completed four trips per map in both versions and checked all eight lobbies. The tests ran headlessly. GPU lighting and packaged gameplay remain untested. |
-| [Unity KitCheck](checks/unity/report.json) | All 247 modules imported cleanly. All 35 routes completed with zero body hits and zero unsupported route samples. All 2,758 sampled floor positions had physical support. |
+| [Unity KitCheck](checks/unity/report.json) | All 323 modules imported cleanly. All 35 routes completed with zero body hits and zero unsupported route samples. All 2,806 sampled floor positions had physical support. |
 | [Flight clearance](checks/flight.json) | Four vertical probes per model reached the office slab or the roof deck. Collision agreed with the visual surfaces in both layouts. |
-| [Walk checks](checks/walk.json) | All 236 ordinary portals connected within their respective storeys at 0.32 m clearance radius. The 82 main stair treads and three turning landings matched collision geometry. |
-| [Detail checks](checks/details.json) | All 96 inclined rail endpoints met adjoining rails at every LOD. Both cars fit the slab openings and all 20 sliding panels cleared their passages when open and blocked them when closed. The tank and its collision hulls fit inside Bay 1. |
+| [Unity door tests](Unity/project-check.json) and [Unreal door tests](Unreal/Checks/Doors.json) | Both layouts passed crossings in both directions at all four pairs. Unity also tested interrupted swings. Unreal tested the navigation path with each pair open and closed. |
+| [Walk Lab doors](checks/doors.json) | Each pair passed 91 swing positions at each detail level. The test includes furniture from every preset and verifies the route between the open leaves. |
+| [Walk checks](checks/walk.json) | All 238 interior portal centers connected within their respective storeys at 0.32 m clearance radius. The 82 main stair treads and three turning landings matched collision geometry. |
+| [Detail checks](checks/details.json) | The original switchback stairs passed all 96 inclined rail endpoint checks at every detail level. The new commons stair passed separate cap and handrail checks. Both cars fit the slab openings and all 20 sliding panels cleared their passages when open and blocked them when closed. The tank and its collision hulls fit inside Bay 1. |
 | [Eigen Café](checks/eigen.json) | Checks covered register, pastry case and pickup heights, inward-facing snack displays, window seating and both walking destinations. |
 | [MABEL and lab robots](checks/exhibits.json) | Both layouts include the five lab models and MABEL. Checks cover the case, support height and approach. The supporting foot rests on the deck at all three detail levels. |
-| [Sculta](checks/sculta.json) | 100,469 solids passed strict evaluation. |
-| [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 266 files. |
-| [Blender](checks/blender.json) | Both scenes reopened with packed resources, shared meshes and 55 cameras. All placement transforms matched the two recipes. |
+| [Sculta](checks/sculta.json) | 115,715 solids passed strict evaluation. |
+| [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 342 files. |
+| [Blender](checks/blender.json) | Both scenes reopened with packed resources, shared meshes and 62 cameras. All placement transforms matched the two recipes. |
 
 **Use collision geometry for ground contact.** An earlier navigation bake interpolated a point 0.63 m above the ground datum at the Robot Garden steps. A [direct mesh check](checks/research.json) found the actual lane below it. All three visual levels and the collision model agree on the lane surface at 0.002 m, above the apron at −0.014 m.
 
-KitCheck also interpolates straight steering segments across stair turns. One such point fell 1.37 m below a stair surface. Enabling [height mesh](checks/height_mesh.json) reduced offsets on 22 routes. The [checked tread centres](checks/walk.json) are in glTF XYZ metres.
+KitCheck also interpolates straight steering segments across stair turns. One such point fell 1.37 m below a stair surface. Enabling [height mesh](checks/height_mesh.json) reduced offsets on 21 routes. The [checked tread centres](checks/walk.json) are in glTF XYZ metres.
 
 The authoring checks below use NumPy, Shapely and the Khronos glTF validator. Sculta is required to regenerate the solid batches. Run from an unmodified checkout.
 
@@ -302,6 +322,7 @@ python3 -B check_rehab.py
 blender -b --factory-startup Ford_Robotics.blend --python-exit-code 1 -P check_room_blend.py
 python3 -B check_walk.py
 python3 -B check_details.py
+python3 -B check_doors.py
 python3 -B check_eigen.py
 python3 -B check_exhibits.py
 python3 -B check_planting.py
@@ -317,7 +338,7 @@ sha256sum -c SHA256SUMS
 
 [Michigan Engineering’s account of the 2021 opening](https://news.engin.umich.edu/2021/03/u-michigan-ford-open-world-class-robotics-complex/) describes the U-M labs and classrooms on the first three floors, Ford’s research space on the fourth and the outdoor terrain where teams test rovers.
 
-The model follows the four 2021 U-M floor plans AC-01 through AC-04 and their 30 ft structural grid. The standard layout has 12,443.19 m² of floor slabs after subtracting openings for stairs, elevators, the atrium and the Fly Lab. U-M lists [134,000 ft² for the building](https://robotics.umich.edu/about/facilities/ford-robotics-building/). The two figures use different measurement conventions.
+The model follows the four 2021 U-M floor plans AC-01 through AC-04 and their 30 ft structural grid. The standard layout has 12,376.88 m² of floor slabs after subtracting openings for stairs, elevators, the atrium and the Fly Lab. U-M lists [134,000 ft² for the building](https://robotics.umich.edu/about/facilities/ford-robotics-building/). The two figures use different measurement conventions.
 
 The SHA-256 checksum for the source drawings is `6d1aa7dec95fad9f339a9cdf022953fa8197e9fb38cadafa346a804437a968fb`.
 
@@ -331,7 +352,7 @@ If you use RoboticsBuilding in your research, teaching, or a publication, please
 
 You can copy the citation below or choose **Cite this repository** in the [GitHub sidebar](https://github.com/sriceumich/RoboticsBuilding). GitHub uses [`CITATION.cff`](CITATION.cff) to provide both APA and BibTeX.
 
-> Sean Rice - University of Michigan. (2026). *Ford Motor Company Robotics Building Kit* (Version 1.2.0) [Computer software].
+> Sean Rice - University of Michigan. (2026). *Ford Motor Company Robotics Building Kit* (Version 1.3.0) [Computer software].
 > https://github.com/sriceumich/RoboticsBuilding
 
 ```bibtex
@@ -339,7 +360,7 @@ You can copy the citation below or choose **Cite this repository** in the [GitHu
   author  = {{Sean Rice - University of Michigan}},
   title   = {{Ford Motor Company Robotics Building Kit}},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.3.0},
   url     = {https://github.com/sriceumich/RoboticsBuilding},
   license = {CC-BY-NC-4.0}
 }

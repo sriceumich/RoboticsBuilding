@@ -157,7 +157,7 @@
     }
   },
   "layouts": {
-    "sha256": "f3e05512109df38cf68a735bdfe19595042ee14903f8e3931046fb36bce4f307",
+    "sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
     "rooms": {
       "1010": {
         "presets": [
@@ -523,6 +523,147 @@
     "placements": 245,
     "isolated": true
   },
+  "doors": {
+    "sha256": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
+    "pairs": {
+      "walk_garden": {
+        "leaves": [
+          "glazed_leaf_87100",
+          "glazed_leaf_87100"
+        ],
+        "hinge_positions_fixed": true,
+        "closed_blocks": true,
+        "open_clear": true
+      },
+      "walk_atrium": {
+        "leaves": [
+          "glazed_leaf_90392",
+          "glazed_leaf_90392"
+        ],
+        "hinge_positions_fixed": true,
+        "closed_blocks": true,
+        "open_clear": true
+      },
+      "walk_passage": {
+        "leaves": [
+          "glazed_leaf_90392",
+          "glazed_leaf_90392"
+        ],
+        "hinge_positions_fixed": true,
+        "closed_blocks": true,
+        "open_clear": true
+      },
+      "walk_storage": {
+        "leaves": [
+          "glazed_leaf_90392",
+          "glazed_leaf_90392"
+        ],
+        "hinge_positions_fixed": true,
+        "closed_blocks": true,
+        "open_clear": true
+      }
+    },
+    "leaves": 8
+  },
+  "walk_details": {
+    "fixed_open": 89,
+    "shades": 538,
+    "graphics": 8,
+    "stair_tops_cm": [
+      [
+        941.58,
+        941.53
+      ],
+      [
+        923.17,
+        923.12
+      ],
+      [
+        904.75,
+        904.7
+      ],
+      [
+        886.33,
+        886.28
+      ],
+      [
+        867.92,
+        867.87
+      ],
+      [
+        849.5,
+        849.45
+      ],
+      [
+        831.08,
+        831.03
+      ],
+      [
+        812.67,
+        812.62
+      ],
+      [
+        794.25,
+        794.2
+      ],
+      [
+        775.83,
+        775.78
+      ],
+      [
+        757.42,
+        757.37
+      ],
+      [
+        739.0,
+        738.95
+      ],
+      [
+        720.58,
+        720.53
+      ],
+      [
+        702.17,
+        702.12
+      ],
+      [
+        683.75,
+        683.7
+      ],
+      [
+        665.33,
+        665.28
+      ],
+      [
+        646.92,
+        646.87
+      ],
+      [
+        628.5,
+        628.45
+      ],
+      [
+        610.08,
+        610.03
+      ],
+      [
+        591.67,
+        591.62
+      ],
+      [
+        573.25,
+        573.2
+      ],
+      [
+        554.83,
+        554.78
+      ],
+      [
+        536.42,
+        536.37
+      ]
+    ]
+  },
   "exhibits_cm": {
     "vitrine_hull": 219.2,
     "vitrine_mesh": 219.2,
@@ -581,28 +722,28 @@
       75.9
     ]
   },
-  "building_placements": 1989,
-  "building_meshes": 247,
-  "collision_hulls": 8161,
+  "building_placements": 2746,
+  "building_meshes": 323,
+  "collision_hulls": 8450,
   "building_triangles_by_lod": [
-    4169560,
-    674136,
-    361284
+    4705688,
+    797776,
+    405044
   ],
   "site_placements": 1062,
   "site_meshes": 17,
   "materials": 66,
   "textures": 70,
-  "cameras": 66,
+  "cameras": 73,
   "passed": true,
   "engine": "5.8.0",
-  "module_recipe_sha256": "bbd37639565a28cebb5ffaa55a789389b94298db3793cbff7617376e568547f6",
+  "module_recipe_sha256": "d7576bfc3b3476f62dda78f11cef1cc08e5705c82a93a00c3ac4d4f0a927e3bf",
   "source_sha256": {
-    "LOD0.glb": "b16833ae8ee56df4d3082264c53626b452f956774b46fdc15cffce03f5176f91",
-    "LOD1.glb": "537450912e38598b3638c9ce2aa291bd1ebdd71194aa45e2729592f727296aa1",
-    "LOD2.glb": "e614996aa81c418f5a151bdadca5c10a42486b79a994a24552aaa0e4d054146a",
+    "LOD0.glb": "aae4e65848335aa70589ebb58dabc3c1a922a542eb95e3dd6004a928a827d89d",
+    "LOD1.glb": "b17025d738ed06e027eb00d03c048b343d931e605bb80ea62fe5c03f642740ed",
+    "LOD2.glb": "b83e89d478788e778e82a183e9d98686d8791cd3a98fc3dba2f24a5957e3f713",
     "site.glb": "59a7ead1e64ea4013b68807066ad0d24c4d128206cb94de9a0bfd592d9fd1ee9",
-    "collision.glb": "dc7ea7272e2c79a71eefa0709e354db8530313606d705927a35b7e6bf190669c"
+    "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -763,7 +904,7 @@
       }
     },
     "layouts": {
-      "sha256": "f3e05512109df38cf68a735bdfe19595042ee14903f8e3931046fb36bce4f307",
+      "sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
       "rooms": {
         "1010": {
           "presets": [
@@ -1129,6 +1270,147 @@
       "placements": 245,
       "isolated": true
     },
+    "doors": {
+      "sha256": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
+      "pairs": {
+        "walk_garden": {
+          "leaves": [
+            "glazed_leaf_87100",
+            "glazed_leaf_87100"
+          ],
+          "hinge_positions_fixed": true,
+          "closed_blocks": true,
+          "open_clear": true
+        },
+        "walk_atrium": {
+          "leaves": [
+            "glazed_leaf_90392",
+            "glazed_leaf_90392"
+          ],
+          "hinge_positions_fixed": true,
+          "closed_blocks": true,
+          "open_clear": true
+        },
+        "walk_passage": {
+          "leaves": [
+            "glazed_leaf_90392",
+            "glazed_leaf_90392"
+          ],
+          "hinge_positions_fixed": true,
+          "closed_blocks": true,
+          "open_clear": true
+        },
+        "walk_storage": {
+          "leaves": [
+            "glazed_leaf_90392",
+            "glazed_leaf_90392"
+          ],
+          "hinge_positions_fixed": true,
+          "closed_blocks": true,
+          "open_clear": true
+        }
+      },
+      "leaves": 8
+    },
+    "walk_details": {
+      "fixed_open": 89,
+      "shades": 538,
+      "graphics": 8,
+      "stair_tops_cm": [
+        [
+          941.58,
+          941.53
+        ],
+        [
+          923.17,
+          923.12
+        ],
+        [
+          904.75,
+          904.7
+        ],
+        [
+          886.33,
+          886.28
+        ],
+        [
+          867.92,
+          867.87
+        ],
+        [
+          849.5,
+          849.45
+        ],
+        [
+          831.08,
+          831.03
+        ],
+        [
+          812.67,
+          812.62
+        ],
+        [
+          794.25,
+          794.2
+        ],
+        [
+          775.83,
+          775.78
+        ],
+        [
+          757.42,
+          757.37
+        ],
+        [
+          739.0,
+          738.95
+        ],
+        [
+          720.58,
+          720.53
+        ],
+        [
+          702.17,
+          702.12
+        ],
+        [
+          683.75,
+          683.7
+        ],
+        [
+          665.33,
+          665.28
+        ],
+        [
+          646.92,
+          646.87
+        ],
+        [
+          628.5,
+          628.45
+        ],
+        [
+          610.08,
+          610.03
+        ],
+        [
+          591.67,
+          591.62
+        ],
+        [
+          573.25,
+          573.2
+        ],
+        [
+          554.83,
+          554.78
+        ],
+        [
+          536.42,
+          536.37
+        ]
+      ]
+    },
     "exhibits_cm": {
       "vitrine_hull": 219.2,
       "vitrine_mesh": 219.2,
@@ -1187,20 +1469,20 @@
         75.9
       ]
     },
-    "building_placements": 1985,
-    "building_meshes": 246,
-    "collision_hulls": 8161,
+    "building_placements": 2742,
+    "building_meshes": 322,
+    "collision_hulls": 8450,
     "building_triangles_by_lod": [
-      4122188,
-      673480,
-      361192
+      4658316,
+      797120,
+      404952
     ],
     "site_placements": 1062,
     "site_meshes": 17,
     "materials": 66,
     "textures": 70,
-    "cameras": 66,
+    "cameras": 73,
     "passed": true,
-    "module_recipe_sha256": "032eb4101782bf3751359cc0a78f1a10a439f5f72da3648dd791f88252e42cfd"
+    "module_recipe_sha256": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0"
   }
 }

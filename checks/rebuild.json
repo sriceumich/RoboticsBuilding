@@ -1,48 +1,48 @@
 {
   "roof_height": {
-    "placements": 1985,
-    "meshes": 246,
+    "placements": 2742,
+    "meshes": 322,
     "materials": 48,
     "images": 40,
-    "triangles": 4122188,
-    "hulls": 8161,
+    "triangles": 4658316,
+    "hulls": 8450,
     "matched_visual": true,
     "matched_collision": true
   },
-  "placements": 1989,
-  "meshes": 247,
+  "placements": 2746,
+  "meshes": 323,
   "materials": 48,
   "images": 40,
-  "triangles": 4169560,
-  "unique_modules": 247,
-  "hulls": 8161,
+  "triangles": 4705688,
+  "unique_modules": 323,
+  "hulls": 8450,
   "matched_visual": true,
   "matched_collision": true,
   "lods": [
-    4169560,
-    674136,
-    361284
+    4705688,
+    797776,
+    405044
   ],
   "edited_placement_matched": true,
   "ground_cutaway": {
-    "placements": 527,
-    "meshes": 155,
+    "placements": 661,
+    "meshes": 192,
     "materials": 45,
     "images": 40,
-    "triangles": 1593824,
-    "hulls": 2581
+    "triangles": 1801480,
+    "hulls": 2637
   },
   "sha256": {
-    "engine_check.json": "54c1a0e875115f8f7af9e88cdf433212495d20df0159e4b79daccff4f5706073",
-    "modules.json": "bbd37639565a28cebb5ffaa55a789389b94298db3793cbff7617376e568547f6",
-    "placement.json": "919e20de0a2bf33c59ab207f9674c4ab9445fbe74a539b5eed8d6544b3562e88",
-    "LOD0.glb": "b16833ae8ee56df4d3082264c53626b452f956774b46fdc15cffce03f5176f91",
-    "LOD1.glb": "537450912e38598b3638c9ce2aa291bd1ebdd71194aa45e2729592f727296aa1",
-    "LOD2.glb": "e614996aa81c418f5a151bdadca5c10a42486b79a994a24552aaa0e4d054146a",
-    "collision.glb": "dc7ea7272e2c79a71eefa0709e354db8530313606d705927a35b7e6bf190669c",
-    "variants/roof_height.json": "032eb4101782bf3751359cc0a78f1a10a439f5f72da3648dd791f88252e42cfd",
-    "variants/roof_height.glb": "77b611b112b7b13f06463a1c1fddecea83cc2394c6292e8a365b3ba0ce149935",
-    "variants/roof_height_collision.glb": "fa87a83a0551bee0aefbaeb8cfb74e7bad8f4731f9e4af69c1526dd14c7ae0b2"
+    "engine_check.json": "88ef2427209bdc9491725d989edf99a19f48cc8d388dd7be6d8599aa106f60c2",
+    "modules.json": "d7576bfc3b3476f62dda78f11cef1cc08e5705c82a93a00c3ac4d4f0a927e3bf",
+    "placement.json": "63005102b457d059f928d301480887bb6df21c8d29e20617bbacb7a7542f8a64",
+    "LOD0.glb": "aae4e65848335aa70589ebb58dabc3c1a922a542eb95e3dd6004a928a827d89d",
+    "LOD1.glb": "b17025d738ed06e027eb00d03c048b343d931e605bb80ea62fe5c03f642740ed",
+    "LOD2.glb": "b83e89d478788e778e82a183e9d98686d8791cd3a98fc3dba2f24a5957e3f713",
+    "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8",
+    "variants/roof_height.json": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0",
+    "variants/roof_height.glb": "7b3c1f93d5b910bd9ddfec94be54c0969036881f92b57fb3d08acb312a8bb77c",
+    "variants/roof_height_collision.glb": "caace71e4594c14e6383bef44cb0ec1cf88b4d61fd9c657649d7876b811c109a"
   },
   "assetgen": {
     "orientations": [

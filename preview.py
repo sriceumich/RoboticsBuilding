@@ -165,7 +165,22 @@ for x,y,z in [(21,5,0),(24,11,0),(31.7,4,0),(31.7,11,0),(42,4,0),(44,11,0),
               (4.3,7.7,5.18),(21,5,5.18),(21,11,5.18),(41,6,5.18),(42,11,5.18),
               (68,10,9.60),(74,12,9.60),(50,8,9.60),(51,12,9.60)]:
     lamp('Laboratory','AREA',(x,y,z+(4.1 if not z else 3.7)),(x,y,z),450,(.94,.975,1.),4,True)
+lamp('Walk entry','AREA',(11.75,-3.02,3.47),(8.93,-1.96,1.3),156,(1,.96,.92),3.4,True)
+lamp('Robot storage','AREA',(6.45,13.7,3.88),(6.2,12.36,.78),263,(1,.975,.96),3.7,True)
+lamp('Garage skylight','AREA',(29.7,26.9,4.26),(28.83,26.75,.73),510,(.96,.98,1),4.2,True)
+lamp('Office paper','AREA',(25.73,31.43,8.49),(25.74,33.4,6.5),206,(1,.967,.91),2.8,True)
+lamp('West lab','AREA',(-3.6,.94,3.95),(-2.65,.21,.05),169,(.96,.98,1),3,True)
+lamp('Commons stair','AREA',(32.2,25.5,9.17),(31.34,23.19,6.3),486,(1,.96,.9),3.1,True)
+lamp('Commons wash','AREA',(29.73,20.3,12.7),(31.1,23.41,7.6),930,(1,.98,.93),5.,True)
+swings={l['index']:l for d in json.loads((ROOT/'doors/doors.json').read_text())['doors'] for l in d['leaves']}
 views={
+ 'walk_doors':((12.97,-3.34,1.53),(9.13,-1.94,1.34),29,0,1.57),
+ 'robot_glass':((6.07,-8.66,1.42),(5.22,-6.94,1.25),43,0,1.59),
+ 'blinds':((25.39,30.99,6.7),(25.91,33.92,6.8),25,0,1.5),
+ 'tracks':((31.65,25.13,1.62),(29.12,26.87,.77),29,0,1.47),
+ 'rc_pair':((-2.234,-1.197,.775),(-2.556,.218,.138),47,0,1.787),
+ 'storage_doors':((8.03,8.26,1.6),(7.15,12.71,1.33),25,0,1.62),
+ 'commons_stair':((34.57,26.31,6.68),(30.4,23.55,7.41),19,0,1.42),
  'rehab':((26.1,1.31,2.27),(22.26,7.27,1.15),18,0,1.78),
  'gait':((26.9,13.95,2.72),(22.69,8.01,1.05),20,0,1.76),
  'classroom':((37.91,1.35,3.1),(47.6,8.2,1.08),21,0,1.73),
@@ -238,10 +253,14 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('rehab','gait','classroom','seminar','instruction','electronics','fabrication','roahm','manipulation','underwater','zoetic','insect','quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
+    inside=name in ('walk_doors','robot_glass','blinds','tracks','rc_pair','storage_doors','commons_stair','rehab','gait','classroom','seminar','instruction','electronics','fabrication','roahm','manipulation','underwater','zoetic','insect','quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')
+        if label=='L1/swing':
+            leaf=swings[int(o.name.split('_')[1])]
+            o.rotation_mode='XYZ'
+            o.rotation_euler=(0,0,radians(leaf['closed' if name=='walk_doors' else 'open']))
         o.hide_render=cut and (not label.startswith('L'+('1' if name=='fly_plan' else name[-1])+'/') or label.endswith('ceiling'))
     for o in lights.objects:
         if o.get('interior'):o.hide_render=cut
@@ -329,7 +348,7 @@ if not fast:
     # Internal text blocks survive sending the blend file on its own.
     for filename in ['LICENSE','CITATION.cff','textures/SOURCES.md',
                      'textures/Sky.txt','textures/DejaVu.txt','textures/Metal024.txt',
-                     'textures/Plaster007.txt','rooms/arrange.py','rooms/layouts.json']:
+                     'textures/Plaster007.txt','rooms/arrange.py','rooms/layouts.json','doors/doors.json']:
         notice=bpy.data.texts.new(Path(filename).name)
         notice.use_fake_user=True
         notice.write((ROOT/filename).read_text(encoding='utf-8'))

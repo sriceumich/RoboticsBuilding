@@ -209,6 +209,40 @@ def connect_lifts(placements, instances):
               Depth=278. if bank=='south' else 354.)
 
 
+def connect_doors(placements, instances, roof_height):
+    """Keep the imported leaf pivots and supply paired motion to BP_FRBDoor."""
+    bp = ue.load_asset(root+'/Runtime/BP_FRBDoor')
+    assert bp
+    data = stage['doors']
+    claimed = set()
+    for pair in data['doors']:
+        x,y,z = pair['center']
+        center = ue.Vector(100*x,-100*y,100*z+90)
+        controller = actors.spawn_actor_from_object(bp,center,ue.Rotator())
+        controller.set_actor_location_and_rotation(center,ue.Rotator(),False,True)
+        controller.set_actor_label('Walk Lab - '+pair['id'])
+        controller.set_folder_path('FRB/Doors/L'+str(pair['level']))
+        props(controller,DoorID=pair['id'],TriggerRadius=100*data['open_radius'],
+              ReleaseRadius=100*data['hold_radius'],HoldTime=data['hold_seconds'],
+              TravelRate=1./data['travel_seconds'])
+        assert len(pair['leaves']) == 2
+        for side,leaf in zip(('Left','Right'),pair['leaves']):
+            i = leaf['roof_index' if roof_height else 'index']
+            assert i not in claimed and placements[i]['module']==leaf['module']
+            claimed.add(i)
+            assert max(abs(a-b) for a,b in zip(placements[i]['xyz'],leaf['xyz'])) < .0002
+            assert abs((placements[i]['rz']-leaf['open']+180)%360-180) < .001
+            actor = instances[i]
+            mesh = actor.static_mesh_component
+            mesh.set_mobility(ue.ComponentMobility.MOVABLE)
+            mesh.set_collision_enabled(ue.CollisionEnabled.QUERY_AND_PHYSICS)
+            controller.set_editor_property(side+'Leaf',actor)
+            controller.set_editor_property(side+'Yaw',-leaf['closed'])
+            controller.set_editor_property(side+'Turn',leaf['closed']-leaf['open'])
+        # Match the source layout in editor. At Play doors respond to visitors.
+        controller.call_method('OpenDoors')
+
+
 def connect_rooms(placements, instances, roof_height):
     """Embed three preset transforms per furnishing and the exact floor boundary."""
     asset = ue.load_asset(root+'/Runtime/BP_FRBRoom')
@@ -340,6 +374,7 @@ def populate(placements, roof_height):
     instances = [place(i,p) for i,p in enumerate(placements)]
     connect_lifts(placements,instances)
     connect_rooms(placements,instances,roof_height)
+    connect_doors(placements,instances,roof_height)
     presentation(roof_height)
     actors.clear_actor_selection_set()
     assert levels.save_current_level()

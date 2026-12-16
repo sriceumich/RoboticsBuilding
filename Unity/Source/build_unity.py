@@ -31,7 +31,8 @@ NOTICES = {
 }
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
-            "room_1060_1", "room_1060_2", "room_1060_3",
+            "room_1060_1", "room_1060_2", "room_1060_3", "walk_entry_open", "walk_entry_closed",
+            "robot_glass", "blinds", "tracks", "rc_pair", "storage_doors", "commons_stair",
             "mabel", "robots", "window_study_counter", "south_lobby", "elevator_ride")
 
 
@@ -119,6 +120,43 @@ def room_layouts(manifest, models, roof):
         require(all(i in used for i, item in enumerate(rows) if item["group"].endswith("/movable")),
                 "Unassigned furniture found in room groups")
     return result
+
+
+def swing_doors(manifest, models, roof, hull_sets):
+    """Verify the exported open poses before binding closed yaw to each hinge."""
+    require(manifest["version"] == 1 and manifest["doors"], "Missing swing door definitions")
+    settings = dict(openRadius=manifest["open_radius"], holdRadius=manifest["hold_radius"],
+                    travelSeconds=manifest["travel_seconds"], holdSeconds=manifest["hold_seconds"], pairs=[])
+    require(0 < settings["openRadius"] <= settings["holdRadius"] and
+            min(settings["travelSeconds"], settings["holdSeconds"]) > 0, "Invalid door timings or range")
+    names, used, used_roof = set(), set(), set()
+    for pair in manifest["doors"]:
+        label = pair["id"]
+        require(label not in names and len(pair["leaves"]) == 2 and pair["width"] > 0, f"Invalid pair {label}")
+        names.add(label)
+        x, y, z = pair["center"]
+        start, end = (leaf["xyz"] for leaf in pair["leaves"])
+        midpoint = [(a + b) / 2 for a, b in zip(start, end)]
+        require(math.dist(midpoint, pair["center"]) < .001 and
+                abs(math.dist(start,end) - pair["width"]) < .001, f"Hinge span mismatch in {label}")
+        data = dict(label=label, width=pair["width"], center=dict(x=-x, y=z, z=-y), leaves=[])
+        for leaf in pair["leaves"]:
+            a, b, c = leaf["xyz"]
+            half = math.radians(leaf["open"]) / 2
+            require(abs(abs(math.remainder(leaf["open"] - leaf["closed"], 360)) - 90) < .01,
+                    f"Check hinge travel for {label}")
+            for table, field, seen in ((models["nodes"], "index", used), (roof, "roof_index", used_roof)):
+                i = leaf[field]
+                require(0 <= i < len(table) and i not in seen, f"Invalid hinge {i} in {label}")
+                seen.add(i)
+                row = table[i]
+                q = row["quat"]
+                require(row["name"] == f"FRB_{i:04d}_{leaf['module']}" and hull_sets[row["mesh"]] and
+                        math.dist(row["xyz"], (a,c,-b)) < .001 and
+                        abs(q[1]*math.sin(half) + q[3]*math.cos(half)) > .999999, f"Wrong open pose in {label}")
+            data["leaves"].append(dict(plan=leaf["index"], roof=leaf["roof_index"], closedYaw=-leaf["closed"]))
+        settings["pairs"].append(data)
+    return settings
 
 
 def stage(out):
@@ -234,7 +272,10 @@ def stage(out):
     room_bytes = (KIT / "rooms/layouts.json").read_bytes()
     rooms = room_layouts(json.loads(room_bytes),models,roof)
     (out / "room_layouts.sha256").write_text(sha256(room_bytes).hexdigest(),encoding="ascii")
-    source = dict(rooms=rooms, scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
+    door_bytes = (KIT / "doors/doors.json").read_bytes()
+    doors = swing_doors(json.loads(door_bytes),models,roof,hull_sets)
+    (out / "doors.sha256").write_text(sha256(door_bytes).hexdigest(),encoding="ascii")
+    source = dict(doors=doors, rooms=rooms, scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
                   roof=roof)
     save(out / "table.json", source)
     plan = json.loads((KIT / 'engine_check.json').read_bytes())['plans'][0]
@@ -257,7 +298,7 @@ def stage(out):
                         for p in site["meshes"][node["mesh"]]["prims"])
         layout = [dict(name=r['name'], group=r['group'], module=models['meshes'][r['mesh']]['name'],
                        xyz=r['xyz'], quat=r['quat']) for r in placed]
-        return dict(roomCount=len(rooms), layoutCount=sum(len(r["layouts"]) for r in rooms),
+        return dict(doorPairs=len(doors["pairs"]), roomCount=len(rooms), layoutCount=sum(len(r["layouts"]) for r in rooms),
                     movablePieces=sum(len(r["plan"]) for r in rooms), triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
                     sitePlacements=len(site["nodes"]), siteTriangles=site_tris,
                     cutouts=[dict(name=k, cutoff=materials[k]["cutoff"]) for k in sorted(palette)
@@ -341,7 +382,15 @@ def collect(data, hashes, output):
                 "Incomplete Play Mode checks for " + name)
         require(rides["layoutChanges"] == scene["layoutCount"] and rides["roomsChecked"] == scene["roomCount"],
                 "Incomplete furniture checks for " + name)
+        require(rides["doorPairs"] == scene["doorPairs"] and
+                rides["walkThroughs"] == rides["doorReversals"] == 2 * scene["doorPairs"] and
+                rides["blockedSwings"] == scene["doorPairs"] and
+                rides["thresholdChecks"] == 5 * scene["doorPairs"],
+                "Incomplete swing door tests for " + name)
         scene["playMode"] = rides
+    report["doors_sha256"] = (data / "doors.sha256").read_text(encoding="ascii")
+    require(sha256((KIT / "doors/doors.json").read_bytes()).hexdigest() == report["doors_sha256"],
+            "Door definitions changed during export")
     report["room_layouts_sha256"] = (data / "room_layouts.sha256").read_text(encoding="ascii")
     require(sha256((KIT / "rooms/layouts.json").read_bytes()).hexdigest() == report["room_layouts_sha256"],
             "Room layouts changed during export")

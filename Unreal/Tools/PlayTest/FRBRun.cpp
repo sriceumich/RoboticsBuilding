@@ -44,6 +44,226 @@ static bool verifyRoom(AActor* room,int32 index,int32& checked){
     }
     return true;
 }
+// Climb and descend the collaboration stair using the visitor's regular
+// walk input. Record the arrival height after braking on each landing.
+static bool commons(UWorld* world,APlayerController* pc,APawn* pawn,float dt){
+    static int32 phase=0;
+    static float timer=0.;
+    static FVector top,bottom;
+    if(phase==5)return true;
+    if(!phase){
+        for(TActorIterator<AStaticMeshActor> it(world);it;++it){
+            const UStaticMesh* m=it->GetStaticMeshComponent()->GetStaticMesh();
+            if(m&&m->GetName()==TEXT("SM_commons_stair")){
+                top=it->GetActorLocation()+FVector(-60.,0.,442.);
+                bottom=it->GetActorLocation()+FVector(813.687,0.,0.);
+                break;
+            }
+        }
+        if(bottom.IsNearlyZero()){
+            UE_LOG(LogTemp,Error,TEXT("FRBSTAIR missing assembly"));
+            FPlatformMisc::RequestExit(false);
+            return false;
+        }
+        pawn->GetMovementComponent()->StopMovementImmediately();
+        pc->SetControlRotation(FRotator(0,180,0));
+        pawn->SetActorLocationAndRotation(bottom+FVector(0,0,92),FRotator(0,180,0),false,nullptr,ETeleportType::TeleportPhysics);
+        phase=1;
+        timer=0.;
+        press(pc,EKeys::W,true);
+        return false;
+    }
+    timer+=dt;
+    const bool ascending=phase<3;
+    const FVector at=pawn->GetActorLocation();
+    const FVector goal=ascending?top:bottom;
+    if(timer>7.f||at.Z<bottom.Z+50.||FMath::Abs(at.Y-bottom.Y)>30.){
+        UE_LOG(LogTemp,Error,TEXT("FRBSTAIR blocked phase=%d player=%s"),phase,*at.ToString());
+        FPlatformMisc::RequestExit(false);
+        return false;
+    }
+    if(phase==1||phase==3){
+        if(ascending?at.X<=goal.X+18.:at.X>=goal.X-18.){
+            press(pc,EKeys::W,false);
+            timer=0.;
+            phase++;
+        }
+        return false;
+    }
+    if(timer<.6f)return false;
+    if(FMath::Abs(at.Z-goal.Z-90.)>3.){
+        UE_LOG(LogTemp,Error,TEXT("FRBSTAIR missed landing phase=%d player=%s"),phase,*at.ToString());
+        FPlatformMisc::RequestExit(false);
+        return false;
+    }
+    UE_LOG(LogTemp,Display,TEXT("FRBSTAIR %s PASS z=%.2f"),ascending?TEXT("L3"):TEXT("L2"),at.Z);
+    timer=0.;
+    phase++;
+    if(ascending){
+        pc->SetControlRotation(FRotator::ZeroRotator);
+        press(pc,EKeys::W,true);
+    }
+    return phase==5;
+}
+
+static bool runDoors=false;
+// Verify moving collision, direct navigation across each opening and
+// ordinary visitor movement in both directions. Only the long transfers
+// between tests use teleportation.
+static void testDoors(UWorld* world,APlayerController* pc,APawn* pawn,float dt){
+    static TArray<AActor*> pairs;
+    static int32 trial=0,phase=0,checkedLeaves=0,steps=0;
+    static float timer=0.;
+    static double navWait=0., previous=0.;
+    static FVector pivots[2];
+    if(!pairs.Num()){
+        for(TActorIterator<AActor> it(world);it;++it)
+            if(it->GetClass()->GetName()==TEXT("BP_FRBDoor_C"))pairs.Add(*it);
+        if(!pairs.Num()){
+            UE_LOG(LogTemp,Error,TEXT("FRBDOOR FAIL no pairs"));
+            FPlatformMisc::RequestExit(false);
+            return;
+        }
+    }
+    AActor* controller=pairs[trial/2];
+    const FString id=field<FString>(controller,TEXT("DoorID"));
+    const double progress=field<double>(controller,TEXT("Progress"));
+    const double hold=field<double>(controller,TEXT("HoldTime"));
+    const double rate=field<double>(controller,TEXT("TravelRate"));
+    const FVector center=controller->GetActorLocation();
+    AActor* leaves[]={field<AActor*>(controller,TEXT("LeftLeaf")),field<AActor*>(controller,TEXT("RightLeaf"))};
+    const FVector along=(leaves[1]->GetActorLocation()-leaves[0]->GetActorLocation()).GetSafeNormal2D();
+    const FVector axis=FVector(-along.Y,along.X,0.)*(trial%2?-1.:1.);
+    const FVector player=pawn->GetActorLocation();
+    const double distance=FVector::DotProduct(player-center,axis);
+    auto fail=[&](const TCHAR* why){
+        UE_LOG(LogTemp,Error,TEXT("FRBDOOR FAIL %s id=%s side=%d phase=%d t=%.3f progress=%.4f player=%s d=%.1f"),
+            why,*id,trial%2,phase,timer,progress,*player.ToString(),distance);
+        FPlatformMisc::RequestExit(false);
+    };
+    auto relocate=[&](FVector location){
+        pawn->GetMovementComponent()->StopMovementImmediately();
+        pc->SetControlRotation(axis.Rotation());
+        pawn->SetActorLocationAndRotation(location,axis.Rotation(),false,nullptr,ETeleportType::TeleportPhysics);
+    };
+    auto clearRoute=[&](){
+        UNavigationSystemV1* nav=FNavigationSystem::GetCurrent<UNavigationSystemV1>(world);
+        FNavLocation a,b;
+        const FVector foot=center-FVector(0.,0.,85.);
+        if(!nav||!nav->ProjectPointToNavigation(foot-axis*65.,a,FVector(23.,23.,34.))||
+           !nav->ProjectPointToNavigation(foot+axis*65.,b,FVector(23.,23.,34.)))return false;
+        auto* path=UNavigationSystemV1::FindPathToLocationSynchronously(world,a.Location,b.Location);
+        return path&&path->IsValid()&&!path->IsPartial()&&path->GetPathLength()<205.;
+    };
+    auto checkTrace=[&](bool closed){
+        FCollisionQueryParams params;
+        params.AddIgnoredActor(pawn);
+        for(int32 j=0;j<2;j++){
+            FVector origin=FMath::Lerp(center,leaves[j]->GetActorLocation()+FVector(0.,0.,90.),.43);
+            FHitResult hit;
+            bool blocked=world->LineTraceSingleByChannel(hit,origin-axis*45.,origin+axis*45.,ECC_Visibility,params);
+            if(closed?(!blocked||hit.GetActor()!=leaves[j]):blocked)return false;
+        }
+        return true;
+    };
+    auto advance=[&](int32 p){
+        phase=p;
+        timer=0.f;
+        navWait=FPlatformTime::Seconds();
+    };
+    if(phase==0){
+        relocate(FVector(1382.85,195.,92.));
+        for(int32 j=0;j<2;j++)pivots[j]=leaves[j]->GetActorLocation();
+        previous=progress;
+        steps=0;
+        advance(1);
+        return;
+    }
+    timer+=dt;
+    if(FMath::Abs(previous-progress)>dt*rate+.001||progress<0.||progress>1.){fail(TEXT("Discontinuous motion"));return;}
+    previous=progress;
+    for(int32 j=0;j<2;j++){
+        double start=field<double>(controller,j?TEXT("RightYaw"):TEXT("LeftYaw"));
+        double turn=field<double>(controller,j?TEXT("RightTurn"):TEXT("LeftTurn"));
+        double yaw=start+turn*progress*progress*(3.-2.*progress);
+        auto* component=Cast<UStaticMeshComponent>(leaves[j]->GetRootComponent());
+        if(!component||!component->CanEverAffectNavigation()||!component->IsCollisionEnabled()||
+           component->Mobility!=EComponentMobility::Movable||
+           FVector::Dist(pivots[j],leaves[j]->GetActorLocation())>.05||
+           FMath::Abs(FRotator::NormalizeAxis(leaves[j]->GetActorRotation().Yaw-yaw))>.01){
+            UE_LOG(LogTemp,Error,TEXT("FRBDOOR pivot %.2f rotation %.3f target %.3f mobility %d collision %d nav %d amount %.5f"),FVector::Dist(pivots[j],leaves[j]->GetActorLocation()),leaves[j]->GetActorRotation().Yaw,yaw,component?int32(component->Mobility):-1,component?component->IsCollisionEnabled():-1,component?component->CanEverAffectNavigation():-1,field<double>(controller,TEXT("Amount")));
+            fail(TEXT("Hinge"));return;
+        }
+        checkedLeaves++;
+    }
+    if(timer>12.){fail(TEXT("Timeout"));return;}
+    if(phase==6){
+        // At the atrium, approach continuously from beyond the trigger
+        // radius and keep walking while the two leaves are moving.
+        if(distance< -230. && progress>.001){fail(TEXT("Early opening"));return;}
+        if(distance> -195. && progress<.01){fail(TEXT("Late opening"));return;}
+        if(progress>.001&&progress<.999)steps++;
+        if(timer>2.2||FMath::Abs(player.Z-center.Z)>15.){fail(TEXT("Continuous crossing"));return;}
+        if(distance>43.){
+            press(pc,EKeys::W,false);
+            UE_LOG(LogTemp,Display,TEXT("FRBDOOR continuous side=%d seconds=%.3f"),trial%2,timer);
+            advance(2);
+        }
+        return;
+    }
+    if(phase==1||phase==2||phase==5){
+        const bool opening=phase==2;
+        const double delay=opening?0.:hold;
+        if(opening&&progress>.001&&progress<.999)steps++;
+        if(phase==5&&timer<hold-.06&&progress<.999){fail(TEXT("Hold delay"));return;}
+        if(timer<delay+1./rate+.65)return;
+        if(opening?(progress<.999||steps<20):progress>.001){fail(TEXT("Travel"));return;}
+        if(UNavigationSystemV1::IsNavigationBeingBuilt(world)){
+            if(FPlatformTime::Seconds()-navWait>20.){fail(TEXT("Nav timeout"));return;}
+            timer-=dt;
+            FPlatformProcess::Sleep(.005f);
+            return;
+        }
+        if(!checkTrace(!opening)){fail(TEXT("Collision"));return;}
+        if(clearRoute()!=opening){fail(TEXT("Nav route"));return;}
+        if(phase==1){
+            if(id==TEXT("walk_atrium")){
+                relocate(center-axis*275.+FVector(0.,0.,2.));
+                press(pc,EKeys::W,true);
+                advance(6);
+            }else{
+                relocate(center-axis*122.+FVector(0.,0.,2.));
+                advance(2);
+            }
+        }else if(phase==2){
+            if(id==TEXT("walk_atrium"))advance(4);
+            else{
+                press(pc,EKeys::W,true);
+                advance(3);
+            }
+        }else{
+            UE_LOG(LogTemp,Display,TEXT("FRBDOOR id=%s side=%d steps=%d nav=1 collision=1 crossed=1 closed=1"),*id,trial%2,steps);
+            trial++;
+            if(trial==2*pairs.Num()){
+                UE_LOG(LogTemp,Display,TEXT("FRBDOOR PASS pairs=%d crossings=%d samples=%d"),pairs.Num(),trial,checkedLeaves);
+                FPlatformMisc::RequestExit(false);
+            }else advance(0);
+        }
+    }else if(phase==3){
+        if(progress<.999||FMath::Abs(player.Z-center.Z)>15.){fail(TEXT("Blocked crossing"));return;}
+        if(distance>43.){
+            press(pc,EKeys::W,false);
+            advance(4);
+        }
+    }else if(phase==4){
+        if(progress<.999||distance<30.){fail(TEXT("Occupied threshold"));return;}
+        if(timer>hold+.3){
+            relocate(FVector(1382.85,195.,92.));
+            advance(5);
+        }
+    }
+}
+
 // Exercise room switching with actual key events, including a held key and
 // an outside press. Verify all rooms remain independent and reset to preset 0.
 static void rooms(UWorld* world,APlayerController* pc,APawn* pawn){
@@ -101,7 +321,7 @@ static void rooms(UWorld* world,APlayerController* pc,APawn* pawn){
     if(!selected)room++;
     if(room==all.Num()){
        UE_LOG(LogTemp,Display,TEXT("FRBROOM PASS rooms=%d cycles=%d transforms=%d"),all.Num(),passes,poses);
-       FPlatformMisc::RequestExit(false);
+       runDoors=true;
     }
 }
 
@@ -120,7 +340,8 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
  static TArray<AStaticMeshActor*> doors;
  static int doorSamples=0;
  static bool checked=false;
- if(state==20){rooms(W,PC,Pawn);return;}
+ if(runDoors){testDoors(W,PC,Pawn,dt);return;}
+ if(state==20){if(commons(W,PC,Pawn,dt))rooms(W,PC,Pawn);return;}
  const int i=state<10?0:1, n=state%10;
  const double dest=down?518.:(i?960.:1402.);
  FVector p=Pawn->GetActorLocation();

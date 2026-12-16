@@ -1,0 +1,161 @@
+{
+ "version": 1,
+ "open_radius": 2.25,
+ "hold_radius": 2.65,
+ "travel_seconds": 0.85,
+ "hold_seconds": 1.3,
+ "doors": [
+  {
+   "id": "walk_garden",
+   "level": 1,
+   "center": [
+    -7.0012135,
+    2.62152,
+    0.0
+   ],
+   "yaw": -115.8288771,
+   "width": 1.742,
+   "height": 2.164,
+   "leaves": [
+    {
+     "module": "glazed_leaf_87100",
+     "index": 2000,
+     "xyz": [
+      -6.621732,
+      3.4055065,
+      0.0
+     ],
+     "closed": -115.8288771,
+     "open": -205.8288771,
+     "roof_index": 1996
+    },
+    {
+     "module": "glazed_leaf_87100",
+     "index": 2002,
+     "xyz": [
+      -7.380695,
+      1.8375335,
+      0.0
+     ],
+     "closed": 64.1711229,
+     "open": 154.1711229,
+     "roof_index": 1998
+    }
+   ]
+  },
+  {
+   "id": "walk_atrium",
+   "level": 1,
+   "center": [
+    9.131628,
+    -1.96614,
+    0.0
+   ],
+   "yaw": -90.0,
+   "width": 1.807832,
+   "height": 2.164,
+   "leaves": [
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2004,
+     "xyz": [
+      9.131628,
+      -1.062224,
+      0.0
+     ],
+     "closed": -90.0,
+     "open": -180.0,
+     "roof_index": 2000
+    },
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2006,
+     "xyz": [
+      9.131628,
+      -2.870056,
+      0.0
+     ],
+     "closed": 90.0,
+     "open": 180.0,
+     "roof_index": 2002
+    }
+   ]
+  },
+  {
+   "id": "walk_passage",
+   "level": 1,
+   "center": [
+    7.711638,
+    15.61989,
+    0.0
+   ],
+   "yaw": 0.0,
+   "width": 1.807832,
+   "height": 2.164,
+   "leaves": [
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2008,
+     "xyz": [
+      6.807722,
+      15.61989,
+      0.0
+     ],
+     "closed": 0.0,
+     "open": -90.0,
+     "roof_index": 2004
+    },
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2010,
+     "xyz": [
+      8.615554,
+      15.61989,
+      0.0
+     ],
+     "closed": 180.0,
+     "open": 270.0,
+     "roof_index": 2006
+    }
+   ]
+  },
+  {
+   "id": "walk_storage",
+   "level": 1,
+   "center": [
+    7.711638,
+    11.90607,
+    0.0
+   ],
+   "yaw": 0.0,
+   "width": 1.807832,
+   "height": 2.164,
+   "leaves": [
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2012,
+     "xyz": [
+      6.807722,
+      11.90607,
+      0.0
+     ],
+     "closed": 0.0,
+     "open": -90.0,
+     "roof_index": 2008
+    },
+    {
+     "module": "glazed_leaf_90392",
+     "index": 2014,
+     "xyz": [
+      8.615554,
+      11.90607,
+      0.0
+     ],
+     "closed": 180.0,
+     "open": 270.0,
+     "roof_index": 2010
+    }
+   ]
+  }
+ ]
+}

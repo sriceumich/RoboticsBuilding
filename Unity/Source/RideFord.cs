@@ -21,6 +21,7 @@ public static class RideFord
     [Serializable] class Report
     {
         public string scene;
+        public int doorPairs, walkThroughs, thresholdChecks, doorReversals, blockedSwings;
         public int roomsChecked, layoutChanges, relocations;
         public List<string> arrangements = new();
         public int occupiedTrips, emptyCalls, reopened, walkingExits, openPaths, closedChecks, movingSamples;
@@ -259,6 +260,107 @@ public static class RideFord
         yield return 0;
     }
 
+    static void CheckThreshold(FordSwingDoors.Pair pair, bool open)
+    {
+        var across = pair.Normal;
+        var span = Vector3.Cross(Vector3.up,across);
+        for (int i = 0; i < 2; ++i)
+        {
+            var leaf = pair.leaves[i];
+            var pose = open ? leaf.OpenRotation : leaf.ClosedRotation;
+            Check(Quaternion.Angle(leaf.hinge.localRotation,pose) < .1f, "Wrong angle " + pair.label);
+            var test = pair.Center + span * (i == 0 ? -.32f : .32f) + Vector3.up * 1.1f;
+            foreach (int sign in new[] {-1,1})
+            {
+                bool hitDoor = Physics.Raycast(test + sign * across * .35f, -sign * across, out var hit, .70f);
+                Check(open ? !hitDoor : hitDoor && hit.transform == leaf.hinge,
+                    "Wrong physical clearance " + pair.label + " open=" + open + " hit=" + hit.transform);
+            }
+        }
+        Check(NavMesh.SamplePosition(pair.Center + across * .65f,out var a,.28f,NavMesh.AllAreas),
+            "Missing first walking surface " + pair.label);
+        Check(NavMesh.SamplePosition(pair.Center - across * .65f,out var b,.28f,NavMesh.AllAreas),
+            "Missing second walking surface " + pair.label);
+        Check(NavMesh.Raycast(a.position,b.position,out _,NavMesh.AllAreas) != open,
+            "Incorrect navigation opening " + pair.label + " open=" + open);
+        ++report.thresholdChecks;
+    }
+
+    static IEnumerable<int> ExerciseDoors(FordSwingDoors doors)
+    {
+        var pairs = doors.pairs;
+        Check(pairs.Length > 0, "Missing door pairs");
+        foreach (var pair in pairs)
+        {
+            for (int i = 0; !pair.IsClosed && i < 25; ++i) yield return 0;
+            Check(pair.IsClosed, "Door failed to close when unoccupied " + pair.label);
+            CheckThreshold(pair,false);
+            var camera = GameObject.Find("Walk Entry").GetComponent<Camera>();
+            bool photograph = pair.label == "walk_atrium" && SceneIndex == 0;
+            var stage = Environment.GetEnvironmentVariable("FORD_STAGE");
+            if (photograph) CheckFord.Render(camera,Path.Combine(stage,"walk_entry_closed.png"));
+            foreach (int sign in new[] {1,-1})
+            {
+                var direction = -sign * pair.Normal;
+                var center = pair.Center + Vector3.up * .035f;
+                bool fullSpeed = pair.label == "walk_atrium";
+                var start = center - direction * (fullSpeed ? doors.openRadius + .05f : .8f);
+                player.transform.rotation = Quaternion.LookRotation(direction);
+                Time.captureDeltaTime = .04f;
+                Stand(start);
+                yield return 0;
+                int frames = 0;
+                while (!pair.IsOpen)
+                {
+                    Check(++frames <= 40, "Door failed to open " + pair.label);
+                    if (fullSpeed) player.Walk(Vector2.up,.04f);
+                    yield return 0;
+                }
+                CheckThreshold(pair,true);
+                if (photograph && sign == 1) CheckFord.Render(camera,Path.Combine(stage,"walk_entry_open.png"));
+                for (int i = 0; i < 20 && Vector3.Dot(player.transform.position-center,direction) < .65f; ++i)
+                {
+                    player.Walk(Vector2.up,.04f);
+                    yield return 0;
+                }
+                Check(Vector3.Dot(player.transform.position-center,direction) >= .64f,
+                    "Blocked passage " + pair.label + " side " + sign + " at " + player.transform.position);
+                ++report.walkThroughs;
+                Time.captureDeltaTime = .15f;
+                for (int i = 0; i < 12; ++i) yield return 0;
+                Check(pair.IsOpen, "Door moved with a person near the threshold " + pair.label);
+
+                player.GoToLobby(0,1);
+                for (int i = 0; pair.IsOpen && i < 25; ++i) yield return 0;
+                Check(!pair.IsOpen && !pair.IsClosed, "Door failed to begin closing " + pair.label);
+                Stand(center - direction * .65f);
+                for (int i = 0; !pair.IsOpen && i < 10; ++i) yield return 0;
+                Check(pair.IsOpen, "Door failed to reverse " + pair.label);
+                ++report.doorReversals;
+                player.GoToLobby(0,1);
+                for (int i = 0; !pair.IsClosed && i < 25; ++i) yield return 0;
+                Check(pair.IsClosed, "Door failed to reclose " + pair.label);
+                CheckThreshold(pair,false);
+            }
+            // Stand in one leaf's sweep. The linked pair must wait, then resume together.
+            var first = pair.leaves[0];
+            float angle = Mathf.DeltaAngle(first.closedYaw,first.OpenRotation.eulerAngles.y);
+            var offset = Quaternion.AngleAxis(angle * .5f,Vector3.up) * (pair.Center-first.hinge.position).normalized;
+            Stand(first.hinge.position + offset * .68f + Vector3.up * .035f);
+            for (int i = 0; !pair.Blocked && i < 10; ++i) yield return 0;
+            Check(pair.Blocked && !pair.IsOpen, "Missed occupied swing " + pair.label);
+            var paused = pair.Opening;
+            yield return 0;
+            Check(pair.Opening == paused, "Blocked leaf kept moving " + pair.label);
+            player.GoToLobby(0,1);
+            for (int i = 0; !pair.IsOpen && i < 10; ++i) yield return 0;
+            Check(pair.IsOpen, "Blocked swing failed to resume " + pair.label);
+            ++report.blockedSwings;
+            Debug.Log("FRB traversed " + pair.label + " both directions");
+            ++report.doorPairs;
+        }
+    }
+
     static IEnumerable<int> Exercise()
     {
         yield return 0;
@@ -267,7 +369,15 @@ public static class RideFord
         Check(player && player.Body && Camera.main && Camera.main.transform.parent == player.transform,"No active walk camera");
         report = new Report { scene = Scenes[SceneIndex] };
         if (SceneIndex == 0) Capture("south_lobby");
+        var doors = player.lifts.GetComponent<FordSwingDoors>();
+        Check(doors, "Missing automatic doors");
+        foreach (int step in ExerciseDoors(doors)) yield return step;
+        // Hold doors still while checking that room presets only move their own furniture.
+        foreach (var pair in doors.pairs) pair.holdOpen = true;
+        for (int i = 0; i < 10; ++i) yield return 0;
+        foreach (var pair in doors.pairs) Check(pair.IsOpen, "Hold-open failed " + pair.label);
         foreach (int step in CheckRooms()) yield return step;
+        foreach (var pair in doors.pairs) pair.holdOpen = false;
         foreach (var bank in player.lifts.banks)
         {
             if (bank != player.lifts.banks[0]) player.GoToLobby(1, 1);

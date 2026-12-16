@@ -161,14 +161,17 @@ def export(name, source, idx, lod):
 names = list(recipe['library'])
 if '--test' in args:
     names=[n for n in names if n in ('slab_1','slab_4','roof_deck','frb_fins_1712_4420',
-                                     'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
-           or n.startswith(('mabel_','walk_','lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
+                                     'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518','commons_stair','commons_guard','garage_tracks')
+           or n.startswith(('mabel_','glazed_leaf_','shade_','film_','vinyl_','walk_','lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
            or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
 layout_bytes = (kit/'rooms'/'layouts.json').read_bytes()
+door_bytes = (kit/'doors'/'doors.json').read_bytes()
+doors = json.loads(door_bytes)
 rooms = json.loads(layout_bytes)['rooms']
 if '--test' in args:
     # Subsets do not share the full recipe's placement indices.
     rooms = []
+    doors['doors'] = []
 result = {name:[] for name in names}
 for name in names:
     gl = read_glb((kit / recipe['library'][name]['file']).read_bytes())
@@ -229,6 +232,13 @@ cameras = [
 ]
 # Additional perspectives shared with the Blender photography.
 lab_views = [
+    ('Walk Lab doors', (12.97, -3.34, 1.53), (9.13, -1.94, 1.34), 29, 1.57),
+    ('Robot glass', (6.07, -8.66, 1.42), (5.22, -6.94, 1.25), 43, 1.59),
+    ('Window blinds', (25.39, 30.99, 6.7), (25.91, 33.92, 6.8), 25, 1.5),
+    ('Tracked robot', (31.65, 25.13, 1.62), (29.12, 26.87, 0.77), 29, 1.47),
+    ('RC pair', (-2.234, -1.197, 0.775), (-2.556, 0.218, 0.138), 47, 1.787),
+    ('Storage doors', (8.03, 8.26, 1.6), (7.15, 12.71, 1.33), 25, 1.62),
+    ('Commons stair', (34.57, 26.31, 6.68), (30.4, 23.55, 7.41), 19, 1.42),
     ('Rehabilitation',(26.1, 1.31, 2.27),(22.26, 7.27, 1.15),18,1.78),
     ('Gait platform',(26.9, 13.95, 2.72),(22.69, 8.01, 1.05),20,1.76),
     ('Classroom 1060',(37.91, 1.35, 3.1),(47.6, 8.2, 1.08),21,1.73),
@@ -259,6 +269,7 @@ for room in rooms:
     cameras.append(('Room '+room['id']+' view',(x*100,-y*100,z*100+156),
                     (tx*100,-ty*100,z*100+103),math.degrees(2*math.atan(18/18.5))))
 doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
+           doors=doors, door_sha256=hashlib.sha256(door_bytes).hexdigest(),
            rooms=rooms, room_sha256=hashlib.sha256(layout_bytes).hexdigest(),
            cameras=cameras, camera_aspects={'Robot Garden elevation':1.905,
                                             'MABEL':1.45, 'Walk Lab robots':1.75,
@@ -271,5 +282,17 @@ doc = dict(modules=result,materials=material_data,placements=items,roof_placemen
                           for name in ['LOD0.glb','LOD1.glb','LOD2.glb','site.glb','collision.glb']},
            entrance=recipe['entrance'],sha256=hashlib.sha256((kit/'modules.json').read_bytes()).hexdigest())
 doc['camera_aspects'].update({view[0]:view[-1] for view in lab_views})
+# The first 23 hulls are the 22 treads and the centre landing. Collect
+# sample points directly from the collision data in Unreal centimetres.
+stair = next(p for p in recipe['placements'] if p['module']=='commons_stair')
+assert stair['rz']==0
+treads = []
+for i in range(23):
+    mesh = collision[0]['meshes'][hulls['commons_stair'][i]]
+    vertices = cm(data(collision,mesh['primitives'][0]['attributes']['POSITION']))
+    x,y,_ = (vertices.min(axis=0)+vertices.max(axis=0))*.5
+    treads.append([100*stair['xyz'][0]+float(x),-100*stair['xyz'][1]-float(y),
+                   100*stair['xyz'][2]+float(vertices[:,2].max())])
+doc['commons_treads_cm'] = treads
 (destination/'stage.json').write_text(json.dumps(doc,indent=1)+'\n')
 print('FRB_EXPORT',len(items),len(names),len(material_data))

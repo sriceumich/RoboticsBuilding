@@ -237,7 +237,7 @@ def smaller_bays(k):
 
 def ford(k):
     r=Room(k,4150,'Mechanical lab',[(399,399),(486,399),(486,336),(568,336),(568,399),
-           (569,399),(569,542),(399,542)],(427,532),('Engineering','Collaboration','Open bay'))
+           (569,399),(569,542),(399,542)],(415,531),('Engineering','Collaboration','Open bay'))
     for x in (433,461,502,532):r.fixed('research_bench',x,517,90)
     for x in (508,541):r.fixed('maker_mill',x,352)
     for i in range(4):

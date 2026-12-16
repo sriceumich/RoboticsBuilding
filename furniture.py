@@ -292,6 +292,9 @@ def build(k):
         for x,y,angle in ((449,350,90),(686,359,90),(775,491,90)):
             put('seminar_table',floor,x,y,angle)
         if floor==2:put('seminar_table',floor,864,432)
+    study_table(k.part('meeting_four'),2,'oak','graphite')
+    for x,y in ((775,385),(806,385),(774.5,470.5),(774.5,505)):
+        put('meeting_four',4,x,y,90)
     # Ford office and research level.
     for x in (245,290,346,402,458):
         put('seminar_table',4,x,251,90 if x==245 else 0)

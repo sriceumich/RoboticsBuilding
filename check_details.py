@@ -22,6 +22,31 @@ def rail_segments(mesh):
             if not np.allclose(t[2::4,0],a) or not np.allclose(t[3::4,0],b):continue
             yield a,b
 
+def commons_rails(m):
+    # Straight runs have a small joint over each post at the intermediate
+    # landing. Check the strip on both sides at each detail level.
+    rails=0
+    for material in ('steel','aluminium'):
+        runs=[]
+        for t in m.faces[material]:
+            if len(t)<24 or len(t)%4:continue
+            a,b=t[2,0],t[3,0]
+            if abs(a[0]-b[0])>1 and np.allclose(t[2::4,0],a) and np.allclose(t[3::4,0],b):
+                runs.append((a,b))
+        for side in (-1,1):
+            rods=sorted([p for p in runs if p[0][1]*side>0],key=lambda p:p[0][0])
+            if material=='aluminium' and m.lod:
+                assert not rods
+                continue
+            assert len(rods)==3,(material,m.lod)
+            for (a,b),(c,d) in zip(rods,rods[1:]):
+                assert np.allclose(c-b,[.004,0.,0.])
+            assert abs(rods[1][0][2]-rods[1][1][2])<1e-6
+            assert rods[0][0][2]-rods[0][1][2]>2 and rods[2][0][2]-rods[2][1][2]>2
+            rails+=len(rods)
+    return rails
+
+
 def rail_check(kit):
     joins=Counter()
     stair=[]
@@ -32,7 +57,9 @@ def rail_check(kit):
             pair=[coord(rot(row['rz'])@pt+row['xyz']) for pt in (a,b)]
             joins.update(pair)
             ends.append(pair)
-        if row['group'].endswith('/stairs'):
+        if row['module']=='commons_stair':
+            segments=commons_rails(kit.parts[row['module']])
+        elif row['group'].endswith('/stairs'):
             z=row['xyz'][2]
             rises=[pair for pair in ends if abs(pair[0][2]-pair[1][2])>1]
             assert len(rises)==4
@@ -50,7 +77,7 @@ def rail_check(kit):
             for p in [a,b]:
                 if abs(p[2]-landing)<.001:assert joins[p]>=2,(name,p)
                 if name.startswith('forum') and p[2]>1.12:assert joins[p]>=2,(name,p)
-    return dict(flights=2*len(stair),sloped_rail_ends=8*len(stair),turns=len(stair))
+    return dict(commons_rail_segments=segments,flights=2*len(stair),sloped_rail_ends=8*len(stair),turns=len(stair))
 
 def lift_check(kit):
     """Check each opening with the actual sliding panels in both end positions."""

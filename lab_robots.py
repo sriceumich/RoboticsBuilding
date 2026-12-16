@@ -45,8 +45,8 @@ def joint(m,p,side,r,depth,case='aluminium',cap='black'):
 
 
 def lens(m,x,y,z,r):
-    for c,a,b,k in [('black',.18,-.12,1),('steel',-.12,-.16,.82),
-                                    ('screen',-.16,-.21,.73),('black',-.21,-.24,.42)]:
+    for c,a,b,k in [('black',.18,-.12,1),('steel',-.093,-.16,.82),
+                                    ('screen',-.13,-.21,.73),('black',-.18,-.24,.42)]:
         m.rod(c,(x,y+a*r,z),(x,y+b*r,z),k*r,16)
 
 
@@ -78,6 +78,73 @@ def lettering(m):
             m.add('white',v[:,:,[0,2,1]]*[.00325,-.0028,.0044]+[-.024+i*.016,-.122,1.182])
 
 
+def label(m,word,x,y,z,sz):
+    """Small dark lettering on the service labels, raised just off the skin."""
+    paths={
+        'f':[[(1,0),(1,5),(2,6),(4,6)],[(0,4),(3,4)]],
+        'e':[[(0,2),(3,2),(3,3),(2,4),(1,4),(0,3),(0,1),(1,0),(3,0)]],
+        't':[[(1,6),(1,1),(2,0),(3,0)],[(0,4),(3,4)]],
+        'c':[[(3,4),(1,4),(0,3),(0,1),(1,0),(3,0)]],
+        'h':[[(0,0),(0,6)],[(0,3),(1,4),(2,4),(3,3),(3,0)]],
+        'S':[[(4,6),(1,6),(0,5),(0,4),(1,3),(3,3),(4,2),(4,1),(3,0),(0,0)]],
+        'p':[[(0,-2),(0,4),(2,4),(3,3),(3,1),(2,0),(0,0)]],
+        'o':[[(0,1),(0,3),(1,4),(2,4),(3,3),(3,1),(2,0),(1,0),(0,1)]]}
+    for i,c in enumerate(word):
+        shape=sh.MultiLineString(paths[c]).buffer(.37,join_style='mitre',cap_style='square')
+        glyph=Part('label',0)
+        glyph.plate('black',shape,0,1,False)
+        for v in glyph.faces['black']:
+            m.add('black',v[:,:,[0,2,1]]*[sz,-.0009,sz]+
+                  [x+((i-.5*len(word))*5.4+.75)*sz,y,z])
+
+
+def pad(m,y,z,upper=False):
+    """A gamepad with twin thumbsticks, shoulder buttons and contoured grips."""
+    mat='graphite' if upper else 'aluminium'
+    grip='robot_cobalt' if upper else mat
+    cover(m,mat,(0,y,z+.022),(.144,.065,.03),.022)
+    cover(m,'black',(0,y,z+.014),(.148,.067,.018),.023)
+    for s in (-1,1):
+        shaft(m,grip,(.05*s,y+.015,z+.023),(.069*s,y-.065,z+.015),
+              [(0,.016),(.18,.023),(.52,.022),(.9,.015),(1,.011)])
+        cover(m,'dark',(s*.045,y+.028,z+.028),(.039,.018,.018),.005)
+        spindle(m,'black',s*.024,y-.016,[(z+.036,.012),(z+.038,.011),
+                (z+.04,.006),(z+.044,.006),(z+.045,.009),(z+.05,.009)],12)
+        cover(m,'dark',(s*.01,y+.014,z+.037),(.012,.005,.002),.0015)
+    for i,c in enumerate(('orange','green','robot_cobalt','maize')):
+        a=i*pi/2
+        x=.048+.009*cos(a)
+        b=y+.006+.009*sin(a)
+        m.rod(c,(x,b,z+.036),(x,b,z+.043),.0036,10)
+    for w,d,h in ((.021,.007,.04),(.007,.021,.0405)):
+        m.box('black',(-.045,y+.007,z+h),(w,d,.006),solid=False)
+
+
+def handlebar(m):
+    # A narrow moustache just under the stereo slots, tapering into curls.
+    for s in (-1,1):
+        stroke=[(.0003,1.184),(.009,1.187),(.022,1.183),(.036,1.176),
+                (.05,1.173),(.062,1.175),(.071,1.181),(.074,1.188),
+                (.072,1.194),(.067,1.195),(.064,1.192)]
+        tube(m,'black',[(s*x,-.0072,z) for x,z in stroke],
+             [.003,.006,.006,.005,.004,.0035,.003,.0027,.0022,.0017,.0012],9)
+
+
+def tether(m):
+    # This short metal eye receives the suspension line from walk_recess.
+    tube(m,'steel',[(x,0,z) for x,z in ((.119,1.344),(.119,1.376),
+        (.123,1.383),(.132,1.386),(.141,1.383),(.145,1.376),(.145,1.341))],.0045,12)
+    for s in (-1,1):
+        # Short yellow notes on the forward-facing breastplate.
+        x=.115*s
+        y=-.117 if s>0 else -.115
+        z=1.126 if s>0 else 1.102
+        m.beam('maize',(x,y,z+.021),(x,y-.007,z-.021),.036,.0015)
+        for j in range(3):
+            m.box('graphite',(x-.003,y-.0031-j*.0012,z+.011-j*.007),
+                  (.023-j*.003,.0009,.0011),solid=False)
+
+
 def biped(m):
     # Silver shoulder yoke over the tapered navy fairing and exposed pelvis.
     shell(m,'blue',[(.904,.22,.193,.05,0),(.931,.23,.198,.05,0),
@@ -86,8 +153,14 @@ def biped(m):
           (1.345,.37,.248,.038,0),(1.36,.304,.22,.027,0)])
     cover(m,'steel',(0,0,.884),(.20,.163,.128),.045)
     cover(m,'aluminium',(0,0,1.357),(.195,.269,.028))
-    spindle(m,'steel',0,0,[(1.36,.079),(1.39,.075),(1.475,.075),(1.482,.07)],32)
+    spindle(m,'steel',0,0,[(1.359,.079),(1.39,.075),(1.475,.075),(1.478,.07)],32)
     spindle(m,'screen',0,0,[(1.399,.076),(1.451,.076)],32)
+    spindle(m,'blue',0,0,[(1.39,.077),(1.398,.078),(1.402,.077)],32)
+    spindle(m,'aluminium',0,0,[(1.458,.077),(1.477,.077),(1.482,.073)],32)
+    for i in range(10):
+        a=(i-4.5)*.281
+        m.box('spandrel',(.076*sin(a),-.076*cos(a),1.43),(.008,.002,.013),a*180/pi,False)
+    tether(m)
     lens(m,0,-.122,1.268,.015)
     monogram(m,-.073,-.1235,1.199,.046)
     lettering(m)
@@ -100,30 +173,53 @@ def biped(m):
         knee=(s*.134,-.132+s*.068,.553)
         ankle=(s*.135,.068+s*.15,.232)
         toe=(s*.135,.166*s,.044)
-        joint(m,hip,s,.093,.063,'graphite','steel')
-        joint(m,knee,s,.064,.046)
-        joint(m,ankle,s,.04,.031)
+        joint(m,hip,s,.098,.068,'steel','graphite')
+        shaft(m,'mirror',(s*.114,0,.864),(s*.175,0,.864),[(0,.099),(.09,.102),(.93,.102),(1,.099)],32)
+        for j in range(8):
+            a=j*pi/4
+            y=.083*sin(a)
+            z=.864+.083*cos(a)
+            m.rod('seal',(s*.186,y,z),(s*.2,y,z),.006,8)
+        tube(m,'seal',[(s*.091,.05,1.121),(s*.124,.093,1.006),(s*.188,.116,.987),
+             (s*.213,.092,.945),(s*.194,.037,.865)],.007)
+        tube(m,'black',[(s*.098,-.024,.963),(s*.131,-.058,.934),
+             (s*.166,-.104,.861),(s*.151,-.113,.796),(s*.11,-.069,.755)],.006)
+        cover(m,'aluminium',(s*.179,0,.952),(.04,.079,.035),.009)
+        joint(m,knee,s,.064,.046,'blue','robot_cobalt')
+        joint(m,ankle,s,.04,.031,'mirror','steel')
         joint(m,toe,s,.03,.023,'steel')
         shaft(m,'blue',hip,knee,[(0,.049),(.23,.059),(.37,.068),(.81,.044),(1,.034)])
-        shaft(m,'aluminium',knee,ankle,[(0,.042),(.18,.043),(.29,.029),(.84,.018),(1,.025)])
-        shaft(m,'steel',ankle,toe,[(0,.026),(.2,.02),(.78,.012),(1,.021)])
+        shaft(m,'mirror',knee,ankle,[(.017,.042),(.18,.043),(.29,.029),(.84,.018),(1,.025)])
+        shaft(m,'aluminium',ankle,toe,[(.024,.026),(.2,.02),(.78,.012),(1,.021)])
         for d in (-1,1):
             a,b,c=[np.add(p,(s*.028,d*.017,0)) for p in (knee,ankle,toe)]
             tube(m,'black',[a,b],.006)
-            tube(m,'aluminium',[b,c],.006)
+            tube(m,'mirror',[b+.014*(c-b),c],.006)
+        shaft(m,'steel',hip,knee,[(.32,.071),(.34,.071)],24)
+        shaft(m,'mirror',knee,ankle,[(.165,.046),(.226,.045)],24)
+        shaft(m,'aluminium',knee,ankle,[(.623,.027),(.655,.027)],20)
+        a,b,c=[np.add(p,(-s*.028,.032,0)) for p in (knee,ankle,toe)]
+        tube(m,'black',[a,b+(.0,.003,.018),c],.004)
+        for j in (-1,1):
+            tube(m,'mirror',[(toe[0]+.023*j,toe[1]+u,h) for u,h in
+                 ((-.107,.024),(-.065,.031),(-.022,.061),(.014,.059),(.035,.019))],.006,10)
         tube(m,'black',[(s*.095,.059,.988),(s*.158,.103,.984),
              (s*.19,.13,.969),(s*.199,.133,.925),(s*.19,.076,.862)],.009)
         cover(m,'seal',(toe[0],toe[1]-.043,.006),(.078,.19,.012))
-        cover(m,'aluminium',(toe[0],toe[1]-.043,.019),(.076,.186,.019))
+        cover(m,'mirror',(toe[0],toe[1]-.043,.019),(.076,.186,.019))
         shoulder=(s*.21,0,1.304)
         elbow=(s*.332,.047+s*.068,1.054)
         wrist=(s*.351,-.145+s*.19,.756)
-        joint(m,shoulder,s,.075,.048,'blue','blue')
+        joint(m,shoulder,s,.075,.048,'mirror','blue')
+        shaft(m,'steel',shoulder,elbow,[(.089,.06),(.174,.061)],24)
+        tube(m,'seal',[(s*.123,.084,1.274),(s*.166,.107,1.303),
+               (s*.241,.081,1.27),(s*.262,.014,1.223)],.005)
         joint(m,elbow,s,.04,.033,'dark')
-        shaft(m,'blue',shoulder,elbow,[(0,.034),(.21,.051),(.37,.054),(.7,.039),(1,.028)])
+        tube(m,'blue',[shoulder,(s*.25,.008,1.238),(s*.277,elbow[1]*.56,1.181),elbow],
+             [.047,.056,.052,.028],24)
         shaft(m,'aluminium',shoulder,elbow,[(.59,.045),(.69,.041)])
-        shaft(m,'black',elbow,wrist,[(0,.034),(.14,.029),(.84,.019),(1,.017)])
-        tube(m,'seal',[wrist,(wrist[0],wrist[1]-.025,.736),(wrist[0],wrist[1]-.068,.727)],
+        shaft(m,'black',elbow,wrist,[(.008,.034),(.14,.029),(.84,.019),(1,.017)])
+        tube(m,'seal',[(wrist[0],wrist[1]+.002,.758),(wrist[0],wrist[1]-.025,.736),(wrist[0],wrist[1]-.068,.727)],
              [.018,.02,.014])
 
 
@@ -132,7 +228,7 @@ def mobile(m):
     spindle(m,'dark',0,0,[(.016,.222),(.055,.288),(.074,.302),(.243,.303),(.261,.29)],48)
     spindle(m,'seal',0,0,[(.048,.281),(.067,.309),(.089,.309),(.099,.304)],48)
     spindle(m,'white',0,0,[(.252,.303),(.266,.307),(.301,.295),(.324,.268),(.33,.249)],48)
-    spindle(m,'aluminium',0,0,[(.33,.245),(.347,.228)],40)
+    spindle(m,'aluminium',0,0,[(.329,.245),(.347,.228)],40)
     cover(m,'graphite',(0,-.289,.177),(.227,.038,.149))
     monogram(m,0,-.309,.178,.144)
     cover(m,'white',(0,.124,.693),(.229,.202,.739),.048)
@@ -149,11 +245,21 @@ def mobile(m):
     cover(m,'robot_cobalt',(0,.018,1.201),(.265,.047,.131),.018)
     cover(m,'steel',(0,.066,1.28),(.25,.088,.006),.007)
     for s in (-1,1):
-        cover(m,'black',(s*.061,-.008,1.214),(.073,.008,.034),.004)
+        cover(m,'black',(s*.061,-.008,1.214),(.073,.008,.034),.0027)
         lens(m,s*.052,-.013,1.214,.013)
         lens(m,s*.106,-.006,1.214,.005)
         for j in range(5):
             m.box('black',(s*(.022+j*.018),.066,1.283),(.005,.056,.002),solid=False)
+    handlebar(m)
+    pad(m,.061,1.28,True)
+    spindle(m,'black',0,-.127,[(.337,.108),(.346,.109),(.352,.105)],36)
+    pad(m,-.124,.35)
+    cover(m,'white',(0,.003,1.053),(.14,.019,.05),.006)
+    label(m,'fetch',0,-.0062,1.04,.004)
+    for i in range(13):
+        a=(i-6)*pi/13
+        x,y=.216*sin(a),-.216*cos(a)
+        m.rod('steel',(x,y,.345),(x,y,.35),.004,6)
     # Front service hatch, opaque bumper strips and mast fasteners.
     for s in (-1,1):
         for j in range(4):
@@ -170,9 +276,16 @@ def mobile(m):
     joint(m,shoulder,1,.095,.087,'white')
     joint(m,elbow,1,.076,.067,'white')
     for a,b,r in ((shoulder,elbow,.073),(elbow,wrist,.062)):
-        shaft(m,'white',a,b,[(0,r),(.23,r),(.42,.86*r),(.79,.83*r),(1,.84*r)],24)
+        shaft(m,'white',a,b,[(.013,r),(.23,r),(.42,.86*r),(.79,.83*r),(1,.84*r)],24)
         shaft(m,'steel',a,b,[(.301,.96*r),(.319,.96*r)])
         shaft(m,'robot_cobalt',a,b,[(.344,.941*r),(.463,.903*r)],24)
+        for j in range(2):
+            shaft(m,'graphite',a,b,[(.676+j*.042,.863*r),(.686+j*.042,.864*r)],24)
+    for j in range(3):
+        m.box('black',(0,.236,.639+.075*j),(.098,.008,.044),solid=False)
+    for s in (-1,1):
+        tube(m,'graphite',[(s*.057,.224,1.),(s*.073,.25,1.062),(s*.071,.234,1.107),
+             (s*.059,.134,1.158)],.006)
     joint(m,wrist,-1,.054,.044,'white')
     cover(m,'white',(-.131,-.206,.554),(.09,.099,.171))
     for d in (-1,1):
@@ -193,10 +306,21 @@ def yellow(m):
     for j in range(-10,11):
         m.box('aluminium',(j*.0068,-.018,.62),(.003,.33,.013),solid=False)
     cover(m,'black',(0,-.398,.528),(.232,.033,.083),.014)
+    cover(m,'steel',(0,-.415,.528),(.108,.004,.062),.0015)
+    for j in range(5):
+        for i in range(9):
+            x=(i-4)*.011+(j%2)*.004
+            z=.528+(j-2)*.011
+            m.rod('black',(x,-.416,z),(x,-.418,z),.0045,8)
+    cover(m,'white',(0,-.394,.588),(.095,.01,.024),.003)
+    label(m,'Spot',0,-.3988,.582,.0025)
     cover(m,'dark',(0,.392,.535),(.197,.032,.069),.01)
     for s in (-1,1):
-        lens(m,s*.067,-.414,.535,.02)
-        lens(m,s*.024,-.414,.535,.009)
+        cover(m,'seal',(s*.082,-.413,.528),(.041,.007,.073),.0026)
+        lens(m,s*.082,-.415,.546,.013)
+        lens(m,s*.082,-.415,.511,.012)
+        for y in (-.342,.344):
+            tube(m,'black',[(s*x,y,h) for x,h in ((.052,.598),(.071,.616),(.101,.613),(.11,.587))],.005)
         cover(m,'orange',(s*.071,.409,.538),(.038,.004,.009),.002)
         cover(m,'black',(s*.138,0,.497),(.024,.12,.069),.012)
         m.rod('screen',(s*.148,0,.498),(s*.153,0,.498),.018)
@@ -214,7 +338,11 @@ def yellow(m):
             a=np.add(hip,[-s*.003,0,0])
             b=np.add(knee,[s*.001,0,0])
             shaft(m,'maize',a,b,[(0,.038),(.29,.048),(.51,.044),(.82,.032),(.91,.026)])
-            shaft(m,'black',knee,foot,[(0,.031),(.22,.03),(.6,.02),(.9,.015),(1,.019)])
+            shaft(m,'black',knee,foot,[(.02,.031),(.22,.03),(.6,.02),(.9,.015),(1,.019)])
+            shaft(m,'seal',hip,knee,[(.342,.049),(.371,.048)],20)
+            shaft(m,'steel',knee,foot,[(.736,.021),(.773,.021)])
+            tube(m,'black',[(s*.196,d*.269+.017,.433),(s*.217,d*.269+.049,.35),
+                  (s*.216,d*.269+.094,.308),(s*.215,d*.269+.113,.277)],.004)
             spindle(m,'seal',*foot[:2],[(0,.017),(.005,.024),(.019,.027),(.04,.023),(.053,.017)],12)
             tube(m,'black',[(s*.141,d*.244,.575),(s*.164,d*.239,.591),
                  (s*.173,d*.241,.571),(s*.179,d*.261,.558)],.007)

@@ -96,6 +96,8 @@ def release(out):
     (out/'rooms').mkdir(exist_ok=True)
     config=schedule(k,alt['placements'])
     dump(out/'rooms/layouts.json',config)
+    import doors
+    dump(out/'doors/doors.json',doors.schedule(k,alt['placements']))
     print('Rooms',len(k.rooms),'movable',sum(len(r['items']) for r in k.rooms))
     payload,stats=visual(alt,alt['placements'],out)
     (variant/'roof_height.glb').write_bytes(payload)

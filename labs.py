@@ -56,11 +56,19 @@ def deck(m):
                     panel(m,'dark',(s*1.438,j*1.01+.23+t*.022,.015),(.162,.009,.001))
     # Overhead test carriage. Pivot marked by the suspension line.
     for s in (-1,1):
-        panel(m,'steel',(s*.52,0,4.824),(.112,5.1,.24))
+        panel(m,'steel',(s*.52,0,4.82),(.112,5.1,.24))
         panel(m,'graphite',(s*.52,0,4.702),(.133,5.1,.022))
     panel(m,'blue',(0,0,4.635),(1.26,.195,.123))
     casing(m,'maize',(0,0,4.494),(.321,.274,.204))
-    link(m,'blue',(0,0,4.4),(0,0,1.285),.009)
+    # The lanyard attaches to the silver shoulder eye, clear of the scanner.
+    if m.lod:
+        link(m,'blue',(.131,0,4.4),(.131,0,1.367),.009)
+    else:
+        tube(m,'blue',[(.131,0,4.4),(.131,-.001,1.484),(.131,-.007,1.421),
+            (.131,-.011,1.384),(.131,-.009,1.377),(.131,0,1.374),
+            (.131,.009,1.377),(.131,.012,1.414),(.131,.011,1.492)],.005,10)
+        for z in (1.453,1.489,4.32):
+            link(m,'teal',(.131,.004,z-.011),(.131,.004,z+.011),.013)
 
 def walker(m):
     # Biped in mid-stride. Narrow sprung legs, paired pivots and sloping shoulders.
@@ -71,6 +79,9 @@ def walker(m):
     casing(m,'satin',(0,0,.857),(.275,.19,.156),.034)
     link(m,'aluminium',(0,0,1.38),(0,0,1.48),.071)
     link(m,'black',(0,0,1.41),(0,0,1.47),.079)
+    if m.lod==1:
+        lab_robots.monogram(m,-.066,-.113,1.172,.054)
+        for s in (-1,1):hub(m,(s*.135,.002,.85),.105,.027)
     for s in (-1,1):
         x=.134*s
         p=(x,0,.85)
@@ -80,16 +91,16 @@ def walker(m):
         for point,radius in [(p,.081),(q,.06),(r,.041)]:
             hub(m,point,radius,radius*.82)
         link(m,'blue',p,q,.078,.051)
-        link(m,'steel',q,r,.043,.031)
+        link(m,'steel',np.add(q,[0,0,-.004]),np.add(r,[0,0,.004]),.043,.031)
         link(m,'blue',r,f,.034,.021)
-        casing(m,'satin',(x,f[1]-.042,.027),(.074,.182,.038),.02)
+        casing(m,'satin',(x,f[1]-.042,.019),(.074,.182,.038),.02)
         shoulder=(.217*s,0,1.3)
         elbow=(.366*s,s*.088,1.071)
         wrist=(.384*s,-.143+s*.19,.874)
         hub(m,shoulder,.063,.045)
         hub(m,elbow,.042,.036)
         link(m,'blue',shoulder,elbow,.062,.041)
-        link(m,'black',elbow,wrist,.041,.019)
+        link(m,'black',np.add(elbow,[0,0,-.004]),np.add(wrist,[0,0,.004]),.041,.019)
         link(m,'graphite',wrist,(wrist[0],wrist[1]-.051,.829),.021,.019)
 
 def dog(m,paint):
@@ -100,6 +111,9 @@ def dog(m,paint):
     casing(m,paint,(0,.293,.493),(.306,.198,.193),.045)
     casing(m,'aluminium',(0,-.008,.603),(.197,.378,.044),.019)
     casing(m,'black',(0,-.408,.524),(.225,.018,.081),.009)
+    if m.lod==1 and paint=='maize':
+        for i in range(9):panel(m,'steel',((i-4)*.016,0,.627),(.008,.312,.005))
+        for j in range(4):panel(m,'graphite',(0,-.417,.497+j*.017),(.071,.004,.008))
     for s in (-1,1):
         link(m,'screen',(s*.065,-.404,.521),(s*.065,-.425,.521),.024)
         for sign in (-1,1):
@@ -109,7 +123,7 @@ def dog(m,paint):
             hub(m,hip,.074,.055)
             link(m,paint,hip,knee,.059,.034)
             hub(m,knee,.046,.033)
-            link(m,'charcoal',knee,foot,.029,.016)
+            link(m,'charcoal',np.add(knee,[0,0,-.003]),foot,.029,.016)
             casing(m,'seal',(foot[0],foot[1],.031),(.054,.077,.062),.023)
 
 
@@ -121,12 +135,18 @@ def manipulator(m):
     casing(m,'white',(0,.124,.746),(.187,.159,.861),.045)
     casing(m,'teal',(0,.098,1.197),(.311,.176,.145),.041)
     casing(m,'black',(0,.015,1.21),(.261,.025,.092),.011)
+    if m.lod==1:
+        lab_robots.monogram(m,0,-.305,.181,.126)
+        panel(m,'blue',(0,.077,1.284),(.134,.073,.034))
+        for s in (-1,1):
+            link(m,'black',(s*.001,-.001,1.18),(s*.054,-.001,1.169),.004)
     for s in (-1,1):
         link(m,'screen',(s*.08,.013,1.211),(s*.08,-.018,1.211),.031)
         hub(m,(s*.264,.007,.104),.103,.037)
+    for s in (-1,1):panel(m,'seal',(s*.264,.007,.01),(.054,.056,.02))
     arm=[(0,.038,.922),(.163,-.064,.851),(.193,-.109,.554),(.067,-.183,.51),(-.13,-.178,.48)]
     for j,(a,b) in enumerate(zip(arm,arm[1:])):
-        link(m,'white',a,b,.059,.049)
+        link(m,'white',np.add(a,[0,0,-.003]),b,.059,.049)
         for t,c in [(.87,'teal'),(.92,'blue')]:
             link(m,c,np.array(a)*t+np.array(b)*(1-t),np.array(a)*(t-.081)+np.array(b)*(1.081-t),.064)
         hub(m,b,.054,.048)
@@ -229,7 +249,7 @@ def ceiling(m):
             panel(m,'graphite',(x,y,4.035),(.094,.353,.11))
         for x in np.linspace(-3.132,6.86,46):
             panel(m,'steel',(x,y,4.008),(.032,.28,.021))
-        x=6.539
+        x=5.852 if y>0 else 6.539
         hub(m,(x,y,3.904),.15,.06)
         link(m,'black',(x,y+.114,3.86),(x,y+.114,1.868),.009)
         casing(m,'maize',(x,y+.114,1.838),(.06,.058,.138),.008)

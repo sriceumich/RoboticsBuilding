@@ -1,0 +1,63 @@
+{
+ "passed": true,
+ "pairs": [
+  {
+   "id": "walk_garden",
+   "open_clear_m": 1.658,
+   "closed_joint_mm": 6,
+   "min_sweep_gap_mm": 3.983,
+   "samples": 91
+  },
+  {
+   "id": "walk_atrium",
+   "open_clear_m": 1.7238,
+   "closed_joint_mm": 6,
+   "min_sweep_gap_mm": 4.073,
+   "samples": 91
+  },
+  {
+   "id": "walk_passage",
+   "open_clear_m": 1.7238,
+   "closed_joint_mm": 6,
+   "min_sweep_gap_mm": 4.073,
+   "samples": 91
+  },
+  {
+   "id": "walk_storage",
+   "open_clear_m": 1.7238,
+   "closed_joint_mm": 6,
+   "min_sweep_gap_mm": 4.073,
+   "samples": 91
+  }
+ ],
+ "lods": 3,
+ "test": "Doorway capsule radius 0.32 m, hinge proxy sweeps checked against fixed furniture and all presets.",
+ "static_open_leaves": 89,
+ "commons_stair": {
+  "risers": 24,
+  "intermediate_landings": 1
+ },
+ "shade_bays": {
+  "powered": 379,
+  "dual": 30,
+  "manual": 129
+ },
+ "graphics": [
+  "vinyl_mabel",
+  "vinyl_rosie",
+  "vinyl_spot",
+  "film_1020",
+  "film_1100",
+  "film_1140",
+  "film_1050",
+  "film_1060"
+ ],
+ "sha256": {
+  "doors/doors.json": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
+  "rooms/layouts.json": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
+  "modules.json": "d7576bfc3b3476f62dda78f11cef1cc08e5705c82a93a00c3ac4d4f0a927e3bf",
+  "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8",
+  "variants/roof_height.json": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0",
+  "variants/roof_height_collision.glb": "caace71e4594c14e6383bef44cb0ec1cf88b4d61fd9c657649d7876b811c109a"
+ }
+}

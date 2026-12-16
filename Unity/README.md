@@ -39,6 +39,25 @@ Both elevators serve all four levels. The north car starts on level 2, so you ca
 
 These Play Mode camera captures omit the on-screen controls.
 
+## Walk Lab doors
+
+Walk toward any of the four paired glass doors on level 1 from either side. They open automatically in Play Mode. In the Scene view, expand **L1 → swing** to find the eight leaves. The building prefabs store them open for editing. On Play, each unoccupied doorway closes after a short delay.
+
+| Connection | Pair |
+|---|---|
+| Atrium to Walk Lab 1020 | `walk_atrium` |
+| Robot Garden to Walk Lab 1020 | `walk_garden` |
+| Walk Lab 1020 to storage 1100 | `walk_storage` |
+| Storage 1100 to passage 11C2 | `walk_passage` |
+
+| [Atrium entrance at rest](walk_entry_closed.png) | [Atrium entrance on approach](walk_entry_open.png) |
+|---|---|
+| ![Closed glazed pair looking into the Walk Lab](walk_entry_closed.png) | ![Open leaves at the same entrance](walk_entry_open.png) |
+
+The doors start opening within 2.25 m of the center of the threshold. Each swing takes 0.85 seconds. They stay open while someone is within 2.65 m and wait 1.3 seconds after the last person leaves. A returning person reopens the doors. If a body blocks a leaf’s swing, both leaves pause until the space clears. The 89 leaves under the `open_doors` groups stay in their modeled positions.
+
+For a simulated robot, give it a collider and a `Rigidbody`, or use a `CharacterController`. A robot that plans a route through a closed doorway can request the opening first. Find the pair by `label` in the building’s `FordSwingDoors.pairs`, set its `holdOpen` to `true` and wait for `IsOpen`. Plan the route once the walking mesh includes the open doorway. Clear `holdOpen` after passage to restore automatic operation. A robot without a collider needs to keep the request active until it is clear of the swing.
+
 ## Rearrange a room
 
 Both scenes offer three layouts in each of 33 rooms, covering 245 movable pieces. Walk into a room with alternate layouts. The panel shows its number, the current layout and how many arrangements are available. Press **L** to cycle through them. The room keeps its selection when you leave. Other rooms keep their own arrangements.
@@ -67,9 +86,18 @@ For a fixed view during Play, disable the **Walk and Ride** GameObject before st
 | Atrium | Atrium, Forum, MABEL, Window Study Counter |
 | Eigen Café | Eigen, Eigen Market, Coffee Station |
 | Teaching | Room 1060 |
-| Walk Lab | Walk Lab, Robots, Treadmill |
+| Walk Lab | Walk Entry, Storage Doors, Robot Glass, Walk Lab, Robots, RC Pair, Treadmill |
+| Research and common spaces | Tracks, Blinds, Commons Stair |
 | Fly Lab | Fly Lab, Fly Office, Flight Shaft |
 | Outdoor testing | West Facade, Robot Garden, Mars Yard |
+
+| [Glass graphics](robot_glass.png) | [Walk Lab to storage](storage_doors.png) | [RC vehicles](rc_pair.png) |
+|---|---|---|
+| ![Robot graphics on the glass](robot_glass.png) | ![Storage entrance](storage_doors.png) | ![Two vehicles in the lab](rc_pair.png) |
+| [Window shades](blinds.png) | [Tracks](tracks.png) | [Collaboration stair](commons_stair.png) |
+| ![Roller shades at the windows](blinds.png) | ![Tracked robot in the garage](tracks.png) | ![Stair connecting the second and third floors](commons_stair.png) |
+
+In the Hierarchy, open **L1 → graphics** for the three robot decals and five room signs. The **blinds** groups on levels 1 through 4 contain 538 individual shade assemblies. The shades show sample drop heights and can be hidden or replaced independently. Look under **L1 → garage** for `garage_tracks` and **L1 → walk_lab** for `walk_rc_pair`. The collaboration stair and its upper guard are in **L2 → stairs** and **L3 → rails**.
 
 | [MABEL in the atrium](mabel.png) | [Walk Lab robots](robots.png) |
 |---|---|
@@ -105,7 +133,7 @@ The research water tank is in **Bay 1** on the first floor (Garage 1230). Search
 - Expand the building hierarchy by storey and trade. Each placement links to a reusable prefab in `Pieces/`. Edit one prefab to update all matching placements, or override a single instance. The standalone landscape modules are under `Landscape/`.
 - Each building piece has a three-level `LODGroup`. Use `LODGroup.ForceLOD(0)` for a close-up, `ForceLOD(2)` for the coarsest mesh and `ForceLOD(-1)` to restore automatic switching.
 - The two outdoor test areas, the café and the lab equipment stay in the building prefab. The laboratory robots and treadmill are static models.
-- Each `MeshCollider` combines the source hull faces for one piece, independently of visual LOD. Lift cars and sliding doors carry kinematic rigidbodies. The building prefab includes `FordLiftSystem`. The scenes also include `FordWalk` on **Walk and Ride**. Keep the `Runtime` folder when importing.
+- Each `MeshCollider` combines the source hull faces for one piece, independently of visual LOD. Lift cars, sliding elevator doors and the eight swinging leaves carry kinematic rigidbodies. The building prefab includes `FordLiftSystem`. The scenes also include `FordWalk` on **Walk and Ride**. Keep the `Runtime` folder when importing.
 - The package uses Unity meshes, textures and Standard materials without a glTF importer. Standard uses metallic in red and smoothness in alpha. The foliage uses alpha cutouts and triangles facing both ways. URP and HDRP projects require material conversion.
 
 ### Using the elevators in a simulation
@@ -118,8 +146,8 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,989 | 4,169,560 | 674,136 | 361,284 | 1,692 |
-| Roof height | 1,985 | 4,122,188 | 673,480 | 361,192 | 1,688 |
+| Showcase | 2,746 | 4,705,688 | 797,776 | 405,044 | 1,806 |
+| Roof height | 2,742 | 4,658,316 | 797,120 | 404,952 | 1,802 |
 
 The optional **HaywardSite** adds 1,062 placements and 6,545,808 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
 
@@ -131,13 +159,13 @@ Use Python 3.10+ and a licensed Unity 6000.6.10f1 editor with a graphics device.
 python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 ```
 
-Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json`, the room presets in `rooms/layouts.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
+Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json`, the room presets in `rooms/layouts.json`, hinge data in `doors/doors.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
 For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
 
 [Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script, editor script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 35 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
 
-The clean-import test enters Play Mode in each scene. It cycles each room through every preset, compares furniture transforms, checks that all other pieces stay in place and exercises recovery when furniture would surround the player. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
+The clean-import test enters Play Mode in each scene. It crosses each Walk Lab doorway in both directions, checks the closed and open colliders against the walking mesh, interrupts each closing cycle and places an obstruction in each swing. It cycles each room through every preset, compares furniture transforms, checks that all other pieces stay in place and exercises recovery when furniture would surround the player. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)
 

@@ -42,7 +42,20 @@ public static class ExportFord
         public int[] plan, roof;
         public FordRoomLayouts.Layout[] layouts;
     }
-    [Serializable] class Package { public Zone[] rooms; public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
+    [Serializable] class SwingLeaf { public int plan, roof; public float closedYaw; }
+    [Serializable] class SwingPair
+    {
+        public string label;
+        public float width;
+        public Vector3 center;
+        public SwingLeaf[] leaves;
+    }
+    [Serializable] class DoorSettings
+    {
+        public float openRadius, holdRadius, travelSeconds, holdSeconds;
+        public SwingPair[] pairs;
+    }
+    [Serializable] class Package { public DoorSettings doors; public Zone[] rooms; public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
 #pragma warning restore 0649
 
     static Texture2D Raw(string path)
@@ -274,7 +287,7 @@ public static class ExportFord
         finally { foreach (var stream in readers) stream.Dispose(); }
     }
 
-    static GameObject Assemble(Source src, bool site, Placement[] alternate = null, Zone[] rooms = null)
+    static GameObject Assemble(Source src, bool site, Placement[] alternate = null, Zone[] rooms = null, DoorSettings doors = null)
     {
         Groups.Clear();
         var root = new GameObject(site ? "HaywardSite" : alternate == null ? "FordRobotics" : "FordRoboticsRoofHeight");
@@ -318,6 +331,7 @@ public static class ExportFord
         if (!site)
         {
             WireLifts(root);
+            WireSwingDoors(root, doors, objects, alternate != null);
             root.AddComponent<FordRoomLayouts>().rooms = rooms.Select(r => new FordRoomLayouts.Room
             {
                 number = r.number, title = r.title, polygon = r.polygon, safe = r.safe, layouts = r.layouts,
@@ -325,6 +339,27 @@ public static class ExportFord
             }).ToArray();
         }
         return Save(root, root.name);
+    }
+
+    static void WireSwingDoors(GameObject root, DoorSettings settings, List<Transform> objects, bool taller)
+    {
+        var controller = root.AddComponent<FordSwingDoors>();
+        controller.openRadius = settings.openRadius;
+        controller.holdRadius = settings.holdRadius;
+        controller.holdSeconds = settings.holdSeconds;
+        controller.travelSeconds = settings.travelSeconds;
+        FordSwingDoors.Leaf Leaf(SwingLeaf row)
+        {
+            var pivot = objects[taller ? row.roof : row.plan];
+            var body = pivot.gameObject.AddComponent<Rigidbody>();
+            body.isKinematic = true;
+            body.useGravity = false;
+            return new FordSwingDoors.Leaf { hinge = pivot, closedYaw = row.closedYaw };
+        }
+        controller.pairs = settings.pairs.Select(p => new FordSwingDoors.Pair {
+            label = p.label, width = p.width, center = p.center,
+            leaves = p.leaves.Select(Leaf).ToArray()
+        }).ToArray();
     }
 
     static void WireLifts(GameObject root)
@@ -384,9 +419,9 @@ public static class ExportFord
 
     static void Showcase(Package data)
     {
-        var building = Assemble(data.scenes[0],false,rooms:data.rooms);
+        var building = Assemble(data.scenes[0],false,rooms:data.rooms,doors:data.doors);
         var site = Assemble(data.scenes[4],true);
-        var taller = Assemble(data.scenes[0],false,data.roof,data.rooms);
+        var taller = Assemble(data.scenes[0],false,data.roof,data.rooms,data.doors);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var baseline = (GameObject)PrefabUtility.InstantiatePrefab(building);
         var walker = new GameObject("Walk and Ride");
@@ -434,6 +469,14 @@ public static class ExportFord
         CameraView("MABEL",new Vector3(-31.04f,1.4f,4.54f),new Vector3(-28,1.083f,6),49.38312f,false);
         CameraView("Robots",new Vector3(-1.04f,1.02f,1.22f),new Vector3(-1,.56f,-1.27f),56.85810f,false);
         CameraView("Room 1060",new Vector3(-37.91f,3.1f,-1.35f),new Vector3(-47.6f,1.08f,-8.2f),48.21061f,false);
+        var entry = data.doors.pairs.Single(p => p.label == "walk_atrium").center;
+        CameraView("Walk Entry",new Vector3(-12.97f,1.53f,3.34f),new Vector3(-9.13f,1.34f,1.94f),43.142108f,false);
+        CameraView("Robot Glass",new Vector3(-6.07f,1.42f,8.66f),new Vector3(-5.22f,1.25f,6.94f),29.499500f,false);
+        CameraView("Blinds",new Vector3(-25.39f,6.7f,-30.99f),new Vector3(-25.91f,6.8f,-33.92f),51.282012f,false);
+        CameraView("Tracks",new Vector3(-31.65f,1.62f,-25.13f),new Vector3(-29.12f,0.77f,-26.87f),45.782624f,false);
+        CameraView("RC Pair",new Vector3(2.234f,0.775f,1.197f),new Vector3(2.556f,0.138f,-0.218f),24.192589f,false);
+        CameraView("Storage Doors",new Vector3(-8.03f,1.6f,-8.26f),new Vector3(-7.15f,1.33f,-12.71f),47.924978f,false);
+        CameraView("Commons Stair",new Vector3(-34.57f,6.68f,-26.31f),new Vector3(-30.4f,7.41f,-23.55f),67.419332f,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
         CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
         CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);
@@ -461,6 +504,12 @@ public static class ExportFord
         LightRoom("Eigen",new Vector3(-6.06f,2.73f,21.04f),5.1f,.56f);
         LightRoom("Kiosk",new Vector3(-10.34f,2.72f,19.84f),4.1f,.67f);
         LightRoom("Coffee Station",new Vector3(-13.46f,2.26f,19.97f),3.4f,.53f);
+        LightRoom("Robot Glass",new Vector3(-5.92f,3.12f,8.19f),4.25f,.57f);
+        LightRoom("Storage",new Vector3(-7.16f,3.15f,-10.24f),5.05f,.61f);
+        LightRoom("Tracks",new Vector3(-29.52f,3.64f,-25.73f),6.25f,.72f);
+        LightRoom("Commons Stair",new Vector3(-31.22f,9.63f,-22.36f),6.3f,.68f);
+        LightRoom("Walk Entry",entry + new Vector3(-1.75f,2.68f,-.35f),4.85f,.68f);
+        LightRoom("Robot test area",new Vector3(-1.12f,3.21f,.33f),5.2f,.57f);
         LightRoom("Walk Lab",new Vector3(-.53f,3.4f,-3.82f),7.6f,.6f);
         LightRoom("Fly Lab",new Vector3(8.6f,4.5f,8.12f),8.8f,.63f);
         LightRoom("Fly Office",new Vector3(11.4f,2.55f,12.72f),5.9f,.57f);

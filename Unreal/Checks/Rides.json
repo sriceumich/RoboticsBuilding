@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "driver": "Tools/PlayTest/FRBRun.cpp",
   "renderer": "NullRHI",
   "fixed_step_hz": 60,
@@ -20,11 +20,11 @@
     {
       "engine": "5.5.4",
       "map": "Building",
-      "map_sha256": "93e13c852489afabf558164534a9e96d0a53c112dc3a78a89b6b5eb38ccf23f2",
+      "map_sha256": "cf9369c66c655eb553bd62adec4e019118448e317efb181ab3dfae8f9e7cd2ef",
       "nav_lobbies": 8,
       "nav_shaft_points_excluded": 8,
       "nav_probes": 24,
-      "door_leaf_samples": 30300,
+      "door_leaf_samples": 30340,
       "max_delta_from_90cm_rider_offset": 3.7389,
       "arrivals": [
         {
@@ -48,16 +48,20 @@
           "car_z": 518.0
         }
       ],
+      "commons_stair_pawn_z_cm": {
+        "L3": 1050.09,
+        "L2": 608.15
+      },
       "passed": true
     },
     {
       "engine": "5.5.4",
       "map": "RoofHeight",
-      "map_sha256": "21071e34abeaf153db2f7d40beac85c7db4d2d9be9f56dfec600a442345835e0",
+      "map_sha256": "75578f8bfa32b6161cdd3c1c42e503d77effbf2ed828d4e8d8c6517cbfe95d80",
       "nav_lobbies": 8,
       "nav_shaft_points_excluded": 8,
       "nav_probes": 24,
-      "door_leaf_samples": 30290,
+      "door_leaf_samples": 30360,
       "max_delta_from_90cm_rider_offset": 3.7389,
       "arrivals": [
         {
@@ -81,16 +85,20 @@
           "car_z": 518.0
         }
       ],
+      "commons_stair_pawn_z_cm": {
+        "L3": 1050.09,
+        "L2": 608.15
+      },
       "passed": true
     },
     {
       "engine": "5.8.0",
       "map": "Building",
-      "map_sha256": "93e13c852489afabf558164534a9e96d0a53c112dc3a78a89b6b5eb38ccf23f2",
+      "map_sha256": "cf9369c66c655eb553bd62adec4e019118448e317efb181ab3dfae8f9e7cd2ef",
       "nav_lobbies": 8,
       "nav_shaft_points_excluded": 8,
       "nav_probes": 24,
-      "door_leaf_samples": 30280,
+      "door_leaf_samples": 30350,
       "max_delta_from_90cm_rider_offset": 3.7389,
       "arrivals": [
         {
@@ -114,16 +122,20 @@
           "car_z": 518.0
         }
       ],
+      "commons_stair_pawn_z_cm": {
+        "L3": 1050.09,
+        "L2": 608.15
+      },
       "passed": true
     },
     {
       "engine": "5.8.0",
       "map": "RoofHeight",
-      "map_sha256": "21071e34abeaf153db2f7d40beac85c7db4d2d9be9f56dfec600a442345835e0",
+      "map_sha256": "75578f8bfa32b6161cdd3c1c42e503d77effbf2ed828d4e8d8c6517cbfe95d80",
       "nav_lobbies": 8,
       "nav_shaft_points_excluded": 8,
       "nav_probes": 24,
-      "door_leaf_samples": 30280,
+      "door_leaf_samples": 30320,
       "max_delta_from_90cm_rider_offset": 3.7389,
       "arrivals": [
         {
@@ -147,6 +159,10 @@
           "car_z": 518.0
         }
       ],
+      "commons_stair_pawn_z_cm": {
+        "L3": 1050.09,
+        "L2": 608.15
+      },
       "passed": true
     }
   ]
