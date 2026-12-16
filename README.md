@@ -12,6 +12,10 @@ You’re welcome to use this model for University of Michigan business, includin
 
 ## Open the building
 
+[**STL, OBJ and FBX downloads**](models/README.md) · [323 kit parts](models/README.md#kit-parts) · [Robots](models/README.md#robots) · [Individual floors](models/README.md#individual-floors)
+
+Looking for a visitor gift? [Download the print pack](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/print/Visitor_Gifts.zip) for a 1:600 building, a Walk Lab quadruped and printable visitor cards. The [print guide](models/print/README.md) shows how the two-piece building fits together.
+
 [Download Unity 6](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/Unity/RoboticsBuilding-Unity.zip) · [Download Unreal 5.5 and 5.8](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/Unreal/RoboticsBuilding-Unreal.zip) · [Elevator controls](#ride-the-elevators)
 
 | Environment | Start here |
