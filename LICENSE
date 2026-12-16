@@ -1,12 +1,14 @@
 RoboticsBuilding
 Copyright 2026 Sean Rice
 
-Sean Rice created and owns this stack. It is released under CC BY-NC 4.0
-(non-commercial use with attribution).
+You're welcome to use and adapt RoboticsBuilding for non-commercial
+projects under Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0). When you share it, please credit Sean Rice, University of
+Michigan, link to the project and license below, and mention any changes
+you made.
 
-Please credit Sean Rice, University of Michigan, link to
-https://github.com/sriceumich/RoboticsBuilding and
-https://creativecommons.org/licenses/by-nc/4.0/ and indicate changes.
+https://github.com/sriceumich/RoboticsBuilding
+https://creativecommons.org/licenses/by-nc/4.0/
 
 This license covers the original work in this repository. Third-party
 materials retain their own terms as described in textures/SOURCES.md.

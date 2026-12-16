@@ -1,8 +1,8 @@
 # Ford Motor Company Robotics Building
 
-University of Michigan · North Campus · Ann Arbor
+RoboticsBuilding is a 3D model of the Ford Motor Company Robotics Building on the University of Michigan’s North Campus in Ann Arbor. You can use the whole building for a simulation or take individual rooms, stairs and test courses into your own scene.
 
-**Sean Rice** · University of Michigan · [Citation](CITATION.cff) · [CC BY-NC 4.0](LICENSE) · Version 1.1.0
+Sean Rice · University of Michigan · Version 1.1.0 · [How to cite](#how-to-cite) · [CC BY-NC 4.0](LICENSE)
 
 ![View down the atrium toward Eigen Café, the maize stair and the glass lab walls](views/atrium_wide.png)
 
@@ -52,6 +52,8 @@ The [Robot Garden](https://audio.robotics.umich.edu/140-robot-garden.html) has s
 The Hayward entrance has two angled banks of four glazed leaves. The smaller east vestibule turns under the cantilever, with separate openings along the limestone wall. The [atrium](views/forum.png) has white bands set into [polished aggregate concrete](views/concrete.png), overhead panels and a maize stair with mirrored fins. [Eigen Café](https://dining.umich.edu/menus-locations/cafes/eigen-cafe/) is a compact retail unit with a service counter, kiosk, merchandise and coolers.
 
 The [Walk Lab](https://audio.robotics.umich.edu/120-walk-lab.html) includes two quadrupeds, a mobile manipulator and a tethered biped. The treadmill is represented by a near-flush deck 4 mm above the floor with a marked surround. The [Fly Lab](https://audio.robotics.umich.edu/110-fly-lab.html) includes a netted testing space, overhead framing, tracking equipment and a quadrotor. Doors, robots and lab equipment are static. Use [the lab sightline](views/walk_view.png) and [floor plan](views/level_1.png) to review the layout.
+
+Researchers use U-M’s [10,000-gallon water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/) to test underwater robots. You’ll find a simplified [model of the tank](pieces/research_tank.glb) on the first floor under `L1/furniture`. The water is a static surface. The kit doesn’t simulate currents or buoyancy.
 
 ### Interior details
 
@@ -174,14 +176,38 @@ sha256sum -c SHA256SUMS
 
 ## Scope and references
 
-This architectural reconstruction uses the four 2021 U-M composite floor plans AC-01 through AC-04 and their 30 ft structural grid. The supplied drawing set has SHA-256 `6d1aa7dec95fad9f339a9cdf022953fa8197e9fb38cadafa346a804437a968fb`. Modeled slab area is 12,400.14 m² after stair, atrium and lift openings. The [university description](https://robotics.umich.edu/about/facilities/ford-robotics-building/) lists 134,000 ft² for the building. These areas are useful as a scale check and use different measurement conventions.
+[Michigan Engineering’s account of the 2021 opening](https://news.engin.umich.edu/2021/03/u-michigan-ford-open-world-class-robotics-complex/) describes the U-M labs and classrooms on the first three floors, Ford’s research space on the fourth and the outdoor terrain where teams test rovers.
+
+The model follows the four 2021 U-M floor plans AC-01 through AC-04 and their 30 ft structural grid. The slabs cover 12,400.14 m² after subtracting the stair, atrium and elevator openings. U-M lists [134,000 ft² for the building](https://robotics.umich.edu/about/facilities/ford-robotics-building/). The two figures use different measurement conventions.
+
+The SHA-256 checksum for the source drawings is `6d1aa7dec95fad9f339a9cdf022953fa8197e9fb38cadafa346a804437a968fb`.
 
 The [audio tour](https://audio.robotics.umich.edu/), [tour map](https://audio.robotics.umich.edu/tourmap/), [atrium photograph](https://audio.robotics.umich.edu/100-atrium.html), supplied photographs and footage and [Sketchfab preview](https://sketchfab.com/3d-models/u-m-ford-motor-company-robotics-building-8b228b54b3bc4ccfa75c5d8cb872b4da) informed the exterior, lab locations and stair design. The package excludes the original drawings, photographs, footage and BINZ files.
 
 Heights, wall thicknesses, façade divisions, roof equipment, finish choices and room contents are approximations. Some openings are widened for traversal. The kit is intended for visualization and simulation. Do not rely on it for construction or physical navigation.
 
-## License and citation
+## How to cite
 
-Sean Rice created and owns this stack. It is released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for non-commercial use with attribution. See [LICENSE](LICENSE) and the [third-party material notices](textures/SOURCES.md).
+If you use RoboticsBuilding in your research, teaching, or a publication, please cite it.
 
-Suggested credit is **Sean Rice, University of Michigan. RoboticsBuilding, version 1.1.0 (2026).** [Repository](https://github.com/sriceumich/RoboticsBuilding) · [Machine-readable citation](CITATION.cff). Include the license link and describe your changes when sharing an adaptation.
+You can copy the citation below or choose **Cite this repository** in the [GitHub sidebar](https://github.com/sriceumich/RoboticsBuilding). GitHub uses [`CITATION.cff`](CITATION.cff) to provide both APA and BibTeX.
+
+> Sean Rice - University of Michigan. (2026). *Ford Motor Company Robotics Building Kit* (Version 1.1.0) [Computer software].
+> https://github.com/sriceumich/RoboticsBuilding
+
+```bibtex
+@software{rice2026_roboticsbuilding,
+  author  = {{Sean Rice - University of Michigan}},
+  title   = {{Ford Motor Company Robotics Building Kit}},
+  year    = {2026},
+  version = {1.1.0},
+  url     = {https://github.com/sriceumich/RoboticsBuilding},
+  license = {CC-BY-NC-4.0}
+}
+```
+
+## License
+
+You’re welcome to use and adapt the kit for non-commercial projects under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). When you share it, please credit Sean Rice, University of Michigan, link to the license and mention any changes you made.
+
+See the [full license](LICENSE) and [credits for the textures, lighting and fonts](textures/SOURCES.md).
