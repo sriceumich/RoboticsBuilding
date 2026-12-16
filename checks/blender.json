@@ -9,13 +9,13 @@
     "textures/Plaster007.txt"
   ],
   "version": "5.2.4 LTS",
-  "pieces": 1668,
-  "shared_meshes": 216,
-  "triangles": 2827048,
+  "pieces": 1665,
+  "shared_meshes": 218,
+  "triangles": 2923660,
   "roof_height": {
-    "pieces": 1664,
-    "shared_meshes": 215,
-    "triangles": 2779676
+    "pieces": 1661,
+    "shared_meshes": 217,
+    "triangles": 2876288
   },
   "packed_images": [
     "Metal024",
@@ -112,6 +112,7 @@
     "approach",
     "atrium",
     "atrium_wide",
+    "biped",
     "cafe",
     "concrete",
     "coolers",
@@ -134,10 +135,14 @@
     "level_3",
     "level_4",
     "lounge",
+    "mabel",
+    "manipulator",
     "mars",
     "mars_course",
     "office",
     "portal",
+    "quadruped",
+    "robots",
     "south",
     "stair",
     "treadmill",

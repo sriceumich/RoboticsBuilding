@@ -45,11 +45,19 @@ For a fixed view during Play, disable the **Walk and Ride** GameObject before st
 | Area | Cameras |
 |---|---|
 | Hayward Street | South, Front, Portal, East Doors |
-| Atrium | Atrium, Forum, Window Study Counter |
+| Atrium | Atrium, Forum, MABEL, Window Study Counter |
 | Eigen Café | Eigen, Eigen Market, Coffee Station |
-| Walk Lab | Walk Lab, Treadmill |
+| Walk Lab | Walk Lab, Robots, Treadmill |
 | Fly Lab | Fly Lab, Fly Office, Flight Shaft |
 | Outdoor testing | West Facade, Robot Garden, Mars Yard |
+
+| [MABEL in the atrium](mabel.png) | [Walk Lab robots](robots.png) |
+|---|---|
+| ![MABEL mid-stride in a freestanding glass display](mabel.png) | ![Mobile manipulator and two quadrupeds in Walk Lab 1020](robots.png) |
+
+Choose **MABEL** to see the exhibit beside the forum. Its placement is a proposal for this model. Under `L1/exhibits`, the `mabel_biped` and `mabel_vitrine` prefabs share a pivot. Move both together to relocate the exhibit. The vitrine carries the collision shape.
+
+![Staffed Eigen Café counter beside the market](eigen.png)
 
 | [Inside the market](eigen_market.png) | [Self-service counter](coffee_station.png) |
 |---|---|
@@ -57,7 +65,7 @@ For a fixed view during Play, disable the **Walk and Ride** GameObject before st
 
 ![Chairs facing the windows along the continuous study counter](window_study_counter.png)
 
-In the Hierarchy, expand `L1/eigen` to edit the market and coffee station. Expand `L1/eigen_windows` for the 20 worktop sections, 40 chairs and six removable study sets along the glass. The white worktop sits 0.759 m above the floor.
+Find `cafe_servery` under `L1/furniture` for the staffed counter, menu boards, registers and pastry case. Expand `L1/eigen` to edit the snack shelves and the coffee station outside the market. Expand `L1/eigen_windows` for the 20 worktop sections, 40 chairs and six removable study sets along the glass. The white worktop sits 0.759 m above the floor.
 
 ![Robot Garden and the west side of the building in Unity](west_facade.png)
 
@@ -90,10 +98,10 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,668 | 2,827,048 | 404,432 | 186,924 | 1,450 |
-| Roof height | 1,664 | 2,779,676 | 403,776 | 186,832 | 1,446 |
+| Showcase | 1,665 | 2,923,660 | 402,436 | 189,168 | 1,446 |
+| Roof height | 1,661 | 2,876,288 | 401,780 | 189,076 | 1,442 |
 
-The optional **HaywardSite** adds 1,183 placements and 10,748,698 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
+The optional **HaywardSite** adds 1,062 placements and 6,545,808 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
 
 ## Rebuild and verify
 
@@ -107,7 +115,7 @@ Use `--output /path/to/results` to keep a separate build. The builder reads the 
 
 For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script and notice byte for byte with its source. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 24 navigation routes, including the market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 25 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
 
 The clean-import test enters Play Mode in each scene. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
 

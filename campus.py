@@ -11,9 +11,9 @@ COLORS.update(asphalt=('55575a',.83,0,1,'Plaster007'),base=('a4a7a5',.74,0))
 
 # Each size shares its mesh across placements. The source models remain in
 # metres in planting/. Bake uniform sizes into the mesh for rigid-only loaders.
-HEIGHTS={'maple':12.8,'birch':10.8,'spruce':4.1,'spruce_small':2.55,
-         'lilac':1.85,'boxwood':.81,'hairgrass':.71,'ripe':.63,
-         'hairgrass_low':.41,'ripe_low':.36}
+HEIGHTS={'maple':6.4,'birch':5.4,'spruce':2.45,'spruce_small':1.85,
+         'lilac':1.06,'boxwood':.43,'hairgrass':.63,'ripe':.58,
+         'hairgrass_low':.35,'ripe_low':.32}
 
 
 def load_plant(gl, key, images):
@@ -87,12 +87,17 @@ def garden_verge(k):
             drift(k,rng,grade(u,v),low=(u<.58 or v>.74))
         for i in range(5):
             drift(k,rng,berm((i+rng.uniform(.19,.9))/5,(j+rng.random())/50))
-    for i in range(11):
-        plant(k,rng,'spruce_small' if i%3==1 else 'spruce',
-              grade(.275+.115*sin(i*4),.046+.052*i))
+    # In the Robot Garden photo the little conifers stop opposite the
+    # stairs. The northern berm and the approach to the ramp are open.
+    # Offsets follow the sloping planting strip, away from its curb.
+    for u,v,size in [(-9.7,-17.2,'spruce_small'),(-8.1,-15.6,'spruce')]:
+        plant(k,rng,size,(*garden(u,v),.084))
+    for across,along,size in [(.32,.112,'spruce'),(.47,.17,'spruce_small'),
+                              (.29,.253,'spruce'),(.43,.369,'spruce'),
+                              (.34,.441,'spruce_small')]:
+        plant(k,rng,size,grade(across,along))
 
-    # A short return road and a stand of deciduous trees close the end of
-    # the garden view. Keep the whole roadside on the optional site mesh.
+    # The M-Air field across the service drive is open turf.
     m=k.part('Garden_crossing')
     def pad(mat,a,b,v0,v1,z):
         polygon=sh.Polygon([garden(u,v) for u,v in [(a,v0),(b,v0),(b,v1),(a,v1)]])
@@ -112,49 +117,53 @@ def garden_verge(k):
         m.rod('dark',(*p,6.13),(*garden(-15.4,t),6.13),.047,10)
         m.box('dark',(*garden(-15.3,t),6.14),(.61,.245,.12),-15,False)
         m.box('light',(*garden(-15.3,t),6.08),(.52,.195,.024),-15,False)
-    # Across the road the trees screen the horizon at eye level. Leave
-    # the pedestrian approach and the gap for the cross street open.
     pad('yard_grass',-30,-21.1,-26,23,.08)
     pad('yard_grass',-30,-21.1,-44,-36,.08)
     k.place(m.name,(0,0,0),group='plot')
-    # The north edge sits beyond the access path at the far end of the course.
-    pad('yard_grass',-23,7,41,50,.082)
-    for j in range(9):
-        p=garden(-21+3.25*j,45+rng.uniform(-2.3,2.32))
-        plant(k,rng,'maple' if j%3 else 'birch',(*p,.078))
-        for kx in (-1.09,.01,1.1):
-            plant(k,rng,'lilac',(*garden(-21+3.25*j+kx,42+rng.uniform(-.2,.77)),.079))
-    for j in range(14):
-        p=garden(-24+rng.uniform(-1.95,1.75),-24+3.39*j)
-        plant(k,rng,'birch' if j%3==1 else 'maple',(*p,.076))
-    for j in range(36):
-        p=garden(-22+rng.uniform(-1.12,.18),-25+1.32*j)
-        plant(k,rng,'lilac' if j%3 else 'boxwood',(*p,.076))
-    for j in range(9):
-        p=garden(-19.8+j*3.27,rng.uniform(-42.3,-38.34))
-        plant(k,rng,'birch' if j%3 else 'maple',(*p,.081))
-    for j in range(4):
-        p=garden(-8.65-1.04*j,-24.3+.95*j)
-        plant(k,rng,'lilac',(*p,.066))
 
 
-def eastern_grove(k):
-    """Illustrative tree line behind Mars Yard, clear of the rover course."""
+def north_woodlot(k):
+    """The visible woodland starts on the far side of the access drive."""
+    # Local XY in metres. The breaks in the woodland follow the parking
+    # entrance and the opening near the east edge of the building. The
+    # photos bound the stands. Individual stems are estimates.
     rng=Random(7142)
-    m=k.part('East_verge')
-    band=sh.Polygon([(69,30.46),(80,33.9),(91.7,37.5),(103.5,34.3),
-                     (96,17),(99,14.6),(112,35),(100,46),(69,40)])
-    m.plate('yard_grass',band,-.715,.028,False)
+    m=k.part('North_verge')
+    edge=[(-21,62),(-2,58.4),(20,54.8),(40,51.9),(61,50.8),
+          (73,48.4),(82,46.1),(100,43.3),(113,41.7),(117,42.4)]
+    drive=sh.LineString(edge)
+    bank=sh.Polygon(edge+[(117,53.4),(-21,74)])
+    road=sh.Polygon(edge+[(x,y-6.2) for x,y in reversed(edge)])
+    m.plate('asphalt',road,-.715,.035,False)
+    m.plate('yard_grass',bank,-.715,.072,False)
+    # Keep the Mars Yard approach and verge clear up to the drive.
+    # Trim the verge back from both the course and the wall.
+    verge=sh.Polygon([(69,28.8),(95,33.1),(101.2,30.4),(92.9,15.5),
+                      (96.1,14.5),(109.5,36.2),(111.5,36.0),(111.5,39),(69,45)])
+    verge=verge.difference(road).difference(footprints()[1].buffer(.15))
+    m.plate('yard_grass',verge,-.715,.028,False)
     k.place(m.name,(0,0,0),group='plot')
-    for i in range(10):
-        plant(k,rng,'maple' if i%3==1 else 'birch',
-              (70.8+3.78*i,38.7+rng.uniform(-.65,1.17),.025))
-    for i in range(4):
-        plant(k,rng,'birch' if i%2 else 'maple',(99.7+2.28*i,19.5+4.37*i,.024))
-    for j in range(120):
-        p=(rng.uniform(69.4,107.4),rng.uniform(31.7,40.5),.027)
-        if band.buffer(-.56).contains(sh.Point(*p[:2])):
-            plant(k,rng,'lilac' if j%4 else 'boxwood',p)
+    stands=[
+        ('maple',[(-16,66.8),(-8.6,65.2),(.8,62.7),(6.3,64.2),(16.1,60.2),
+                  (28.4,58.6),(42.7,57.7),(49.1,55.9),(69.5,53.8),
+                  (86.8,51.4),(96.2,49.3),(100.9,51.5),(110.9,46.4)]),
+        ('birch',[(-12.5,69.5),(-4.6,63.8),(11.2,60.0),(24.3,62.1),
+                  (33.8,56.9),(47.3,61.3),(64.4,56.4),(73.5,54.8),
+                  (92.0,51.7),(105.3,47.6),(113.9,49.6)]),
+        ('lilac',[(-12.6,63.8),(-4.0,61.1),(1.6,60.3),(3.1,60.7),
+                  (15.6,58.7),(29.5,56.0),(31.7,56.5),(42.6,55.2),
+                  (48.7,53.8),(65.7,52.6),(67.5,52.9),(88.5,47.8),
+                  (90.3,48.9),(96.8,46.6),(99.7,45.6),(101.6,45.7),
+                  (107.3,45.4),(109.6,44.7)])]
+    for name,points in stands:
+        for x,y in points:
+            point=sh.Point(x,y)
+            assert bank.contains(point) and drive.distance(point) > HEIGHTS[name]*.65
+            plant(k,rng,name,(x,y,.072))
+            if name == 'lilac':
+                # Low understorey within the same woodland patches.
+                for dx,dy in [(-.58,.52),(.43,.61)]:
+                    plant(k,rng,name,(x+dx,y+dy,.072))
 
 
 def build():
@@ -238,7 +247,7 @@ def build():
         k.place(m.name,(a.x-(b.y-a.y)*39,a.y+(b.x-a.x)*39,-.022),np.degrees(np.arctan2(b.y-a.y,b.x-a.x)),group='plot')
     rng=Random(42)
     # Plant only on lawn, with open routes to both entrance aprons.
-    beds=grass.buffer(-.23).difference(reserve)
+    beds=grass.buffer(-.34).difference(reserve.buffer(.32))
     for j in range(135):
         pos=facade.interpolate(10+.73*j)
         for lane in range(3):
@@ -250,7 +259,7 @@ def build():
             else:
                 drift(k,rng,(x,y,.019),low=lane>0)
     garden_verge(k)
-    eastern_grove(k)
+    north_woodlot(k)
     gl=GLB()
     meshes={name:gl.mesh(name,m.faces) for name,m in k.parts.items() if m.count}
     images={}

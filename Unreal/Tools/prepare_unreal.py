@@ -162,7 +162,7 @@ names = list(recipe['library'])
 if '--test' in args:
     names=[n for n in names if n in ('slab_1','slab_4','roof_deck','frb_fins_1712_4420',
                                      'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
-           or n.startswith(('lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
+           or n.startswith(('mabel_','walk_','lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
            or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
 result = {name:[] for name in names}
 for name in names:
@@ -199,6 +199,8 @@ for node in site[0]['nodes']:
 # Keep the source poses for both maps in the verification data. Native
 # positions are in centimetres with mirrored Y and FOV is horizontal.
 cameras = [
+    ('MABEL',(3104,454,140),(2800,600,108.3),math.degrees(2*math.atan(18/27))),
+    ('Walk Lab robots',(104,122,102),(100,-127,56),math.degrees(2*math.atan(18/19))),
     ('Walking Lab',(456,184,121),(58,-320,93),78.6),
     ('Robot treadmill',(-240,-400,147),(-6,-654,85),61.9),
     ('Fly Lab',(-346,871,154),(-970,663,141),90.),
@@ -222,6 +224,7 @@ cameras = [
 ]
 doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
            cameras=cameras, camera_aspects={'Robot Garden elevation':1.905,
+                                            'MABEL':1.45, 'Walk Lab robots':1.75,
                                             'Eigen Cafe':1.8,
                                             'Cafe store':1.64,
                                             'Eigen market':1.65,

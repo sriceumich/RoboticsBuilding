@@ -113,6 +113,7 @@ for x,y in [(3,-9),(14,-3),(24,-3),(31,-3),(39,-3),(49,-3)]:
 for x,y,z in [(13.83,.0,0),(14.16,20.425,5.18)]:
     lamp('Cab diffuser','AREA',(x,y+1.14,z+2.48),(x,y+.58,z),84,(1,.91,.83),1.35,True)
     lamp('Lobby downlight','AREA',(x,y-1.35,z+2.94),(x,y,z+1.25),88,(1,.96,.92),1.58,True)
+lamp('Exhibit fill','AREA',(28.36,-6.,2.114),(28,-6,1.04),26,(1.,.967,.887),1.25,True)
 lamp('Office softbox','AREA',(50.0,19.53,3.09),(50.3,20.86,.75),170,(.95,.97,1.),2.48,True)
 # Approximate coated glass in Cycles, with daylight transmission through the two glass faces.
 for mat in bpy.data.materials:
@@ -160,6 +161,11 @@ views={
  'garden_axis':((-12.6,.25,1.55),(-11.37,12.6,.88),21,0,1.72),
  'mars_course':((90.3,14.23,1.34),(93.23,25.16,.61),24,0,1.77),
  'concrete':((23.52,-15.27,.575),(23.92,-15.83,0),38,0,1.6),
+ 'mabel':((31.04,-4.54,1.4),(28,-6,1.083),27,0,1.45),
+ 'robots':((1.04,-1.22,1.02),(1.,1.27,.56),19,0,1.75),
+ 'quadruped':((2.167,.576,.811),(.72,.854,.282),34,0,1.43),
+ 'manipulator':((.022,-.111,1.188),(-.918,1.403,.699),34,0,1.08),
+ 'biped':((-1.176,4.389,1.04),(-.044,6.363,.742),44,0,1.03),
  'walk_view':((4.2,-6.92,1.46),(.07,3.16,1.32),30,0,1.66),
  'atrium_wide':((37,-7.67,1.55),(13.76,-10.4,6.65),23,0,1.63),
  'walk_lab':((4.56,-1.84,1.21),(.58,3.2,.93),22,0,1.62),
@@ -196,6 +202,10 @@ cams={}
 for name,(pos,at,mm,scale,aspect) in views.items():
     data=bpy.data.cameras.new(name)
     data.lens=mm
+    if name in ('quadruped','manipulator','biped'):
+        data.dof.use_dof=True
+        data.dof.focus_distance=(Vector(pos)-Vector(at)).length-.095
+        data.dof.aperture_fstop=5.6
     data.clip_end=1500
     data.clip_start=.045
     if scale:data.type='ORTHO';data.ortho_scale=scale
@@ -206,7 +216,7 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
+    inside=name in ('quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')

@@ -120,6 +120,54 @@ def measure_cafe(world, placements, actors):
     return checks
 
 
+def measure_exhibits(world, placements):
+    rows = {p['module']:p for p in placements}
+    case = rows['mabel_vitrine']
+    biped = rows['mabel_biped']
+    assert case['xyz']==biped['xyz'] and case['rz']==biped['rz']
+    x,y,z = case['xyz']
+    top = []
+    for detailed in (False,True):
+        hit = trace(world,(100*x,-100*y,100*z+270),(100*x,-100*y,100*z+200),detailed)
+        assert hit, ('MABEL',detailed)
+        top.append(round(hit.to_tuple()[5].z-100*z,2))
+    assert max(abs(v-219.2) for v in top)<.1, top
+    counter = rows['cafe_servery']
+    x,y,z = counter['xyz']
+    angle = radians(counter['rz'])
+    samples = []
+    for u,expected in ((82.8,90.4),(228.8,129.55),(372.6,104.2)):
+        # Local Y is -206.5 cm. Reflect plan Y after rotation.
+        a = x*100+u*cos(angle)+206.5*sin(angle)
+        b = -y*100-u*sin(angle)+206.5*cos(angle)
+        height = trace_z(world,a,b,-100,True)-100*z
+        assert abs(height-expected) < .1, (u,height,expected)
+        samples.append(round(height,2))
+    # Confirm the staff passage east of the pickup counter is open.
+    a = x*100 + 548*cos(angle) + 173*sin(angle)
+    b = -y*100 - 548*sin(angle) + 173*cos(angle)
+    aisle = [round(trace_z(world,a,b,-100,detailed)-100*z,2) for detailed in (False,True)]
+    assert max(abs(h) for h in aisle) < .1, aisle
+    return dict(vitrine_hull=top[0], vitrine_mesh=top[1], servery_mesh=samples,
+                staff_passage_hull=aisle[0], staff_passage_mesh=aisle[1])
+
+
+def check_trees(placements):
+    trees = {}
+    for kind, count, height in [('maple',13,640), ('birch',11,540),
+                                ('spruce',4,245), ('spruce_small',3,185)]:
+        key = 'Site_'+kind
+        group = [p for p in placements if p['module']==key]
+        top = meshes[key].get_bounding_box().max.z
+        assert len(group)==count and abs(top-height)<.1, (kind,len(group),top)
+        if kind in ('maple','birch'):
+            assert all(p['xyz'][1]>46 for p in group), kind
+        else:
+            assert all(p['xyz'][0]<0 for p in group), kind
+        trees[kind] = dict(instances=len(group),crown_top_cm=round(top,2))
+    return trees
+
+
 def measure_windows(world, placements, actors):
     # Sample each worktop through its midpoint, clear of the study sets.
     tops, chairs, samples = [], [], []
@@ -246,7 +294,7 @@ def check_map(path, placements, top_cm):
 
     cameras = [a for a in all_actors if isinstance(a,ue.CameraActor)]
     assert len(cameras) == len(stage['cameras']) == len({r[0] for r in stage['cameras']})
-    for label in ('Robot Garden elevation','Eigen Cafe','Cafe store','Eigen market','Window study counter'):
+    for label in ('MABEL','Walk Lab robots','Robot Garden elevation','Eigen Cafe','Cafe store','Eigen market','Window study counter'):
         assert label in by_label, label
     for key,pos,aim,fov in stage['cameras']:
         cam = by_label[key]
@@ -264,7 +312,7 @@ def check_map(path, placements, top_cm):
             ratio = component.get_editor_property('aspect_ratio')
             assert abs(ratio-stage['camera_aspects'][key]) < .00001, key
     for key in ['Walking Lab front','Walking Lab rear','Fly Lab','Fly Lab office','Flight shaft',
-                'Eigen counter','Eigen shop','Eigen appliances']:
+                'MABEL','Eigen counter','Eigen shop','Eigen appliances']:
         lamp = by_label[key+' fill'].get_component_by_class(ue.PointLightComponent)
         assert lamp.get_editor_property('intensity') > 0 and lamp.get_editor_property('use_temperature')
 
@@ -292,6 +340,8 @@ def check_map(path, placements, top_cm):
                 site_triangles=sum(triangles[p['module']][0] for p in placements if p['group']=='Site'),
                 flight_shaft_cm=measure_shaft(world,top_cm),
                 robot_garden_cm=measure_garden(world,placements),
+                trees=check_trees(placements),
+                exhibits_cm=measure_exhibits(world,placements),
                 eigen_cafe_cm=measure_cafe(world,placements,by_label),
                 study_counter_cm=measure_windows(world,placements,by_label),
                 building_placements=len(building), building_meshes=len(set(building)),

@@ -31,9 +31,9 @@
   "LOD2.glb"
  ],
  "triangles": [
-  2827048,
-  404432,
-  186924
+  2923660,
+  402436,
+  189168
  ],
  "levels": [
   {
@@ -2556,6 +2556,11 @@
     4.216277999999999,
     14.02,
     -12.23376
+   ],
+   [
+    29.776098,
+    0.0,
+    6.00765
    ]
   ],
   "target_rooms": [
@@ -2582,10 +2587,11 @@
    "collaboration",
    "lab_gallery",
    "ford_gallery",
-   "ford_lounge"
+   "ford_lounge",
+   "mabel"
   ]
  },
- "collision_hulls": 7697,
+ "collision_hulls": 7645,
  "modules": "modules.json",
  "collision": "collision.glb",
  "walk_regions": [
@@ -3161,6 +3167,30 @@
     [
      3.2332079999999994,
      -11.250689999999999
+    ]
+   ],
+   "holes": []
+  },
+  {
+   "id": "mabel",
+   "storey": 0,
+   "floor_y": 0.0,
+   "polygon": [
+    [
+     28.793028,
+     5.024579999999999
+    ],
+    [
+     30.759168,
+     5.024579999999999
+    ],
+    [
+     30.759168,
+     6.99072
+    ],
+    [
+     28.793028,
+     6.99072
     ]
    ],
    "holes": []

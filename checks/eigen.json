@@ -7,12 +7,12 @@
   ],
   "inward_cases": 2,
   "outward_appliance_station": true,
-  "interior_snack_bays": 5,
-  "island_faces": 2,
+  "interior_snack_bays": 1,
+  "service_counter": true,
   "window_worktops": 20,
   "window_facing_seats": 40,
   "clear_radius_m": {
-   "eigen_market": 0.88,
+   "eigen_market": 0.5028,
    "window_counter": 0.505
   },
   "worktop_m": 0.759
@@ -23,12 +23,12 @@
   ],
   "inward_cases": 2,
   "outward_appliance_station": true,
-  "interior_snack_bays": 5,
-  "island_faces": 2,
+  "interior_snack_bays": 1,
+  "service_counter": true,
   "window_worktops": 20,
   "window_facing_seats": 40,
   "clear_radius_m": {
-   "eigen_market": 0.88,
+   "eigen_market": 0.5028,
    "window_counter": 0.505
   },
   "worktop_m": 0.759

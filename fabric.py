@@ -482,7 +482,8 @@ def assemble(lod=0):
     flight_room.boundaries(k)
     lifts.build(k)
     furniture.build(k)
-    import atrium,yards
+    import atrium,yards,mabel
     atrium.build(k)
+    mabel.build(k)
     yards.build(k)
     return k

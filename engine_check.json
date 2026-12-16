@@ -166,9 +166,9 @@
     "pieces/lift_north_car.glb",
     "pieces/lift_north_landing_3.glb",
     "pieces/lift_north_landing_4.glb",
+    "pieces/cafe_servery.glb",
     "pieces/eigen_storefront.glb",
     "pieces/eigen_snack_bay.glb",
-    "pieces/eigen_snack_island.glb",
     "pieces/eigen_merchandiser.glb",
     "pieces/eigen_kiosk.glb",
     "pieces/eigen_market_return.glb",
@@ -208,6 +208,8 @@
     "pieces/lobby_inlays.glb",
     "pieces/atrium_acoustic_rafts.glb",
     "pieces/gallery_screen.glb",
+    "pieces/mabel_biped.glb",
+    "pieces/mabel_vitrine.glb",
     "pieces/garden_apron.glb",
     "pieces/mars_apron.glb",
     "pieces/mars_regolith.glb",
@@ -807,6 +809,30 @@
       ]
      ],
      "holes": []
+    },
+    {
+     "id": "mabel",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       28.793028,
+       5.024579999999999
+      ],
+      [
+       30.759168,
+       5.024579999999999
+      ],
+      [
+       30.759168,
+       6.99072
+      ],
+      [
+       28.793028,
+       6.99072
+      ]
+     ],
+     "holes": []
     }
    ],
    "walk": {
@@ -935,6 +961,11 @@
       4.216277999999999,
       14.02,
       -12.23376
+     ],
+     [
+      29.776098,
+      0.0,
+      6.00765
      ]
     ],
     "target_rooms": [
@@ -961,7 +992,8 @@
      "collaboration",
      "lab_gallery",
      "ford_gallery",
-     "ford_lounge"
+     "ford_lounge",
+     "mabel"
     ]
    }
   }

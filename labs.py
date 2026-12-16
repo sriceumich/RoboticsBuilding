@@ -7,8 +7,8 @@ geometry. Local fronts face -Y. All dimensions are in metres.
 from math import sin,cos,pi
 import numpy as np
 from partitions import xy
-from geometry import rot
-from seating import round_box, tube, spindle, proxy
+import lab_robots
+from seating import round_box, tube, proxy
 
 def panel(m,c,p,s,a=0):
     m.box(c,p,s,a,False)
@@ -65,17 +65,12 @@ def deck(m):
 def walker(m):
     # Biped in mid-stride. Narrow sprung legs, paired pivots and sloping shoulders.
     proxy(m,(0,0,.731),(.66,.55,1.452))
+    if not m.lod:return lab_robots.biped(m)
     casing(m,'blue',(0,0,1.103),(.298,.224,.485),.067)
     casing(m,'steel',(0,0,1.319),(.417,.23,.131),.046)
     casing(m,'satin',(0,0,.857),(.275,.19,.156),.034)
     link(m,'aluminium',(0,0,1.38),(0,0,1.48),.071)
     link(m,'black',(0,0,1.41),(0,0,1.47),.079)
-    if not m.lod:
-        panel(m,'maize',(-.071,-.114,1.196),(.059,.008,.039))
-        for i in range(6):
-            panel(m,'white',(.005+i*.014,-.114,1.196),(.008,.006,.026))
-        for j in range(8):
-            panel(m,'graphite',(0,.111,.99+.026*j),(.18,.008,.012))
     for s in (-1,1):
         x=.134*s
         p=(x,0,.85)
@@ -87,9 +82,6 @@ def walker(m):
         link(m,'blue',p,q,.078,.051)
         link(m,'steel',q,r,.043,.031)
         link(m,'blue',r,f,.034,.021)
-        if not m.lod:
-            link(m,'black',(x*1.36,q[1],q[2]),(x*1.26,r[1],r[2]),.012)
-            link(m,'steel',(x*1.26,r[1],r[2]),(x*1.09,f[1]-.033,.046),.012)
         casing(m,'satin',(x,f[1]-.042,.027),(.074,.182,.038),.02)
         shoulder=(.217*s,0,1.3)
         elbow=(.366*s,s*.088,1.071)
@@ -102,6 +94,7 @@ def walker(m):
 
 def dog(m,paint):
     proxy(m,(0,0,.313),(.464,.834,.626))
+    if not m.lod:return lab_robots.yellow(m) if paint=='maize' else lab_robots.turquoise(m)
     casing(m,'graphite',(0,0,.493),(.302,.714,.212),.067)
     casing(m,paint,(0,-.303,.505),(.308,.214,.218),.058)
     casing(m,paint,(0,.293,.493),(.306,.198,.193),.045)
@@ -109,9 +102,6 @@ def dog(m,paint):
     casing(m,'black',(0,-.408,.524),(.225,.018,.081),.009)
     for s in (-1,1):
         link(m,'screen',(s*.065,-.404,.521),(s*.065,-.425,.521),.024)
-        if not m.lod:
-            for j in range(13):
-                panel(m,'steel',(s*.139,(j-6)*.026,.55),(.032,.012,.086))
         for sign in (-1,1):
             hip=(s*.164,sign*.268,.503)
             knee=(s*.213,sign*.144,.266)
@@ -121,22 +111,13 @@ def dog(m,paint):
             hub(m,knee,.046,.033)
             link(m,'charcoal',knee,foot,.029,.016)
             casing(m,'seal',(foot[0],foot[1],.031),(.054,.077,.062),.023)
-            if not m.lod:
-                link(m,'aluminium',(hip[0]*1.15,hip[1],.451),(knee[0],knee[1],.308),.018,.011)
-                link(m,'black',(knee[0]-.021*s,knee[1],knee[2]),(foot[0]-.013*s,foot[1],foot[2]),.008)
+
 
 def manipulator(m):
     # White mobile base with a folded arm, mast and stereo head.
     proxy(m,(0,.025,.652),(.614,.663,1.304))
-    if m.lod:
-        m.rod('white',(0,0,.043),(0,0,.36),.306,10)
-    else:
-        spindle(m,'dark',0,0,[(.015,.226),(.069,.297),(.095,.308),(.18,.31)],32)
-        spindle(m,'white',0,0,[(.176,.31),(.292,.308),(.328,.28),(.339,.242)],32)
-        spindle(m,'blue',0,0,[(.129,.312),(.172,.312)],32)
-        for i in range(8):
-            theta=(i+.5)*pi/4
-            panel(m,'black',(.309*cos(theta),.309*sin(theta),.231),(.008,.069,.046),theta*180/pi)
+    if not m.lod:return lab_robots.mobile(m)
+    m.rod('white',(0,0,.043),(0,0,.36),.306,10)
     casing(m,'white',(0,.124,.746),(.187,.159,.861),.045)
     casing(m,'teal',(0,.098,1.197),(.311,.176,.145),.041)
     casing(m,'black',(0,.015,1.21),(.261,.025,.092),.011)
@@ -208,16 +189,20 @@ def rotorcraft(m):
             link(m,'graphite',(x,y,.973),(x,y,1.046),.029)
             if m.lod<2:
                 link(m,'orange',(.01,.01,1.02),(x,y,1.018),.004)
-                panel(m,'dark',(x,y,1.053),(.261,.025,.014),s*31+d*27)
-                panel(m,'black',(x,y,1.067),(.025,.016,.019))
+                if m.lod:
+                    panel(m,'dark',(x,y,1.053),(.261,.025,.014),s*31+d*27)
+                    panel(m,'black',(x,y,1.067),(.025,.016,.019))
+                else:
+                    lab_robots.propeller(m,x,y,s*d)
                 for j in range(12):
                     t=j*pi/6
                     a=(x+.156*cos(t),y+.156*sin(t),1.064)
                     b=(x+.156*cos(t+pi/6),y+.156*sin(t+pi/6),1.064)
-                    link(m,paint,a,b,.006)
+                    if m.lod:link(m,paint,a,b,.006)
                     if j%3==0:link(m,paint,a,(x,y,1.004),.005)
         link(m,'dark',(s*.045,0,1.001),(s*.108,0,.859),.011)
         link(m,'black',(s*.108,-.134,.858),(s*.108,.134,.858),.011)
+    if not m.lod:lab_robots.airframe(m)
     casing(m,'orange',(0,0,1.004),(.158,.213,.074))
     casing(m,'black',(0,0,1.069),(.129,.154,.067))
 

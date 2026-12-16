@@ -20,7 +20,7 @@
   },
   "masked_materials": 7,
   "double_sided_materials": 15,
-  "site_triangles": 5396488,
+  "site_triangles": 3295159,
   "flight_shaft_cm": [
     {
       "x": -750,
@@ -138,6 +138,35 @@
       "mesh": 157.25
     }
   },
+  "trees": {
+    "maple": {
+      "instances": 13,
+      "crown_top_cm": 640.0
+    },
+    "birch": {
+      "instances": 11,
+      "crown_top_cm": 540.0
+    },
+    "spruce": {
+      "instances": 4,
+      "crown_top_cm": 245.0
+    },
+    "spruce_small": {
+      "instances": 3,
+      "crown_top_cm": 185.0
+    }
+  },
+  "exhibits_cm": {
+    "vitrine_hull": 219.2,
+    "vitrine_mesh": 219.2,
+    "servery_mesh": [
+      90.4,
+      129.55,
+      104.2
+    ],
+    "staff_passage_hull": 0.0,
+    "staff_passage_mesh": 0.0
+  },
   "eigen_cafe_cm": [
     {
       "camera": "Eigen Cafe",
@@ -185,28 +214,28 @@
       75.9
     ]
   },
-  "building_placements": 1668,
-  "building_meshes": 216,
-  "collision_hulls": 7697,
+  "building_placements": 1665,
+  "building_meshes": 218,
+  "collision_hulls": 7645,
   "building_triangles_by_lod": [
-    2827048,
-    404432,
-    186924
+    2923660,
+    402436,
+    189168
   ],
-  "site_placements": 1183,
+  "site_placements": 1062,
   "site_meshes": 17,
-  "materials": 64,
+  "materials": 66,
   "textures": 70,
-  "cameras": 19,
+  "cameras": 21,
   "passed": true,
   "engine": "5.8.0",
-  "module_recipe_sha256": "935fd0fdf041146440be40b27c72b1a2c061285f458b93fb39189e2ed127258b",
+  "module_recipe_sha256": "1df069a29b00734c1ef7a5142eecd7b1ae37db7285dab82954c250a0334bb159",
   "source_sha256": {
-    "LOD0.glb": "cd0e836d33d221c65c72c216244e7c0a089721efaa37e0bc65434f9f080836a0",
-    "LOD1.glb": "ecf5402f8e927149256196c7f13b36221dfde67c2d6627cc067249da5ad1a8d5",
-    "LOD2.glb": "7e02f28e200792c1479103965be92b048edc11c3f4f839a861f30349d2ba0213",
-    "site.glb": "ce8610a56e35b20eee1976a7217e0a2111b250d2deddf84770126d8f9d83cb9e",
-    "collision.glb": "9755852ad4304550c2ed036f817d9f2e01ed3ea35b624e3021b568eb5ec3ad18"
+    "LOD0.glb": "7745c3fd3ee318ea5a49f362e47f8b2c3d601c81dc44c4d8d0bf171c47ae07c3",
+    "LOD1.glb": "c7dd67bb1a6e07ace6336cafa76880310fa16992e7f422b09bd7c963f2d62c98",
+    "LOD2.glb": "a1ad6332f9f39eb512c885ba4bf5df39611f88b43e866223618ca267ac8fbcb7",
+    "site.glb": "59a7ead1e64ea4013b68807066ad0d24c4d128206cb94de9a0bfd592d9fd1ee9",
+    "collision.glb": "28c100fd49f57ccf7e76a48c6fb04d206e63000163abebb5333b5420a11272b7"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -230,7 +259,7 @@
     },
     "masked_materials": 7,
     "double_sided_materials": 15,
-    "site_triangles": 5396488,
+    "site_triangles": 3295159,
     "flight_shaft_cm": [
       {
         "x": -750,
@@ -348,6 +377,35 @@
         "mesh": 157.25
       }
     },
+    "trees": {
+      "maple": {
+        "instances": 13,
+        "crown_top_cm": 640.0
+      },
+      "birch": {
+        "instances": 11,
+        "crown_top_cm": 540.0
+      },
+      "spruce": {
+        "instances": 4,
+        "crown_top_cm": 245.0
+      },
+      "spruce_small": {
+        "instances": 3,
+        "crown_top_cm": 185.0
+      }
+    },
+    "exhibits_cm": {
+      "vitrine_hull": 219.2,
+      "vitrine_mesh": 219.2,
+      "servery_mesh": [
+        90.4,
+        129.55,
+        104.2
+      ],
+      "staff_passage_hull": 0.0,
+      "staff_passage_mesh": 0.0
+    },
     "eigen_cafe_cm": [
       {
         "camera": "Eigen Cafe",
@@ -395,20 +453,20 @@
         75.9
       ]
     },
-    "building_placements": 1664,
-    "building_meshes": 215,
-    "collision_hulls": 7697,
+    "building_placements": 1661,
+    "building_meshes": 217,
+    "collision_hulls": 7645,
     "building_triangles_by_lod": [
-      2779676,
-      403776,
-      186832
+      2876288,
+      401780,
+      189076
     ],
-    "site_placements": 1183,
+    "site_placements": 1062,
     "site_meshes": 17,
-    "materials": 64,
+    "materials": 66,
     "textures": 70,
-    "cameras": 19,
+    "cameras": 21,
     "passed": true,
-    "module_recipe_sha256": "ad47bc9e31579b12106efeaf8882b6bc72153839f25c28d12266d6386a8ae470"
+    "module_recipe_sha256": "2b87a37e1eb35e054dfb0a129f1fe481817d839a18aa0f0f5446a2615d5c1e5d"
   }
 }

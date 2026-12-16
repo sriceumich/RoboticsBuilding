@@ -1387,14 +1387,23 @@
    "hulls": 4,
    "sha256": "9ea481c7d6a50c82ce03b26a6dfc2fafd6a6d4c34826c051c1154da7f1455a2b"
   },
+  "cafe_servery": {
+   "file": "pieces/cafe_servery.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 508,
+   "triangles": 43592,
+   "hulls": 8,
+   "sha256": "8e35b9829caa3dbf5d9363b0aa1a00270fda78dc8e838db4d7d015d0792d446f"
+  },
   "eigen_storefront": {
    "file": "pieces/eigen_storefront.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 171,
-   "triangles": 11876,
-   "hulls": 10,
-   "sha256": "e20e4ead4725bdc41d509e6c92c991e7f41657fede5a7fb41fc9c6063bdbe886"
+   "parts": 146,
+   "triangles": 5992,
+   "hulls": 11,
+   "sha256": "1e9cc0175b41eebb6ec0d304347d900c94b4c00c4f2ce7f5bf9e245e6b55be9b"
   },
   "eigen_snack_bay": {
    "file": "pieces/eigen_snack_bay.glb",
@@ -1403,16 +1412,7 @@
    "parts": 514,
    "triangles": 10128,
    "hulls": 11,
-   "sha256": "bcf0c2c73ac8d2826096d729de4b745fa2f5e25e1097fa2511681808d09b4f7f"
-  },
-  "eigen_snack_island": {
-   "file": "pieces/eigen_snack_island.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 369,
-   "triangles": 7068,
-   "hulls": 9,
-   "sha256": "603586ea50ee48846622b436aef04c439358dcbf806451684506d42923aab3de"
+   "sha256": "668dd8d01700d1e7795e3286e249c4fca455702acba7cdcfde5f0b633fb24665"
   },
   "eigen_merchandiser": {
    "file": "pieces/eigen_merchandiser.glb",
@@ -1598,37 +1598,37 @@
    "file": "pieces/walk_biped.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 108,
-   "triangles": 6004,
+   "parts": 146,
+   "triangles": 10368,
    "hulls": 1,
-   "sha256": "655d5f654f779365f8ccd3080008b28095b95724d607d242a2422a002e45b3aa"
+   "sha256": "36cd4cbd75c83d2fad7cd848b5fd75d0e9f9a4f3c36ce2d991481dab1b1bf486"
   },
   "walk_yellow": {
    "file": "pieces/walk_yellow.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 109,
-   "triangles": 6104,
+   "parts": 156,
+   "triangles": 10348,
    "hulls": 1,
-   "sha256": "79e62aee5783be6375d31cfb9fb525f913487747f1a35f1bbf1ef82061814de7"
+   "sha256": "908446373d9ce262efc596b42aba04edf93c63ae55f6c35a2a69c470e23ce961"
   },
   "walk_teal": {
    "file": "pieces/walk_teal.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 109,
-   "triangles": 6104,
+   "parts": 118,
+   "triangles": 7956,
    "hulls": 1,
-   "sha256": "bb6a17018cf5309b0cea1572dd88227c0cbcca4274ed08ebb03bab36449ac726"
+   "sha256": "4c9bc069d8ec8644d15c065fcd258859df4758118e8b55114e695d83ab370460"
   },
   "walk_mobile_arm": {
    "file": "pieces/walk_mobile_arm.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 72,
-   "triangles": 4408,
+   "parts": 142,
+   "triangles": 9292,
    "hulls": 1,
-   "sha256": "44d4f0f6eb3a7f75a0bce9bdfbbcaa30d70b3429fef5f46263f950781524ddd7"
+   "sha256": "4371ceb18b01bdfb3081819d0dca3d4fab052ce8b21dd161477246fccd933caf"
   },
   "walk_marker_board": {
    "file": "pieces/walk_marker_board.glb",
@@ -1652,10 +1652,10 @@
    "file": "pieces/fly_demonstrator.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 96,
-   "triangles": 4572,
+   "parts": 84,
+   "triangles": 7224,
    "hulls": 1,
-   "sha256": "a8a9731179b611e3c2134bbe40651f452a084c91492d89e7abf4b8f02e1769a3"
+   "sha256": "be8229502495410f158c1a2642fa7c06dc57dff127706e03bf0e87d1f868549f"
   },
   "walk_services": {
    "file": "pieces/walk_services.glb",
@@ -1764,6 +1764,24 @@
    "triangles": 288,
    "hulls": 0,
    "sha256": "0ac2805d708ddd4ad13f6c59413478592663d9f166348b27eb0e79132ad4b5fa"
+  },
+  "mabel_biped": {
+   "file": "pieces/mabel_biped.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 505,
+   "triangles": 90736,
+   "hulls": 0,
+   "sha256": "022fd2c632e7d104980c35c423cee5716115766f662d3c54a9620fb2d2b71e9f"
+  },
+  "mabel_vitrine": {
+   "file": "pieces/mabel_vitrine.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 56,
+   "triangles": 4820,
+   "hulls": 1,
+   "sha256": "14c40149f6a478edefe1d6c4792156f88f95d90527b661145a8ed1a412593f59"
   },
   "garden_apron": {
    "file": "pieces/garden_apron.glb",
@@ -14593,70 +14611,20 @@
    "group": "L4/lifts"
   },
   {
-   "module": "eigen_snack_bay",
+   "module": "cafe_servery",
    "xyz": [
-    4.9757093,
-    -22.7019493,
+    3.014748,
+    -19.6614,
     0.0
    ],
    "rz": 8.5,
-   "group": "L1/eigen"
+   "group": "L1/furniture"
   },
   {
    "module": "eigen_snack_bay",
    "xyz": [
-    6.3356061,
-    -22.4987113,
-    0.0
-   ],
-   "rz": 8.5,
-   "group": "L1/eigen"
-  },
-  {
-   "module": "eigen_snack_bay",
-   "xyz": [
-    7.6955029,
-    -22.2954734,
-    0.0
-   ],
-   "rz": 8.5,
-   "group": "L1/eigen"
-  },
-  {
-   "module": "eigen_snack_bay",
-   "xyz": [
-    3.6405304,
-    -20.7973812,
-    0.0
-   ],
-   "rz": -81.5,
-   "group": "L1/eigen"
-  },
-  {
-   "module": "eigen_snack_bay",
-   "xyz": [
-    8.5994559,
-    -20.0562649,
-    0.0
-   ],
-   "rz": 98.5,
-   "group": "L1/eigen"
-  },
-  {
-   "module": "eigen_snack_island",
-   "xyz": [
-    5.7972327,
-    -20.46596,
-    0.0
-   ],
-   "rz": 98.5,
-   "group": "L1/eigen"
-  },
-  {
-   "module": "eigen_snack_island",
-   "xyz": [
-    6.2561361,
-    -20.3973764,
+    9.4813603,
+    -19.8344749,
     0.0
    ],
    "rz": -81.5,
@@ -18321,6 +18289,26 @@
    ],
    "rz": 0.0,
    "group": "L4/rails"
+  },
+  {
+   "module": "mabel_biped",
+   "xyz": [
+    28.0,
+    -6.0,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/exhibits"
+  },
+  {
+   "module": "mabel_vitrine",
+   "xyz": [
+    28.0,
+    -6.0,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/exhibits"
   },
   {
    "module": "garden_apron",

@@ -1,0 +1,75 @@
+{
+ "passed": true,
+ "layouts": {
+  "modules.json": {
+   "case_height_m": 2.192,
+   "min_gap_m": 4.1003,
+   "target_to_glass_m": 1.2701,
+   "models": {
+    "LOD0.glb": {
+     "triangles": {
+      "walk_biped": 10368,
+      "walk_yellow": 10348,
+      "walk_teal": 7956,
+      "walk_mobile_arm": 9292,
+      "fly_demonstrator": 7224,
+      "mabel_biped": 90736,
+      "mabel_vitrine": 4820
+     },
+     "foot_gap_mm": 0.0,
+     "robot_above_deck_m": 1.698,
+     "headroom_m": 0.176
+    },
+    "LOD1.glb": {
+     "triangles": {
+      "walk_biped": 676,
+      "walk_yellow": 572,
+      "walk_teal": 572,
+      "walk_mobile_arm": 604,
+      "fly_demonstrator": 2112,
+      "mabel_biped": 2148,
+      "mabel_vitrine": 192
+     },
+     "foot_gap_mm": 0.0,
+     "robot_above_deck_m": 1.6925,
+     "headroom_m": 0.1815
+    },
+    "LOD2.glb": {
+     "triangles": {
+      "walk_biped": 676,
+      "walk_yellow": 572,
+      "walk_teal": 572,
+      "walk_mobile_arm": 604,
+      "fly_demonstrator": 384,
+      "mabel_biped": 2148,
+      "mabel_vitrine": 192
+     },
+     "foot_gap_mm": 0.0,
+     "robot_above_deck_m": 1.6925,
+     "headroom_m": 0.1815
+    }
+   }
+  },
+  "variants/roof_height.json": {
+   "case_height_m": 2.192,
+   "min_gap_m": 4.1003,
+   "target_to_glass_m": 1.2701,
+   "models": {
+    "variants/roof_height.glb": {
+     "triangles": {
+      "walk_biped": 10368,
+      "walk_yellow": 10348,
+      "walk_teal": 7956,
+      "walk_mobile_arm": 9292,
+      "fly_demonstrator": 7224,
+      "mabel_biped": 90736,
+      "mabel_vitrine": 4820
+     },
+     "foot_gap_mm": 0.0,
+     "robot_above_deck_m": 1.698,
+     "headroom_m": 0.176
+    }
+   }
+  }
+ }
+}

@@ -26,13 +26,21 @@ Both maps build a Recast navigation mesh at runtime. Two **FRB / Navigation** ex
 
 Automatic cross-floor travel needs a separate agent controller to call the elevator, board, select a floor and resume navigation after exiting. To reuse these controls in another project, migrate the map and **Runtime** folder together, select **BP_FRBVisit** as the game mode and enable dynamic Recast generation.
 
+## MABEL and the Walk Lab
+
+In either map, open **FRB / Cameras** in the Outliner and pilot **MABEL** for a close view of the running biped in the ground-floor atrium, east of the forum staircase. The case is a proposed exhibit. The replica is based on [photos and dimensions from the Michigan research team](https://grizzle.robotics.umich.edu/files/CSM_MABEL_2011.pdf#page=43).
+
+Find `mabel_biped` and `mabel_vitrine` in **FRB / L1 / exhibits**. Select both actors to reposition the exhibit. Their pivots coincide and the case supplies collision for the pair.
+
+Pilot **Walk Lab robots** for a closer look at the quadrupeds and mobile manipulator. **Robot treadmill** shows the lab's legged test platform. The aircraft is visible from **Flight bench** in the Fly Lab.
+
 ## Eigen Café
 
 Open **FRB / Cameras** in the Outliner of either map and pilot a camera to explore the first-floor café.
 
-- **Eigen Cafe** looks into the shop from the atrium. Five shelving bays and a two-sided island hold packaged snacks.
-- **Eigen market** shows the two stocked cases facing the interior aisle.
-- **Cafe store** shows the two microwaves, coffee brewers and condiment station outside the market facing the atrium tables.
+- **Eigen Cafe** looks toward the pickup counter, curved pastry case, menu boards and registers from the atrium. Search the Outliner for `cafe_servery` to select the counter.
+- **Eigen market** shows two stocked cases opposite the snack shelves inside the 24/7 kiosk.
+- **Cafe store** shows the two microwaves, coffee brewers and condiment station on the atrium side of the market.
 - **Window study counter** looks along the long white counter with seats facing the glass.
 
 Find the display cases under **FRB / L1 / eigen** by searching for `eigen_merchandiser`. The appliance counter is a separate `eigen_coffee_station` module. **FRB / L1 / eigen_windows** contains 20 counter sections, 40 chairs and six removable study sets. The counters stand 75.9 cm above the floor.
@@ -55,14 +63,14 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 | Map | Building placements | Meshes used | Collision hulls | LOD0 triangles | LOD1 triangles | LOD2 triangles |
 |---|---:|---:|---:|---:|---:|---:|
-| [Building](Content/FRB/Building.umap) | 1,668 | 216 | 7,697 | 2,827,048 | 404,432 | 186,924 |
-| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,664 | 215 | 7,697 | 2,779,676 | 403,776 | 186,832 |
+| [Building](Content/FRB/Building.umap) | 1,665 | 218 | 7,645 | 2,923,660 | 402,436 | 189,168 |
+| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,661 | 217 | 7,645 | 2,876,288 | 401,780 | 189,076 |
 
 ## Explore and reuse
 
 - The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
-- Each map has 19 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**.
-- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 1,183 optional actors share 17 meshes and add 5,396,488 triangles of scenery. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
+- Each map has 21 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**.
+- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 1,062 optional actors share 17 meshes and add 3,295,159 triangles of scenery. Seven spruces around the Robot Garden reach 1.85 or 2.45 m. Across the rear drive, 13 maples and 11 birches reach 6.4 and 5.4 m respectively. The south frontage and Mars Yard remain open. Tree locations are approximate. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`.
 - Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
 - Both maps use dynamic lighting. The robots are static. Leaf and grass materials use double-sided alpha masks with a 0.4 cutoff.
@@ -95,6 +103,6 @@ The [ride checks](Checks/Rides.json) use a separate test project and the saved m
 
 To repeat the ride tests on Linux with a source-built editor and its C++ toolchain, run `python3 Tools/test_rides.py "$UE_CMD"` once for each engine version. The [driver source](Tools/PlayTest/FRBRun.cpp) is compiled in a temporary project. It is separate from both playable maps.
 
-Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The café checks verify the orientation of the retail cases and appliance counter, the floor beneath each camera and the first half of each sightline. The editor also traces the centre of every study counter section, checks that the chairs face the glass and confirms that the detailed appliance and window counter meshes keep their imported normals. The reports record coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
+Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The exhibit checks trace the top of the MABEL case and the heights of the café register counter, pastry case and pickup ledge. Both collision and visual traces reach the floor in the staff passage beside the counter. The café checks verify the orientation of the retail cases and appliance counter, the floor beneath each camera and the first half of each sightline. The editor also traces the centre of every study counter section, checks that the chairs face the glass and confirms that the detailed appliance and window counter meshes keep their imported normals. The reports record coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
 
 Both [Unreal 5.5.4](Checks/UE5.5.4.json) and [Unreal 5.8.0](Checks/UE5.8.0.json) passed on Linux. The 5.8 check used the locally installed CARLA engine build with a separate project copy. The assets do not require CARLA.

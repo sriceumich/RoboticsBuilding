@@ -39,7 +39,7 @@ public static class CheckFord
         public string unity = Application.unityVersion;
         public string scene;
         public bool passed;
-        public float flightCeilingMetres;
+        public float flightCeilingMetres, mabelCaseDistanceMetres;
         public int cameras;
         public int sitePlacements, siteTriangles, cutoutMaterials;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
@@ -101,6 +101,8 @@ public static class CheckFord
         // Frame the café as in the model cameras, the west wall at 40:21 and both shafts identically.
         var (width, height) = camera.name switch
         {
+            "MABEL" => (1740, 1200),
+            "Robots" => (2100, 1200),
             "Flight Shaft" => (1440, 1440),
             "West Facade" => (1920, 1008),
             "Coffee Station" => (1968, 1200),
@@ -230,14 +232,23 @@ public static class CheckFord
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
         foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Eigen Market", "Window Study Counter",
-                                    "Walk Lab", "Fly Lab", "Fly Office",
+                                    "MABEL", "Robots", "Walk Lab", "Fly Lab", "Fly Office",
                                     "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
                                     "East Doors", "Coffee Station", "Forum"})
         {
             var view = GameObject.Find(name).GetComponent<Camera>();
             Require(view && view.enabled == (name == primary), "Camera not configured " + name);
+            if (name == "MABEL")
+            {
+                // The approach must be clear up to the case. The biped is removable.
+                Require(Physics.Raycast(view.transform.position, view.transform.forward, out var hit, 4f)
+                        && hit.collider.name.EndsWith("_mabel_vitrine", StringComparison.Ordinal),
+                        "MABEL camera is obstructed or its display case has no collider");
+                report.mabelCaseDistanceMetres = hit.distance;
+            }
             ++report.cameras;
             if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Eigen Market"
+                || name == "MABEL" || name == "Robots"
                 || name == "Window Study Counter" || name == "Coffee Station" || name == "Walk Lab" || name == "Robot Garden"
                 || name == "West Facade" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
                 Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));

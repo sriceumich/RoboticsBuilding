@@ -412,6 +412,8 @@ public static class ExportFord
         CameraView("Coffee Station",new Vector3(-16.48f,1.57f,16.03f),new Vector3(-12.2f,1.64f,19.57f),45.773f,false);
         CameraView("Eigen Market",new Vector3(-9.53f,1.46f,18.32f),new Vector3(-11.41f,1.21f,20.83f),61.05406f,false);
         CameraView("Window Study Counter",new Vector3(-26.68f,1.49f,17.1f),new Vector3(-19.27f,1.07f,20.34f),44.72733f,false);
+        CameraView("MABEL",new Vector3(-31.04f,1.4f,4.54f),new Vector3(-28,1.083f,6),49.38312f,false);
+        CameraView("Robots",new Vector3(-1.04f,1.02f,1.22f),new Vector3(-1,.56f,-1.27f),56.85810f,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
         CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
         CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);
@@ -424,6 +426,7 @@ public static class ExportFord
         CameraView("Front",new Vector3(16,1.73f,31),new Vector3(2,3.76f,19),45,false);
         CameraView("East Doors",new Vector3(-81,1.75f,10),new Vector3(-60,3.89f,-1.48f),42,false);
         CameraView("Forum",new Vector3(-33.3f,1.57f,8.42f),new Vector3(-14.6f,5.68f,10.87f),48,false);
+        LightRoom("MABEL",new Vector3(-28.36f,2.114f,6),2.9f,.68f);
         LightRoom("Eigen",new Vector3(-6.06f,2.73f,21.04f),5.1f,.56f);
         LightRoom("Kiosk",new Vector3(-10.34f,2.72f,19.84f),4.1f,.67f);
         LightRoom("Coffee Station",new Vector3(-13.46f,2.26f,19.97f),3.4f,.53f);

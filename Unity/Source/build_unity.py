@@ -31,7 +31,7 @@ NOTICES = {
 }
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
-            "window_study_counter", "south_lobby", "elevator_ride")
+            "mabel", "robots", "window_study_counter", "south_lobby", "elevator_ride")
 
 
 def save(path, obj):
@@ -195,7 +195,7 @@ def stage(out):
     walk = plan['walk']
     require(len(walk['targets']) == len(set(walk['target_rooms'])) == len(walk['target_rooms']),
             "Navigation targets need distinct names and matching positions")
-    require({"eigen_market", "window_counter"}.issubset(walk['target_rooms']), "Missing café destinations")
+    require({"eigen_market", "window_counter", "mabel"}.issubset(walk['target_rooms']), "Missing atrium destinations")
 
     def expected(nodes):
         placed = [r for r in nodes if r['mesh'] >= 0]

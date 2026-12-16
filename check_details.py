@@ -127,7 +127,7 @@ def main():
         assert all('metallicRoughnessTexture' in m['pbrMetallicRoughness'] for m in materials)
         assert all('TANGENT' in p['attributes'] for m in gl['meshes'] for p in m['primitives'])
         furniture=[row for row in kit.placements if row['group'].endswith('/furniture')]
-        assert len(furniture)==251
+        assert len(furniture)==252
         results.append(dict(lod=lod,rails=rail_check(kit),elevators=lift_check(kit),bay_1=bay_1_check(kit),
            pbr_materials=[m['name'] for m in materials],furniture_placements=len(furniture),
            furniture_triangles=sum(kit.parts[row['module']].count for row in furniture)))

@@ -29,7 +29,7 @@ def title(m,word,mat,center,size,east=False,depth=.009):
 
 
 def envelope(m):
-    """Walk-in kiosk at the eastern return. Two aisles open toward the atrium."""
+    """Walk-in kiosk at the eastern return. The entrance opens toward the atrium."""
     b=m.box
     # The column behind the display wall is shared with the building.
     b('white',(4.94,-1.81,3.123),(9.88,3.83,.186))
@@ -37,10 +37,10 @@ def envelope(m):
     b('oak',(9.777,-1.902,3.373),(.198,3.674,.67))
     b('trim',(4.88,-1.93,3.26),(9.72,3.55,.124),solid=False)
     b('wall',(4.83,-3.665,1.52),(10.03,.125,3.04))
-    # West jamb against the prep suite. A narrow partial wall keeps the
-    # cross aisle open to the self-checkout.
+    # Separate the bakery prep area from the self-service shop.
     b('oak',(.095,-.734,1.519),(.168,1.621,3.038))
-    b('oak',(5.932,-.997,1.519),(.426,2.148,3.038))
+    b('oak',(6.012,-.997,1.519),(.266,2.148,3.038))
+    b('wall',(5.931,-2.837,1.519),(.16,1.532,3.038))
     b('oak',(9.017,-.081,1.519),(1.721,.312,3.038))
     b('oak',(9.704,-3.519,1.519),(.339,.29,3.038))
     b('oak',(9.716,-1.796,2.728),(.294,3.26,.612))
@@ -66,7 +66,7 @@ def envelope(m):
         b('graphite',(j*9.88/12,.094,3.357),(.004,.004,.636),solid=False)
     for j in range(1,6):
         b('graphite',(9.881,-3.77+j*.645,3.36),(.004,.004,.632),solid=False)
-    for x in (.211,5.69,6.172,8.035):
+    for x in (.211,5.84,6.172,8.035):
         b('aluminium',(x,.008,1.469),(.038,.072,2.938),solid=False)
     b('aluminium',(2.94,.008,2.923),(5.49,.073,.142),solid=False)
     b('light',(7.13,-.262,3.021),(1.626,.07,.022),solid=False)
@@ -84,10 +84,10 @@ def envelope(m):
             for y in (-.199,-1.03):
                 m.rod('dark',(x,y,2.939),(x,y,2.962),.042,16)
                 m.rod('light',(x,y,2.937),(x,y,2.94),.025,12)
-    b('oak',(5.246,-.297,2.129),(.922,.038,.234),solid=False)
-    title(m,'SNACKS','dark',(5.247,-.278,2.129),.156)
+    b('limestone',(5.246,-.297,2.129),(.922,.038,.234),solid=False)
+    title(m,'PICKUP','dark',(5.247,-.278,2.129),.156)
     for z in (2.046,2.212):
-        m.rod('black',(5.61,-.297,z),(5.745,-.297,z),.016,12)
+        m.rod('black',(5.61,-.297,z),(5.901,-.297,z),.016,12)
     # Slatted wood and glazed service shutter face east.
     for y in (-.286,-3.345):
         for i in range(4):
@@ -96,11 +96,37 @@ def envelope(m):
         b('oak',(7.973-j*.145,-.076,2.66),(.034,.065,.45),solid=False)
 
 
-def backdrop(m):
-    """Rust-coloured wall and stripe pattern above the snack bays."""
+def menu(m):
+    """Three digital boards above the red wall, with the pickup panel on the left."""
     b=m.box
     b('cranberry',(2.73,-3.584,1.679),(5.83,.041,2.701),solid=False)
-    title(m,'Eigen Café','white',(2.875,-3.534,2.602),.358)
+    for x in (1.137,2.588,4.039):
+        b('black',(x,-3.489,2.034),(1.438,.151,.78),solid=False)
+        b('white',(x,-3.411,2.034),(1.395,.007,.738),solid=False)
+        if m.lod:continue
+        # Illustrate the photographed layout without publishing invented prices.
+        if x>4:
+            title(m,'PICKUP','blue',(x-.24,-3.407,2.273),.121)
+            for j in range(5):
+                width=.48+.046*(j%3)
+                b('blue',(x+.109-width/2,-3.402,2.154-j*.071),(width,.012,.015),solid=False)
+            for rad,y,mat in [(.259,-3.4,'blue'),(.237,-3.39,'white'),(.095,-3.38,'maize')]:
+                m.rod(mat,(x+.386,y,2.023),(x+.386,y+.012,2.023),rad,32)
+            for j in range(3):
+                a=j*2*pi/3
+                cx,cz=x+.386+.149*cos(a),2.023+.149*sin(a)
+                m.rod('blue',(cx,-3.38,cz),(cx,-3.36,cz),.069,18)
+            continue
+        for side in (-1,1):
+            a=x+.331*side
+            for j in range(10):
+                z=2.346-j*.069
+                if j in (0,5):
+                    b('blue',(a+.104,-3.403,z),(.339,.01,.028),solid=False)
+                else:
+                    width=.282+.056*((j+int(x)+side)%4)
+                    b('charcoal',(a+.27-width/2,-3.403,z),(width,.01,.013),solid=False)
+                    b('graphite',(a-.243,-3.403,z),(.061,.01,.015),solid=False)
     if not m.lod:
         region=sh.box(-.13,.356,5.623,3.002)
         for x,z in ((.483,1.32),(4.872,2.28)):
@@ -116,10 +142,118 @@ def backdrop(m):
                 m.add('orange',tri[:,:,[0,2,1]]*[1,-1,1]+[0,-3.555,0])
 
 
-def rack(m, island=False):
+def bakery_case(m):
+    """Curved-front refrigerated display. Profiles sweep from right to left."""
+    from seating import loft, proxy
+    b=m.box
+    b('black',(2.29,-1.721,.236),(1.351,.865,.412))
+    proxy(m,(2.29,-1.721,.856),(1.353,.886,.842))
+    for x in (1.71,2.87):
+        for y in (-1.388,-2.041):
+            m.rod('steel',(x,y,0),(x,y,.035),.041,10)
+    b('black',(2.29,-1.918,1.277),(1.353,.474,.037),solid=False)
+    b('glass_clear',(2.29,-2.133,.851),(1.267,.015,.821),solid=False)
+    def extrude(x,w,path,mat):
+        loft(m,mat,[[(u,y,z) for y,z in path] for u in (x-w/2,x+w/2)])
+    steps=(16,7,3)[m.lod]
+    path=[(-1.28,.44),(-1.28,.847)]
+    for j in range(1,steps+1):
+        a=j*pi/2/steps
+        path.append((-1.688+.408*cos(a),.847+.447*sin(a)))
+    for x in (1.643,2.937):
+        extrude(x,.055,[(-2.15,.44),*path,(-2.15,1.294)],'black')
+    # Each strip is convex, has a constant thickness and ends on the trim.
+    for (ya,za),(yb,zb) in zip(path,path[1:]):
+        m.beam('glass_clear',(2.29,ya,za),(2.29,yb,zb),1.242,.009)
+    for n,z in enumerate((.46,.686,.912,1.138)):
+        front=(-1.324,-1.324,-1.334,-1.466)[n]
+        y=(front-2.103)/2
+        depth=front+2.103
+        b('steel',(2.29,y,z),(1.243,depth,.017),solid=False)
+        b('dark',(2.29,front,z+.009),(1.244,.022,.038),solid=False)
+        if m.lod==2:continue
+        b('light',(2.29,front-.073,z-.015),(1.198,.03,.011),solid=False)
+        for i in range(5):
+            x=1.806+.242*i
+            if m.lod:
+                b('oak',(x,y,z+.052),(.207,.339,.086),solid=False)
+                continue
+            b('white',(x,front+.015,z+.012),(.116,.01,.051),solid=False)
+            b('blue',(x+.014,front+.021,z+.016),(.071,.004,.008),solid=False)
+            b('cranberry',(x-.04,front+.021,z+.016),(.013,.004,.008),solid=False)
+            round_box(m,'oak',(x,y,z+.017),(.223,depth-.13,.017),.022,.005,2)
+            for row in (-1,0,1):
+                v=y+row*.151
+                if (i+n)%2:
+                    round_box(m,'orange',(x,v,z+.062),(.174,.109,.072),.052,.034,3,crown=.013)
+                    for j in (-1,0,1):
+                        round_box(m,'oak',(x+j*.04,v,z+.108),(.018,.044,.007),.008,.003,2)
+                else:
+                    for s in (-1,1):
+                        spindle(m,'oak' if i%3 else 'orange',x+s*.048,v,
+                                [(z+.026,.029),(z+.054,.039),(z+.071,.044),
+                                 (z+.089,.039),(z+.102,.024),(z+.106,.012)],12)
+    if m.lod:return
+    for j in range(8):
+        b('charcoal',(2.29,-1.285,.106+.018*j),(1.22,.011,.006),solid=False)
+    for x in (1.861,2.29,2.719):
+        b('black',(x,-1.856,1.305),(.22,.135,.02),solid=False)
+        b('black',(x,-1.865,1.401),(.208,.022,.183),solid=False)
+        b('trim',(x,-1.852,1.401),(.183,.005,.157),solid=False)
+        b('cranberry',(x,-1.847,1.449),(.118,.006,.014),solid=False)
+        for j in range(3):
+            b('blue',(x,-1.847,1.414-.021*j),(.145-.017*j,.006,.006),solid=False)
+
+
+def counter(m):
+    """Staffed counter beside the separate self-service market, AC-01 room 1011."""
+    b=m.box
+    # Leave the east end open for staff to reach the prep room behind the desk.
+    for l,r in ((.183,1.612),(2.969,5.09)):
+        x=(l+r)/2
+        b('satin',(x,-1.741,.048),(r-l-.036,.773,.096))
+        b('charcoal',(x,-1.73,.487),(r-l,.803,.782))
+        b('dark',(x,-1.73,.891),(r-l,.823,.026),solid=False)
+    b('graphite',(4.023,-1.693,.95),(2.108,.876,.092))
+    b('charcoal',(4.023,-1.26,.622),(2.108,.137,.738))
+    title(m,'Eigen Café','limestone',(4.023,-1.192,.622),.311,False,.016)
+    if m.lod:
+        b('white',(4.023,-1.691,1.019),(2.115,.906,.046),solid=False)
+        b('satin',(4.135,-1.729,1.213),(.98,.55,.342),solid=False)
+    else:
+        round_box(m,'white',(4.023,-1.691,1.019),(2.115,.906,.046),.015,.005,flat_caps=True)
+        # Brushed metal housing and low translucent dividers at pickup.
+        round_box(m,'satin',(4.122,-1.728,1.214),(.987,.597,.344),.066,.041,flat_caps=True)
+        round_box(m,'steel',(4.122,-1.734,1.396),(.952,.533,.026),.047,.009)
+        for x in (3.359,4.883):
+            b('glass_clear',(x,-1.7,1.181),(.012,.741,.279),solid=False)
+        for j in range(3):
+            b('black',(4.006,-1.429,1.223+j*.024),(.52,.009,.008),solid=False)
+        b('black',(3.801,-1.928,1.484),(.176,.087,.167),solid=False)
+        b('trim',(3.801,-1.88,1.484),(.153,.011,.142),solid=False)
+    for x in (.465,1.184):
+        b('black',(x,-1.715,.959),(.325,.357,.11),solid=False)
+        b('dark',(x,-1.752,1.105),(.079,.082,.203),solid=False)
+        b('black',(x,-1.697,1.203),(.357,.093,.214),solid=False)
+        if not m.lod:
+            b('screen',(x,-1.649,1.203),(.332,.009,.187),solid=False)
+            b('teal',(x,-1.641,1.246),(.18,.009,.028),solid=False)
+            for j in range(4):
+                b('trim',(x,-1.641,1.204-j*.018),(.192-.012*j,.008,.005),solid=False)
+            m.rod('dark',(x-.216,-1.48,.904),(x-.216,-1.48,1.037),.017)
+            round_box(m,'black',(x-.216,-1.48,1.061),(.117,.172,.049),.017,.013)
+            b('screen',(x-.216,-1.519,1.088),(.086,.069,.006),solid=False)
+            for i in (-1,0,1):
+                for j in (-1,0,1):
+                    b('trim',(x-.216+.026*i,-1.439+.023*j,1.088),(.019,.012,.006),solid=False)
+    bakery_case(m)
+    menu(m)
+
+
+def rack(m):
     """Open shelving with pouch rows, paper cartons and shallow bar trays."""
     b=m.box
-    rows=4 if island else 6
+    rows=6
     h=.196+.306*rows
     b('charcoal',(0,0,.07),(1.30,.41,.14))
     b('oak',(0,-.206,h/2),(1.35,.045,h))
@@ -137,7 +271,7 @@ def rack(m, island=False):
         b('dark',(0,.218,z+.017),(1.278,.005,.03),solid=False)
         for i in range(10):
             x=(i-4.5)*.123
-            colour=colours[(row*2+i//2+int(island))%len(colours)]
+            colour=colours[(row*2+i//2)%len(colours)]
             base=z+.0145
             if not m.lod:
                 b('white',(x,.222,z+.016),(.065,.006,.022),solid=False)
@@ -157,8 +291,6 @@ def rack(m, island=False):
                 b('white',(x,.164,base+.127),(.09,.004,.077),solid=False)
                 b('oak',(x,.167,base+.132),(.058,.004,.021),solid=False)
                 b('satin',(x,.163,base+.025),(.097,.004,.012),solid=False)
-    if island:
-        b('white',(0,0,h+.041),(1.364,.449,.028),solid=False)
 
 
 def market_return(m):
@@ -286,22 +418,22 @@ def build(k):
     # The long counter spans grid x=262..318 and rotates with the glazing.
     origin=np.array((*xy(262,722),0.))
     def put(key,x=0.,y=0.,yaw=0.):
-        group='L1/eigen'
+        group='L1/furniture' if key=='cafe_servery' else 'L1/eigen'
         k.place(key,origin+rot(8.5)@[x,y,0.],8.5+yaw,group=group)
-    storefront=k.part('eigen_storefront')
-    envelope(storefront)
-    backdrop(storefront)
-    rack(k.part('eigen_snack_bay'))
-    rack(k.part('eigen_snack_island'),island=True)
+    counter(k.part('cafe_servery'))
+    envelope(k.part('eigen_storefront'))
+    bay=k.part('eigen_snack_bay')
+    rack(bay)
+    # This aisle has a shallow rack against the column. The solid triangles
+    # are also its collision hulls, so scale the shared arrays once.
+    for group in bay.faces.values():
+        for triangles in group:
+            triangles[:,:,1]*=.72
     cooler(k.part('eigen_merchandiser'))
     checkout(k.part('eigen_kiosk'))
-    # A two-sided gondola leaves two entrances and a cross aisle behind it.
-    for x in (1.49,2.865,4.24):
-        put('eigen_snack_bay',x,-3.297)
-    for x,angle in ((.451,-90),(5.465,90)):
-        put('eigen_snack_bay',x,-1.216,angle)
-    for offset,angle in ((-.232,90),(.232,-90)):
-        put('eigen_snack_island',2.865+offset,-1.207,angle)
+    put('cafe_servery')
+    # Six shelves of snacks face the cooler doors from the opposite jamb.
+    put('eigen_snack_bay',6.37,-1.127,-90)
     put('eigen_storefront')
     import eigen_appliances, eigen_window
     market_return(k.part('eigen_market_return'))

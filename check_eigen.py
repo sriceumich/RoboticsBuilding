@@ -1,4 +1,4 @@
-"""Check café orientation, window seating and walking space in the shipped meshes."""
+"""Check the café counter, inward-facing shop, window seats and walking space."""
 from collections import Counter
 import json
 import numpy as np
@@ -13,8 +13,10 @@ def place(row):
 
 
 def check_layout(recipe, files):
-    rows = [p for p in json.loads((ROOT/recipe).read_bytes())['placements']
-            if p['group'] in ('L1/eigen', 'L1/eigen_windows')]
+    def cafe(p):
+        return p.get('group') in ('L1/eigen','L1/eigen_windows') or p.get('module')=='cafe_servery'
+
+    rows = [p for p in json.loads((ROOT/recipe).read_bytes())['placements'] if cafe(p)]
 
     def find(name):
         return [row for row in rows if row['module']=='eigen_'+name]
@@ -23,15 +25,16 @@ def check_layout(recipe, files):
     shop, = find('storefront')
     kiosk, = find('kiosk')
     coffee, = find('coffee_station')
-    bays, island = find('snack_bay'),find('snack_island')
-    assert len(bays)==5 and len(island)==2
-    assert np.dot(rot(island[0]['rz'])[:2,1],rot(island[1]['rz'])[:2,1])<-.999
-    assert np.dot(place(coffee)-place(shop),rot(shop['rz'])[:2,0])>9
-    assert all(np.dot(place(row)-place(shop),rot(shop['rz'])[:2,0])<6
-               for row in bays+island)
+    servery, = [p for p in rows if p['module']=='cafe_servery']
+    assert servery['xyz']==shop['xyz'] and servery['rz']==shop['rz']
+    bay, = find('snack_bay')
+    outward = rot(shop['rz'])[:2,0]
+    # Both the snack shelves and their customers stay on the kiosk side.
+    assert 6.15<np.dot(place(bay)-place(shop),outward)<6.6
+    assert np.dot(rot(bay['rz'])[:2,1],outward)>.999
+    assert np.dot(place(coffee)-place(shop),outward)>9
     cases = find('merchandiser')
     assert len(cases)==2
-    outward = rot(shop['rz'])[:2,0]
     assert np.dot(rot(coffee['rz'])[:2,1],outward)>.999
     for case in cases:
         front = rot(case['rz'])[:2,1]
@@ -54,8 +57,7 @@ def check_layout(recipe, files):
 
     for file in files:
         doc,_ = read_glb((ROOT/file).read_bytes())
-        nodes = [n for n in doc['nodes'] if n.get('extras',{}).get('group') in
-                 ('L1/eigen','L1/eigen_windows')]
+        nodes = [n for n in doc['nodes'] if cafe(n.get('extras',{}))]
         assert len(nodes)==len(rows)
         for row,node in zip(rows,nodes):
             assert row['module']==node['extras']['module']
@@ -63,10 +65,16 @@ def check_layout(recipe, files):
             assert np.allclose(node['translation'],[x,z,-y],rtol=0,atol=1e-6)
             t=np.deg2rad(.5*row['rz'])
             assert np.allclose(node['rotation'],[0,np.sin(t),0,np.cos(t)])
+        # Probe the register worktop, glazed pastry case and white pickup ledge.
+        counter=[tri for _,tri in surfaces(file,('cafe_servery',))]
+        for x,z in ((.828,.904),(2.288,1.2955),(3.726,1.042)):
+            p=place(shop)+rot(shop['rz'])[:2,:2]@[x,-2.065]
+            top=max(intersection(tri,p) or 0 for tri in counter)
+            assert abs(top-z)<.001,(file,x,z,top)
     # Sample the centre of every writing surface away from the power outlet.
     samples=[place(row)+rot(row['rz'])[:2,1]*.52 for row in tops]
     return samples, dict(files=files, inward_cases=len(cases), outward_appliance_station=True,
-                interior_snack_bays=len(bays), island_faces=len(island),
+                interior_snack_bays=1, service_counter=True,
                 window_worktops=len(tops), window_facing_seats=len(seats))
 
 

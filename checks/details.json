@@ -48,8 +48,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 251,
-   "furniture_triangles": 1938560
+   "furniture_placements": 252,
+   "furniture_triangles": 1982152
   },
   {
    "lod": 1,
@@ -95,8 +95,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 251,
-   "furniture_triangles": 124588
+   "furniture_placements": 252,
+   "furniture_triangles": 126944
   },
   {
    "lod": 2,
@@ -142,8 +142,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 251,
-   "furniture_triangles": 44552
+   "furniture_placements": 252,
+   "furniture_triangles": 45224
   }
  ]
 }

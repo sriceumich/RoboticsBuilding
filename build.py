@@ -54,7 +54,7 @@ def routes():
                        ('team_studio',599,351,1), ('research_hall',593,388,1),
                        ('east_gallery',711,555,2), ('west_instruction',275,556,2),
                        ('collaboration',534,379,3), ('lab_gallery',736,556,3),
-                       ('ford_gallery',616,556,4), ('ford_lounge',273,430,4)]:
+                       ('ford_gallery',616,556,4), ('ford_lounge',273,430,4), ('mabel',507,597,1)]:
         names.append(area)
         coords.append((x,y,i))
     def point(x,y,i):return frame([*xy(x,y),Z[i-1]])
