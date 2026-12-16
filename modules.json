@@ -6,9 +6,9 @@
    "kind": "architecture",
    "finish": "realistic",
    "parts": 2,
-   "triangles": 392,
-   "hulls": 97,
-   "sha256": "83a0a7931ebb077f4402dd60f231962752d54ee041cf9ab75d0dbc2680ad9b10"
+   "triangles": 384,
+   "hulls": 95,
+   "sha256": "d4db97966b27eea00616382918bfd2d5fc782d1e08ce1d53eb706f175092654b"
   },
   "frb_base_3672_5180": {
    "file": "pieces/frb_base_3672_5180.glb",
@@ -28,23 +28,59 @@
    "hulls": 1,
    "sha256": "1a20b0e4c343a134a97fc4788eef630d46ad4ada5f1c016d5b865f307b9e9756"
   },
-  "frb_base_1792_5180": {
-   "file": "pieces/frb_base_1792_5180.glb",
+  "frb_high_sill_1808_5180": {
+   "file": "pieces/frb_high_sill_1808_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
-   "hulls": 1,
-   "sha256": "2e77e7b9808ad348a0735fae1ac75aa5f010a5535e4d55b45b25b8e448f2a90f"
+   "parts": 9,
+   "triangles": 108,
+   "hulls": 3,
+   "sha256": "f61398035f6365f2a6812ff5bfeeb57fb917cd74cb47e0a77c9377f8a4214f65"
   },
-  "frb_base_1784_5180": {
-   "file": "pieces/frb_base_1784_5180.glb",
+  "frb_garden_pair_2016_5180": {
+   "file": "pieces/frb_garden_pair_2016_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 42,
+   "triangles": 1040,
+   "hulls": 7,
+   "sha256": "4001a33b8a4a8ff910f6b615e101a135849059c75d928aaa45d8002949aa72d0"
+  },
+  "frb_base_2048_5180": {
+   "file": "pieces/frb_base_2048_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
    "parts": 5,
    "triangles": 60,
    "hulls": 1,
-   "sha256": "9cb831a34af634df8560ba9b13b0146d97d45c194a2ba0283edb245343e5827b"
+   "sha256": "3c534d3d2ffa9601109410a1b1dca62aa9e9b7431f57f4bf44a9921f8e0439a4"
+  },
+  "frb_high_sill_1928_5180": {
+   "file": "pieces/frb_high_sill_1928_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 108,
+   "hulls": 3,
+   "sha256": "7477fbd8be4fa3c6ac591ee0809cdd64f637a259e04f19deabb5067b9c9de572"
+  },
+  "frb_service_leaf_1456_5180": {
+   "file": "pieces/frb_service_leaf_1456_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 31,
+   "triangles": 640,
+   "hulls": 8,
+   "sha256": "0f05ab468d04a165ebaa3051dcf1add04c2ef6379c733dfb143b369cf2d7184f"
+  },
+  "frb_base_2272_5180": {
+   "file": "pieces/frb_base_2272_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 5,
+   "triangles": 60,
+   "hulls": 1,
+   "sha256": "d045434c8cf5b23cb3a887b693b1b70d65e349d1e38751f7167cd1573ca863db"
   },
   "frb_base_1912_5180": {
    "file": "pieces/frb_base_1912_5180.glb",
@@ -64,41 +100,32 @@
    "hulls": 3,
    "sha256": "c4e5599c5333a0df67f471cd1cee4eff266512a5b25ecf4d6694e408aaa8d265"
   },
-  "frb_vestibule_8992_5180": {
-   "file": "pieces/frb_vestibule_8992_5180.glb",
+  "frb_base_1312_5180": {
+   "file": "pieces/frb_base_1312_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 24,
-   "triangles": 288,
-   "hulls": 3,
-   "sha256": "d1de99e725516128e71bc1e8e615ee0ae26fc67f2383aac9c45d141fb1a22c01"
-  },
-  "frb_base_2640_5180": {
-   "file": "pieces/frb_base_2640_5180.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 5,
+   "triangles": 60,
    "hulls": 1,
-   "sha256": "f538c63e54bb52f6c285b32bcb0de30997d5f1c70e0958662136251dd066b2ee"
+   "sha256": "67f4c1bac6bfa08cbf139ef83d5530ca5999e0392dbe5620e2bc5ba813b3f0b7"
   },
-  "frb_base_2832_5180": {
-   "file": "pieces/frb_base_2832_5180.glb",
+  "frb_base_2016_5180": {
+   "file": "pieces/frb_base_2016_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 5,
+   "triangles": 60,
    "hulls": 1,
-   "sha256": "bb147df0a7c35130af33285c81451c00f3f6d581ca61e29e3172f579049be28c"
+   "sha256": "1e3edf2025df7407b4a84eecffa7ae459beaba6c52bbbc0991cf3d6ccc3fd96e"
   },
-  "frb_store_1784_5180": {
-   "file": "pieces/frb_store_1784_5180.glb",
+  "frb_vestibule_5664_5180": {
+   "file": "pieces/frb_vestibule_5664_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 12,
-   "triangles": 144,
-   "hulls": 3,
-   "sha256": "b3f1591bb454f45c2b4a85859f955775f12facdda66c5b87633a1fad8a16f205"
+   "parts": 84,
+   "triangles": 2080,
+   "hulls": 11,
+   "sha256": "9a17e4775717b877afdb58f3142ae7d1e2333a81c399296cc08cf57d50d89cf1"
   },
   "frb_base_1776_5180": {
    "file": "pieces/frb_base_1776_5180.glb",
@@ -108,6 +135,42 @@
    "triangles": 60,
    "hulls": 1,
    "sha256": "14edf248948e3676675e1e617bf1d07147936ed0caaf13c402e2d29445311fd4"
+  },
+  "frb_base_1728_5180": {
+   "file": "pieces/frb_base_1728_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 5,
+   "triangles": 60,
+   "hulls": 1,
+   "sha256": "8a90f78182fdc3c4e2eba45467a55d37d085b613b18259e58852bd80ee73568c"
+  },
+  "frb_base_3864_5180": {
+   "file": "pieces/frb_base_3864_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 108,
+   "hulls": 1,
+   "sha256": "ccff71eaec4bc2fc67419fdb3319910e7fe13420f0e264c66f5445c4540353b8"
+  },
+  "frb_base_8944_5180": {
+   "file": "pieces/frb_base_8944_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 25,
+   "triangles": 300,
+   "hulls": 1,
+   "sha256": "330203273c4b2c21143a8a5faa46e41102df507436881e2cf51780f0303a6a80"
+  },
+  "frb_base_2008_5180": {
+   "file": "pieces/frb_base_2008_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 5,
+   "triangles": 60,
+   "hulls": 1,
+   "sha256": "994624482d52b4ecd494467f6177c5707bb4c3ac814be48aca09f149f4d1e478"
   },
   "frb_store_1720_5180": {
    "file": "pieces/frb_store_1720_5180.glb",
@@ -127,59 +190,77 @@
    "hulls": 3,
    "sha256": "39c579af022d7e12d34f9ff1fcabfb6a56f42c6de74b79204698b202a8c89b79"
   },
-  "frb_base_1320_5180": {
-   "file": "pieces/frb_base_1320_5180.glb",
+  "frb_store_1568_5180": {
+   "file": "pieces/frb_store_1568_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
-   "hulls": 1,
-   "sha256": "351ca9db8bdab1921f6c9edbd185cc19addceae7bbe5f51132f60ea08a3778ca"
-  },
-  "frb_base_4368_5180": {
-   "file": "pieces/frb_base_4368_5180.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 13,
-   "triangles": 156,
-   "hulls": 1,
-   "sha256": "3693c4cd38f019319700cf2192d627dde786fc05a9bdd970f8460c40a1010ef6"
-  },
-  "frb_exit_4256_5180": {
-   "file": "pieces/frb_exit_4256_5180.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 22,
-   "triangles": 264,
+   "parts": 12,
+   "triangles": 144,
    "hulls": 3,
-   "sha256": "3ae990902e5fd558c11c729fe48da546829065b1ce521ab10ff1d0ef897b44d1"
+   "sha256": "6e90a84ddba268268bbd4dbd4589c3ebeb270236c7012cd09bd2eb35377e8871"
   },
-  "frb_base_3936_5180": {
-   "file": "pieces/frb_base_3936_5180.glb",
+  "frb_store_1784_5180": {
+   "file": "pieces/frb_store_1784_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 13,
-   "triangles": 156,
-   "hulls": 1,
-   "sha256": "59549dc31522fd0b959fb5a96efd6aab4f6f7452b7ee332d4dffa4d2caa26021"
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 3,
+   "sha256": "b3f1591bb454f45c2b4a85859f955775f12facdda66c5b87633a1fad8a16f205"
   },
-  "frb_base_3880_5180": {
-   "file": "pieces/frb_base_3880_5180.glb",
+  "frb_exit_2072_5180": {
+   "file": "pieces/frb_exit_2072_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 40,
+   "triangles": 1016,
+   "hulls": 7,
+   "sha256": "a15677caaf3244647b1b2e0fed9498e9c08ffb66666b83bcb7a2e10354568031"
+  },
+  "frb_base_7864_5180": {
+   "file": "pieces/frb_base_7864_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 21,
+   "triangles": 252,
+   "hulls": 1,
+   "sha256": "dda3d65476232ebb57d93d0000111b5b8ea72a2ba8aa293706f7b3478e755e6d"
+  },
+  "frb_service_leaf_1312_5180": {
+   "file": "pieces/frb_service_leaf_1312_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 31,
+   "triangles": 640,
+   "hulls": 8,
+   "sha256": "d2ebd082cfe7930be2d3711d697ae754fb5b3902383a51a81347a5232b4afb8d"
+  },
+  "frb_base_6776_5180": {
+   "file": "pieces/frb_base_6776_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 17,
+   "triangles": 204,
+   "hulls": 1,
+   "sha256": "6a3532946462b7f28e94fd8c18d4acce9c5a0bc76b6157ac76dca33d10e6d020"
+  },
+  "frb_garden_pair_1968_5180": {
+   "file": "pieces/frb_garden_pair_1968_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 42,
+   "triangles": 1040,
+   "hulls": 7,
+   "sha256": "7c1a89593677be41c72b07ed97dc4d21cf7e3e1c81b221a0fec83d2c3544b07b"
+  },
+  "frb_high_sill_1800_5180": {
+   "file": "pieces/frb_high_sill_1800_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
    "parts": 9,
    "triangles": 108,
-   "hulls": 1,
-   "sha256": "aa18434b5ddc21e2ffa0a06219b3f43d9c935439910c2e5b29c8f361c199161f"
-  },
-  "frb_base_1864_5180": {
-   "file": "pieces/frb_base_1864_5180.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
-   "hulls": 1,
-   "sha256": "fb265b58540951340cc065b29afeaa3b968dd208ad9fe53679fb240306978212"
+   "hulls": 3,
+   "sha256": "1af4a875624b6da889f98e81cb764ae19ef5ad429a8c28f82dd10c8259b9585f"
   },
   "frb_base_5168_5180": {
    "file": "pieces/frb_base_5168_5180.glb",
@@ -266,10 +347,10 @@
    "file": "pieces/forum_turn_518.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 225,
-   "triangles": 7592,
-   "hulls": 65,
-   "sha256": "4c37bf2d8dc43a99e151b17eaaa785a15d3da859a63927e3e8e3560eeeda99e4"
+   "parts": 240,
+   "triangles": 7772,
+   "hulls": 72,
+   "sha256": "3100493bd40226e1ad45fbdad945ec0d1e6cd3dd3c79ddacb4f17297a0d95da3"
   },
   "west_turn_518": {
    "file": "pieces/west_turn_518.glb",
@@ -311,28 +392,28 @@
    "file": "pieces/frb_ribbon_1792_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 15,
+   "triangles": 180,
    "hulls": 6,
-   "sha256": "fc565e3364412c8af9a99fdb1c8cfbd0779f3be3abd152b2f782eb232bc20c60"
+   "sha256": "7591b6d2b83c97caf55847d68729535d581f816ed120987b8bc342fc3845e930"
   },
   "frb_ribbon_1784_4420": {
    "file": "pieces/frb_ribbon_1784_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 15,
+   "triangles": 180,
    "hulls": 6,
-   "sha256": "8199e5dc30be1956234c067aeb8c151f75bdce8753de49ac1e93964b91636f56"
+   "sha256": "b18f20360a1b76b0b44bda183805f55d0040bab622199c7ff27b9d1b1fa3aacc"
   },
   "frb_ribbon_1912_4420": {
    "file": "pieces/frb_ribbon_1912_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 15,
+   "triangles": 180,
    "hulls": 6,
-   "sha256": "306cb07d2c750226bef8b937c2fa84e8b8ca474d960f03f46f255294b8be6ced"
+   "sha256": "aba523baa5c95c414cc372d57310933daa11ad3142f82808a3e9e13012337a04"
   },
   "frb_clear_1704_4420": {
    "file": "pieces/frb_clear_1704_4420.glb",
@@ -410,19 +491,19 @@
    "file": "pieces/frb_ribbon_1856_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 15,
+   "triangles": 180,
    "hulls": 6,
-   "sha256": "3e59115339ac2c682979dcf684f1cbad3a11f85c0521eebcff1bad17d71a8fb7"
+   "sha256": "ef457ef8792dfa7c1a467b92404c62cbc3b66d0a52388816952f69d95bffa591"
   },
   "frb_ribbon_1528_4420": {
    "file": "pieces/frb_ribbon_1528_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 15,
+   "triangles": 180,
    "hulls": 6,
-   "sha256": "40365419c650bf3bd052892ec8ba43b15356e8b32e9ecaff156afe86497a61d7"
+   "sha256": "58087196589fb16ccbf609f5cdbf070e6f47abce5d7b024255c206aaf8787f02"
   },
   "portal_return": {
    "file": "pieces/portal_return.glb",
@@ -446,10 +527,10 @@
    "file": "pieces/forum_turn_442.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 180,
-   "triangles": 5024,
-   "hulls": 58,
-   "sha256": "1dc193bb80b4c4c3f822d8fa79f7591fe916c6a8929620f965ab657f19e71565"
+   "parts": 192,
+   "triangles": 5168,
+   "hulls": 63,
+   "sha256": "a2a281db6b58ace09bba5e3f97274123587f6d289599357b29016a33a9052b15"
   },
   "west_turn_442": {
    "file": "pieces/west_turn_442.glb",
@@ -491,10 +572,10 @@
    "file": "pieces/forum_turn_442_top.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 183,
-   "triangles": 5232,
-   "hulls": 58,
-   "sha256": "3ddd0b71da49ec03f87c5054ce2f1d93707581658f5caa37c99ca1c7c80cabec"
+   "parts": 195,
+   "triangles": 5376,
+   "hulls": 63,
+   "sha256": "11d8fc3c27972038860e3bc49ae2242996bf160d4d5fe140503daa6c2c906cbd"
   },
   "west_turn_442_top": {
    "file": "pieces/west_turn_442_top.glb",
@@ -563,10 +644,10 @@
    "file": "pieces/service_roof.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 2,
-   "triangles": 28,
-   "hulls": 6,
-   "sha256": "c7df4e8e53111e41bda53639e2dad0e802d3a44cce7903eb97bc790e81c3b406"
+   "parts": 4,
+   "triangles": 36,
+   "hulls": 7,
+   "sha256": "fee89a249356844e7e817ecf6e4d63d75980608b803d6cccadeffb1f41b680a5"
   },
   "aluminium_coping": {
    "file": "pieces/aluminium_coping.glb",
@@ -575,7 +656,7 @@
    "parts": 800,
    "triangles": 9600,
    "hulls": 338,
-   "sha256": "a05553e74ef674af61659235d58443c76cd153030bd663d04a07e29a6264acc7"
+   "sha256": "28c67601dc62c587767ec52edd4cfd4405b238645c3a5f2818da3e6a3f7a07fc"
   },
   "penthouse_bay": {
    "file": "pieces/penthouse_bay.glb",
@@ -584,7 +665,7 @@
    "parts": 64,
    "triangles": 768,
    "hulls": 4,
-   "sha256": "eb6de4c9e1a884b5c3f653af4ccf261ec944f812c0581fc0f81e8ef3bda9d264"
+   "sha256": "be5243e808f92fb33596c0eb5a4ff4a1384a6e77a9bd7154d53c41cfebfdce30"
   },
   "exhaust_cowl": {
    "file": "pieces/exhaust_cowl.glb",
@@ -594,6 +675,69 @@
    "triangles": 252,
    "hulls": 3,
    "sha256": "4000fbb8794207778fbf8863d66a64d0d1834790f8bbd454b864facd95c44773"
+  },
+  "main_inner_leaves": {
+   "file": "pieces/main_inner_leaves.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 84,
+   "triangles": 2080,
+   "hulls": 11,
+   "sha256": "6c209e99f0200ddb28c5f04c9c4c40cee7b2eaa1a8c4b02077c0ab508c68a275"
+  },
+  "main_north_reveal": {
+   "file": "pieces/main_north_reveal.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 12,
+   "hulls": 1,
+   "sha256": "9c0f16fd7bda992f3073d670dba4641ea9b539a29b243ad0f811059bbe9b2416"
+  },
+  "main_south_reveal": {
+   "file": "pieces/main_south_reveal.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 12,
+   "hulls": 1,
+   "sha256": "5c7b368e24d006de84155ece615dcf67c125cc4495ae51ce6f223fdc48aff63c"
+  },
+  "east_inner_leaves": {
+   "file": "pieces/east_inner_leaves.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 40,
+   "triangles": 1016,
+   "hulls": 7,
+   "sha256": "0256cbd32d47fef9f7c5cf0f908148780dd709f26bd883dfacbfa7b11d6ff3ba"
+  },
+  "east_glass_return": {
+   "file": "pieces/east_glass_return.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 12,
+   "hulls": 1,
+   "sha256": "cab8c357b55341cac52302f796f6934d1ceeb6a9a184367c07a7f8c7c80bf79c"
+  },
+  "recess_main": {
+   "file": "pieces/recess_main.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 49,
+   "triangles": 588,
+   "hulls": 0,
+   "sha256": "96b87b3bb4c0bc28fe2a6181f73f73ae0196e138974db4c438cd37d6e5c80f1d"
+  },
+  "recess_east": {
+   "file": "pieces/recess_east.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 49,
+   "triangles": 588,
+   "hulls": 0,
+   "sha256": "a3729aeb6c167addd1a928877f121f01c47b248d0cc4da53692a195fb869b7ee"
   },
   "partitions_core_ground": {
    "file": "pieces/partitions_core_ground.glb",
@@ -932,10 +1076,10 @@
    "file": "pieces/partitions_ground_teaching.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 199,
-   "triangles": 2388,
-   "hulls": 55,
-   "sha256": "319dcc7c74238c5f89a581144813c7bad24cb056196c3793dc4c7e3a3daf64ab"
+   "parts": 209,
+   "triangles": 2508,
+   "hulls": 58,
+   "sha256": "bbfee7a85b119b76f4cba472a0617fd6df0d4eeed418398b64ff8d5004a8d3a2"
   },
   "portal_2348_4940": {
    "file": "pieces/portal_2348_4940.glb",
@@ -950,10 +1094,10 @@
    "file": "pieces/partitions_ground_support.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 68,
-   "triangles": 816,
-   "hulls": 31,
-   "sha256": "764607fed713048594f661c61d6a31531ff9ad8836ff82aed251fbfbf3eff5fa"
+   "parts": 70,
+   "triangles": 840,
+   "hulls": 32,
+   "sha256": "c933fcd66b44eb291abb746c55735cbe69e10414c6debe0180ddf881a1b490c0"
   },
   "partitions_upper_suites": {
    "file": "pieces/partitions_upper_suites.glb",
@@ -1094,10 +1238,37 @@
    "file": "pieces/cafe_servery.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 266,
-   "triangles": 13508,
+   "parts": 272,
+   "triangles": 18956,
+   "hulls": 4,
+   "sha256": "4dd604b02c92afe710bfd89c10e828a5885c2ae5edd099f84614f60d1c6bf6d2"
+  },
+  "eigen_storefront": {
+   "file": "pieces/eigen_storefront.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 145,
+   "triangles": 5980,
+   "hulls": 10,
+   "sha256": "737a42ec24c9a7f9c139b0822d737e6c656fe36ce8a38e1cc932b656595faf39"
+  },
+  "eigen_merchandiser": {
+   "file": "pieces/eigen_merchandiser.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 238,
+   "triangles": 8084,
+   "hulls": 2,
+   "sha256": "e94d8132a4473cd89b5626fd9b417a6e2f2e9e46a7f2f21c079bf7a82c22e0b3"
+  },
+  "eigen_kiosk": {
+   "file": "pieces/eigen_kiosk.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 51,
+   "triangles": 3492,
    "hulls": 1,
-   "sha256": "2bc30922d576f8bfea70afd249a4d7de3657b777b2f1663e453e1f818998cfcd"
+   "sha256": "7648a0c7ac3fc15bef470661b0889259c4d9a092200e988d3c95f2cf6ffe0268"
   },
   "cafe_pair": {
    "file": "pieces/cafe_pair.glb",
@@ -1206,12 +1377,300 @@
    "triangles": 408,
    "hulls": 6,
    "sha256": "f7399121536c82fed872a7fc2f368d03f5c5e7d69ee36f4b18833e952947f879"
+  },
+  "walk_recess": {
+   "file": "pieces/walk_recess.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 145,
+   "triangles": 3180,
+   "hulls": 1,
+   "sha256": "856975e9df511d6e718100ced685a14f6e138ab645fba2d7da7dd833e8b51da7"
+  },
+  "walk_biped": {
+   "file": "pieces/walk_biped.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 108,
+   "triangles": 6004,
+   "hulls": 1,
+   "sha256": "655d5f654f779365f8ccd3080008b28095b95724d607d242a2422a002e45b3aa"
+  },
+  "walk_yellow": {
+   "file": "pieces/walk_yellow.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 109,
+   "triangles": 6104,
+   "hulls": 1,
+   "sha256": "79e62aee5783be6375d31cfb9fb525f913487747f1a35f1bbf1ef82061814de7"
+  },
+  "walk_teal": {
+   "file": "pieces/walk_teal.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 109,
+   "triangles": 6104,
+   "hulls": 1,
+   "sha256": "bb6a17018cf5309b0cea1572dd88227c0cbcca4274ed08ebb03bab36449ac726"
+  },
+  "walk_mobile_arm": {
+   "file": "pieces/walk_mobile_arm.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 72,
+   "triangles": 4408,
+   "hulls": 1,
+   "sha256": "44d4f0f6eb3a7f75a0bce9bdfbbcaa30d70b3429fef5f46263f950781524ddd7"
+  },
+  "walk_marker_board": {
+   "file": "pieces/walk_marker_board.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 161,
+   "triangles": 4564,
+   "hulls": 1,
+   "sha256": "e319e8938ec40f0db569a7f9dc2875cc8e30a7b3f4dba5275e3be30ab3746ee3"
+  },
+  "walk_tool_cart": {
+   "file": "pieces/walk_tool_cart.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 51,
+   "triangles": 2416,
+   "hulls": 1,
+   "sha256": "e1cb4c23c002555745550feaff1b5fd7f3369361bcfeeb8bba83513690863c36"
+  },
+  "fly_mocap": {
+   "file": "pieces/fly_mocap.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 272,
+   "triangles": 4704,
+   "hulls": 4,
+   "sha256": "ab98ad1a7427500a641b5c54a7c78122338348c865a61dab3f69d4bbf7d23759"
+  },
+  "fly_demonstrator": {
+   "file": "pieces/fly_demonstrator.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 96,
+   "triangles": 4572,
+   "hulls": 1,
+   "sha256": "a8a9731179b611e3c2134bbe40651f452a084c91492d89e7abf4b8f02e1769a3"
+  },
+  "walk_services": {
+   "file": "pieces/walk_services.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 262,
+   "triangles": 7128,
+   "hulls": 0,
+   "sha256": "86050b8cf02b0546ea53d869233518ad5e3910d137c16a641822fbeeb216724f"
+  },
+  "walk_training_mats": {
+   "file": "pieces/walk_training_mats.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 10,
+   "triangles": 120,
+   "hulls": 0,
+   "sha256": "f9e6733e6648a965084ee12bb84daa9e22f0e38ef034034da3ffa484fcf760a3"
+  },
+  "fly_control": {
+   "file": "pieces/fly_control.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 42,
+   "triangles": 720,
+   "hulls": 1,
+   "sha256": "19b9e6df34488ad2d508d76a28f478e461fce3ff78ee48d264aac055463b7247"
+  },
+  "lobby_inlays": {
+   "file": "pieces/lobby_inlays.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 13,
+   "triangles": 156,
+   "hulls": 0,
+   "sha256": "def1cce07013a64e09ac50e67b45954671a5584e912167596eed8f6f25abe9a1"
+  },
+  "atrium_acoustic_rafts": {
+   "file": "pieces/atrium_acoustic_rafts.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 143,
+   "triangles": 1928,
+   "hulls": 0,
+   "sha256": "05a41ad5ad32a2b6f588c86a5ac930df1ebc1bdf15494630f8c7c182c2350b70"
+  },
+  "gallery_screen": {
+   "file": "pieces/gallery_screen.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 24,
+   "triangles": 288,
+   "hulls": 0,
+   "sha256": "0ac2805d708ddd4ad13f6c59413478592663d9f166348b27eb0e79132ad4b5fa"
+  },
+  "garden_apron": {
+   "file": "pieces/garden_apron.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 92,
+   "hulls": 22,
+   "sha256": "ccb97c0066382e84b40587e0d6f66693d66c9484d3a757339dbd510fd594ee68"
+  },
+  "mars_apron": {
+   "file": "pieces/mars_apron.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 24,
+   "hulls": 5,
+   "sha256": "c175600749403580096f22daa01534b6f75a8d6bfa6b61dbef34f544cc4358e4"
+  },
+  "mars_regolith": {
+   "file": "pieces/mars_regolith.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 5,
+   "triangles": 8280,
+   "hulls": 280,
+   "sha256": "bec9ae032622bafe1a7800eb541c079e356195df19a42d477d1f7c67f109c0a9"
+  },
+  "mars_verge": {
+   "file": "pieces/mars_verge.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 21,
+   "triangles": 252,
+   "hulls": 6,
+   "sha256": "6f662f473081bd619cabccc97c19fe1a2bc31ef366df4d6e6126219e70d82ccf"
+  },
+  "mars_boulder_field": {
+   "file": "pieces/mars_boulder_field.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 177,
+   "triangles": 12744,
+   "hulls": 35,
+   "sha256": "766f84a6b17c4b05a54be7ae0647fea84027bf5375b7a20ea3aaa06ee4916ebd"
+  },
+  "garden_test_lane": {
+   "file": "pieces/garden_test_lane.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 212,
+   "hulls": 30,
+   "sha256": "7f035496b7a38d4d2734cc70b7573c84d339cfd64fcfe86f8711f3eabe91de16"
+  },
+  "garden_cobbles": {
+   "file": "pieces/garden_cobbles.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 108,
+   "triangles": 7776,
+   "hulls": 12,
+   "sha256": "ff1f36a751929e4f1d893517abe8d0ffd9312df600d5540bca92a2aabd553750"
+  },
+  "garden_tread_01": {
+   "file": "pieces/garden_tread_01.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "4d69eaee9cb709705d70da7c9e6918fc73232c11d0fa6a910fb9b9cdadf37531"
+  },
+  "garden_tread_02": {
+   "file": "pieces/garden_tread_02.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "285bb1dc0333e1bb6a1f3a16319fd77de849eed9fcc12c5471afe0850c9a4217"
+  },
+  "garden_tread_03": {
+   "file": "pieces/garden_tread_03.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "6dc913bd25a2676ff1e0c3a45634103ec2c79b919e96682a015acd37db1e9393"
+  },
+  "garden_tread_04": {
+   "file": "pieces/garden_tread_04.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "f400395d60622463ff5849dfeda278c5eccc2ae228d340d5482156ef93a5ffbd"
+  },
+  "garden_tread_05": {
+   "file": "pieces/garden_tread_05.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "bf6c49b5808b6942f8dbed136fb4395cd94d640dba253c53d7fd4fa91bc49792"
+  },
+  "garden_tread_06": {
+   "file": "pieces/garden_tread_06.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "00876c4cbdcff407a14dfce7a72e2c467e55425e59c548e5d318ce0158694a60"
+  },
+  "garden_tread_07": {
+   "file": "pieces/garden_tread_07.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 768,
+   "hulls": 22,
+   "sha256": "4143e2c65422a93ab0eda7714f521ec37e442dc3883f53e423eb69da45a4a6f3"
+  },
+  "garden_retaining_wall": {
+   "file": "pieces/garden_retaining_wall.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 3,
+   "triangles": 1776,
+   "hulls": 41,
+   "sha256": "49bdffdaad6b82c86a5e8104960dd5ffea09cdbeb051b6521d4daa8d1eb09f0c"
+  },
+  "garden_prairie_clump": {
+   "file": "pieces/garden_prairie_clump.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 24,
+   "triangles": 240,
+   "hulls": 0,
+   "sha256": "44541aa4dc7caeb0cc0ca69164fedc8910b3b44a070c658f34e7d127c4caf9c2"
+  },
+  "garden_capture_mast": {
+   "file": "pieces/garden_capture_mast.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 9,
+   "triangles": 568,
+   "hulls": 1,
+   "sha256": "df8a40ed32ccb012e0d627503c28be02e995ded7632c0044fe24bb6388aef858"
   }
  },
  "entrance": [
-  -5.450577,
+  -4.139817000000001,
   0.0,
-  21.245234999999997
+  19.6614
  ],
  "placements": [
   {
@@ -1245,203 +1704,193 @@
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1792_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -1.4161327,
-    33.1996091,
+    -1.4142624,
+    33.1894211,
     0.0
    ],
-   "rz": -79.8999652,
+   "rz": -79.8965044,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -1.1075194,
-    31.4384602,
+    -1.10236,
+    31.4078185,
     0.0
    ],
-   "rz": -80.22152,
+   "rz": -80.2433932,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.8424094,
-    29.6707588,
+    -0.835755,
+    29.6194157,
     0.0
    ],
-   "rz": -82.7199245,
+   "rz": -82.7989327,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.6506373,
-    27.8935477,
+    -0.6443158,
+    27.8213348,
     0.0
    ],
-   "rz": -84.9625326,
+   "rz": -85.0463896,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.5307001,
-    26.1100715,
+    -0.5265191,
+    26.0169773,
     0.0
    ],
-   "rz": -87.3429098,
+   "rz": -87.48319,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.4907346,
-    24.3231646,
+    -0.4909281,
+    24.2092683,
     0.0
    ],
-   "rz": -90.0945774,
+   "rz": -90.2609515,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.5310729,
-    22.5361321,
+    -0.5373894,
+    22.4016738,
     0.0
    ],
-   "rz": -92.4916355,
+   "rz": -92.6837991,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.6537516,
-    20.7530824,
+    -0.6688139,
+    20.5985218,
     0.0
    ],
-   "rz": -95.3802434,
+   "rz": -95.6536498,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1808_5180",
    "xyz": [
-    -0.8753771,
-    18.979972,
+    -0.9030457,
+    18.8061957,
     0.0
    ],
-   "rz": -98.8690464,
+   "rz": -99.2375574,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_garden_pair_2016_5180",
    "xyz": [
-    -1.2091581,
-    17.2246889,
+    -1.2784128,
+    16.93065,
     0.0
    ],
-   "rz": -102.664287,
+   "rz": -103.180121,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_base_2048_5180",
    "xyz": [
-    -1.6343851,
-    15.4884581,
+    -1.7772366,
+    14.9600806,
     0.0
    ],
-   "rz": -104.8588497,
+   "rz": -105.2166923,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_base_2048_5180",
    "xyz": [
-    -2.1121837,
-    13.7656195,
+    -2.3449319,
+    12.9939406,
     0.0
    ],
-   "rz": -106.141975,
+   "rz": -106.9940191,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1928_5180",
    "xyz": [
-    -2.6409597,
-    12.0580108,
+    -2.9712608,
+    11.1088516,
     0.0
    ],
-   "rz": -108.2692778,
+   "rz": -109.8502681,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1928_5180",
    "xyz": [
-    -3.245128,
-    10.3760244,
+    -3.6848099,
+    9.3196149,
     0.0
    ],
-   "rz": -111.2473222,
+   "rz": -113.6342292,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1928_5180",
    "xyz": [
-    -3.946235,
-    8.7325114,
+    -4.5067112,
+    7.5770876,
     0.0
    ],
-   "rz": -114.9579547,
+   "rz": -116.8693522,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_high_sill_1928_5180",
    "xyz": [
-    -4.7337453,
-    7.1278501,
+    -5.3898227,
+    5.8637041,
     0.0
    ],
-   "rz": -117.3221761,
+   "rz": -117.66556,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1792_5180",
+   "module": "frb_high_sill_1928_5180",
    "xyz": [
-    -5.5575795,
-    5.5409557,
+    -6.2591065,
+    4.1434798,
     0.0
    ],
-   "rz": -117.5498766,
+   "rz": -115.9522048,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_service_leaf_1456_5180",
    "xyz": [
-    -6.3587929,
-    3.9428023,
+    -6.9967088,
+    2.62152,
     0.0
    ],
-   "rz": -115.7026902,
+   "rz": -115.7301251,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1784_5180",
+   "module": "frb_base_2272_5180",
    "xyz": [
-    -7.1418843,
-    2.3355575,
+    -7.8834742,
+    0.98307,
     0.0
    ],
-   "rz": -116.2504237,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_base_1784_5180",
-   "xyz": [
-    -7.99583,
-    0.7669169,
-    0.0
-   ],
-   "rz": -120.8769838,
+   "rz": -120.1463095,
    "group": "L1/facade"
   },
   {
@@ -1575,93 +2024,83 @@
    "group": "L1/facade"
   },
   {
-   "module": "frb_vestibule_8992_5180",
+   "module": "frb_base_1312_5180",
    "xyz": [
-    -5.450577,
-    -21.245235,
+    -7.908252,
+    -18.296025,
     0.0
    ],
-   "rz": -49.9271099,
+   "rz": -48.3664607,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_2640_5180",
+   "module": "frb_base_2016_5180",
    "xyz": [
-    -1.245222,
-    -24.522135,
+    -6.706722,
+    -18.13218,
     0.0
    ],
-   "rz": 7.1250163,
+   "rz": 40.6012946,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_2832_5180",
+   "module": "frb_vestibule_5664_5180",
    "xyz": [
-    1.430913,
-    -23.975985,
+    -4.139817,
+    -19.6614,
     0.0
    ],
-   "rz": 15.6422465,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_store_1784_5180",
-   "xyz": [
-    3.681051,
-    -23.48445,
-    0.0
-   ],
-   "rz": 7.0379408,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_store_1784_5180",
-   "xyz": [
-    5.450577,
-    -23.26599,
-    0.0
-   ],
-   "rz": 7.0379408,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_store_1784_5180",
-   "xyz": [
-    7.220103,
-    -23.04753,
-    0.0
-   ],
-   "rz": 7.0379408,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_store_1784_5180",
-   "xyz": [
-    8.989629,
-    -22.82907,
-    0.0
-   ],
-   "rz": 7.0379408,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_store_1784_5180",
-   "xyz": [
-    10.759155,
-    -22.61061,
-    0.0
-   ],
-   "rz": 7.0379408,
+   "rz": -50.4773687,
    "group": "L1/facade"
   },
   {
    "module": "frb_base_1776_5180",
    "xyz": [
-    12.517758,
-    -22.337535,
+    -2.173677,
+    -22.71984,
     0.0
    ],
-   "rz": 10.6196553,
+   "rz": -79.3803447,
+   "group": "L1/facade"
+  },
+  {
+   "module": "frb_base_1728_5180",
+   "xyz": [
+    -1.518297,
+    -24.303675,
+    0.0
+   ],
+   "rz": -55.3048465,
+   "group": "L1/facade"
+  },
+  {
+   "module": "frb_base_3864_5180",
+   "xyz": [
+    0.884763,
+    -24.740595,
+    0.0
+   ],
+   "rz": 8.1301024,
+   "group": "L1/facade"
+  },
+  {
+   "module": "frb_base_8944_5180",
+   "xyz": [
+    7.220103,
+    -23.81214,
+    0.0
+   ],
+   "rz": 8.426969,
+   "group": "L1/facade"
+  },
+  {
+   "module": "frb_base_2008_5180",
+   "xyz": [
+    12.517758,
+    -22.665225,
+    0.0
+   ],
+   "rz": 29.3577535,
    "group": "L1/facade"
   },
   {
@@ -1925,180 +2364,180 @@
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1320_5180",
+   "module": "frb_store_1568_5180",
    "xyz": [
     55.827453,
-    -6.389955,
+    -6.1563137,
     0.0
    ],
-   "rz": 24.4439548,
+   "rz": 40.1460164,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_4368_5180",
+   "module": "frb_store_1784_5180",
    "xyz": [
     56.428218,
-    -3.93228,
+    -4.7560406,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_exit_4256_5180",
+   "module": "frb_store_1784_5180",
    "xyz": [
-    58.394358,
-    -0.928455,
+    56.428218,
+    -2.9689269,
     0.0
    ],
-   "rz": 22.6198649,
+   "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_3936_5180",
+   "module": "frb_exit_2072_5180",
    "xyz": [
-    62.326638,
-    -0.10923,
+    56.428218,
+    -1.037685,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/facade"
+  },
+  {
+   "module": "frb_base_7864_5180",
+   "xyz": [
+    60.360498,
+    0.0,
     0.0
    ],
    "rz": 0.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_3880_5180",
+   "module": "frb_base_7864_5180",
    "xyz": [
     64.292778,
-    1.8296025,
+    3.93228,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_3880_5180",
+   "module": "frb_service_leaf_1312_5180",
    "xyz": [
     64.292778,
-    5.7072675,
+    8.51994,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_3880_5180",
+   "module": "frb_base_6776_5180",
    "xyz": [
     64.292778,
-    9.5849325,
+    12.56145,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_3880_5180",
+   "module": "frb_garden_pair_1968_5180",
    "xyz": [
     64.292778,
-    13.4625975,
+    16.93065,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    16.3353465,
+    18.8118333,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    18.2031795,
+    20.60806,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    20.0710125,
+    22.4042867,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    21.9388455,
+    24.2005133,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    23.8066785,
+    25.99674,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    25.6745115,
+    27.7929667,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    27.5423445,
+    29.5891933,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    29.4101775,
+    31.38542,
     0.0
    ],
    "rz": 90.0,
    "group": "L1/facade"
   },
   {
-   "module": "frb_base_1864_5180",
+   "module": "frb_high_sill_1800_5180",
    "xyz": [
     64.292778,
-    31.2780105,
-    0.0
-   ],
-   "rz": 90.0,
-   "group": "L1/facade"
-  },
-  {
-   "module": "frb_base_1864_5180",
-   "xyz": [
-    64.292778,
-    33.1458435,
+    33.1816467,
     0.0
    ],
    "rz": 90.0,
@@ -8405,6 +8844,76 @@
    "group": "roof"
   },
   {
+   "module": "main_inner_leaves",
+   "xyz": [
+    -1.900602,
+    -17.749875,
+    0.0
+   ],
+   "rz": -50.6306828,
+   "group": "L1/entries"
+  },
+  {
+   "module": "main_north_reveal",
+   "xyz": [
+    -4.795197,
+    -16.548345,
+    0.0
+   ],
+   "rz": 38.990994,
+   "group": "L1/entries"
+  },
+  {
+   "module": "main_south_reveal",
+   "xyz": [
+    -1.245222,
+    -20.86293,
+    0.0
+   ],
+   "rz": 41.9872125,
+   "group": "L1/entries"
+  },
+  {
+   "module": "east_inner_leaves",
+   "xyz": [
+    53.260548,
+    -1.037685,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/entries"
+  },
+  {
+   "module": "east_glass_return",
+   "xyz": [
+    54.844383,
+    -2.07537,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/entries"
+  },
+  {
+   "module": "recess_main",
+   "xyz": [
+    -4.139817,
+    -19.6614,
+    0.0
+   ],
+   "rz": -50.4773687,
+   "group": "L1/entries"
+  },
+  {
+   "module": "recess_east",
+   "xyz": [
+    56.428218,
+    -1.037685,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/entries"
+  },
+  {
    "module": "partitions_core_ground",
    "xyz": [
     8.913168,
@@ -13027,6 +13536,16 @@
   {
    "module": "portal_2010_4940",
    "xyz": [
+    2.577828,
+    16.876035,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/portals"
+  },
+  {
+   "module": "portal_2010_4940",
+   "xyz": [
     7.711638,
     11.90607,
     0.0
@@ -13467,12 +13986,52 @@
   {
    "module": "cafe_servery",
    "xyz": [
-    6.947028,
-    -21.62754,
+    3.014748,
+    -19.6614,
     0.0
    ],
-   "rz": 8.0,
+   "rz": 8.5,
    "group": "L1/furniture"
+  },
+  {
+   "module": "eigen_storefront",
+   "xyz": [
+    3.014748,
+    -19.6614,
+    0.0
+   ],
+   "rz": 8.5,
+   "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_merchandiser",
+   "xyz": [
+    12.0783311,
+    -19.3300778,
+    0.0
+   ],
+   "rz": -81.5,
+   "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_merchandiser",
+   "xyz": [
+    12.2837862,
+    -20.7048099,
+    0.0
+   ],
+   "rz": -81.5,
+   "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_kiosk",
+   "xyz": [
+    10.56509,
+    -21.7614557,
+    0.0
+   ],
+   "rz": 8.5,
+   "group": "L1/eigen"
   },
   {
    "module": "cafe_pair",
@@ -14057,31 +14616,31 @@
   {
    "module": "research_bench",
    "xyz": [
-    7.056258,
-    5.57073,
+    5.636268,
+    6.22611,
     0.0
    ],
-   "rz": -90.0,
+   "rz": 90.0,
    "group": "L1/furniture"
   },
   {
    "module": "research_bench",
    "xyz": [
-    7.056258,
-    1.85691,
+    5.636268,
+    1.96614,
     0.0
    ],
-   "rz": -90.0,
+   "rz": 90.0,
    "group": "L1/furniture"
   },
   {
    "module": "research_bench",
    "xyz": [
-    -2.009832,
-    4.15074,
+    -3.975972,
+    3.05844,
     0.0
    ],
-   "rz": 63.0,
+   "rz": 66.0,
    "group": "L1/furniture"
   },
   {
@@ -14115,14 +14674,234 @@
    "group": "L1/furniture"
   },
   {
-   "module": "lab_treadmill",
+   "module": "walk_services",
    "xyz": [
     -0.043692,
     6.33534,
     0.0
    ],
    "rz": 0.0,
-   "group": "L1/furniture"
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_recess",
+   "xyz": [
+    -0.043692,
+    6.33534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_biped",
+   "xyz": [
+    -0.043692,
+    6.33534,
+    0.007
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_training_mats",
+   "xyz": [
+    0.939378,
+    0.98307,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_yellow",
+   "xyz": [
+    0.720918,
+    0.87384,
+    0.012
+   ],
+   "rz": 28.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_teal",
+   "xyz": [
+    2.796288,
+    1.41999,
+    0.024
+   ],
+   "rz": -24.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_mobile_arm",
+   "xyz": [
+    -0.917532,
+    1.41999,
+    0.0
+   ],
+   "rz": -24.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_marker_board",
+   "xyz": [
+    -1.791372,
+    3.05844,
+    0.0
+   ],
+   "rz": 9.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_tool_cart",
+   "xyz": [
+    -3.211362,
+    7.09995,
+    0.0
+   ],
+   "rz": 64.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_tool_cart",
+   "xyz": [
+    4.653198,
+    10.26762,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    0.283998,
+    11.03223,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    2.687058,
+    11.03223,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    5.090118,
+    11.03223,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    8.148558,
+    9.28455,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    8.148558,
+    7.20918,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    8.148558,
+    5.13381,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    8.148558,
+    3.05844,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "fly_mocap",
+   "xyz": [
+    -8.235942,
+    -8.84763,
+    0.0
+   ],
+   "rz": 41.35,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "fly_control",
+   "xyz": [
+    -11.454663,
+    -5.1902786,
+    0.0
+   ],
+   "rz": 41.35,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "fly_demonstrator",
+   "xyz": [
+    -10.3382371,
+    -8.926086,
+    0.0
+   ],
+   "rz": 19.35,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "research_bench",
+   "xyz": [
+    -10.0376838,
+    -12.7338435,
+    0.0
+   ],
+   "rz": 131.35,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "faculty_desk",
+   "xyz": [
+    -9.2773425,
+    -4.7021102,
+    0.0
+   ],
+   "rz": 41.35,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "walk_tool_cart",
+   "xyz": [
+    -6.1029105,
+    -5.3439072,
+    0.0
+   ],
+   "rz": -48.65,
+   "group": "L1/fly_lab"
   },
   {
    "module": "lab_treadmill",
@@ -15993,6 +16772,1556 @@
    ],
    "rz": 90.0,
    "group": "L4/furniture"
+  },
+  {
+   "module": "lobby_inlays",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/finishes"
+  },
+  {
+   "module": "atrium_acoustic_rafts",
+   "xyz": [
+    0.0,
+    0.0,
+    18.44
+   ],
+   "rz": 0.0,
+   "group": "roof"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    21.256158,
+    -3.025671,
+    5.04
+   ],
+   "rz": 0.0,
+   "group": "L2/rails"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    41.245248,
+    -3.025671,
+    5.04
+   ],
+   "rz": 0.0,
+   "group": "L2/rails"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    21.256158,
+    -3.025671,
+    9.46
+   ],
+   "rz": 0.0,
+   "group": "L3/rails"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    41.245248,
+    -3.025671,
+    9.46
+   ],
+   "rz": 0.0,
+   "group": "L3/rails"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    21.256158,
+    -3.025671,
+    13.88
+   ],
+   "rz": 0.0,
+   "group": "L4/rails"
+  },
+  {
+   "module": "gallery_screen",
+   "xyz": [
+    41.245248,
+    -3.025671,
+    13.88
+   ],
+   "rz": 0.0,
+   "group": "L4/rails"
+  },
+  {
+   "module": "garden_apron",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "mars_apron",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "mars_regolith",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "mars_verge",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "mars_boulder_field",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_test_lane",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_cobbles",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_01",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_02",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_03",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_04",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_05",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_06",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_tread_07",
+   "xyz": [
+    -12.6500147,
+    12.2277608,
+    0.0
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_retaining_wall",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.3931556,
+    -0.1320058,
+    0.0540448
+   ],
+   "rz": 294.2065214,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.7693924,
+    0.2092578,
+    0.1270441
+   ],
+   "rz": 309.3127051,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.2199204,
+    0.3024785,
+    0.1854599
+   ],
+   "rz": 82.991461,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.4516647,
+    0.6050254,
+    0.2657983
+   ],
+   "rz": 69.9223642,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.9551666,
+    0.7124404,
+    0.3171682
+   ],
+   "rz": 93.7066927,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.4874462,
+    1.0955155,
+    0.4249787
+   ],
+   "rz": 276.4387475,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.8506551,
+    1.4332883,
+    0.5354425
+   ],
+   "rz": 183.3162495,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.5707804,
+    1.3307982,
+    0.5163294
+   ],
+   "rz": 38.5048169,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.7378941,
+    1.8839766,
+    0.708515
+   ],
+   "rz": 69.8896132,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.4435783,
+    1.777617,
+    0.6628709
+   ],
+   "rz": 58.2231276,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.3508433,
+    2.2611691,
+    0.841214
+   ],
+   "rz": 117.4970346,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -19.4914264,
+    2.5392895,
+    0.8724013
+   ],
+   "rz": 75.7195361,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.143168,
+    2.418476,
+    0.7273365
+   ],
+   "rz": 142.3962251,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.1810224,
+    2.6690703,
+    0.7455026
+   ],
+   "rz": 227.3917408,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.5705684,
+    3.0139001,
+    0.8047141
+   ],
+   "rz": 28.7542539,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.6353257,
+    3.2717029,
+    0.8250578
+   ],
+   "rz": 230.5775526,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.1732222,
+    3.3883339,
+    0.7826472
+   ],
+   "rz": 227.6793001,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.8150243,
+    3.8007555,
+    0.8700436
+   ],
+   "rz": 142.7254967,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.9397175,
+    4.0746182,
+    0.8957974
+   ],
+   "rz": 103.3229326,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.1052117,
+    4.0914643,
+    0.8076846
+   ],
+   "rz": 260.7059805,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.7260753,
+    4.2303262,
+    0.772742
+   ],
+   "rz": 192.5820332,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.5763208,
+    4.6986001,
+    0.8823639
+   ],
+   "rz": 84.4096793,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.6922436,
+    4.9701128,
+    0.9046414
+   ],
+   "rz": 99.2144123,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.6063032,
+    5.1875363,
+    0.9024482
+   ],
+   "rz": 93.3691687,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.4603753,
+    5.1209371,
+    0.7744419
+   ],
+   "rz": 222.7855495,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.6195654,
+    5.6719924,
+    0.9180179
+   ],
+   "rz": 138.8713173,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.5349541,
+    5.6218229,
+    0.7959813
+   ],
+   "rz": 111.8683662,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.2695033,
+    5.7911468,
+    0.7700515
+   ],
+   "rz": 354.4979274,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.2086158,
+    6.0152833,
+    0.7676557
+   ],
+   "rz": 58.4931802,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -18.4156702,
+    6.5791638,
+    0.9143813
+   ],
+   "rz": 189.4769038,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.5950167,
+    6.5997216,
+    0.8210467
+   ],
+   "rz": 294.7754093,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.8386604,
+    6.905457,
+    0.8528112
+   ],
+   "rz": 252.920442,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.9917865,
+    7.1869383,
+    0.8733162
+   ],
+   "rz": 116.9826632,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.0874637,
+    7.1850769,
+    0.7683931
+   ],
+   "rz": 184.2653462,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.7255849,
+    7.5965123,
+    0.8450933
+   ],
+   "rz": 81.3163961,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.5652353,
+    7.7939979,
+    0.8269947
+   ],
+   "rz": 341.959831,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.6591181,
+    7.7916558,
+    0.7203472
+   ],
+   "rz": 300.1141164,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.5371408,
+    8.2673725,
+    0.8239437
+   ],
+   "rz": 352.8309714,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.198386,
+    8.4170547,
+    0.7834262
+   ],
+   "rz": 64.6740793,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.9700569,
+    8.5963253,
+    0.7555601
+   ],
+   "rz": 307.3689401,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.2786036,
+    8.9194514,
+    0.7907395
+   ],
+   "rz": 56.9562458,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.0363922,
+    9.0950023,
+    0.760557
+   ],
+   "rz": 214.2306332,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.8277262,
+    9.2795417,
+    0.7340509
+   ],
+   "rz": 165.6793207,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.1431511,
+    9.6045108,
+    0.7691888
+   ],
+   "rz": 336.0022734,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.180132,
+    9.5869218,
+    0.6531417
+   ],
+   "rz": 138.5992452,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.3820955,
+    9.881489,
+    0.6745009
+   ],
+   "rz": 174.8221618,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.2466558,
+    10.0856493,
+    0.6558848
+   ],
+   "rz": 323.0917279,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.3460332,
+    10.3527286,
+    0.6649092
+   ],
+   "rz": 127.4194361,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.7880296,
+    10.7116124,
+    0.7143455
+   ],
+   "rz": 177.5398739,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.4168023,
+    10.8525936,
+    0.6677377
+   ],
+   "rz": 169.5537746,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.6282329,
+    11.1496975,
+    0.6899708
+   ],
+   "rz": 152.1129205,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -17.0418174,
+    11.5009684,
+    0.7361509
+   ],
+   "rz": 220.5839669,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.5548776,
+    11.6109445,
+    0.6760999
+   ],
+   "rz": 55.8209954,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.1692868,
+    11.748077,
+    0.6281722
+   ],
+   "rz": 65.2885477,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.9655054,
+    12.2018744,
+    0.7200023
+   ],
+   "rz": 162.3571686,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.0833926,
+    12.2059642,
+    0.6138658
+   ],
+   "rz": 71.4303711,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.7562655,
+    12.358762,
+    0.57354
+   ],
+   "rz": 350.0392955,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.6064038,
+    12.8270071,
+    0.6725484
+   ],
+   "rz": 107.6249198,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.8634129,
+    12.8683746,
+    0.5837616
+   ],
+   "rz": 9.1399941,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.4009388,
+    12.9849062,
+    0.5284784
+   ],
+   "rz": 273.1304953,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.1558042,
+    13.4276231,
+    0.6173633
+   ],
+   "rz": 8.7745931,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.5962106,
+    13.7860808,
+    0.6695521
+   ],
+   "rz": 31.3150533,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.9830523,
+    13.8622368,
+    0.5977903
+   ],
+   "rz": 325.1556608,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.0841416,
+    13.8618257,
+    0.4927779
+   ],
+   "rz": 102.911823,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.9029391,
+    14.321673,
+    0.591135
+   ],
+   "rz": 21.9076629,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.9719993,
+    14.3126797,
+    0.4834023
+   ],
+   "rz": 51.0785464,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -16.3885628,
+    14.932698,
+    0.6534566
+   ],
+   "rz": 41.4092989,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.9276294,
+    15.0496425,
+    0.602372
+   ],
+   "rz": 218.7523045,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.9711259,
+    15.3017486,
+    0.6114534
+   ],
+   "rz": 123.6719237,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.3844008,
+    15.3849873,
+    0.5467195
+   ],
+   "rz": 15.6830096,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.5829145,
+    15.6786301,
+    0.575337
+   ],
+   "rz": 226.3826872,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.4586232,
+    15.8857776,
+    0.5664615
+   ],
+   "rz": 0.4131666,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.4254389,
+    16.1173372,
+    0.5689786
+   ],
+   "rz": 303.5981541,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.3016741,
+    16.3246257,
+    0.561435
+   ],
+   "rz": 159.9450323,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.6391758,
+    16.6555103,
+    0.6090001
+   ],
+   "rz": 113.1949679,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.9069121,
+    16.6997521,
+    0.5308671
+   ],
+   "rz": 318.9119013,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.5945617,
+    16.8565093,
+    0.5029515
+   ],
+   "rz": 318.2813948,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.2151798,
+    17.2632546,
+    0.5858341
+   ],
+   "rz": 18.3251847,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.5402116,
+    17.3228487,
+    0.5163271
+   ],
+   "rz": 26.5951195,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.6963428,
+    17.6051351,
+    0.5455649
+   ],
+   "rz": 92.9251447,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.9208741,
+    17.9057494,
+    0.5834625
+   ],
+   "rz": 205.4596185,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.0495732,
+    17.9127363,
+    0.4925141
+   ],
+   "rz": 50.8392205,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.4470241,
+    18.2596841,
+    0.5519407
+   ],
+   "rz": 97.1154195,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.9582015,
+    18.3691558,
+    0.5072263
+   ],
+   "rz": 106.4474713,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.9363838,
+    18.603761,
+    0.518159
+   ],
+   "rz": 186.9051291,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.924529,
+    19.1089849,
+    0.648832
+   ],
+   "rz": 129.039519,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.9573243,
+    19.3582236,
+    0.6671265
+   ],
+   "rz": 292.6999515,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -15.0332142,
+    19.6190095,
+    0.6909215
+   ],
+   "rz": 289.1529486,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.5675406,
+    19.4667347,
+    0.5330475
+   ],
+   "rz": 18.4774134,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.7597408,
+    19.7586858,
+    0.5713025
+   ],
+   "rz": 118.1323756,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.8066019,
+    20.0116935,
+    0.5927043
+   ],
+   "rz": 161.9152171,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.5712752,
+    20.4570383,
+    0.6991484
+   ],
+   "rz": 345.2356338,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.9266195,
+    20.5247546,
+    0.6393966
+   ],
+   "rz": 211.4056601,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.2721194,
+    20.589833,
+    0.5786796
+   ],
+   "rz": 67.6366131,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.6384655,
+    20.9284464,
+    0.6386758
+   ],
+   "rz": 287.7434605,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.6340952,
+    21.4356758,
+    0.773104
+   ],
+   "rz": 312.4511403,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.0414974,
+    21.517341,
+    0.7200508
+   ],
+   "rz": 351.1958647,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.2653187,
+    21.8177649,
+    0.7634476
+   ],
+   "rz": 318.826082,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.6451789,
+    21.8920502,
+    0.7071738
+   ],
+   "rz": 119.0905248,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.257203,
+    22.0285437,
+    0.6782715
+   ],
+   "rz": 87.2375193,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -14.3171574,
+    22.5530088,
+    0.8202734
+   ],
+   "rz": 125.3243375,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.4422733,
+    22.5590356,
+    0.7336571
+   ],
+   "rz": 174.2903785,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.8404435,
+    22.638227,
+    0.6791199
+   ],
+   "rz": 114.6442562,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.6624691,
+    23.0989393,
+    0.7925241
+   ],
+   "rz": 12.8351534,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.7100309,
+    23.0841855,
+    0.6961318
+   ],
+   "rz": 43.6665823,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.5722666,
+    23.5556721,
+    0.8137581
+   ],
+   "rz": 146.609393,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.6630522,
+    23.5525001,
+    0.7218702
+   ],
+   "rz": 184.719191,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.2479877,
+    23.9496844,
+    0.8060781
+   ],
+   "rz": 75.0974489,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.8719333,
+    24.0893721,
+    0.7764133
+   ],
+   "rz": 128.5423548,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.2956571,
+    24.4433598,
+    0.8407786
+   ],
+   "rz": 0.4565562,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.3418979,
+    24.6962012,
+    0.8601173
+   ],
+   "rz": 140.8111574,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.659717,
+    24.7538627,
+    0.7929579
+   ],
+   "rz": 262.8584435,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.9117863,
+    25.0618557,
+    0.8356244
+   ],
+   "rz": 251.0515399,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.087969,
+    25.0815657,
+    0.7507091
+   ],
+   "rz": 75.7513643,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.0162418,
+    25.3027977,
+    0.6950244
+   ],
+   "rz": 117.6243679,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -11.9755441,
+    25.532344,
+    0.6294841
+   ],
+   "rz": 122.0169938,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.2098271,
+    25.8355712,
+    0.5858399
+   ],
+   "rz": 116.8307698,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.1427561,
+    26.326,
+    0.5862966
+   ],
+   "rz": 154.1055169,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -13.0917265,
+    26.552778,
+    0.5013068
+   ],
+   "rz": 272.2509752,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.2111231,
+    26.5572722,
+    0.3727191
+   ],
+   "rz": 342.9084053,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.5848873,
+    26.8978733,
+    0.3125101
+   ],
+   "rz": 302.1076467,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.3507426,
+    27.0755856,
+    0.2246484
+   ],
+   "rz": 83.4970282,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.9626898,
+    27.4800076,
+    0.1550855
+   ],
+   "rz": 94.6537338,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_prairie_clump",
+   "xyz": [
+    -12.0649309,
+    27.4799051,
+    0.0615365
+   ],
+   "rz": 312.1136702,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -17.5564272,
+    3.1896682,
+    0.02
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -16.0035129,
+    8.9852232,
+    0.02
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -14.1917796,
+    15.7467039,
+    0.02
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -12.6388653,
+    21.5422589,
+    0.02
+   ],
+   "rz": -15.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -10.9977908,
+    1.4322869,
+    0.02
+   ],
+   "rz": 165.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -9.4448765,
+    7.2278418,
+    0.02
+   ],
+   "rz": 165.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -7.6331432,
+    13.9893226,
+    0.02
+   ],
+   "rz": 165.0,
+   "group": "L1/outdoors"
+  },
+  {
+   "module": "garden_capture_mast",
+   "xyz": [
+    -6.0802289,
+    19.7848776,
+    0.02
+   ],
+   "rz": 165.0,
+   "group": "L1/outdoors"
   }
  ]
 }

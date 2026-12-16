@@ -56,7 +56,11 @@ public static class CheckFord
                                   new List<NavMeshBuildMarkup>(),shapes);
         Debug.Log("FRB physics bake inputs " + shapes.Count);
         Require(shapes.Count == r.colliders,"Missing navigation sources");
-        var bounds = new Bounds(new Vector3(-32,10,-9),new Vector3(115,35,85));
+        // Derive the bake region from the collidable assembly, including both outdoor courses.
+        var bounds = new Bounds(Point(e.start),Vector3.zero);
+        foreach (var collider in building.GetComponentsInChildren<Collider>())
+            bounds.Encapsulate(collider.bounds);
+        bounds.Expand(new Vector3(8,4,8));
         var nav = NavBuilder.BuildNavMeshData(settings,shapes,bounds,Vector3.zero,Quaternion.identity);
         Require(nav,"No navigation mesh");
         var handle = NavMesh.AddNavMeshData(nav);
@@ -163,6 +167,13 @@ public static class CheckFord
         Render(Camera.main,Input("showcase.png"));
         Render(GameObject.Find("Atrium").GetComponent<Camera>(),Input("atrium.png"));
         Render(GameObject.Find("Portal").GetComponent<Camera>(),Input("portal.png"));
+        foreach (var name in new[] {"Eigen", "Walk Lab", "Fly Lab", "Treadmill", "Robot Garden", "Mars Yard", "Front", "East Doors", "Coolers", "Forum"})
+        {
+            var view = GameObject.Find(name).GetComponent<Camera>();
+            Require(view && !view.enabled, "Missing alternate camera " + name);
+            if (name == "Eigen" || name == "Walk Lab" || name == "Robot Garden")
+                Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));
+        }
         Navigate(b,e,report);
         Require(report.walked.Count == e.targets.Length,"Some destinations unreachable");
         report.passed = true;

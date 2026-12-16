@@ -86,7 +86,10 @@ def material(name, row):
     if orm:
         assert mel.connect_material_property(orm, 'R', mp.MP_AMBIENT_OCCLUSION)
     if 'normal' in row:
-        connect(mp.MP_NORMAL, sample('normal', 320, st.SAMPLERTYPE_NORMAL))
+        # Mirror glTF's tangent-space XY scale. The Z component is untouched.
+        n = row.get('normal_scale',1.)
+        connect(mp.MP_NORMAL, parameter('NormalScale',320,[n,n,1.,1.]),
+                320, sample('normal',320,st.SAMPLERTYPE_NORMAL))
     if row['rgba'][3] < 1:
         connect(mp.MP_OPACITY, parameter('Opacity',280,row['rgba'][3]))
     if any(row['emissive']):
@@ -181,10 +184,32 @@ def presentation():
         light.set_mobility(ue.ComponentMobility.MOVABLE)
         props(light, intensity=1700., attenuation_radius=1480., source_radius=48.,
               cast_shadows=False, use_temperature=True, temperature=4350.)
+    for label,pos,intensity,radius,kelvin in [
+        ('Walking Lab front',(187,-169,367),1480.,692.,4780.),
+        ('Walking Lab rear',(-180,-730,378),1190.,573.,4810.),
+        ('Fly Lab',(-873,811,429),1440.,661.,4870.),
+        ('Eigen counter',(680,1929,277),820.,456.,3530.),
+        ('Eigen shop',(1060,2018,260),613.,310.,3700.)]:
+        lamp = spawn(ue.PointLight,label+' fill','Light',pos)
+        light = lamp.get_component_by_class(ue.PointLightComponent)
+        light.set_mobility(ue.ComponentMobility.MOVABLE)
+        props(light, intensity=intensity, attenuation_radius=radius, source_radius=31.,
+              cast_shadows=False, use_temperature=True, temperature=kelvin)
     for label,pos,aim,fov in [
+        ('Walking Lab',(456,184,121),(58,-320,93),78.6),
+        ('Robot treadmill',(-240,-400,147),(-6,-654,85),61.9),
+        ('Fly Lab',(-498,977,135),(-956,814,134),81.2),
+        ('Flight bench',(-875,1008,136),(-1034,893,98),50.7),
+        ('Eigen Cafe',(836,1292,161),(811,1978,161),81.2),
+        ('Cafe store',(1648,1603,157),(1220,1957,164),69.4),
+        ('Robot Garden',(-600,-1090,170),(-1295,-1250,67),86.9),
+        ('Mars Yard',(10900,-1200,260),(8950,-2450,168),60.3),
+        ('Hayward approach',(-1600,3100,173),(-200,1900,376),71.5),
+        ('East doors',(8100,1000,175),(6000,-148,389),67.4),
+        ('Forum',(3330,842,157),(1460,1087,568),73.7),
         ('Atrium',(156,1834,160),(1674,1002,435),87.),
         ('Entrance',(-5100,7700,650),(1300,400,780),57.),
-        ('South',(9400,13100,6100),(3000,-600,600),49.5)]:
+        ('South',(10300,15300,6500),(3800,-600,500),50.7)]:
         rot = ue.MathLibrary.find_look_at_rotation(ue.Vector(*pos),ue.Vector(*aim))
         cam = spawn(ue.CameraActor,label,'Cameras',pos,rot)
         props(cam.get_component_by_class(ue.CameraComponent), field_of_view=fov)

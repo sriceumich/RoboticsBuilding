@@ -138,25 +138,46 @@ for mat in bpy.data.materials:
         wire(trans.outputs[0],mix.inputs[1]);wire(p.outputs[0],mix.inputs[2]);wire(mix.outputs[0],out.inputs[0])
     elif base=='light':
         p.inputs['Emission Strength'].default_value=6
-    elif base in ('floor','fin','steel','aluminium','white','maize','panel','oak') and not fast:
+    elif base in ('floor','polished','fin','steel','aluminium','white','maize','panel','oak') and not fast:
         bev=node('ShaderNodeBevel')
         bev.samples=3
         bev.inputs['Radius'].default_value=.004
         if p.inputs['Normal'].is_linked:
             wire(p.inputs['Normal'].links[0].from_socket,bev.inputs['Normal'])
         wire(bev.outputs[0],p.inputs['Normal'])
+lamp('Walk diffuse','AREA',(1.6,3,4),(.78,4.63,0),449,(.94,.97,1.),6.1,True)
+lamp('Walk fill','AREA',(-2.3,8,4),(.78,4.63,0),205,(.94,.97,1.),3.1,True)
+lamp('Fly diffuse','AREA',(-8.6,-8.12,5),(-9.22,-7.27,0),402,(.94,.97,1.),4.1,True)
+lamp('Counter','AREA',(6.06,-21.04,2.73),(6.36,-21.75,1.67),70,(1,.945,.84),2.46,True)
+lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
 views={
+ 'garden_axis':((-12.6,.25,1.55),(-11.37,12.6,.88),21,0,1.72),
+ 'mars_course':((90.3,14.23,1.34),(93.23,25.16,.61),24,0,1.77),
+ 'concrete':((23.52,-15.27,.575),(23.92,-15.83,0),38,0,1.6),
+ 'walk_view':((4.2,-6.92,1.46),(.07,3.16,1.32),30,0,1.66),
+ 'atrium_wide':((37,-7.67,1.55),(13.76,-10.4,6.65),23,0,1.63),
+ 'walk_lab':((4.56,-1.84,1.21),(.58,3.2,.93),22,0,1.62),
+ 'treadmill':((-3.44,4.45,1.79),(-.06,6.54,.55),26,0,1.62),
+ 'fly_lab':((-4.98,-9.77,1.35),(-9.56,-8.14,1.34),21,0,1.62),
+ 'airframe':((-8.75,-10.08,1.36),(-10.34,-8.93,.985),38,0,1.62),
+ 'mars':((109,12,2.6),(89.5,24.5,1.68),31,0,1.6),
+ 'garden':((-6.0,10.9,1.7),(-12.95,12.50,.67),19,0,1.6),
+ 'eigen':((8.36,-12.92,1.61),(8.11,-19.78,1.61),21,0,1.80),
+ 'coolers':((16.48,-16.03,1.57),(12.2,-19.57,1.64),26,0,1.64),
+ 'approach':((-16,-31,1.73),(-2,-19,3.76),25,0,1.67),
+ 'east_doors':((81,-10,1.75),(60,1.48,3.89),27,0,1.65),
+ 'forum':((30.1,-10.87,1.61),(14.9,-11.5,3.51),24,0,1.66),
  'office':((51.52,18.99,1.12),(50.06,20.61,.64),28,0,1.53),
  'cafe':((17.62,-14.93,1.29),(21.2,-17.25,.63),32,0,1.59),
  'lounge':((7.31,-11.73,1.34),(4.84,-9.58,.77),35,0,1.6),
  'elevator':((15.18,-4.13,1.52),(13.62,.58,1.43),34,0,1.47),
  'stair':((19.78,-10.69,6.68),(15.02,-12.49,3.52),23,0,1.55),
- 'south':((94,-131,61),(30,6,6),39,0,1.74),
+ 'south':((103,-153,65),(38,6,5),38,0,1.74),
  'atrium':((1.56,-18.34,1.6),(16.74,-10.02,4.35),19,0,1.60),
  'portal':((108,-50,4.3),(47,-2,8.3),28,0,1.89),
  'entrance':((-51,-77,6.5),(13,-4,7.8),33,0,1.9),
- 'level_1':((33,-46,105),(32,9,0),40,134,1.46),
- 'aerial':((-52,-122,46),(28,5,7),41,0,1.77),
+ 'level_1':((39,-46,105),(39,9,0),40,154,1.46),
+ 'aerial':((-54,-139,63),(34,5,5),38,0,1.77),
 }
 for i in (2,3,4):views[f'level_{i}']=views['level_1']
 cams={}
@@ -173,18 +194,19 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('atrium','stair','elevator','cafe','lounge','office')
+    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','airframe','eigen','coolers','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_')
     for o in objects:
         label=o.get('group','')
         o.hide_render=cut and (not label.startswith('L'+name[-1]+'/') or label.endswith('ceiling'))
     for o in lights.objects:
         if o.get('interior'):o.hide_render=cut
-    sc.view_settings.exposure=.52 if inside else .13
+    sc.view_settings.exposure=.42 if inside else .13
     sc.render.filepath=str(OUT/(name+'.png'))
     bg.inputs[1].default_value=.97 if inside else .86
     sun.data.energy=2.6 if inside else 3.15
     look(sun,(43,-45,45) if name in ('atrium','portal') else (-31,-55,45),(0,0,0))
+if targets==['all']:targets=list(views)
 for name in targets:
     compose(name)
     bpy.ops.render.render(write_still=True)

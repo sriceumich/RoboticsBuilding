@@ -1,35 +1,35 @@
 {
-  "placements": 1478,
-  "meshes": 134,
-  "materials": 36,
-  "images": 19,
-  "triangles": 2251192,
-  "unique_modules": 134,
-  "hulls": 6387,
+  "placements": 1665,
+  "meshes": 185,
+  "materials": 45,
+  "images": 40,
+  "triangles": 2511600,
+  "unique_modules": 185,
+  "hulls": 7143,
   "matched_visual": true,
   "matched_collision": true,
   "lods": [
-    2251192,
-    309556,
-    156236
+    2511600,
+    369486,
+    177184
   ],
   "edited_placement_matched": true,
   "ground_cutaway": {
-    "placements": 251,
-    "meshes": 59,
-    "materials": 31,
-    "images": 19,
-    "triangles": 620700,
-    "hulls": 892
+    "placements": 431,
+    "meshes": 108,
+    "materials": 42,
+    "images": 40,
+    "triangles": 860092,
+    "hulls": 1637
   },
   "sha256": {
-    "engine_check.json": "268f7f17a4edf37a91a444ef62b77f0b33b82d84adc6fb4b9bcfbdec68cd99ed",
-    "modules.json": "7f477673ccfecfc96ba1909eb97faed1285529c1ac3011e8b3ad98ee237bea33",
-    "placement.json": "19ec5d8096cf9b059401fffa466e330724ca3e46edba0535a372ec2dc37392bb",
-    "LOD0.glb": "01f2cdb7994f513b01802b2ff0af8a5a84cf07b8045887a646be87a0e154d064",
-    "LOD1.glb": "3008ec5611eaa4cfe0396243b57b6a4eb5bb216c6a4e592859c515f63487d474",
-    "LOD2.glb": "ce79f988c8fb655ff01011cbf3e85a108a94c2faf9ed3dfda3c076512d3ae600",
-    "collision.glb": "9a4a591f1b84791eaecf0f2cb354c530068889d44a592b957e52f7d42837ad8f"
+    "engine_check.json": "344187234567e1c930d7c3a8686d7de4c04f2d910b9eb440d0843ad78db7fd1b",
+    "modules.json": "ffc3debae959316852ed0cd9e1835db5e467ac35c57fdda9717cf39717a8567f",
+    "placement.json": "3e2d2272ae320f471feb582711f277eb5078757e6964ad625a352603ee68e110",
+    "LOD0.glb": "254f8903e3311d1e658cb3e09d1e99739b3f6cdcd6cc0d3db0eb466c85b0f01a",
+    "LOD1.glb": "b60eddd9651401101d375b7c759c6e6a91982fd4c81f14d4bf300ff538188428",
+    "LOD2.glb": "10bac419d6a77bc61ee17dd35b420062b69499ffb9d432848b495512a2133b63",
+    "collision.glb": "4ebbae44ac1455a355aa511578dcc37b792ebf7f89dd343766843ea56419611f"
   },
   "assetgen": {
     "orientations": [

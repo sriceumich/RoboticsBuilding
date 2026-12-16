@@ -17,6 +17,13 @@ assert len([a for a in all_actors if isinstance(a,ue.StaticMeshActor)]) == len(s
 for key in ['South','Entrance','Atrium','South approach','Southwest sunlight','Sky fill']:
     assert key in by_label, key
 
+for key in ['Walking Lab','Robot treadmill','Fly Lab','Flight bench','Eigen Cafe','Robot Garden','Mars Yard',
+            'Cafe store','Hayward approach','East doors','Forum']:
+    assert isinstance(by_label[key],ue.CameraActor)
+for key in ['Walking Lab front','Walking Lab rear','Fly Lab','Eigen counter','Eigen shop']:
+    lamp = by_label[key+' fill'].get_component_by_class(ue.PointLightComponent)
+    assert lamp.get_editor_property('intensity') > 0 and lamp.get_editor_property('use_temperature')
+
 materials = {}
 textures = set()
 for key,row in stage['materials'].items():
@@ -82,6 +89,7 @@ for i,p in enumerate(stage['placements']):
 
 result = dict(engine=ue.SystemLibrary.get_engine_version().split('-')[0],
               map=root+'/Building', module_recipe_sha256=stage['sha256'],
+              source_sha256=stage.get('source_sha256',{}),
               building_placements=len(building), building_meshes=len(set(building)),
               collision_hulls=sum(hulls[k] for k in building),
               building_triangles_by_lod=[sum(triangles[k][i] for k in building) for i in range(3)],

@@ -2,18 +2,18 @@
   "unity": "6000.6.10f1",
   "scene": "Assets/FordRobotics/Showcase.unity",
   "passed": true,
-  "pieces": 134,
-  "instances": 1478,
-  "colliders": 1282,
-  "hulls": 6387,
-  "materials": 41,
-  "albedos": 14,
-  "normalMaps": 10,
-  "metallicSmoothnessMaps": 10,
+  "pieces": 185,
+  "instances": 1665,
+  "colliders": 1333,
+  "hulls": 7143,
+  "materials": 49,
+  "albedos": 20,
+  "normalMaps": 17,
+  "metallicSmoothnessMaps": 17,
   "triangles": [
-    2251192,
-    309556,
-    156236
+    2511600,
+    369486,
+    177184
   ],
   "walked": [
     "entrance_lobby",
@@ -22,6 +22,11 @@
     "level_2_bridge",
     "level_3_bridge",
     "level_4_bridge",
+    "eigen_cafe",
+    "walk_lab",
+    "robot_garden",
+    "mars_yard",
+    "east_vestibule",
     "fly_lab",
     "teaching_lab",
     "team_studio",
@@ -34,11 +39,11 @@
     "ford_lounge"
   ],
   "sha256": {
-    "LOD0.glb": "01f2cdb7994f513b01802b2ff0af8a5a84cf07b8045887a646be87a0e154d064",
-    "LOD1.glb": "3008ec5611eaa4cfe0396243b57b6a4eb5bb216c6a4e592859c515f63487d474",
-    "LOD2.glb": "ce79f988c8fb655ff01011cbf3e85a108a94c2faf9ed3dfda3c076512d3ae600",
-    "collision.glb": "9a4a591f1b84791eaecf0f2cb354c530068889d44a592b957e52f7d42837ad8f",
-    "site.glb": "ab6b4f29de4d034be6dd37a7fea68dcebdec31444eafc88dab65d10089c32554",
-    "FordRobotics.unitypackage": "92c64d5b5982bb50506b2380dede66d5e4a1d79d30ec901d9a4eaa35e27baa12"
+    "LOD0.glb": "254f8903e3311d1e658cb3e09d1e99739b3f6cdcd6cc0d3db0eb466c85b0f01a",
+    "LOD1.glb": "b60eddd9651401101d375b7c759c6e6a91982fd4c81f14d4bf300ff538188428",
+    "LOD2.glb": "10bac419d6a77bc61ee17dd35b420062b69499ffb9d432848b495512a2133b63",
+    "collision.glb": "4ebbae44ac1455a355aa511578dcc37b792ebf7f89dd343766843ea56419611f",
+    "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
+    "FordRobotics.unitypackage": "7c5b848298fe46372cb6bb1f6b2eb14c5649797d045df002f8b6aa070f659e44"
   }
 }

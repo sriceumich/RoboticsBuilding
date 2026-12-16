@@ -51,7 +51,7 @@ def prototype(t):
 def solids(m):
     # Recover the single manifold plate from its separate soffit and finish primitives.
     if m.name.startswith('slab_') or m.name in ('roof_deck','service_roof'):
-        key='roof' if m.name in ('roof_deck','service_roof') else 'floor'
+        key='roof' if m.name in ('roof_deck','service_roof') else 'polished' if m.name=='slab_1' else 'floor'
         for a in prototype(np.concatenate(m.faces['white']+m.faces[key])):yield a,key
         return
     for mat,arrays in m.faces.items():

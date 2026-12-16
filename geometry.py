@@ -9,6 +9,10 @@ import shapely as sh
 ROOT=Path(__file__).resolve().parent
 # sRGB tint, perceptual roughness, metallic, opacity, optional scanned base
 COLORS={
+    'mirror':('ededec',.087,.96),'cranberry':('9d302b',.49,0),'mars_soil':('ffddd8',1.,0,1,'red_dirt_mud_01'),
+    'mars_stone':('ffe9e6',.98,0,1,'rock_face_03'),'yard_gravel':('f4eee7',.92,0,1,'gravel_floor_02'),
+    'yard_sand':('faf6e9',.96,0,1,'sandy_gravel_02'),'yard_grass':('adcf84',1.,0,1,'grass_ground'),
+    'yard_concrete':('fdfbf6',.94,0,1,'gravel_concrete'),'polished':('f9fbfc',.32,.018,1,'concrete_floor_01'),
     'wall':('fffefa',.94,0,1,'white_plaster_02'),'trim':('dadbd7',.3,.21),'oak':('fff9ed',.71,0,1,'oak_veneer_01'),
     'dark':('273038',.46,.42),'aluminium':('c6ccc9',.32,.52),'black':('171e25',.43,.15),
     'glass':('7ca5b7',.11,.42,.39),'glass_clear':('b6d7da',.1,.14,.17),
@@ -20,14 +24,16 @@ COLORS={
     'graphite':('4a535a',.54,.35),'orange':('ca6125',.51,.1),'green':('426d47',.74,0),
     'spandrel':('475f6c',.17,.58),'vision':('548197',.112,.53,.56),
     'frit':('708d9d',.22,.46,.74),'seal':('151e29',.54,.13),'limestone':('e5daca',.69,0,1,'Plaster007'),
-    'fin':('e2e3df',.33,.43),'panel':('cabfae',.9,.32,1,'Metal024'),
+    'fin':('e2e3df',.33,.43),'panel':('666f7c',.78,.49,1,'Metal024'),
     'floor':('f6f6f6',.39,.019,1,'terrazzo_tiles'),'roof':('686d72',.72,.095),
     'satin':('eceae4',.69,.75,1,'Metal024'),'stone':('ffffff',.69,0,1,'granite_tile'),
     'light':('fff5da',.27,.12),'paver':('c9c6be',.7,0,1,'Plaster007'),
     'net':('445259',.77,.1,.30),'display':('ffc12d',.31,.25),'wall_proxy':('979797',.8,0),'charcoal':('444a4c',.71,.08)
 }
 # Nominal repeat in metres and tangent-space normal strength.
-SCANS={'terrazzo_tiles':(2.,.23),'oak_veneer_01':(1.,.49),'white_plaster_02':(2.,.14),
+SCANS={'red_dirt_mud_01':(2.5,.76),'rock_face_03':(1.2,.84),'gravel_floor_02':(2.6,.97),
+       'sandy_gravel_02':(2.1,.8),'grass_ground':(2.2,.76),'gravel_concrete':(2.3,.27),
+       'concrete_floor_01':(1.44,.105),'terrazzo_tiles':(2.,.23),'oak_veneer_01':(1.,.49),'white_plaster_02':(2.,.14),
        'poly_wool_herringbone':(.27,.68),'granite_tile':(2.,.28),'Metal024':(2.,.34)}
 
 def surface(v,n,batches,material):
@@ -139,7 +145,7 @@ class Part:
                 pts=list(boundary.coords)
                 for a,b in zip(pts,pts[1:]):
                     if dist(a,b)>.00001:ts.extend(rectangle((*a,bottom),(*b,bottom),(*b,top),(*a,top)))
-            if material in ('floor','roof'):
+            if material in ('floor','polished','roof'):
                 # White interior soffits and a separate walkable floor finish.
                 side=np.array(ts)
                 n=np.cross(side[:,1]-side[:,0],side[:,2]-side[:,0])

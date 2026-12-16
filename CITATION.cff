@@ -5,6 +5,7 @@ title: "RoboticsBuilding: University of Michigan Ford Motor Company Robotics Bui
 abstract: >-
   A modular reconstruction of the University of Michigan Ford Motor Company Robotics
   Building in Ann Arbor. The kit includes four furnished floors, the glazed atrium,
+  Eigen Café, the Walk and Fly Labs, the Robot Garden and the Mars Yard. It includes
   stairs and elevator cores, three levels of detail, collision geometry and a
   repeatable assembly recipe. It provides editable Blender and Sculta assets,
   glTF models and native Unity and Unreal Engine packages for visualization and
@@ -13,7 +14,7 @@ authors:
   - family-names: "Rice"
     given-names: "Sean"
     affiliation: "University of Michigan"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-15
 license: CC-BY-NC-4.0
 repository-code: "https://github.com/sriceumich/RoboticsBuilding"

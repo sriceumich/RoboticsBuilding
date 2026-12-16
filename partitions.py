@@ -265,7 +265,7 @@ def ground_service(kit):
     V(344,284,319)
     H(376,226,320,237,268)
     H(399,220.3,316,(305,PAIR))
-    V(258,376,399)
+    V(258,376,399,(387.5,PAIR))
     H(433,210,316,(305,PAIR),glass=True)
 
 
@@ -304,12 +304,13 @@ def ground_labs(kit):
     H(521,790,822,(806.5,23.5))
     # The glass frontage of the test hall aligns to the oblique grid.
     w.run((318,542),(318,578),(18,PAIR),glass=True)
-    w.run((318,578),(237,642),glass=True)
+    w.run((318,578),(236,641),glass=True)
+    w.run((236,641),(231,631),glass=True)
     # Inner service closet along the southwest lobby.
     w.run((216,758),(233,745))
     w.run((233,745),(233,724))
     w.run((233,724),(262,722))
-    V(262,722,757.8,749)
+    V(262,722,765.7,749)
 
 
 def research(kit, i):

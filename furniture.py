@@ -183,50 +183,6 @@ def round_table(m, pair):
             seat(m,i*.273,-side*.642,side,'white' if pair else 'trim')
 
 
-def cafe(m):
-    # The customer side faces north into the atrium.
-    m.box('oak',(0,0,.49),(5.98,.798,.98))
-    detail(m,'white',0,0,1.011,6.112,.927,.062)
-    detail(m,'graphite',0,.407,.066,5.98,.022,.132)
-    if not m.lod:
-        for i in range(-58,59):
-            detail(m,'oak',i*.05,.419,.545,.029,.043,.817)
-    # Glass-fronted service case and counter display.
-    detail(m,'glass_clear',1.562,.268,1.353,2.127,.02,.615)
-    for sign in (-1,1):
-        detail(m,'aluminium',1.562+sign*1.037,0,1.353,.042,.55,.622)
-        detail(m,'trim',1.562,0,1.343+sign*.309,2.1,.554,.029)
-    detail(m,'aluminium',1.562,0,1.351,2.067,.503,.023)
-    detail(m,'graphite',-.263,.127,1.191,.351,.212,.298)
-    detail(m,'screen',-.263,.241,1.254,.327,.021,.153)
-    if not m.lod:
-        seating.espresso(m)
-        seating.pastries(m)
-    else:
-        detail(m,'steel',-1.653,-.021,1.298,1.065,.532,.512)
-        detail(m,'black',-1.653,.248,1.316,.927,.02,.261)
-        if m.lod<2:
-            for i in range(3):
-                for row in range(3):
-                    col = 'orange' if row==1 else 'white'
-                    m.rod(col,(-1.944+i*.129,.07,1.554+.081*row),
-                          (-1.944+i*.129,.07,1.635+.081*row),.047,n=10)
-            for i in range(6):
-                for j in range(2):
-                    detail(m,'oak' if i%2 else 'maize',.701+i*.329,0,1.122+j*.303,.21,.269,.11)
-    # Freestanding gantry carrying hanging menu boards.
-    for s in (-1,1):
-        detail(m,'graphite',s*2.917,-.341,2.023,.046,.046,2.004)
-    detail(m,'graphite',0,-.341,3.026,5.88,.072,.061)
-    for i in (-1,0,1):
-        x = i*1.398
-        detail(m,'dark',x,-.341,2.585,1.291,.066,.824)
-        if m.lod<2:
-            detail(m,'maize',x,-.306,2.841,.46,.005,.042)
-            for j,w in enumerate((.801,.921,.758,.688,.856)):
-                detail(m,'trim',x-.462+w/2,-.306,2.704-j*.091,w,.005,.012)
-
-
 def bench(m, course=False):
     """Research fixture or teaching bench with a depth camera and test blocks."""
     desk(m,0,0,2.083,.921,'oak',height=.888,legs='graphite')
@@ -304,7 +260,8 @@ def build(k):
         k.place(name, ((u-234.4)*.10923,(542-v)*.10923,levels[floor-1]),
                 yaw=yaw,group=f'L{floor}/furniture')
 
-    cafe(k.part('cafe_servery'))
+    import eigen
+    eigen.build(k)
     round_table(k.part('cafe_pair'),True)
     round_table(k.part('cafe_four'),False)
     study_table(k.part('project_table'),3,'white','graphite')
@@ -319,7 +276,6 @@ def build(k):
     tank(k.part('research_tank'))
 
     # First floor cafe, along the south glazing, clear of the stair and columns.
-    put('cafe_servery',1,298,740,8)
     for i,(x,y,angle) in enumerate(((388,706,13),(419,699,15),(447,691,15),
             (471,684,17),(508,671,20),(537,660,20),(561,650,22),(588,639,24),
             (614,627,25),(641,614,26),(665,604,27),(691,591,30),(715,577,31))):
@@ -339,11 +295,13 @@ def build(k):
         put('project_table',1,x,362,90)
     for x,y,spin in ((470,325,0),(446,367,180),(476,346,-90),(694,269,90),
                      (747,251,0),(781,250,0),(806,285,-90),(773,344,-90),(792,364,180),
-                     (475,304,180),(609,286,-90),(665,351,-90),(299,491,-90),
-                     (299,525,-90),(216,504,63),(408,435,90),(473,504,-90)):
+                     (475,304,180),(609,286,-90),(665,351,-90),(286,485,90),
+                     (286,524,90),(198,514,66),(408,435,90),(473,504,-90)):
         put('research_bench',1,x,y,spin)
     put('research_tank',1,428,273)
-    for x,y in ((234,484),(452,442),(452,496)):
+    import labs
+    labs.build(k)
+    for x,y in ((452,442),(452,496)):
         put('lab_treadmill',1,x,y)
     put('faculty_desk',1,694,351)
     # Upper offices use the registered column grid, including the 3rd sheet offset.

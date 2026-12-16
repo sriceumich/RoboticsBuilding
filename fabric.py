@@ -9,7 +9,7 @@ import shapely as sh
 from geometry import Kit,rot,BOX,ROOT,Part
 import json
 from partitions import xy,PX,Z
-import lifts
+import lifts,entries
 
 # Survey of the south curtain-wall baseline and west recess taken off AC-02.
 SOUTH=[(70,774),(153,776),(235,772),(318,762),(402,746),(486,724),
@@ -54,27 +54,31 @@ def envelope(i):
         sections.append((kind,divide(pts,pitch) if pitch else pts))
     if lower:
         run('base',[(191,144),(204,175),(220,230)])
-    run('base' if lower else 'ribbon',west(230,542))
+        for start,end,kind in [(230,378,'high_sill'),(378,396,'garden_pair'),(396,432,'base'),
+                               (432,512,'high_sill'),(512,524,'service_leaf'),(524,542,'base')]:
+            line=west(start,end)
+            run(kind,[line[0],line[-1]] if kind in ('garden_pair','service_leaf') else line)
+    else:run('ribbon',west(230,542))
     run('base' if lower else 'ribbon',west(542,621))
     run('podium' if lower else 'clear',[(88,621),(158,705)],16)
     if lower:
-        run('vestibule',[(158,705),(211,768)])
-        run('base',[(211,768),(235,765)])
-        run('base',[(235,765),(260,758)])
-        run('store',[(260,758),(341,748)],16)
-        run('base',[(341,748),(357,745)])
+        run('base',[(158,705),(166,714),(180,702)])
+        run('vestibule',entries.MAIN)
+        run('base',[(213,742),(216,758),(225,771),(260,766),(341,754),(357,745)])
         ground=[(x,y-10) for x,y in front(357,740)]
         run('store',[(357,745)]+ground[1:])
-        run('base',[ground[-1],(751,598),(751,558)])
-        run('exit',[(751,558),(787,543)])
-        run('base',[(787,543),(823,543)])
-        run('base',[(823,543),(823,401)],36)
+        run('store',[ground[-1],(751,598),(751,561)],16)
+        run('exit',entries.EAST)
+        run('base',[(751,542),(823,542),(823,470)])
+        run('service_leaf',[(823,470),(823,458)])
+        run('base',[(823,458),(823,396)])
+        run('garden_pair',[(823,396),(823,378)])
     else:
         run('clear',[(158,705),(70,774)],16)
         for a,b,kind in [(70,235,'tip'),(235,740,'fins'),(740,823,'portal'),(823,876,'fins'),(876,990,'tip')]:
             run(kind,front(a,b))
         run('clear',[(990,400),(823,400)],16)
-    run('base' if lower else 'ribbon',[(823,401 if lower else 400),(823,230)],17)
+    run('high_sill' if lower else 'ribbon',[(823,378 if lower else 400),(823,230)],17)
     if lower:
         run('base',[(823,230),(681,230)],46)
         for a,b in [(681,626),(626,566),(566,508),(508,454),(454,398)]:
@@ -105,12 +109,12 @@ def slab(i):
 def facade_panel(m,kind,w,h):
     def b(c,y,z,d,a,length=None,x=0,solid=False):
         m.box(c,(x,y,z), (w if length is None else length,d,a), solid=solid)
-    if kind in ('base','ribbon'):
+    if kind in ('base','ribbon','high_sill'):
         # Precast podium and dark, flush aluminium cassette rainscreen.
         count=max(1,round(w/1.57))
-        finish='limestone' if kind=='base' else 'panel'
+        finish='panel' if kind=='ribbon' else 'limestone'
         def bank(z,H):
-            b('concrete' if kind=='base' else 'charcoal',.055,z,.245,H,solid=True)
+            b('charcoal' if kind=='ribbon' else 'concrete',.055,z,.245,H,solid=True)
             if m.lod==2:
                 b(finish,-.086,z,.04,H-.01)
                 return
@@ -121,6 +125,17 @@ def facade_panel(m,kind,w,h):
         if kind=='base':
             bank(h/2,h)
         else:
+            if kind=='high_sill':
+                bank(1.61,3.22)
+                bank(h-.17,.34)
+                b('vision',.012,(3.22+h-.34)/2,.039,h-3.56,solid=True)
+                for z in (3.24,h-.36):b('dark',-.046,z,.143,.065)
+                b('dark',0,(3.22+h-.34)/2,.15,h-3.56,.054,-w/2+.027)
+                return
+            if m.lod==0:
+                for d in range(count*3):
+                    b('graphite',-.119,.62,.022,1.233,.013,w*((d+.5)/(count*3)-.5))
+                    b('graphite',-.119,(h+2.79)/2,.022,h-2.798,.013,w*((d+.5)/(count*3)-.5))
             bank(.62,1.24)
             bank((h+2.79)/2,h-2.79)
             b('vision',.024,2.015,.028,1.55,solid=True)
@@ -128,23 +143,8 @@ def facade_panel(m,kind,w,h):
             b('dark',0,2.015,.144,1.54,.05,-w/2+.025,True)
             if m.lod==0:b('aluminium',-.081,1.235,.16,.028)
         return
-    if kind in ('vestibule','exit'):
-        # Open centre pair, sidelights with individual sashes and door pulls.
-        gap=2.9 if kind=='vestibule' else 1.98
-        side=(w-gap)/2
-        for sign in (-1,1):
-            x=(gap+side)*sign/2
-            b('glass_clear',0,1.32,.035,2.64,side,x,True)
-            for j in range(3):
-                b('fin',.01,1.32,.146,2.64,.076,x+side*(j-1)*.48)
-            for z in (.093,2.59):b('fin',0,z,.128,.145,side,x)
-            if m.lod<2:b('steel',-.143,1.18,.044,.72,.043,sign*(gap/2+.195))
-        b('fin',-.007,2.696,.17,.126)
-        b('glass',0,(2.76+h)/2,.04,h-2.76,solid=True)
-        for j in range(6):b('aluminium',0,(h+2.76)/2,.14,h-2.76,.068,(j/5-.5)*(w-.07))
-        if kind=='vestibule':
-            b('white',-.46,3.46,1.56,.17,w+.45)
-            b('light',-1.134,3.36,.044,.035,w-.12)
+    if kind in ('vestibule','exit','garden_pair','service_leaf'):
+        entries.doors(m,w,h,kind)
         return
     if kind=='garage':
         b('concrete',0,h/2,.21,h,solid=True)
@@ -293,7 +293,12 @@ def stair(k,i,main,side='west'):
         cross(-outer,-inner,0,H,True)
         joint(-inner,0,H+1.118,H)
         joint(-outer,0,H+1.118,H)
-    if main:m.box('light',(0,-run-landing*.64,H*.5-.358),(w-.17,.041,.032),solid=False)
+    if main:
+        m.box('light',(0,-run-landing+.225,H*.5-.345),(w-.43,.062,.028),solid=False)
+        m.box('white',(0,-run-landing-.007,H*.5+.039),(w,.074,.172),solid=False)
+        for s in [-1,1]:
+            m.box('white',(s*(w/2-.015),-run-landing/2,H*.5+.039),(.067,landing,.172),solid=False)
+            m.box('light',(s*(w/2-.215),-run-landing/2+.106,H*.5-.345),(.064,landing-.194,.028),solid=False)
     for j in (0,1):
         sign=2*j-1
         x=sign*(gap+flight)*.5
@@ -308,7 +313,14 @@ def stair(k,i,main,side='west'):
         a=(x,start,base-.097)
         b=(x,start+sign*run,base+H/2-.097)
         m.beam(soffit,a,b,flight+.084,.207)
-        if main:m.beam('light',(x,start,base-.225),(x,b[1],b[2]-.128),.054,.025)
+        if main:
+            for s in (-1,1):
+                x0=x+s*(flight/2-.159)
+                m.beam('light',(x0,start,base-.237),(x0,b[1],b[2]-.14),.063,.033)
+                x1=x+s*(flight/2+.025)
+                m.beam('white',(x1,start,base+.105),(x1,b[1],b[2]+.202),.052,.155)
+            if not k.lod:
+                m.box('light',(x,-run-.08,H/2-.345),(flight-.29,.06,.026),solid=False)
         for s in (-1,1):
             cx=x+s*(flight/2-.028)
             m.beam(soffit,(cx,start,base-.059),(cx,b[1],base+H/2-.059),.095,.275)
@@ -326,15 +338,20 @@ def stair(k,i,main,side='west'):
     if main:
         for y in (-.4,-3.93):
             m.box('aluminium',(0,y,H/2),(.43,.43,H))
-        m.box('dark',(0,-2.18,H*.484),(.201,3.44,H*.968))
-        for s in (-1,1):
-            m.box('maize',(s*.111,-2.18,H*.51),(.028,3.43,H*.975),solid=False)
-            for t in range(1,9):
-                m.box('aluminium',(s*.134,-.35-t*.406,H*.51),(.035,.041,H*.97),solid=False)
+        # Polished piers with open slots between them carry the landings.
+        for t in range(1,7):
+            y=-.406-t*.498
+            m.box('mirror',(0,y,H*.5),(.329,.228,H))
+            if m.lod==0:
+                for s in (-1,1):
+                    m.box('aluminium',(s*.163,y-.112,H/2),(.018,.021,H-.007),solid=False)
         if i==1:
             m.box('dark',(-2.46,-2.19,1.37),(.125,3.39,2.32))
             m.box('screen',(-2.527,-2.19,1.4),(.024,3.24,1.91),solid=False)
             m.box('maize',(-2.55,-2.19,2.15),(.02,3.23,.06),solid=False)
+            m.box('graphite',(2.46,-2.19,.128),(.331,3.48,.256))
+            m.box('dark',(2.46,-2.19,1.37),(.125,3.39,2.32))
+            m.box('black',(2.528,-2.19,1.38),(.024,3.28,2.18),solid=False)
             # An original campus title for the digital display beside the maize stair.
             m.box('graphite',(-2.46,-2.19,.118),(.331,3.48,.236))
             m.box('blue',(-2.549,-2.19,1.33),(.009,3.21,1.59),solid=False)
@@ -360,7 +377,7 @@ def make_structure(k):
         h=Z[i]-z
         plate=slab(i)
         m=k.part('slab_'+str(i))
-        m.plate('floor',plate,-.24,0)
+        m.plate('polished' if i==1 else 'floor',plate,-.24,0)
         k.place(m.name,(0,0,z),group=f'L{i}/plate')
         curtains(k,i)
         if i>1:
@@ -443,7 +460,11 @@ def assemble(lod=0):
     import partitions,furniture
     k=Kit(lod)
     make_structure(k)
+    entries.vestibules(k)
     partitions.build(k)
     lifts.build(k)
     furniture.build(k)
+    import atrium,yards
+    atrium.build(k)
+    yards.build(k)
     return k

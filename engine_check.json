@@ -15,23 +15,32 @@
     "pieces/slab_1.glb",
     "pieces/frb_base_3672_5180.glb",
     "pieces/frb_base_6256_5180.glb",
-    "pieces/frb_base_1792_5180.glb",
-    "pieces/frb_base_1784_5180.glb",
+    "pieces/frb_high_sill_1808_5180.glb",
+    "pieces/frb_garden_pair_2016_5180.glb",
+    "pieces/frb_base_2048_5180.glb",
+    "pieces/frb_high_sill_1928_5180.glb",
+    "pieces/frb_service_leaf_1456_5180.glb",
+    "pieces/frb_base_2272_5180.glb",
     "pieces/frb_base_1912_5180.glb",
     "pieces/frb_podium_1704_5180.glb",
-    "pieces/frb_vestibule_8992_5180.glb",
-    "pieces/frb_base_2640_5180.glb",
-    "pieces/frb_base_2832_5180.glb",
-    "pieces/frb_store_1784_5180.glb",
+    "pieces/frb_base_1312_5180.glb",
+    "pieces/frb_base_2016_5180.glb",
+    "pieces/frb_vestibule_5664_5180.glb",
     "pieces/frb_base_1776_5180.glb",
+    "pieces/frb_base_1728_5180.glb",
+    "pieces/frb_base_3864_5180.glb",
+    "pieces/frb_base_8944_5180.glb",
+    "pieces/frb_base_2008_5180.glb",
     "pieces/frb_store_1720_5180.glb",
     "pieces/frb_store_1728_5180.glb",
-    "pieces/frb_base_1320_5180.glb",
-    "pieces/frb_base_4368_5180.glb",
-    "pieces/frb_exit_4256_5180.glb",
-    "pieces/frb_base_3936_5180.glb",
-    "pieces/frb_base_3880_5180.glb",
-    "pieces/frb_base_1864_5180.glb",
+    "pieces/frb_store_1568_5180.glb",
+    "pieces/frb_store_1784_5180.glb",
+    "pieces/frb_exit_2072_5180.glb",
+    "pieces/frb_base_7864_5180.glb",
+    "pieces/frb_service_leaf_1312_5180.glb",
+    "pieces/frb_base_6776_5180.glb",
+    "pieces/frb_garden_pair_1968_5180.glb",
+    "pieces/frb_high_sill_1800_5180.glb",
     "pieces/frb_base_5168_5180.glb",
     "pieces/frb_garage_6008_5180.glb",
     "pieces/frb_garage_6552_5180.glb",
@@ -78,6 +87,13 @@
     "pieces/aluminium_coping.glb",
     "pieces/penthouse_bay.glb",
     "pieces/exhaust_cowl.glb",
+    "pieces/main_inner_leaves.glb",
+    "pieces/main_north_reveal.glb",
+    "pieces/main_south_reveal.glb",
+    "pieces/east_inner_leaves.glb",
+    "pieces/east_glass_return.glb",
+    "pieces/recess_main.glb",
+    "pieces/recess_east.glb",
     "pieces/partitions_core_ground.glb",
     "pieces/portal_1114_4940.glb",
     "pieces/portal_2010_4940.glb",
@@ -134,6 +150,9 @@
     "pieces/lift_north_landing_3.glb",
     "pieces/lift_north_landing_4.glb",
     "pieces/cafe_servery.glb",
+    "pieces/eigen_storefront.glb",
+    "pieces/eigen_merchandiser.glb",
+    "pieces/eigen_kiosk.glb",
     "pieces/cafe_pair.glb",
     "pieces/cafe_four.glb",
     "pieces/project_table.glb",
@@ -145,7 +164,39 @@
     "pieces/research_bench.glb",
     "pieces/teaching_bench.glb",
     "pieces/lab_treadmill.glb",
-    "pieces/research_tank.glb"
+    "pieces/research_tank.glb",
+    "pieces/walk_recess.glb",
+    "pieces/walk_biped.glb",
+    "pieces/walk_yellow.glb",
+    "pieces/walk_teal.glb",
+    "pieces/walk_mobile_arm.glb",
+    "pieces/walk_marker_board.glb",
+    "pieces/walk_tool_cart.glb",
+    "pieces/fly_mocap.glb",
+    "pieces/fly_demonstrator.glb",
+    "pieces/walk_services.glb",
+    "pieces/walk_training_mats.glb",
+    "pieces/fly_control.glb",
+    "pieces/lobby_inlays.glb",
+    "pieces/atrium_acoustic_rafts.glb",
+    "pieces/gallery_screen.glb",
+    "pieces/garden_apron.glb",
+    "pieces/mars_apron.glb",
+    "pieces/mars_regolith.glb",
+    "pieces/mars_verge.glb",
+    "pieces/mars_boulder_field.glb",
+    "pieces/garden_test_lane.glb",
+    "pieces/garden_cobbles.glb",
+    "pieces/garden_tread_01.glb",
+    "pieces/garden_tread_02.glb",
+    "pieces/garden_tread_03.glb",
+    "pieces/garden_tread_04.glb",
+    "pieces/garden_tread_05.glb",
+    "pieces/garden_tread_06.glb",
+    "pieces/garden_tread_07.glb",
+    "pieces/garden_retaining_wall.glb",
+    "pieces/garden_prairie_clump.glb",
+    "pieces/garden_capture_mast.glb"
    ],
    "doors": [],
    "fx": [],
@@ -290,6 +341,126 @@
       [
        16.013118,
        5.89842
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "eigen_cafe",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       9.240858,
+       18.132179999999998
+      ],
+      [
+       11.206997999999999,
+       18.132179999999998
+      ],
+      [
+       11.206997999999999,
+       20.098319999999998
+      ],
+      [
+       9.240858,
+       20.098319999999998
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "walk_lab",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       1.9224479999999993,
+       0.10923
+      ],
+      [
+       3.888587999999999,
+       0.10923
+      ],
+      [
+       3.888587999999999,
+       2.07537
+      ],
+      [
+       1.9224479999999993,
+       2.07537
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "robot_garden",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       -9.312949800000002,
+       -15.043155600000002
+      ],
+      [
+       -7.346809800000002,
+       -15.043155600000002
+      ],
+      [
+       -7.346809800000002,
+       -13.077015600000003
+      ],
+      [
+       -9.312949800000002,
+       -13.077015600000003
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "mars_yard",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       83.4167664,
+       -20.2534266
+      ],
+      [
+       85.3829064,
+       -20.2534266
+      ],
+      [
+       85.3829064,
+       -18.2872866
+      ],
+      [
+       83.4167664,
+       -18.2872866
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "east_vestibule",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       53.915928,
+       -0.0
+      ],
+      [
+       55.882068,
+       -0.0
+      ],
+      [
+       55.882068,
+       1.9661399999999998
+      ],
+      [
+       53.915928,
+       1.9661399999999998
       ]
      ],
      "holes": []
@@ -537,9 +708,9 @@
    ],
    "walk": {
     "start": [
-     -4.303662,
+     -3.1021320000000006,
      0.0,
-     19.77063
+     18.78756
     ],
     "targets": [
      [
@@ -571,6 +742,31 @@
       16.996188,
       14.02,
       4.91535
+     ],
+     [
+      10.223927999999999,
+      0.0,
+      19.11525
+     ],
+     [
+      2.9055179999999994,
+      0.0,
+      1.0922999999999998
+     ],
+     [
+      -8.329879800000002,
+      0.0,
+      -14.060085600000003
+     ],
+     [
+      84.3998364,
+      0.0,
+      -19.2703566
+     ],
+     [
+      54.898998,
+      0.0,
+      0.9830699999999999
      ],
      [
       -8.672862,
@@ -630,6 +826,11 @@
      "level_2_bridge",
      "level_3_bridge",
      "level_4_bridge",
+     "eigen_cafe",
+     "walk_lab",
+     "robot_garden",
+     "mars_yard",
+     "east_vestibule",
      "fly_lab",
      "teaching_lab",
      "team_studio",

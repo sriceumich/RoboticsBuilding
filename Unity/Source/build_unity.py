@@ -210,7 +210,7 @@ def main():
         report['sha256'] = {**hashes, PACKAGE: sha256((data / PACKAGE).read_bytes()).hexdigest()}
         args.output.mkdir(parents=True, exist_ok=True)
         save(args.output / 'verification.json', report)
-        for file in [PACKAGE, 'showcase.png', 'atrium.png', 'portal.png']:
+        for file in [PACKAGE, 'showcase.png', 'atrium.png', 'portal.png', 'eigen.png', 'walk_lab.png', 'robot_garden.png']:
             shutil.copy2(data / file, args.output / file)
         print(f"Imported {PACKAGE} in a separate project and verified scene, prefabs, materials, physics and LODs.")
 

@@ -15,8 +15,9 @@
     "accessible_cars": 2
    },
    "pbr_materials": [
-    "floor",
+    "polished",
     "satin",
+    "floor",
     "panel",
     "wall",
     "stone",
@@ -24,10 +25,16 @@
     "fabric",
     "fabric_teal",
     "fabric_maize",
-    "fabric_blue"
+    "fabric_blue",
+    "yard_concrete",
+    "mars_soil",
+    "yard_grass",
+    "mars_stone",
+    "yard_gravel",
+    "yard_sand"
    ],
-   "furniture_placements": 253,
-   "furniture_triangles": 1952596
+   "furniture_placements": 252,
+   "furniture_triangles": 1957516
   },
   {
    "lod": 1,
@@ -43,16 +50,23 @@
     "accessible_cars": 2
    },
    "pbr_materials": [
+    "polished",
+    "satin",
     "floor",
     "panel",
     "wall",
-    "satin",
     "stone",
     "oak",
-    "fabric"
+    "fabric",
+    "yard_concrete",
+    "mars_soil",
+    "yard_grass",
+    "mars_stone",
+    "yard_gravel",
+    "yard_sand"
    ],
-   "furniture_placements": 253,
-   "furniture_triangles": 125656
+   "furniture_placements": 252,
+   "furniture_triangles": 126360
   },
   {
    "lod": 2,
@@ -68,16 +82,23 @@
     "accessible_cars": 2
    },
    "pbr_materials": [
+    "polished",
+    "satin",
     "floor",
     "panel",
     "wall",
-    "satin",
     "stone",
     "oak",
-    "fabric"
+    "fabric",
+    "yard_concrete",
+    "mars_soil",
+    "yard_grass",
+    "mars_stone",
+    "yard_gravel",
+    "yard_sand"
    ],
-   "furniture_placements": 253,
-   "furniture_triangles": 44900
+   "furniture_placements": 252,
+   "furniture_triangles": 44840
   }
  ]
 }

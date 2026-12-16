@@ -310,6 +310,17 @@ public static class ExportFord
         if (main) camera.tag = "MainCamera";
     }
 
+    static void LightRoom(string room, Vector3 centre, float radius, float intensity)
+    {
+        var light = new GameObject(room + " Fill").AddComponent<Light>();
+        light.transform.position = centre;
+        light.type = LightType.Point;
+        light.color = new Color(1f,.948f,.873f);
+        light.intensity = intensity;
+        light.range = radius;
+        light.shadows = LightShadows.None;
+    }
+
     static void Showcase(Package data)
     {
         var building = Assemble(data.scenes[0],false);
@@ -337,6 +348,20 @@ public static class ExportFord
         CameraView("South",new Vector3(-94,61,131),new Vector3(-30,6,-6),30,true);
         CameraView("Atrium",new Vector3(-1.56f,1.6f,18.34f),new Vector3(-16.74f,4.35f,10.02f),55,false);
         CameraView("Portal",new Vector3(-108,4.3f,50),new Vector3(-47,8.3f,2),39,false);
+        CameraView("Eigen",new Vector3(-8.36f,1.61f,12.92f),new Vector3(-8.11f,1.61f,19.78f),53,false);
+        CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
+        CameraView("Fly Lab",new Vector3(4.98f,1.35f,9.77f),new Vector3(9.56f,1.34f,8.14f),54,false);
+        CameraView("Treadmill",new Vector3(2.4f,1.47f,-4),new Vector3(.06f,.85f,-6.54f),38,false);
+        CameraView("Robot Garden",new Vector3(6,1.7f,-10.9f),new Vector3(12.95f,.67f,-12.50f),58,false);
+        CameraView("Mars Yard",new Vector3(-109,2.6f,-12),new Vector3(-89.5f,1.68f,-24.5f),37,false);
+        CameraView("Front",new Vector3(16,1.73f,31),new Vector3(2,3.76f,19),45,false);
+        CameraView("East Doors",new Vector3(-81,1.75f,10),new Vector3(-60,3.89f,-1.48f),42,false);
+        CameraView("Coolers",new Vector3(-16.48f,1.57f,16.03f),new Vector3(-12.2f,1.64f,19.57f),45,false);
+        CameraView("Forum",new Vector3(-33.3f,1.57f,8.42f),new Vector3(-14.6f,5.68f,10.87f),48,false);
+        LightRoom("Eigen",new Vector3(-6.06f,2.73f,21.04f),5.1f,.56f);
+        LightRoom("Kiosk",new Vector3(-11.34f,2.82f,19.48f),4.6f,.48f);
+        LightRoom("Walk Lab",new Vector3(-.53f,3.4f,-3.82f),7.6f,.6f);
+        LightRoom("Fly Lab",new Vector3(8.6f,4.5f,8.12f),8.8f,.63f);
         if (!EditorSceneManager.SaveScene(scene, Root + "/Showcase.unity")) throw new Exception("Scene save failed");
     }
 

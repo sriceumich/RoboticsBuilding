@@ -10,9 +10,9 @@
  "floors": [
   {
    "level": 1,
-   "portals": 50,
-   "connected": 50,
-   "component_m2": 2710.03
+   "portals": 51,
+   "connected": 51,
+   "component_m2": 2627.99
   },
   {
    "level": 2,

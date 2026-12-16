@@ -4,11 +4,11 @@ Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5
 
 ## Explore and reuse
 
-- In the Outliner, pilot **South**, **Entrance** or **Atrium** under **FRB / Cameras**. Play starts above the south approach with Unreal's default flying pawn.
-- The building has 1,478 placed actors sharing 134 static meshes. Hide the roof and upper floors in the Outliner to expose lower levels. **FRB / Site** holds 386 optional landscape and plaza actors. Site collision is disabled.
-- Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`. The building uses 2,251,192 / 309,556 / 156,236 triangles respectively. Native simple collision uses the kit's 6,387 placed convex hulls.
-- Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
-- The two lift assemblies are static architectural models. The map includes dynamic lighting and three reference cameras. It does not simulate lift travel.
+- In the Outliner, pilot any of the 14 views under **FRB / Cameras**. Choose **Walking Lab**, **Robot treadmill**, **Fly Lab** or **Flight bench** for the two research volumes. Choose **Robot Garden** and **Mars Yard** for the two outdoor courses, or **Eigen Cafe** and **Cafe store** for the shop. The remaining cameras are **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
+- The building has 1,665 placed actors sharing 185 static meshes. Hide the roof and upper floors in the Outliner to expose lower levels. **FRB / Site** holds 339 optional landscape and plaza actors. Site collision is disabled. Both research courses are separate from that collection. Their collision is included in **FRB / L1 / outdoors**.
+- Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`. The building uses 2,511,600 / 369,486 / 177,184 triangles respectively. Native simple collision uses the kit's 7,143 placed convex hulls.
+- Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
+- The two lift assemblies are static architectural models. The robots are static displays. The map includes dynamic lighting and 14 reference cameras. It does not simulate lift travel.
 
 ## Regenerate after editing the kit
 

@@ -1,0 +1,100 @@
+{
+ "collision_tops_m": {
+  "robot_garden": {
+   "garden_apron": -0.014,
+   "garden_test_lane": 0.014,
+   "garden_tread_01": 0.16,
+   "garden_tread_02": 0.291,
+   "garden_tread_03": 0.422,
+   "garden_tread_04": 0.553,
+   "garden_tread_05": 0.684,
+   "garden_tread_06": 0.815,
+   "garden_tread_07": 0.946
+  },
+  "mars_yard": {
+   "mars_apron": -0.014,
+   "mars_regolith": 0.65026
+  },
+  "floor_probe_0": {
+   "garden_apron": -0.014,
+   "garden_test_lane": 0.002
+  }
+ },
+ "visual_tops_m_by_lod": [
+  {
+   "robot_garden": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.014,
+    "garden_tread_01": 0.16,
+    "garden_tread_02": 0.291,
+    "garden_tread_03": 0.422,
+    "garden_tread_04": 0.553,
+    "garden_tread_05": 0.684,
+    "garden_tread_06": 0.815,
+    "garden_tread_07": 0.946
+   },
+   "mars_yard": {
+    "mars_apron": -0.014,
+    "mars_regolith": 0.65096
+   },
+   "floor_probe_0": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.002
+   }
+  },
+  {
+   "robot_garden": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.014,
+    "garden_tread_01": 0.16,
+    "garden_tread_02": 0.291,
+    "garden_tread_03": 0.422,
+    "garden_tread_04": 0.553,
+    "garden_tread_05": 0.684,
+    "garden_tread_06": 0.815,
+    "garden_tread_07": 0.946
+   },
+   "mars_yard": {
+    "mars_apron": -0.014,
+    "mars_regolith": 0.65361
+   },
+   "floor_probe_0": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.002
+   }
+  },
+  {
+   "robot_garden": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.014,
+    "garden_tread_01": 0.16,
+    "garden_tread_02": 0.291,
+    "garden_tread_03": 0.422,
+    "garden_tread_04": 0.553,
+    "garden_tread_05": 0.684,
+    "garden_tread_06": 0.815,
+    "garden_tread_07": 0.946
+   },
+   "mars_yard": {
+    "mars_apron": -0.014,
+    "mars_regolith": 0.65493
+   },
+   "floor_probe_0": {
+    "garden_apron": -0.014,
+    "garden_test_lane": 0.002
+   }
+  }
+ ],
+ "source_floor_probes_gltf": [
+  [
+   -9.14,
+   0.63,
+   -16.92,
+   [
+    -0.01,
+    0.95,
+    0.95
+   ]
+  ]
+ ]
+}

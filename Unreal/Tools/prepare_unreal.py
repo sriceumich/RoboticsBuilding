@@ -71,6 +71,8 @@ def material(gl, index):
                             ('orm',pbr.get('metallicRoughnessTexture'),'ORM')]:
         if ref:
             row[key] = texture(gl, ref, kind)
+    if 'normal' in row:
+        row['normal_scale'] = mat['normalTexture'].get('scale', 1.)
     if name in material_data:
         assert row == material_data[name], name
     else:
@@ -168,6 +170,8 @@ for node in site[0]['nodes']:
     items.append(dict(module='Site_'+site[0]['meshes'][node['mesh']]['name'],
                       group='Site', xyz=[x,-z,y], rz=math.degrees(2*math.atan2(b,d))))
 doc = dict(modules=result,materials=material_data,placements=items,
+           source_sha256={name:hashlib.sha256((kit/name).read_bytes()).hexdigest()
+                          for name in ['LOD0.glb','LOD1.glb','LOD2.glb','site.glb','collision.glb']},
            entrance=recipe['entrance'],sha256=hashlib.sha256((kit/'modules.json').read_bytes()).hexdigest())
 (destination/'stage.json').write_text(json.dumps(doc,indent=1)+'\n')
 print('FRB_EXPORT',len(items),len(names),len(material_data))

@@ -8,7 +8,7 @@ from fabric import assemble,xy,slab,Z
 ID='ford_robotics'
 TITLE='University of Michigan • Ford Motor Company Robotics Building'
 FRAME='glTF metres Y up, +Z front, room polygons XZ, walk targets XYZ in room order'
-ENTRY=(*xy(184.5,736.5),0)
+ENTRY=(*xy(196.5,722),0)
 LEVELS=['LOD0.glb','LOD1.glb','LOD2.glb']
 
 def draw(k,path,placements=None):
@@ -47,7 +47,9 @@ def routes():
     # Sample public circulation and each upper landing. These are simulation probes.
     names=['entrance_lobby','forum','ground_gallery','level_2_bridge','level_3_bridge','level_4_bridge']
     coords=[(225,707,1),(311,631,1),(390,583,1),(390,587,2),(390,587,3),(390,587,4)]
-    for area,x,y,i in [('fly_lab',155,615,1), ('teaching_lab',536,466,1),
+    for area,x,y,i in [('eigen_cafe',328,717,1),('walk_lab',261,552,1),
+                       ('robot_garden',158.14,413.28,1),('mars_yard',1007.08,365.58,1),
+                       ('east_vestibule',737,551,1),('fly_lab',155,615,1), ('teaching_lab',536,466,1),
                        ('team_studio',599,351,1), ('research_hall',593,388,1),
                        ('east_gallery',711,555,2), ('west_instruction',275,556,2),
                        ('collaboration',534,379,3), ('lab_gallery',736,556,3),
@@ -55,7 +57,7 @@ def routes():
         names.append(area)
         coords.append((x,y,i))
     def point(x,y,i):return frame([*xy(x,y),Z[i-1]])
-    walk=dict(start=point(195,723,1),targets=[point(*p) for p in coords],target_rooms=names)
+    walk=dict(start=point(206,714,1),targets=[point(*p) for p in coords],target_rooms=names)
     rooms=[]
     for name,(x,y,i) in zip(names,coords):
         pol=[xy(x+dx,y+dy) for dx,dy in [(-9,-9),(9,-9),(9,9),(-9,9)]]
