@@ -3,19 +3,19 @@
   "scene": "Assets/FordRobotics/Showcase.unity",
   "passed": true,
   "flightCeilingMetres": 13.780000686645508,
-  "cameras": 16,
-  "pieces": 207,
-  "instances": 1698,
-  "colliders": 1362,
-  "hulls": 7451,
+  "cameras": 18,
+  "pieces": 212,
+  "instances": 1766,
+  "colliders": 1424,
+  "hulls": 7620,
   "materials": 53,
   "albedos": 23,
   "normalMaps": 18,
   "metallicSmoothnessMaps": 18,
   "triangles": [
-    2681436,
-    399744,
-    186780
+    2804564,
+    408848,
+    189924
   ],
   "walked": [
     "entrance_lobby",
@@ -26,6 +26,8 @@
     "level_4_bridge",
     "eigen_cafe",
     "walk_lab",
+    "eigen_market",
+    "window_counter",
     "robot_garden",
     "mars_yard",
     "east_vestibule",
@@ -43,7 +45,7 @@
   ],
   "packaged_notices_sha256": {
     "LICENSE.txt": "ff664bdcf214def3ccf4a532a68aa5350c0c4af3e2dcac495bd9628eb16346f8",
-    "CITATION.txt": "290beb78c20c6fcf5b02e0f3aec8e9fbaed0f4ae721022133287f01c39b94a6d",
+    "CITATION.txt": "ec5c457d9a39a156bb9269edbfedc82f41689fc7bf315defbee396349ee23a06",
     "Textures/SOURCES.txt": "f082040baeab159990a363e55ce1dd802d6c0f735b764485425f820f54cbf9eb",
     "Textures/Sky.txt": "ecb834f223d7177ec631d81c586c38c198eedb873495bfc31c333e3bcf6ae41b",
     "Textures/DejaVu.txt": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c",
@@ -56,19 +58,19 @@
     "scene": "Assets/FordRobotics/RoofHeight.unity",
     "passed": true,
     "flightCeilingMetres": 18.200000762939453,
-    "cameras": 16,
-    "pieces": 207,
-    "instances": 1694,
-    "colliders": 1358,
-    "hulls": 7451,
+    "cameras": 18,
+    "pieces": 212,
+    "instances": 1762,
+    "colliders": 1420,
+    "hulls": 7620,
     "materials": 53,
     "albedos": 23,
     "normalMaps": 18,
     "metallicSmoothnessMaps": 18,
     "triangles": [
-      2634064,
-      399088,
-      186688
+      2757192,
+      408192,
+      189832
     ],
     "walked": [
       "entrance_lobby",
@@ -79,6 +81,8 @@
       "level_4_bridge",
       "eigen_cafe",
       "walk_lab",
+      "eigen_market",
+      "window_counter",
       "robot_garden",
       "mars_yard",
       "east_vestibule",
@@ -94,14 +98,14 @@
       "ford_gallery",
       "ford_lounge"
     ],
-    "recipe_sha256": "a6e5a9f5ada3308cb503473379ba68f00a27d8e243d9af52d775874ac29064e5"
+    "recipe_sha256": "489a81c6c49e37abbe81c6bada09932e76bc7eb76136c70e73f2280e887d8419"
   },
   "sha256": {
-    "LOD0.glb": "2ed8f67ddcd6ae07c43c4d19f68950609a10688b25855563827fcd30651678a2",
-    "LOD1.glb": "380e80c2b932655948ffe0d5ab46080ef68901eb720362488aa61c3a07f91c71",
-    "LOD2.glb": "3b007242872e7c30b4c3a4bf19cfae7bb1721c1c503234b19d7774d33f04d312",
-    "collision.glb": "11b6cfc28df3745797f0bd1832a0e200bbf7d26232c8597843f6065b9b152811",
+    "LOD0.glb": "c1a871eef0cddb4a3f3192f1933137e5f617c5f59fc14d661615cccaa40fb7c1",
+    "LOD1.glb": "886a8aab1ca46440fa5c4e736c65d3872a71f03401756178062fd5939cc8f819",
+    "LOD2.glb": "e80d2db1032ad07b7739ac8c0c67262d5a05f690d11d8ec3383773ff6d7a7152",
+    "collision.glb": "7bb48bfa15574ad06696cf7424054bcd2f5ecc44a295fa6f92fe4c34734af5c9",
     "site.glb": "ddbed058bc12986fe18b4816805f45859d3731b1f75c5a460c5625b711ae86d7",
-    "FordRobotics.unitypackage": "af7210752250c09ab7e032608007142aa75d0dc0b994d2026d56fec8468c594a"
+    "FordRobotics.unitypackage": "d4443d3fe85b168c78da5d0f776b14eb5a4e08003a83a1e5f80b5e6092bf703a"
   }
 }

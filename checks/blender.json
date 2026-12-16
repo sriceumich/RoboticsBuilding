@@ -9,13 +9,13 @@
     "textures/Plaster007.txt"
   ],
   "version": "5.2.4 LTS",
-  "pieces": 1698,
-  "shared_meshes": 207,
-  "triangles": 2681436,
+  "pieces": 1766,
+  "shared_meshes": 212,
+  "triangles": 2804564,
   "roof_height": {
-    "pieces": 1694,
-    "shared_meshes": 206,
-    "triangles": 2634064
+    "pieces": 1762,
+    "shared_meshes": 211,
+    "triangles": 2757192
   },
   "packed_images": [
     "Metal024",
@@ -87,6 +87,7 @@
     "coolers",
     "east_doors",
     "eigen",
+    "eigen_market",
     "elevator",
     "entrance",
     "fly_gallery",
@@ -111,7 +112,8 @@
     "stair",
     "treadmill",
     "walk_lab",
-    "walk_view"
+    "walk_view",
+    "window_counter"
   ],
   "passed": true
 }

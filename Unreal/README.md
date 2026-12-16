@@ -4,6 +4,17 @@ Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5
 
 [Usage and attribution](../LICENSE)
 
+## Eigen Café
+
+Open **FRB / Cameras** in the Outliner of either map and pilot a camera to explore the first-floor café.
+
+- **Eigen Cafe** looks toward the service counter from the atrium.
+- **Eigen market** shows the two stocked cases facing the interior aisle.
+- **Cafe store** shows the two microwaves, coffee brewers and condiment station on the atrium side of the market.
+- **Window study counter** looks along the long white counter with seats facing the glass.
+
+Find the display cases under **FRB / L1 / eigen** by searching for `eigen_merchandiser`. The appliance counter is a separate `eigen_coffee_station` module. **FRB / L1 / eigen_windows** contains 20 counter sections, 40 chairs and six removable study sets. The counters stand 75.9 cm above the floor.
+
 ## Robot Garden
 
 Pilot **Robot Garden elevation** under **FRB / Cameras** in the Outliner to see the course against the curved façade. The camera uses a 24.48 mm equivalent lens and a 1.905 aspect ratio. Switch to **Robot Garden** for a closer look at ground level.
@@ -22,13 +33,13 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 | Map | Building placements | Meshes used | Collision hulls | LOD0 triangles | LOD1 triangles | LOD2 triangles |
 |---|---:|---:|---:|---:|---:|---:|
-| [Building](Content/FRB/Building.umap) | 1,698 | 207 | 7,451 | 2,681,436 | 399,744 | 186,780 |
-| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,694 | 206 | 7,451 | 2,634,064 | 399,088 | 186,688 |
+| [Building](Content/FRB/Building.umap) | 1,766 | 212 | 7,620 | 2,804,564 | 408,848 | 189,924 |
+| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,762 | 211 | 7,620 | 2,757,192 | 408,192 | 189,832 |
 
 ## Explore and reuse
 
 - The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
-- Each map has 17 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **Eigen Cafe**, **Cafe store**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
+- Each map has 19 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
 - Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 368 optional actors share 17 meshes and add 1,015,378 triangles of scenery. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`.
 - Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
@@ -58,6 +69,6 @@ Check the report before copying the resulting `Content/FRB` into a new project w
 
 ## Verification
 
-Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The reports record their coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
+Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The café checks verify the orientation of the retail cases and appliance counter, the floor beneath each camera and the first half of each sightline. The editor also traces the centre of every study counter section, checks that the chairs face the glass and confirms that the detailed appliance and window counter meshes keep their imported normals. The reports record coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
 
 Both [Unreal 5.5.4](Checks/UE5.5.4.json) and [Unreal 5.8.0](Checks/UE5.8.0.json) passed on Linux. The 5.8 check used the locally installed CARLA engine build with a separate project copy. The assets do not require CARLA.

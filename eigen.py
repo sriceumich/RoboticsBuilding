@@ -165,6 +165,50 @@ def counter(m):
     menu(m)
 
 
+def market_return(m):
+    """Finish the east side of the inward-facing cases behind the drink counter."""
+    b=m.box
+    # Slim wall shared by the two fixtures. Keep the machines in the opening.
+    b('cranberry',(9.122,-1.813,1.205),(.044,3.118,2.41))
+    b('oak',(8.62,-1.811,2.338),(1.0,3.106,.16))
+    for y in (-.314,-3.319):
+        b('oak',(9.022,y,1.21),(1.69,.158,2.42))
+    if m.lod==2:return
+    b('light',(9.554,-1.814,2.413),(.071,2.78,.022),solid=False)
+    b('light',(8.097,-1.814,2.367),(.04,2.82,.026),solid=False)
+    b('satin',(9.158,-1.814,1.004),(.028,2.851,.156),solid=False)
+    for y in (-.447,-3.156):
+        b('trim',(9.154,y,1.287),(.018,.086,.134),solid=False)
+    if m.lod:return
+    # The service alcove repeats the orange rays on the menu wall.
+    for cy,cz in [(-1.008,2.28),(-2.933,1.525)]:
+        for i in range(19):
+            a=i*2*pi/19
+            ray=sh.LineString([(cy+r*cos(a),cz+r*sin(a)) for r in (.196,1.33)])
+            seg=ray.intersection(sh.box(-3.237,1.089,-.393,2.409))
+            if seg.length>.025:
+                a,c=seg.coords
+                m.beam('orange',(9.146,*a),(9.146,*c),.031,.003)
+    for y in (-.417,-3.21):
+        b('steel',(9.535,y,.932),(.656,.013,.035),solid=False)
+
+
+def snack(m,x,z,color):
+    """Puffed foil pouch with crimped seams and a small paper label."""
+    from seating import loft
+    rings=[]
+    for level,half,depth in [(0,.047,.009),(.014,.048,.011),(.044,.049,.036),
+                              (.126,.051,.043),(.19,.049,.012),(.204,.048,.007)]:
+        rings.append([(x+half*cos(j*pi/6),.562+depth*sin(j*pi/6)+.018*level,z+level)
+                      for j in range(12)])
+    loft(m,color,rings)
+    for h in (.007,.2):
+        m.box('satin',(x,.562,z+h),(.099,.016,.009),solid=False)
+    m.box('white',(x,.608,z+.124),(.065,.006,.038),solid=False)
+    m.box('oak',(x,.607,z+.086),(.037,.007,.012),solid=False)
+    m.box('dark',(x,.612,z+.125),(.041,.003,.007),solid=False)
+
+
 def cooler(m):
     """Two merchandising bays. Local +Y is the customer side."""
     b=m.box
@@ -182,11 +226,10 @@ def cooler(m):
         for i in range(10):
             x=-.554+i*.123
             color=('white','teal','cranberry','blue','maize','orange','green')[(j*3+i//2)%7]
-            if m.lod or j>=3:
+            if not m.lod and j>=3:
+                snack(m,x,z+.014,color)
+            elif m.lod:
                 b(color,(x,.547,z+.117),(.108,.191,.206),solid=False)
-                if not m.lod:
-                    b('white',(x,.645,z+.127),(.067,.008,.031),solid=False)
-                    b('dark',(x,.645,z+.079),(.05,.009,.009),solid=False)
             else:
                 bottle=Frame(m,(x,.593,z+.014))
                 spindle(bottle,'trim',0,0,[(0,.038),(.008,.042),(.163,.042),(.201,.021),(.216,.021)],10)
@@ -229,7 +272,15 @@ def checkout(m):
     b('black',(.446,.185,.979),(.256,.224,.046),solid=False)
     b('screen',(.446,.185,1.005),(.166,.128,.009),solid=False)
     if not m.lod:
+        # Self-checkout display and illuminated scanning bed.
         b('light',(.446,.185,1.011),(.123,.009,.005),solid=False)
+        b('white',(.433,.103,1.701),(.298,.006,.012),solid=False)
+        for j in range(3):
+            b('trim',(.433,.102,1.503-j*.029),(.261-.044*j,.004,.009),solid=False)
+        b('blue',(.433,.106,1.355),(.137,.006,.014),solid=False)
+        for i in range(19):
+            dx=i*.009
+            b('white',(.352+dx,.104,1.61),(.002+.002*(i%3),.005,.083),solid=False)
         for j in range(19):
             x=-.812+j*.09
             b('oak',(x,.352,.449),(.028,.032,.851),solid=False)
@@ -247,6 +298,14 @@ def build(k):
     checkout(k.part('eigen_kiosk'))
     put('cafe_servery')
     put('eigen_storefront')
-    put('eigen_merchandiser',9.013,-1.012,-90)
-    put('eigen_merchandiser',9.013,-2.402,-90)
-    put('eigen_kiosk',7.157,-3.193)
+    import eigen_appliances, eigen_window
+    market_return(k.part('eigen_market_return'))
+    eigen_appliances.station(k.part('eigen_coffee_station'))
+    put('eigen_market_return')
+    # Both coolers open west into the market. The appliance counter
+    # faces the opposite way under the sign, toward the atrium tables.
+    put('eigen_merchandiser',8.739,-1.089,90)
+    put('eigen_merchandiser',8.739,-2.501,90)
+    put('eigen_coffee_station',9.51,-1.813,-90)
+    put('eigen_kiosk',6.928,-3.193)
+    eigen_window.build(k)

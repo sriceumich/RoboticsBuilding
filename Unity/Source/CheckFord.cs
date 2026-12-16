@@ -94,11 +94,17 @@ public static class CheckFord
         QualitySettings.shadowResolution = ShadowResolution.VeryHigh;
         QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
         var old = RenderTexture.active;
-        // Matched square views preserve the office, shaft and upper galleries in both layouts.
-        bool shaft = camera.name == "Flight Shaft";
-        // The west camera follows the 40:21 framing of the Robot Garden reference.
-        int height = shaft ? 1440 : camera.name == "West Facade" ? 1008 : 1080;
-        var frame = RenderTexture.GetTemporary(shaft ? 1440 : 1920, height,
+        // Frame the café as in the model cameras, the west wall at 40:21 and both shafts identically.
+        var (width, height) = camera.name switch
+        {
+            "Flight Shaft" => (1440, 1440),
+            "West Facade" => (1920, 1008),
+            "Coffee Station" => (1968, 1200),
+            "Eigen Market" => (1980, 1200),
+            "Window Study Counter" => (2100, 1200),
+            _ => (1920, 1080)
+        };
+        var frame = RenderTexture.GetTemporary(width, height,
                                                24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
         try
         {
@@ -200,15 +206,17 @@ public static class CheckFord
         var primary = taller ? "Flight Shaft" : "South";
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
-        foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Walk Lab", "Fly Lab", "Fly Office",
+        foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Eigen Market", "Window Study Counter",
+                                    "Walk Lab", "Fly Lab", "Fly Office",
                                     "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
-                                    "East Doors", "Coolers", "Forum"})
+                                    "East Doors", "Coffee Station", "Forum"})
         {
             var view = GameObject.Find(name).GetComponent<Camera>();
             Require(view && view.enabled == (name == primary), "Camera not configured " + name);
             ++report.cameras;
-            if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Walk Lab"
-                || name == "Robot Garden" || name == "West Facade" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
+            if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Eigen Market"
+                || name == "Window Study Counter" || name == "Coffee Station" || name == "Walk Lab" || name == "Robot Garden"
+                || name == "West Facade" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
                 Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));
         }
         Navigate(b,e,report);

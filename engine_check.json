@@ -166,6 +166,11 @@
     "pieces/eigen_storefront.glb",
     "pieces/eigen_merchandiser.glb",
     "pieces/eigen_kiosk.glb",
+    "pieces/eigen_market_return.glb",
+    "pieces/eigen_coffee_station.glb",
+    "pieces/eigen_window_worktop.glb",
+    "pieces/eigen_window_chair.glb",
+    "pieces/eigen_window_study_set.glb",
     "pieces/cafe_pair.glb",
     "pieces/cafe_four.glb",
     "pieces/project_table.glb",
@@ -411,6 +416,54 @@
       [
        1.9224479999999993,
        2.07537
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "eigen_market",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       9.240858,
+       19.388325
+      ],
+      [
+       11.206997999999999,
+       19.388325
+      ],
+      [
+       11.206997999999999,
+       21.354464999999998
+      ],
+      [
+       9.240858,
+       21.354464999999998
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "window_counter",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       21.204819899999997,
+       17.358831599999995
+      ],
+      [
+       23.170959899999996,
+       17.358831599999995
+      ],
+      [
+       23.170959899999996,
+       19.324971599999994
+      ],
+      [
+       21.204819899999997,
+       19.324971599999994
       ]
      ],
      "holes": []
@@ -800,6 +853,16 @@
       1.0922999999999998
      ],
      [
+      10.223927999999999,
+      0.0,
+      20.371395
+     ],
+     [
+      22.187889899999995,
+      0.0,
+      18.341901599999993
+     ],
+     [
       -8.329879800000002,
       0.0,
       -14.060085600000003
@@ -879,6 +942,8 @@
      "level_4_bridge",
      "eigen_cafe",
      "walk_lab",
+     "eigen_market",
+     "window_counter",
      "robot_garden",
      "mars_yard",
      "east_vestibule",

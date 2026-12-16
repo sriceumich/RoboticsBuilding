@@ -151,6 +151,8 @@ lamp('Flight overhead','AREA',(-8.1,-7.4,13.28),(-7,-7.88,0),1350,(1,.975,.95),6
 lamp('Control desks','AREA',(-10.55,-9.92,3.38),(-10.6,-10.27,0),295,(1,.96,.90),4.7,True)
 lamp('Fly diffuse','AREA',(-8.6,-8.12,5),(-9.22,-7.27,0),402,(.94,.97,1.),4.1,True)
 lamp('Counter','AREA',(6.06,-21.04,2.73),(6.36,-21.75,1.67),70,(1,.945,.84),2.46,True)
+lamp('Market fill','AREA',(10.23,-19.73,2.8),(11.36,-20.33,1.1),65,(1,.93,.85),1.62,True)
+lamp('Coffee counter','AREA',(13.31,-20.03,2.41),(12.58,-20.04,1.18),51,(1,.919,.81),1.85,True)
 lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
 views={
  'garden_elevation':((-15.01,47.96,11.65),(-3.76,12,4.07),24.48,0,1.905),
@@ -171,6 +173,8 @@ views={
  'garden':((-6.0,10.9,1.7),(-12.95,12.50,.67),19,0,1.6),
  'eigen':((8.36,-12.92,1.61),(8.11,-19.78,1.61),21,0,1.80),
  'coolers':((16.48,-16.03,1.57),(12.2,-19.57,1.64),26,0,1.64),
+ 'eigen_market':((9.53,-18.32,1.46),(11.41,-20.83,1.21),18.5,0,1.65),
+ 'window_counter':((26.68,-17.1,1.49),(19.27,-20.34,1.07),25,0,1.75),
  'approach':((-16,-31,1.73),(-2,-19,3.76),25,0,1.67),
  'east_doors':((81,-10,1.75),(60,1.48,3.89),27,0,1.65),
  'forum':((30.1,-10.87,1.61),(14.9,-11.5,3.51),24,0,1.66),
@@ -201,7 +205,7 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','treadmill','concrete','walk_view','atrium_wide')
+    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')

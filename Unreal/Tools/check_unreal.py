@@ -34,6 +34,10 @@ for name,rows in stage['modules'].items():
     obj = ue.load_asset(root+'/Meshes/SM_'+name)
     assert isinstance(obj,ue.StaticMesh), name
     meshes[name] = obj
+    if name in ('eigen_coffee_station','eigen_window_worktop'):
+        # Preserve the authored normals around the bevels on white cabinetry.
+        options = editor.get_lod_build_settings(obj,0)
+        assert not options.get_editor_property('recompute_normals'), name
     assert obj.get_num_lods() == len(rows), name
     bb = obj.get_bounding_box()
     points = [(x,-y,z) for x,y,z in rows[0]['bounds']]
@@ -57,15 +61,84 @@ for name,rows in stage['modules'].items():
         assert sorted(sections) == sorted(row['materials']), (name,lod,sections,row['materials'])
 
 
-def trace_z(world, x, y, z, detailed=False):
+def trace(world, start, end, detailed):
     # 5.8 gives visibility its own name, while 5.5 numbers the trace channels.
     visibility = (ue.TraceTypeQuery.ECC_VISIBILITY if hasattr(ue.TraceTypeQuery, 'ECC_VISIBILITY')
                   else ue.TraceTypeQuery.TRACE_TYPE_QUERY1)
-    hit = ue.SystemLibrary.line_trace_single(
-        world, ue.Vector(x,y,200), ue.Vector(x,y,z), visibility, detailed,
+    return ue.SystemLibrary.line_trace_single(
+        world, ue.Vector(*start), ue.Vector(*end), visibility, detailed,
         [], ue.DrawDebugTrace.NONE, True)
+
+
+def trace_z(world, x, y, z, detailed=False):
+    hit = trace(world,(x,y,200),(x,y,z),detailed)
     assert hit, (x,y,z,'No surface')
     return hit.to_tuple()[5].z  # ImpactPoint
+
+
+def measure_cafe(world, placements, actors):
+    # Check the floor and the first half of each sightline. The second
+    # half may intersect the display case or seating in the foreground.
+    checks = []
+    for label,pos,aim,_ in stage['cameras']:
+        if label not in ('Eigen Cafe','Cafe store','Eigen market','Window study counter'):
+            continue
+        x,y,_ = pos
+        hull,mesh = trace_z(world,x,y,-100),trace_z(world,x,y,-100,True)
+        assert max(abs(hull),abs(mesh)) < .1, (label,hull,mesh)
+        halfway = [(a+b)/2 for a,b in zip(pos,aim)]
+        for detailed in (False,True):
+            hit = trace(world,pos,halfway,detailed)
+            assert not hit or not hit.to_tuple()[0], (label,detailed,hit)
+        checks.append(dict(camera=label,x=x,y=y,floor=round(hull,2),mesh_floor=round(mesh,2)))
+    assert len(checks) == 4
+
+    # The counters face opposite aisles. Local +Y in the plan becomes -Y
+    # in Unreal. Read the saved actor transforms to test customer access.
+    for module,camera,count in [('eigen_merchandiser','Eigen market',2),
+                                ('eigen_coffee_station','Cafe store',1)]:
+        eye = actors[camera].get_actor_location()
+        facing = []
+        for i,p in enumerate(placements):
+            if p['module'] != module:
+                continue
+            fixture = actors[f'FRB_{i:04}_{module}']
+            center = fixture.get_actor_location()
+            yaw = radians(fixture.get_actor_rotation().yaw)
+            distance = (eye.x-center.x)*sin(yaw) - (eye.y-center.y)*cos(yaw)
+            assert distance > 0, (module,camera,distance)
+            facing.append(round(distance,2))
+        assert len(facing) == count, (module,len(facing))
+        row = next(t for t in checks if t['camera']==camera)
+        row.update(fixtures=module, front_offsets=facing)
+    return checks
+
+
+def measure_windows(world, placements, actors):
+    # Sample each worktop through its midpoint, clear of the study sets.
+    tops, chairs, samples = [], [], []
+    for i,p in enumerate(placements):
+        name = p['module']
+        if name == 'eigen_window_worktop':
+            top = actors[f'FRB_{i:04}_{name}']
+            loc = top.get_actor_location()
+            yaw = radians(top.get_actor_rotation().yaw)
+            x,y = loc.x+53.4*sin(yaw), loc.y-53.4*cos(yaw)
+            hull,mesh = trace_z(world,x,y,-100),trace_z(world,x,y,-100,True)
+            assert max(abs(hull-75.9),abs(mesh-75.9)) < .1, (i,hull,mesh)
+            tops.append(loc)
+            samples.append(round(hull,2))
+        if name == 'eigen_window_chair':
+            chairs.append(actors[f'FRB_{i:04}_{name}'])
+    assert tops and len(chairs) == 2*len(tops)
+    for seat in chairs:
+        loc = seat.get_actor_location()
+        yaw = radians(seat.get_actor_rotation().yaw)
+        # Each seat faces local +Y in Unreal, toward the glazing.
+        rim = min(tops,key=lambda t:(loc.x-t.x)**2+(loc.y-t.y)**2)
+        assert (loc.x-rim.x)*sin(yaw) + (rim.y-loc.y)*cos(yaw) > 0
+    return dict(worktops=len(tops), seats_facing_glass=len(chairs),
+                height_range=[min(samples),max(samples)])
 
 
 def measure_garden(world, placements):
@@ -120,7 +193,8 @@ def check_map(path, placements, top_cm):
 
     cameras = [a for a in all_actors if isinstance(a,ue.CameraActor)]
     assert len(cameras) == len(stage['cameras']) == len({r[0] for r in stage['cameras']})
-    assert 'Robot Garden elevation' in by_label
+    for label in ('Robot Garden elevation','Eigen Cafe','Cafe store','Eigen market','Window study counter'):
+        assert label in by_label, label
     for key,pos,aim,fov in stage['cameras']:
         cam = by_label[key]
         assert isinstance(cam,ue.CameraActor) and str(cam.get_folder_path()) == 'FRB/Cameras', key
@@ -137,7 +211,7 @@ def check_map(path, placements, top_cm):
             ratio = component.get_editor_property('aspect_ratio')
             assert abs(ratio-stage['camera_aspects'][key]) < .00001, key
     for key in ['Walking Lab front','Walking Lab rear','Fly Lab','Fly Lab office','Flight shaft',
-                'Eigen counter','Eigen shop']:
+                'Eigen counter','Eigen shop','Eigen appliances']:
         lamp = by_label[key+' fill'].get_component_by_class(ue.PointLightComponent)
         assert lamp.get_editor_property('intensity') > 0 and lamp.get_editor_property('use_temperature')
 
@@ -161,6 +235,8 @@ def check_map(path, placements, top_cm):
 
     return dict(map=path, flight_shaft_cm=measure_shaft(world,top_cm),
                 robot_garden_cm=measure_garden(world,placements),
+                eigen_cafe_cm=measure_cafe(world,placements,by_label),
+                study_counter_cm=measure_windows(world,placements,by_label),
                 building_placements=len(building), building_meshes=len(set(building)),
                 collision_hulls=sum(hulls[k] for k in building),
                 building_triangles_by_lod=[sum(triangles[k][i] for k in building) for i in range(3)],

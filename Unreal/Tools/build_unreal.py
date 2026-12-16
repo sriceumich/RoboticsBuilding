@@ -191,7 +191,8 @@ def presentation(roof_height):
         ('Fly Lab office',(-1080,1320,287),810.,405.,4210.),
         ('Flight shaft',(-790,787,1480 if roof_height else 1115),1890.,947.,4920.),
         ('Eigen counter',(680,1929,277),820.,456.,3530.),
-        ('Eigen shop',(1060,2018,260),613.,310.,3700.)]:
+        ('Eigen shop',(1060,2018,260),613.,310.,3700.),
+        ('Eigen appliances',(1382,1988,251),449.,275.,4100.)]:
         lamp = spawn(ue.PointLight,label+' fill','Light',pos)
         light = lamp.get_component_by_class(ue.PointLightComponent)
         light.set_mobility(ue.ComponentMobility.MOVABLE)

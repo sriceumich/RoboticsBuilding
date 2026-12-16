@@ -350,6 +350,9 @@ public static class ExportFord
         CameraView("Atrium",new Vector3(-1.56f,1.6f,18.34f),new Vector3(-16.74f,4.35f,10.02f),55,false);
         CameraView("Portal",new Vector3(-108,4.3f,50),new Vector3(-47,8.3f,2),39,false);
         CameraView("Eigen",new Vector3(-8.36f,1.61f,12.92f),new Vector3(-8.11f,1.61f,19.78f),53,false);
+        CameraView("Coffee Station",new Vector3(-16.48f,1.57f,16.03f),new Vector3(-12.2f,1.64f,19.57f),45.773f,false);
+        CameraView("Eigen Market",new Vector3(-9.53f,1.46f,18.32f),new Vector3(-11.41f,1.21f,20.83f),61.05406f,false);
+        CameraView("Window Study Counter",new Vector3(-26.68f,1.49f,17.1f),new Vector3(-19.27f,1.07f,20.34f),44.72733f,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
         CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
         CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);
@@ -361,10 +364,10 @@ public static class ExportFord
         CameraView("Mars Yard",new Vector3(-109,2.6f,-12),new Vector3(-89.5f,1.68f,-24.5f),37,false);
         CameraView("Front",new Vector3(16,1.73f,31),new Vector3(2,3.76f,19),45,false);
         CameraView("East Doors",new Vector3(-81,1.75f,10),new Vector3(-60,3.89f,-1.48f),42,false);
-        CameraView("Coolers",new Vector3(-16.48f,1.57f,16.03f),new Vector3(-12.2f,1.64f,19.57f),45,false);
         CameraView("Forum",new Vector3(-33.3f,1.57f,8.42f),new Vector3(-14.6f,5.68f,10.87f),48,false);
         LightRoom("Eigen",new Vector3(-6.06f,2.73f,21.04f),5.1f,.56f);
-        LightRoom("Kiosk",new Vector3(-11.34f,2.82f,19.48f),4.6f,.48f);
+        LightRoom("Kiosk",new Vector3(-10.34f,2.72f,19.84f),4.1f,.67f);
+        LightRoom("Coffee Station",new Vector3(-13.46f,2.26f,19.97f),3.4f,.53f);
         LightRoom("Walk Lab",new Vector3(-.53f,3.4f,-3.82f),7.6f,.6f);
         LightRoom("Fly Lab",new Vector3(8.6f,4.5f,8.12f),8.8f,.63f);
         LightRoom("Fly Office",new Vector3(11.4f,2.55f,12.72f),5.9f,.57f);

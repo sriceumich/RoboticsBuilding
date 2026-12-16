@@ -18,10 +18,19 @@ To switch views, disable the active camera component and enable a camera from th
 | Area | Cameras |
 |---|---|
 | Hayward Street | South, Front, Portal, East Doors |
-| Atrium and retail | Atrium, Forum, Eigen, Coolers |
+| Atrium | Atrium, Forum, Window Study Counter |
+| Eigen Café | Eigen, Eigen Market, Coffee Station |
 | Walk Lab | Walk Lab, Treadmill |
 | Fly Lab | Fly Lab, Fly Office, Flight Shaft |
 | Outdoor testing | West Facade, Robot Garden, Mars Yard |
+
+| [Inside the market](eigen_market.png) | [Self-service counter](coffee_station.png) |
+|---|---|
+| ![Coolers and checkout](eigen_market.png) | ![Brewers and microwaves on the atrium side](coffee_station.png) |
+
+![Chairs facing the windows along the continuous study counter](window_study_counter.png)
+
+In the Hierarchy, expand `L1/eigen` to edit the market and coffee station. Expand `L1/eigen_windows` for the 20 worktop sections, 40 chairs and six removable study sets along the glass. The white worktop sits 0.759 m above the floor.
 
 ![Robot Garden and the west side of the building in Unity](west_facade.png)
 
@@ -48,8 +57,8 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,698 | 2,681,436 | 399,744 | 186,780 | 1,362 |
-| Roof height | 1,694 | 2,634,064 | 399,088 | 186,688 | 1,358 |
+| Showcase | 1,766 | 2,804,564 | 408,848 | 189,924 | 1,424 |
+| Roof height | 1,762 | 2,757,192 | 408,192 | 189,832 | 1,420 |
 
 ## Rebuild and verify
 
@@ -61,6 +70,8 @@ python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 
 Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. They also compare every imported notice byte for byte with its source file. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 22 navigation routes, including separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
+For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
+
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. They also compare every imported notice byte for byte with its source file. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 24 navigation routes, including the market, window counter and separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)

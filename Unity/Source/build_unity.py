@@ -4,6 +4,7 @@ Run with Python 3.10+ and Unity 6000.6.10f1. No Python dependencies or glTF runt
 """
 import argparse
 from collections import defaultdict
+import gzip
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -29,7 +30,8 @@ NOTICES = {
     **{f"textures/{name}.txt": f"Textures/{name}.txt" for name in ("Sky", "DejaVu", "Metal024", "Plaster007")},
 }
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
-            "fly_lab", "fly_office", "flight_shaft", "roof_height")
+            "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
+            "window_study_counter")
 
 
 def save(path, obj):
@@ -189,6 +191,9 @@ def stage(out):
     save(out / "table.json", source)
     plan = json.loads((KIT / 'engine_check.json').read_bytes())['plans'][0]
     walk = plan['walk']
+    require(len(walk['targets']) == len(set(walk['target_rooms'])) == len(walk['target_rooms']),
+            "Navigation targets need distinct names and matching positions")
+    require({"eigen_market", "window_counter"}.issubset(walk['target_rooms']), "Missing café destinations")
 
     def expected(nodes):
         placed = [r for r in nodes if r['mesh'] >= 0]
@@ -237,6 +242,19 @@ def run_editor(editor, project, method, stage_dir):
     subprocess.run(args, env=env, check=True, cwd=project)
 
 
+def compact(package):
+    """Recompress just the outer gzip stream, before Unity tests the package."""
+    tool = shutil.which("7zz") or shutil.which("7z")
+    require(tool, "Install 7-Zip for --compact or omit that option")
+    raw = gzip.decompress(package.read_bytes())
+    packed = subprocess.run([tool, "a", "-tgzip", "-mx=7", "-si", "-so", "data.gz"],
+                            input=raw, stdout=subprocess.PIPE, check=True).stdout
+    require(gzip.decompress(packed) == raw, "Recompression changed the Unity archive")
+    if len(packed) < package.stat().st_size:
+        print(f"Unity package reduced from {package.stat().st_size:,} to {len(packed):,} bytes", flush=True)
+        package.write_bytes(packed)
+
+
 def collect(data, hashes, output):
     report = json.loads((data / "verification.json").read_bytes())
     alternate = json.loads((data / "verification_roof.json").read_bytes())
@@ -260,6 +278,7 @@ def collect(data, hashes, output):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--editor", required=True, type=Path)
+    cli.add_argument("--compact", action="store_true", help="Use 7-Zip to recompress the package before import")
     cli.add_argument("--work", type=Path, help="Parent of the isolated test projects")
     cli.add_argument("--output", type=Path, default=SOURCE.parent)
     args = cli.parse_args()
@@ -269,6 +288,8 @@ def main():
         hashes = stage(data)
         try:
             run_editor(args.editor.resolve(), directory / 'producer', 'Build', data)
+            if args.compact:
+                compact(data / PACKAGE)
             run_editor(args.editor.resolve(), directory / 'consumer', 'Check', data)
         except Exception:
             for log in directory.glob('*.log'):

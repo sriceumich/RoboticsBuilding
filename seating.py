@@ -61,7 +61,7 @@ def profile(w,d,r,n=3,extra=0):
     return np.array(p)
 
 
-def round_box(m,mat,xyz,size,r,b,n=3,extra=0,crown=0.):
+def round_box(m,mat,xyz,size,r,b,n=3,extra=0,crown=0.,flat_caps=False):
     """Corner radius r in plan and smaller bevel b around both edges."""
     w,d,h=size
     b=min(b,.48*h,.45*w,.45*d)
@@ -72,6 +72,14 @@ def round_box(m,mat,xyz,size,r,b,n=3,extra=0,crown=0.):
     for z,inset in [(-h/2,1),(-h/2+.293*b,.293),(-h/2+b,0),
                     (h/2-b,0),(h/2-.293*b,.293),(h/2,1)]:
         rings.append(np.column_stack((p+(inner-p)*inset,np.full(len(p),z)))+xyz)
+    if flat_caps:
+        # Confine the bevel's interpolated normals to a narrow rim. Otherwise
+        # specular reflections run from the curved edge across the entire top.
+        assert not crown and b>0
+        rim=min(.002,.5*b,.2*(min(w,d)-2*b))
+        inset=profile(w-2*(b+rim),d-2*(b+rim),max(.0005,r-b-rim),n,extra)
+        rings.insert(0,np.column_stack((inset,np.full(len(p),-h/2)))+xyz)
+        rings.append(np.column_stack((inset,np.full(len(p),h/2)))+xyz)
     if crown:
         rings.append(np.column_stack((inner*.72,np.full(len(p),h/2+.7*crown)))+xyz)
         rings.append(np.column_stack((inner*.38,np.full(len(p),h/2+crown)))+xyz)

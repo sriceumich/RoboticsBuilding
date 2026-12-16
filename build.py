@@ -48,6 +48,7 @@ def routes():
     names=['entrance_lobby','forum','ground_gallery','level_2_bridge','level_3_bridge','level_4_bridge']
     coords=[(225,707,1),(311,631,1),(390,583,1),(390,587,2),(390,587,3),(390,587,4)]
     for area,x,y,i in [('eigen_cafe',328,717,1),('walk_lab',261,552,1),
+                       ('eigen_market',328,728.5,1),('window_counter',437.53,709.92,1),
                        ('robot_garden',158.14,413.28,1),('mars_yard',1007.08,365.58,1),
                        ('east_vestibule',737,551,1),('fly_lab',173.23,611.48,1), ('fly_office',150.53,641.64,1), ('teaching_lab',536,466,1),
                        ('team_studio',599,351,1), ('research_hall',593,388,1),

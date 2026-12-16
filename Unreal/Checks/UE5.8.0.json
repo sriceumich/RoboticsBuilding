@@ -117,28 +117,75 @@
       "mesh": 157.25
     }
   },
-  "building_placements": 1698,
-  "building_meshes": 207,
-  "collision_hulls": 7451,
+  "eigen_cafe_cm": [
+    {
+      "camera": "Eigen Cafe",
+      "x": 836,
+      "y": 1292,
+      "floor": 0.0,
+      "mesh_floor": 0.0
+    },
+    {
+      "camera": "Cafe store",
+      "x": 1648,
+      "y": 1603,
+      "floor": 0.0,
+      "mesh_floor": 0.0,
+      "fixtures": "eigen_coffee_station",
+      "front_offsets": [
+        434.41
+      ]
+    },
+    {
+      "camera": "Eigen market",
+      "x": 953,
+      "y": 1832,
+      "floor": 0.0,
+      "mesh_floor": 0.0,
+      "fixtures": "eigen_merchandiser",
+      "front_offsets": [
+        209.7,
+        209.7
+      ]
+    },
+    {
+      "camera": "Window study counter",
+      "x": 2668,
+      "y": 1710,
+      "floor": 0.0,
+      "mesh_floor": 0.0
+    }
+  ],
+  "study_counter_cm": {
+    "worktops": 20,
+    "seats_facing_glass": 40,
+    "height_range": [
+      75.9,
+      75.9
+    ]
+  },
+  "building_placements": 1766,
+  "building_meshes": 212,
+  "collision_hulls": 7620,
   "building_triangles_by_lod": [
-    2681436,
-    399744,
-    186780
+    2804564,
+    408848,
+    189924
   ],
   "site_placements": 368,
   "site_meshes": 17,
   "materials": 53,
   "textures": 40,
-  "cameras": 17,
+  "cameras": 19,
   "passed": true,
   "engine": "5.8.0",
-  "module_recipe_sha256": "5f98dcd1fbdc2332b74fd1e0185b17656f238942535f9643f2f2784bef00537e",
+  "module_recipe_sha256": "b17dc994c03f86f4d68fa3e981a07d6cb5b14edbfcd0fe0301e68cd5a20bb412",
   "source_sha256": {
-    "LOD0.glb": "2ed8f67ddcd6ae07c43c4d19f68950609a10688b25855563827fcd30651678a2",
-    "LOD1.glb": "380e80c2b932655948ffe0d5ab46080ef68901eb720362488aa61c3a07f91c71",
-    "LOD2.glb": "3b007242872e7c30b4c3a4bf19cfae7bb1721c1c503234b19d7774d33f04d312",
+    "LOD0.glb": "c1a871eef0cddb4a3f3192f1933137e5f617c5f59fc14d661615cccaa40fb7c1",
+    "LOD1.glb": "886a8aab1ca46440fa5c4e736c65d3872a71f03401756178062fd5939cc8f819",
+    "LOD2.glb": "e80d2db1032ad07b7739ac8c0c67262d5a05f690d11d8ec3383773ff6d7a7152",
     "site.glb": "ddbed058bc12986fe18b4816805f45859d3731b1f75c5a460c5625b711ae86d7",
-    "collision.glb": "11b6cfc28df3745797f0bd1832a0e200bbf7d26232c8597843f6065b9b152811"
+    "collision.glb": "7bb48bfa15574ad06696cf7424054bcd2f5ecc44a295fa6f92fe4c34734af5c9"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -259,20 +306,67 @@
         "mesh": 157.25
       }
     },
-    "building_placements": 1694,
-    "building_meshes": 206,
-    "collision_hulls": 7451,
+    "eigen_cafe_cm": [
+      {
+        "camera": "Eigen Cafe",
+        "x": 836,
+        "y": 1292,
+        "floor": 0.0,
+        "mesh_floor": 0.0
+      },
+      {
+        "camera": "Cafe store",
+        "x": 1648,
+        "y": 1603,
+        "floor": 0.0,
+        "mesh_floor": 0.0,
+        "fixtures": "eigen_coffee_station",
+        "front_offsets": [
+          434.41
+        ]
+      },
+      {
+        "camera": "Eigen market",
+        "x": 953,
+        "y": 1832,
+        "floor": 0.0,
+        "mesh_floor": 0.0,
+        "fixtures": "eigen_merchandiser",
+        "front_offsets": [
+          209.7,
+          209.7
+        ]
+      },
+      {
+        "camera": "Window study counter",
+        "x": 2668,
+        "y": 1710,
+        "floor": 0.0,
+        "mesh_floor": 0.0
+      }
+    ],
+    "study_counter_cm": {
+      "worktops": 20,
+      "seats_facing_glass": 40,
+      "height_range": [
+        75.9,
+        75.9
+      ]
+    },
+    "building_placements": 1762,
+    "building_meshes": 211,
+    "collision_hulls": 7620,
     "building_triangles_by_lod": [
-      2634064,
-      399088,
-      186688
+      2757192,
+      408192,
+      189832
     ],
     "site_placements": 368,
     "site_meshes": 17,
     "materials": 53,
     "textures": 40,
-    "cameras": 17,
+    "cameras": 19,
     "passed": true,
-    "module_recipe_sha256": "a6e5a9f5ada3308cb503473379ba68f00a27d8e243d9af52d775874ac29064e5"
+    "module_recipe_sha256": "489a81c6c49e37abbe81c6bada09932e76bc7eb76136c70e73f2280e887d8419"
   }
 }

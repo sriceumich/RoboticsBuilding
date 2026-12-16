@@ -148,7 +148,7 @@ names = list(recipe['library'])
 if '--test' in args:
     names=[n for n in names if n in ('slab_1','slab_4','roof_deck','frb_fins_1712_4420',
                                      'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
-           or n.startswith('garden_tread_') or n in ('garden_scored_ramp','garden_field_hurdle')
+           or n.startswith(('eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
            or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
 result = {name:[] for name in names}
 for name in names:
@@ -191,8 +191,10 @@ cameras = [
     ('Fly Lab office',(-1014,1400,157),(-1103,756,132),84.),
     ('Flight shaft',(-500,808,156),(-842,787,960),104.3),
     ('Flight bench',(-641,564,142),(-793,503,98.5),55.8),
-    ('Eigen Cafe',(836,1292,161),(811,1978,161),81.2),
-    ('Cafe store',(1648,1603,157),(1220,1957,164),69.4),
+    ('Eigen Cafe',(836,1292,161),(811,1978,161),math.degrees(2*math.atan(18/21))),
+    ('Cafe store',(1648,1603,157),(1220,1957,164),math.degrees(2*math.atan(18/26))),
+    ('Eigen market',(953,1832,146),(1141,2083,121),math.degrees(2*math.atan(18/18.5))),
+    ('Window study counter',(2668,1710,149),(1927,2034,107),math.degrees(2*math.atan(18/25))),
     ('Robot Garden',(-600,-1090,170),(-1295,-1250,67),86.9),
     ('Robot Garden elevation',(-1501,-4796,1165),(-376,-1200,407),
      math.degrees(2*math.atan(18/24.48))),
@@ -205,7 +207,11 @@ cameras = [
     ('South',(10300,15300,6500),(3800,-600,500),50.7)
 ]
 doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
-           cameras=cameras, camera_aspects={'Robot Garden elevation':1.905},
+           cameras=cameras, camera_aspects={'Robot Garden elevation':1.905,
+                                            'Eigen Cafe':1.8,
+                                            'Cafe store':1.64,
+                                            'Eigen market':1.65,
+                                            'Window study counter':1.75},
            roof_sha256=hashlib.sha256(variant_bytes).hexdigest(),
            source_sha256={name:hashlib.sha256((kit/name).read_bytes()).hexdigest()
                           for name in ['LOD0.glb','LOD1.glb','LOD2.glb','site.glb','collision.glb']},

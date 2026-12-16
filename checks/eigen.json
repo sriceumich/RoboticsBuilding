@@ -1,0 +1,32 @@
+{
+ "modules.json": {
+  "files": [
+   "LOD0.glb",
+   "LOD1.glb",
+   "LOD2.glb"
+  ],
+  "inward_cases": 2,
+  "outward_appliance_station": true,
+  "window_worktops": 20,
+  "window_facing_seats": 40,
+  "clear_radius_m": {
+   "eigen_market": 0.88,
+   "window_counter": 0.505
+  },
+  "worktop_m": 0.759
+ },
+ "variants/roof_height.json": {
+  "files": [
+   "variants/roof_height.glb"
+  ],
+  "inward_cases": 2,
+  "outward_appliance_station": true,
+  "window_worktops": 20,
+  "window_facing_seats": 40,
+  "clear_radius_m": {
+   "eigen_market": 0.88,
+   "window_counter": 0.505
+  },
+  "worktop_m": 0.759
+ }
+}

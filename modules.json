@@ -1373,19 +1373,64 @@
    "file": "pieces/eigen_merchandiser.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 238,
-   "triangles": 8084,
+   "parts": 298,
+   "triangles": 11444,
    "hulls": 2,
-   "sha256": "e94d8132a4473cd89b5626fd9b417a6e2f2e9e46a7f2f21c079bf7a82c22e0b3"
+   "sha256": "774e2eb7aaff2cb3b1b2b76ec22231368d7d021098a3b040f04140d772e53165"
   },
   "eigen_kiosk": {
    "file": "pieces/eigen_kiosk.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 51,
-   "triangles": 3492,
+   "parts": 75,
+   "triangles": 3780,
    "hulls": 1,
-   "sha256": "7648a0c7ac3fc15bef470661b0889259c4d9a092200e988d3c95f2cf6ffe0268"
+   "sha256": "30995d88fdc20df1cbf59bef9e331b2021ba153249549c6f701c36537e6a74ca"
+  },
+  "eigen_market_return": {
+   "file": "pieces/eigen_market_return.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 43,
+   "triangles": 516,
+   "hulls": 4,
+   "sha256": "4a921a9e725601b9c6bc17298bd57c0174c69bbce8e963a266fe0dae7a8e884a"
+  },
+  "eigen_coffee_station": {
+   "file": "pieces/eigen_coffee_station.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 582,
+   "triangles": 21420,
+   "hulls": 25,
+   "sha256": "e328b371734bbdd817adc5fcdc99bef55cce245eb12f90ebf67f68f68d15d1ba"
+  },
+  "eigen_window_worktop": {
+   "file": "pieces/eigen_window_worktop.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 31,
+   "triangles": 1004,
+   "hulls": 3,
+   "sha256": "e5817c178a41ce334416626b7924491ad9b06c723de8f4eaea342d8abe06ee35"
+  },
+  "eigen_window_chair": {
+   "file": "pieces/eigen_window_chair.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 20,
+   "triangles": 1600,
+   "hulls": 2,
+   "sha256": "8342275de79da54e2392eda336bc260f865431d954f81cd0703059d846033a8a"
+  },
+  "eigen_window_study_set": {
+   "file": "pieces/eigen_window_study_set.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 89,
+   "triangles": 1684,
+   "hulls": 0,
+   "sha256": "54e84a26059c94af3e84f45e6366cb46c1d8dfdae1694d368795be68b1d84776"
   },
   "cafe_pair": {
    "file": "pieces/cafe_pair.glb",
@@ -14322,20 +14367,40 @@
    "group": "L1/eigen"
   },
   {
-   "module": "eigen_merchandiser",
+   "module": "eigen_market_return",
    "xyz": [
-    12.0783311,
-    -19.3300778,
+    3.014748,
+    -19.6614,
     0.0
    ],
-   "rz": -81.5,
+   "rz": 8.5,
    "group": "L1/eigen"
   },
   {
    "module": "eigen_merchandiser",
    "xyz": [
-    12.2837862,
-    -20.7048099,
+    11.8187221,
+    -19.4467318,
+    0.0
+   ],
+   "rz": 98.5,
+   "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_merchandiser",
+   "xyz": [
+    12.027429,
+    -20.8432222,
+    0.0
+   ],
+   "rz": 98.5,
+   "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_coffee_station",
+   "xyz": [
+    12.6882673,
+    -20.0488183,
     0.0
    ],
    "rz": -81.5,
@@ -14344,12 +14409,672 @@
   {
    "module": "eigen_kiosk",
    "xyz": [
-    10.56509,
-    -21.7614557,
+    10.3386054,
+    -21.7953041,
     0.0
    ],
    "rz": 8.5,
    "group": "L1/eigen"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    15.9304678,
+    -21.7031498,
+    0.0
+   ],
+   "rz": 11.7243275,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    15.3012492,
+    -20.7184651,
+    0.0
+   ],
+   "rz": 13.7243275,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    16.1108108,
+    -20.5249218,
+    0.0
+   ],
+   "rz": 7.7243275,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    17.6178969,
+    -21.3418099,
+    0.0
+   ],
+   "rz": 12.4488205,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    16.9708886,
+    -20.3407478,
+    0.0
+   ],
+   "rz": 10.4488205,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    17.0747921,
+    -20.8114155,
+    0.759
+   ],
+   "rz": 12.4488205,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    17.7941058,
+    -20.2102202,
+    0.0
+   ],
+   "rz": 15.4488205,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    19.3007172,
+    -20.9595663,
+    0.0
+   ],
+   "rz": 13.1457573,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    18.6529518,
+    -20.0151379,
+    0.0
+   ],
+   "rz": 18.1457573,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    19.4574632,
+    -19.801572,
+    0.0
+   ],
+   "rz": 12.1457573,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    20.9787879,
+    -20.5569797,
+    0.0
+   ],
+   "rz": 13.8359965,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    20.3137137,
+    -19.5961487,
+    0.0
+   ],
+   "rz": 14.8359965,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    21.115594,
+    -19.3729066,
+    0.0
+   ],
+   "rz": 8.8359965,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    22.6518189,
+    -20.1339477,
+    0.0
+   ],
+   "rz": 14.5440513,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    21.9686439,
+    -19.1572099,
+    0.0
+   ],
+   "rz": 11.5440513,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    22.7865385,
+    -18.9966722,
+    0.0
+   ],
+   "rz": 16.5440513,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    22.8950242,
+    -19.4148287,
+    0.759
+   ],
+   "rz": 12.5440513,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    24.3194271,
+    -19.6900294,
+    0.0
+   ],
+   "rz": 15.2689215,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    23.6371175,
+    -18.7702476,
+    0.0
+   ],
+   "rz": 19.2689215,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    24.4331645,
+    -18.527023,
+    0.0
+   ],
+   "rz": 13.2689215,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    25.9812195,
+    -19.2248218,
+    0.0
+   ],
+   "rz": 16.0095414,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    25.2801829,
+    -18.2899059,
+    0.0
+   ],
+   "rz": 16.0095414,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    26.0730195,
+    -18.036412,
+    0.0
+   ],
+   "rz": 21.0095414,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    27.6369402,
+    -18.7384368,
+    0.0
+   ],
+   "rz": 16.7318481,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    26.9169762,
+    -17.7884911,
+    0.0
+   ],
+   "rz": 12.7318481,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    27.0557405,
+    -18.2500844,
+    0.759
+   ],
+   "rz": 17.7318481,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    27.7281461,
+    -17.5968473,
+    0.0
+   ],
+   "rz": 17.7318481,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    29.2868086,
+    -18.2325238,
+    0.0
+   ],
+   "rz": 17.3632471,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    28.5713416,
+    -17.3382912,
+    0.0
+   ],
+   "rz": 20.3632471,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    29.3579683,
+    -17.0661378,
+    0.0
+   ],
+   "rz": 14.3632471,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    30.9307404,
+    -17.7076614,
+    0.0
+   ],
+   "rz": 18.0504727,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    30.196853,
+    -16.7983049,
+    0.0
+   ],
+   "rz": 17.0504727,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    30.9801588,
+    -16.5167362,
+    0.0
+   ],
+   "rz": 22.0504727,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    32.5679154,
+    -17.1621171,
+    0.0
+   ],
+   "rz": 18.8080406,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    31.8140089,
+    -16.2388782,
+    0.0
+   ],
+   "rz": 13.8080406,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    32.6177034,
+    -16.0179728,
+    0.0
+   ],
+   "rz": 18.8080406,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    34.1973966,
+    -16.5940324,
+    0.0
+   ],
+   "rz": 19.6320542,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    33.4470897,
+    -15.7288246,
+    0.0
+   ],
+   "rz": 21.6320542,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    34.2223258,
+    -15.4257437,
+    0.0
+   ],
+   "rz": 15.6320542,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    35.8182077,
+    -16.0016881,
+    0.0
+   ],
+   "rz": 20.5187841,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    35.0458381,
+    -15.1247815,
+    0.0
+   ],
+   "rz": 18.5187841,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    35.2060232,
+    -15.5527882,
+    0.759
+   ],
+   "rz": 21.5187841,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    35.8162909,
+    -14.8097396,
+    0.0
+   ],
+   "rz": 23.5187841,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    37.4301601,
+    -15.3856066,
+    0.0
+   ],
+   "rz": 21.3145109,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    36.6365996,
+    -14.496221,
+    0.0
+   ],
+   "rz": 26.3145109,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    37.4298645,
+    -14.2403796,
+    0.0
+   ],
+   "rz": 20.3145109,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    39.0338157,
+    -14.7482152,
+    0.0
+   ],
+   "rz": 22.0373228,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    38.2478592,
+    -13.9152582,
+    0.0
+   ],
+   "rz": 23.0373228,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    39.0096927,
+    -13.5799096,
+    0.0
+   ],
+   "rz": 17.0373228,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    39.1811639,
+    -14.003521,
+    0.759
+   ],
+   "rz": 20.0373228,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    40.6289106,
+    -14.0897189,
+    0.0
+   ],
+   "rz": 22.8268776,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    39.8218519,
+    -13.2446293,
+    0.0
+   ],
+   "rz": 19.8268776,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    40.5789921,
+    -12.8988145,
+    0.0
+   ],
+   "rz": 24.8268776,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    42.214405,
+    -13.4084536,
+    0.0
+   ],
+   "rz": 23.6781938,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    41.3848394,
+    -12.5525529,
+    0.0
+   ],
+   "rz": 27.6781938,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    42.1668778,
+    -12.2642131,
+    0.0
+   ],
+   "rz": 21.6781938,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    43.7891565,
+    -12.7027346,
+    0.0
+   ],
+   "rz": 24.6005229,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    42.9667354,
+    -11.90576,
+    0.0
+   ],
+   "rz": 24.6005229,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    43.7128094,
+    -11.5366767,
+    0.0
+   ],
+   "rz": 29.6005229,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    45.3522139,
+    -11.9714869,
+    0.0
+   ],
+   "rz": 25.5428367,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    44.5060175,
+    -11.1655888,
+    0.0
+   ],
+   "rz": 21.5428367,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    45.2459208,
+    -10.7842857,
+    0.0
+   ],
+   "rz": 26.5428367,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_study_set",
+   "xyz": [
+    45.4537524,
+    -11.2191765,
+    0.759
+   ],
+   "rz": 27.5428367,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_worktop",
+   "xyz": [
+    46.9051004,
+    -11.2187942,
+    0.0
+   ],
+   "rz": 26.1766099,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    46.0390132,
+    -10.3998694,
+    0.0
+   ],
+   "rz": 29.1766099,
+   "group": "L1/eigen_windows"
+  },
+  {
+   "module": "eigen_window_chair",
+   "xyz": [
+    46.807739,
+    -10.0777133,
+    0.0
+   ],
+   "rz": 23.1766099,
+   "group": "L1/eigen_windows"
   },
   {
    "module": "cafe_pair",
