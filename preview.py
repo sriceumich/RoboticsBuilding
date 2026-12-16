@@ -57,7 +57,12 @@ def import_file(file):
     bpy.ops.import_scene.gltf(filepath=str(ROOT/file),merge_vertices=False,import_pack_images=True)
     return sorted(set(bpy.data.objects)-before,key=lambda o:o.name)
 objects=import_file('LOD0.glb')
+slots={item[field]:(room['id'],slot) for room in json.loads((ROOT/'rooms/layouts.json').read_text())['rooms']
+       for slot,item in enumerate(room['items']) for field in ['index']}
 for o in objects:
+    if o.get('module'):
+        index=int(o.name.split('_')[1])
+        if index in slots:o['room_id'],o['room_slot']=slots[index]
     move(o,group(o.get('group','anchors')))
 for o in import_file('site.glb'):move(o,site)
 for c in list(bpy.data.collections):
@@ -155,7 +160,24 @@ lamp('Counter','AREA',(6.06,-21.04,2.73),(6.36,-21.75,1.67),70,(1,.945,.84),2.46
 lamp('Market fill','AREA',(10.23,-19.73,2.8),(11.36,-20.33,1.1),65,(1,.93,.85),1.62,True)
 lamp('Coffee counter','AREA',(13.31,-20.03,2.41),(12.58,-20.04,1.18),51,(1,.919,.81),1.85,True)
 lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
+for x,y,z in [(21,5,0),(24,11,0),(31.7,4,0),(31.7,11,0),(42,4,0),(44,11,0),
+              (51,4,0),(53,11,0),(25,21,0),(59,21,0),(24,22,0),(2,6,5.18),
+              (4.3,7.7,5.18),(21,5,5.18),(21,11,5.18),(41,6,5.18),(42,11,5.18),
+              (68,10,9.60),(74,12,9.60),(50,8,9.60),(51,12,9.60)]:
+    lamp('Laboratory','AREA',(x,y,z+(4.1 if not z else 3.7)),(x,y,z),450,(.94,.975,1.),4,True)
 views={
+ 'rehab':((26.1,1.31,2.27),(22.26,7.27,1.15),18,0,1.78),
+ 'gait':((26.9,13.95,2.72),(22.69,8.01,1.05),20,0,1.76),
+ 'classroom':((37.91,1.35,3.1),(47.6,8.2,1.08),21,0,1.73),
+ 'seminar':((28.15,1.22,2.46),(31.71,9.61,1.23),21,0,1.72),
+ 'instruction':((7.10,-.5,7.28),(2.2,6.5,6.01),22,0,1.74),
+ 'electronics':((29.42,18.75,1.78),(24.5,23.6,1.07),22,0,1.76),
+ 'fabrication':((56.41,18.92,1.73),(60.91,23.47,1.13),23,0,1.72),
+ 'roahm':((66.23,7.36,11.52),(71.33,11.65,10.28),21,0,1.74),
+ 'manipulation':((22.61,5.12,6.78),(21.18,7.63,6.32),32,0,1.75),
+ 'underwater':((43.89,5.53,6.9),(41.11,7.71,6.14),31,0,1.74),
+ 'zoetic':((49.9206,5.9053,11.27),(50.4206,7.7553,10.843),32,0,1.92),
+ 'insect':((49.9056,7.3163,10.71),(49.8196,7.6633,10.578),46,0,1.68),
  'garden_elevation':((-15.01,47.96,11.65),(-3.76,12,4.07),24.48,0,1.905),
  'verge':((-16.5,17.1,1.52),(-19.2,11.5,1.26),35,0,1.81),
  'garden_axis':((-12.6,.25,1.55),(-11.37,12.6,.88),21,0,1.72),
@@ -216,7 +238,7 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
+    inside=name in ('rehab','gait','classroom','seminar','instruction','electronics','fabrication','roahm','manipulation','underwater','zoetic','insect','quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')
@@ -257,11 +279,17 @@ def add_roof_scene():
     prototypes={o['module']:o for o in objects if o.get('module')}
     for o in objects:
         if not o.get('module'):assembly.objects.link(o)
-    for item in json.loads((ROOT/'variants/roof_height.json').read_bytes())['placements']:
+    roof_slots={item['roof_index']:(room['id'],slot)
+                for room in json.loads((ROOT/'rooms/layouts.json').read_text())['rooms']
+                for slot,item in enumerate(room['items'])}
+    for i,item in enumerate(json.loads((ROOT/'variants/roof_height.json').read_bytes())['placements']):
         key=item['group']
         if key not in by_group:by_group[key]=collection('Roof • '+key,assembly)
         obj=prototypes[item['module']].copy()
         obj['group']=key
+        for field in ('room_id','room_slot'):
+            if field in obj:del obj[field]
+        if i in roof_slots:obj['room_id'],obj['room_slot']=roof_slots[i]
         obj.location=item['xyz']
         obj.rotation_mode='XYZ'
         obj.rotation_euler=(0,0,radians(item['rz']))
@@ -301,7 +329,7 @@ if not fast:
     # Internal text blocks survive sending the blend file on its own.
     for filename in ['LICENSE','CITATION.cff','textures/SOURCES.md',
                      'textures/Sky.txt','textures/DejaVu.txt','textures/Metal024.txt',
-                     'textures/Plaster007.txt']:
+                     'textures/Plaster007.txt','rooms/arrange.py','rooms/layouts.json']:
         notice=bpy.data.texts.new(Path(filename).name)
         notice.use_fake_user=True
         notice.write((ROOT/filename).read_text(encoding='utf-8'))

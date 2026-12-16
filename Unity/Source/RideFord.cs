@@ -21,6 +21,8 @@ public static class RideFord
     [Serializable] class Report
     {
         public string scene;
+        public int roomsChecked, layoutChanges, relocations;
+        public List<string> arrangements = new();
         public int occupiedTrips, emptyCalls, reopened, walkingExits, openPaths, closedChecks, movingSamples;
         public float maxHeightError;
         public bool passed;
@@ -160,6 +162,103 @@ public static class RideFord
         Debug.Log("FRB landed " + bank.label + " " + floor + " rider " + aboard);
     }
 
+    static void Stand(Vector3 position)
+    {
+        player.Body.enabled = false;
+        player.transform.position = position;
+        player.Body.enabled = true;
+        Physics.SyncTransforms();
+    }
+
+    // Find an initially clear place that will be occupied by moved furniture.
+    // This tests actual collider changes, including the player recovery path.
+    static bool TryBlock(FordRoomLayouts.Room room, int next, out Vector3 point)
+    {
+        var building = player.layouts.transform;
+        var poses = room.layouts[next].poses;
+        for (int i = 0; i < room.pieces.Length; ++i)
+        {
+            if (!room.pieces[i].TryGetComponent<MeshCollider>(out var collider)) continue;
+            var pose = poses[i];
+            var rotation = Quaternion.AngleAxis(pose.w, Vector3.up);
+            foreach (var vertex in collider.sharedMesh.vertices)
+            {
+                if (vertex.y < .3f || vertex.y > 1.45f) continue;
+                var candidate = (Vector3)pose + rotation * vertex;
+                candidate.y = room.safe.y + .035f;
+                if (!room.Contains(candidate)) continue;
+                var p = building.TransformPoint(candidate);
+                if (Physics.CheckCapsule(p + Vector3.up*.31f, p + Vector3.up*1.48f, .27f)) continue;
+                if (!NavMesh.SamplePosition(p, out _, .12f, NavMesh.AllAreas)) continue;
+                point = p;
+                return true;
+            }
+        }
+        point = default;
+        return false;
+    }
+
+    static IEnumerable<int> CheckRooms()
+    {
+        var controller = player.layouts;
+        Check(controller && controller.rooms.Length > 0, "Missing room controls");
+        var pieces = controller.GetComponentsInChildren<LODGroup>();
+        var initial = new Dictionary<Transform, Matrix4x4>();
+        foreach (var piece in pieces) initial.Add(piece.transform, piece.transform.localToWorldMatrix);
+        Check(!player.NextLayout(), "Room controls active outside a room");
+        foreach (var room in controller.rooms)
+        {
+            var members = new HashSet<Transform>(room.pieces);
+            var safe = controller.transform.TransformPoint(room.safe) + Vector3.up*.035f;
+            Stand(safe);
+            yield return 0;
+            Check(controller.At(player.transform.position) == room, "Room not detected " + room.number);
+            for (int j = 1; j <= room.layouts.Length; ++j)
+            {
+                int next = j % room.layouts.Length;
+                var target = room.layouts[next];
+                Vector3 blocked = default;
+                bool testRecovery = report.relocations == 0 && TryBlock(room, next, out blocked);
+                if (testRecovery) Stand(blocked);
+                Check(player.NextLayout() && room.selected == next,
+                    "Cannot change " + room.number + " to " + target.name);
+                if (testRecovery)
+                {
+                    Check(Vector3.Distance(player.transform.position,safe) < .08f,
+                          "Furniture moved into player in " + room.number);
+                    ++report.relocations;
+                }
+                for (int i = 0; i < room.pieces.Length; ++i)
+                {
+                    var t = room.pieces[i];
+                    var pose = target.poses[i];
+                    Check(Vector3.Distance(controller.transform.InverseTransformPoint(t.position),(Vector3)pose) < .001f
+                        && Mathf.Abs(Quaternion.Dot(t.rotation,controller.transform.rotation *
+                            Quaternion.AngleAxis(pose.w, Vector3.up))) > .99999f, "Incorrect room pose " + t.name);
+                }
+                foreach (var entry in initial)
+                    if (!members.Contains(entry.Key))
+                        Check(entry.Key.localToWorldMatrix == entry.Value, "Unrelated piece moved " + entry.Key.name);
+                Check(NavMesh.SamplePosition(safe, out _, .25f, NavMesh.AllAreas), "No safe route in " + room.number);
+                yield return 0;
+                Check(controller.At(player.transform.position) == room && player.Body.enabled,
+                      "Lost occupant in " + room.number);
+                report.arrangements.Add(room.number + " / " + target.name);
+                if (SceneIndex == 0 && room.number == "1060")
+                {
+                    string file = "room_1060_" + (next+1) + ".png";
+                    var camera = GameObject.Find("Room 1060").GetComponent<Camera>();
+                    CheckFord.Render(camera,Path.Combine(Environment.GetEnvironmentVariable("FORD_STAGE"), file));
+                }
+                ++report.layoutChanges;
+            }
+            ++report.roomsChecked;
+        }
+        Check(report.relocations > 0, "No occupied furniture position checked");
+        player.GoToLobby(0, 1);
+        yield return 0;
+    }
+
     static IEnumerable<int> Exercise()
     {
         yield return 0;
@@ -168,6 +267,7 @@ public static class RideFord
         Check(player && player.Body && Camera.main && Camera.main.transform.parent == player.transform,"No active walk camera");
         report = new Report { scene = Scenes[SceneIndex] };
         if (SceneIndex == 0) Capture("south_lobby");
+        foreach (int step in CheckRooms()) yield return step;
         foreach (var bank in player.lifts.banks)
         {
             if (bank != player.lifts.banks[0]) player.GoToLobby(1, 1);

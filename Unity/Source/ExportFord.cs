@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 using FordRobotics;
 using Object = UnityEngine.Object;
 
-// Editor-only builder. Only the two runtime behaviours ship with the scenes.
+// Editor-only builder. The packaged Inspector and runtime behaviours need no importer.
 public static class ExportFord
 {
     const string Root = "Assets/FordRobotics";
@@ -34,7 +34,15 @@ public static class ExportFord
         public bool transparent, cutout;
         public float metal, roughness, scale, strength, cutoff;
     }
-    [Serializable] class Package { public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
+    [Serializable] class Zone
+    {
+        public string number, title;
+        public Vector3 safe;
+        public Vector2[] polygon;
+        public int[] plan, roof;
+        public FordRoomLayouts.Layout[] layouts;
+    }
+    [Serializable] class Package { public Zone[] rooms; public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
 #pragma warning restore 0649
 
     static Texture2D Raw(string path)
@@ -266,10 +274,11 @@ public static class ExportFord
         finally { foreach (var stream in readers) stream.Dispose(); }
     }
 
-    static GameObject Assemble(Source src, bool site, Placement[] alternate = null)
+    static GameObject Assemble(Source src, bool site, Placement[] alternate = null, Zone[] rooms = null)
     {
         Groups.Clear();
         var root = new GameObject(site ? "HaywardSite" : alternate == null ? "FordRobotics" : "FordRoboticsRoofHeight");
+        var objects = new List<Transform>();
         foreach (var row in alternate ?? src.nodes)
         {
             var parent = root;
@@ -297,6 +306,7 @@ public static class ExportFord
                 clone = (GameObject)PrefabUtility.InstantiatePrefab(Parts[key],parent.transform);
                 clone.name = row.name;
             }
+            objects.Add(clone.transform);
             clone.transform.localPosition = new Vector3(-row.xyz[0], row.xyz[1], row.xyz[2]);
             clone.transform.localRotation = new Quaternion(row.quat[0], -row.quat[1], -row.quat[2], row.quat[3]);
             if (row.mesh >= 0)
@@ -305,7 +315,15 @@ public static class ExportFord
                 PrefabUtility.RecordPrefabInstancePropertyModifications(clone.transform);
             }
         }
-        if (!site) WireLifts(root);
+        if (!site)
+        {
+            WireLifts(root);
+            root.AddComponent<FordRoomLayouts>().rooms = rooms.Select(r => new FordRoomLayouts.Room
+            {
+                number = r.number, title = r.title, polygon = r.polygon, safe = r.safe, layouts = r.layouts,
+                pieces = (alternate == null ? r.plan : r.roof).Select(i => objects[i]).ToArray()
+            }).ToArray();
+        }
         return Save(root, root.name);
     }
 
@@ -366,9 +384,9 @@ public static class ExportFord
 
     static void Showcase(Package data)
     {
-        var building = Assemble(data.scenes[0],false);
+        var building = Assemble(data.scenes[0],false,rooms:data.rooms);
         var site = Assemble(data.scenes[4],true);
-        var taller = Assemble(data.scenes[0],false,data.roof);
+        var taller = Assemble(data.scenes[0],false,data.roof,data.rooms);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var baseline = (GameObject)PrefabUtility.InstantiatePrefab(building);
         var walker = new GameObject("Walk and Ride");
@@ -383,6 +401,7 @@ public static class ExportFord
         void Connect(GameObject buildingObject)
         {
             player.lifts = buildingObject.GetComponent<FordLiftSystem>();
+            player.layouts = buildingObject.GetComponent<FordRoomLayouts>();
             player.entrance = buildingObject.transform.Find("Entrance");
             player.transform.position = player.lifts.banks[0].Lobby(1);
         }
@@ -414,6 +433,7 @@ public static class ExportFord
         CameraView("Window Study Counter",new Vector3(-26.68f,1.49f,17.1f),new Vector3(-19.27f,1.07f,20.34f),44.72733f,false);
         CameraView("MABEL",new Vector3(-31.04f,1.4f,4.54f),new Vector3(-28,1.083f,6),49.38312f,false);
         CameraView("Robots",new Vector3(-1.04f,1.02f,1.22f),new Vector3(-1,.56f,-1.27f),56.85810f,false);
+        CameraView("Room 1060",new Vector3(-37.91f,3.1f,-1.35f),new Vector3(-47.6f,1.08f,-8.2f),48.21061f,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
         CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
         CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);
@@ -426,6 +446,17 @@ public static class ExportFord
         CameraView("Front",new Vector3(16,1.73f,31),new Vector3(2,3.76f,19),45,false);
         CameraView("East Doors",new Vector3(-81,1.75f,10),new Vector3(-60,3.89f,-1.48f),42,false);
         CameraView("Forum",new Vector3(-33.3f,1.57f,8.42f),new Vector3(-14.6f,5.68f,10.87f),48,false);
+        // Broad downlights cover the rows in 1050 and 1060.
+        foreach (float x in new[] {-29.8f, -34.15f, -40.5f, -47.0f, -53.5f})
+            foreach (float z in new[] {-4.05f, -10.34f})
+            {
+                var fixture = LightRoom("Classroom",new Vector3(x,4.32f,z),8.8f,.75f);
+                var lamp = fixture.GetComponent<Light>();
+                lamp.type = LightType.Spot;
+                fixture.rotation = Quaternion.Euler(90,0,0);
+                lamp.spotAngle = 116;
+                lamp.innerSpotAngle = 64;
+            }
         LightRoom("MABEL",new Vector3(-28.36f,2.114f,6),2.9f,.68f);
         LightRoom("Eigen",new Vector3(-6.06f,2.73f,21.04f),5.1f,.56f);
         LightRoom("Kiosk",new Vector3(-10.34f,2.72f,19.84f),4.1f,.67f);

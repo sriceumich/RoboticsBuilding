@@ -18,10 +18,6 @@
   "garden_lane": {
    "garden_apron": -0.014,
    "garden_test_lane": 0.002
-  },
-  "floor_probe_0": {
-   "garden_apron": -0.014,
-   "garden_test_lane": 0.002
   }
  },
  "visual_tops_m_by_lod": [
@@ -42,10 +38,6 @@
     "mars_regolith": 0.65096
    },
    "garden_lane": {
-    "garden_apron": -0.014,
-    "garden_test_lane": 0.002
-   },
-   "floor_probe_0": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
    }
@@ -69,10 +61,6 @@
    "garden_lane": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
-   },
-   "floor_probe_0": {
-    "garden_apron": -0.014,
-    "garden_test_lane": 0.002
    }
   },
   {
@@ -94,23 +82,8 @@
    "garden_lane": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
-   },
-   "floor_probe_0": {
-    "garden_apron": -0.014,
-    "garden_test_lane": 0.002
    }
   }
  ],
- "source_floor_probes_gltf": [
-  [
-   -9.14,
-   0.63,
-   -16.92,
-   [
-    -0.01,
-    0.95,
-    0.95
-   ]
-  ]
- ]
+ "source_floor_probes_gltf": []
 }

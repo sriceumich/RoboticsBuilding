@@ -126,6 +126,7 @@
     "pieces/partitions_east_return.glb",
     "pieces/partitions_research_bays.glb",
     "pieces/partitions_student_area.glb",
+    "pieces/partitions_north_services_3.glb",
     "pieces/partitions_student_area_upper.glb",
     "pieces/soffit_executive_u.glb",
     "pieces/partitions_north_services_4.glb",
@@ -186,7 +187,6 @@
     "pieces/collaboration_bench.glb",
     "pieces/research_bench.glb",
     "pieces/teaching_bench.glb",
-    "pieces/lab_treadmill.glb",
     "pieces/research_tank.glb",
     "pieces/walk_recess.glb",
     "pieces/walk_biped.glb",
@@ -205,6 +205,35 @@
     "pieces/fly_header.glb",
     "pieces/fly_lining.glb",
     "pieces/fly_control_services.glb",
+    "pieces/maker_hood.glb",
+    "pieces/maker_electronics.glb",
+    "pieces/maker_printers.glb",
+    "pieces/maker_mill.glb",
+    "pieces/maker_softbot.glb",
+    "pieces/class_pair.glb",
+    "pieces/lab_pair.glb",
+    "pieces/lecture_wall.glb",
+    "pieces/lecture_compact.glb",
+    "pieces/vision_rig.glb",
+    "pieces/manipulation_cell.glb",
+    "pieces/research_rover.glb",
+    "pieces/field_submersible.glb",
+    "pieces/rehab_split_tread.glb",
+    "pieces/rehab_force_lane.glb",
+    "pieces/rehab_stewart.glb",
+    "pieces/rehab_gait_circuit.glb",
+    "pieces/rehab_capture.glb",
+    "pieces/rehab_stock.glb",
+    "pieces/rehab_analysis.glb",
+    "pieces/rehab_dyno.glb",
+    "pieces/rehab_controls.glb",
+    "pieces/rehab_recovery.glb",
+    "pieces/rehab_task_chair.glb",
+    "pieces/rehab_fitting_cart.glb",
+    "pieces/rehab_signal_cart.glb",
+    "pieces/ceiling_teaching.glb",
+    "pieces/ceiling_studio.glb",
+    "pieces/teaching_displays.glb",
     "pieces/lobby_inlays.glb",
     "pieces/atrium_acoustic_rafts.glb",
     "pieces/gallery_screen.glb",
@@ -600,20 +629,20 @@
      "floor_y": 0.0,
      "polygon": [
       [
-       31.960698,
-       -9.28455
+       28.683798,
+       -1.7586030000000024
       ],
       [
-       33.926838000000004,
-       -9.28455
+       30.649938000000002,
+       -1.7586030000000024
       ],
       [
-       33.926838000000004,
-       -7.318409999999999
+       30.649938000000002,
+       0.2075369999999975
       ],
       [
-       31.960698,
-       -7.318409999999999
+       28.683798,
+       0.2075369999999975
       ]
      ],
      "holes": []
@@ -624,20 +653,20 @@
      "floor_y": 0.0,
      "polygon": [
       [
-       38.842188,
-       -21.846
+       30.868398,
+       -20.207549999999998
       ],
       [
-       40.808328,
-       -21.846
+       32.834538,
+       -20.207549999999998
       ],
       [
-       40.808328,
-       -19.879859999999997
+       32.834538,
+       -18.24141
       ],
       [
-       38.842188,
-       -19.879859999999997
+       30.868398,
+       -18.24141
       ]
      ],
      "holes": []
@@ -696,20 +725,20 @@
      "floor_y": 5.18,
      "polygon": [
       [
-       3.4516679999999993,
-       0.5461499999999999
+       4.325507999999999,
+       4.4784299999999995
       ],
       [
-       5.417807999999999,
-       0.5461499999999999
+       6.2916479999999995,
+       4.4784299999999995
       ],
       [
-       5.417807999999999,
-       2.5122899999999997
+       6.2916479999999995,
+       6.44457
       ],
       [
-       3.4516679999999993,
-       2.5122899999999997
+       4.325507999999999,
+       6.44457
       ]
      ],
      "holes": []
@@ -833,6 +862,246 @@
       ]
      ],
      "holes": []
+    },
+    {
+     "id": "classroom_1060",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       37.859118,
+       -1.7586030000000024
+      ],
+      [
+       39.825258,
+       -1.7586030000000024
+      ],
+      [
+       39.825258,
+       0.2075369999999975
+      ],
+      [
+       37.859118,
+       0.2075369999999975
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "neurobionics",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       24.5669193,
+       -14.633543100000002
+      ],
+      [
+       26.533059299999998,
+       -14.633543100000002
+      ],
+      [
+       26.533059299999998,
+       -12.667403100000003
+      ],
+      [
+       24.5669193,
+       -12.667403100000003
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "electronics",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       28.465338,
+       -20.207549999999998
+      ],
+      [
+       30.431478000000002,
+       -20.207549999999998
+      ],
+      [
+       30.431478000000002,
+       -18.24141
+      ],
+      [
+       28.465338,
+       -18.24141
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "digital_fabrication",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       55.335918,
+       -20.316779999999998
+      ],
+      [
+       57.302058,
+       -20.316779999999998
+      ],
+      [
+       57.302058,
+       -18.35064
+      ],
+      [
+       55.335918,
+       -18.35064
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "robotics_studio",
+     "storey": 1,
+     "floor_y": 5.18,
+     "polygon": [
+      [
+       6.510107999999999,
+       0.43692
+      ],
+      [
+       8.476247999999998,
+       0.43692
+      ],
+      [
+       8.476247999999998,
+       2.40306
+      ],
+      [
+       6.510107999999999,
+       2.40306
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "arm_lab",
+     "storey": 1,
+     "floor_y": 5.18,
+     "polygon": [
+      [
+       21.911537999999997,
+       -15.40143
+      ],
+      [
+       23.877678,
+       -15.40143
+      ],
+      [
+       23.877678,
+       -13.435289999999998
+      ],
+      [
+       21.911537999999997,
+       -13.435289999999998
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "field_robotics",
+     "storey": 1,
+     "floor_y": 5.18,
+     "polygon": [
+      [
+       40.152948,
+       -15.40143
+      ],
+      [
+       42.119088,
+       -15.40143
+      ],
+      [
+       42.119088,
+       -13.435289999999998
+      ],
+      [
+       40.152948,
+       -13.435289999999998
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "zoetic",
+     "storey": 2,
+     "floor_y": 9.6,
+     "polygon": [
+      [
+       49.328268,
+       -15.40143
+      ],
+      [
+       51.294408,
+       -15.40143
+      ],
+      [
+       51.294408,
+       -13.435289999999998
+      ],
+      [
+       49.328268,
+       -13.435289999999998
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "roahm",
+     "storey": 2,
+     "floor_y": 9.6,
+     "polygon": [
+      [
+       64.729698,
+       -15.18297
+      ],
+      [
+       66.695838,
+       -15.18297
+      ],
+      [
+       66.695838,
+       -13.21683
+      ],
+      [
+       64.729698,
+       -13.21683
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "mechanical_lab",
+     "storey": 3,
+     "floor_y": 14.02,
+     "polygon": [
+      [
+       20.054627999999997,
+       -2.07537
+      ],
+      [
+       22.020767999999997,
+       -2.07537
+      ],
+      [
+       22.020767999999997,
+       -0.10923
+      ],
+      [
+       20.054627999999997,
+       -0.10923
+      ]
+     ],
+     "holes": []
     }
    ],
    "walk": {
@@ -918,14 +1187,14 @@
       10.883677199999997
      ],
      [
-      32.943768,
+      29.666868,
       0.0,
-      -8.30148
+      -0.7755330000000025
      ],
      [
-      39.825258,
+      31.851468,
       0.0,
-      -20.86293
+      -19.22448
      ],
      [
       39.169878,
@@ -938,9 +1207,9 @@
       1.4199899999999999
      ],
      [
-      4.434737999999999,
+      5.308577999999999,
       5.18,
-      1.52922
+      5.4615
      ],
      [
       32.725308,
@@ -966,6 +1235,56 @@
       29.776098,
       0.0,
       6.00765
+     ],
+     [
+      38.842188,
+      0.0,
+      -0.7755330000000025
+     ],
+     [
+      25.549989299999996,
+      0.0,
+      -13.650473100000003
+     ],
+     [
+      29.448408,
+      0.0,
+      -19.22448
+     ],
+     [
+      56.318988,
+      0.0,
+      -19.33371
+     ],
+     [
+      7.493177999999999,
+      5.18,
+      1.4199899999999999
+     ],
+     [
+      22.894607999999998,
+      5.18,
+      -14.41836
+     ],
+     [
+      41.136018,
+      5.18,
+      -14.41836
+     ],
+     [
+      50.311338,
+      9.6,
+      -14.41836
+     ],
+     [
+      65.712768,
+      9.6,
+      -14.1999
+     ],
+     [
+      21.037698,
+      14.02,
+      -1.0922999999999998
      ]
     ],
     "target_rooms": [
@@ -993,7 +1312,17 @@
      "lab_gallery",
      "ford_gallery",
      "ford_lounge",
-     "mabel"
+     "mabel",
+     "classroom_1060",
+     "neurobionics",
+     "electronics",
+     "digital_fabrication",
+     "robotics_studio",
+     "arm_lab",
+     "field_robotics",
+     "zoetic",
+     "roahm",
+     "mechanical_lab"
     ]
    }
   }

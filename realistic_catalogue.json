@@ -13,12 +13,12 @@
     "LOD1.glb",
     "LOD2.glb"
    ],
-   "placements": 1665,
-   "unique_assets": 218,
+   "placements": 1989,
+   "unique_assets": 247,
    "triangles": [
-    2923660,
-    402436,
-    189168
+    4169560,
+    674136,
+    361284
    ],
    "storeys": 4,
    "size_m": [
@@ -1034,10 +1034,10 @@
    "file": "pieces/partitions_east_return.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 39,
-   "triangles": 468,
-   "hulls": 14,
-   "sha256": "1b25423a702a660ab9de4a6f8a8cf43b4e2e6b6d2303ee8dad8742c0f1af0e43"
+   "parts": 41,
+   "triangles": 492,
+   "hulls": 16,
+   "sha256": "a507feeb9d86507dc0eeca5380ff93748227d8b72c186817246a634d9ec97141"
   },
   "partitions_research_bays": {
    "file": "pieces/partitions_research_bays.glb",
@@ -1056,6 +1056,15 @@
    "triangles": 612,
    "hulls": 14,
    "sha256": "1017bf2b7303e216061f381c78c7a9e64436295c68ac2b15b0a9ff9c62268fa9"
+  },
+  "partitions_north_services_3": {
+   "file": "pieces/partitions_north_services_3.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 178,
+   "triangles": 2136,
+   "hulls": 83,
+   "sha256": "bb4487a31ccfc353dbe6d0715118b85ee4f1eb2d4d7aa90c02fb3c8a79295a6c"
   },
   "partitions_student_area_upper": {
    "file": "pieces/partitions_student_area_upper.glb",
@@ -1597,15 +1606,6 @@
    "hulls": 1,
    "sha256": "8be2cc4a55c042819c4a03b97eda7c3f28c244e194110c57fb565c3225c8335d"
   },
-  "lab_treadmill": {
-   "file": "pieces/lab_treadmill.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 44,
-   "triangles": 528,
-   "hulls": 1,
-   "sha256": "8e1e4e31dca76754c944ff235b5a1bf9380bfca0226bc2482db6832728cda201"
-  },
   "research_tank": {
    "file": "pieces/research_tank.glb",
    "kind": "architecture",
@@ -1767,6 +1767,267 @@
    "triangles": 648,
    "hulls": 0,
    "sha256": "a10cf38aff6b499296ff8eef70280ecc6f239a3bb0e842443d7d2d08e46e435d"
+  },
+  "maker_hood": {
+   "file": "pieces/maker_hood.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 59,
+   "triangles": 4248,
+   "hulls": 1,
+   "sha256": "aca1c50e7601e4a8be52b20ed606aa7b9096f785b539817d48803efc537b4b4c"
+  },
+  "maker_electronics": {
+   "file": "pieces/maker_electronics.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 150,
+   "triangles": 6404,
+   "hulls": 2,
+   "sha256": "d00897f05b571cb8abe8dfe760b0301b972aeb0dc6feb9a853a7a45f9d2ac2d9"
+  },
+  "maker_printers": {
+   "file": "pieces/maker_printers.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 98,
+   "triangles": 5892,
+   "hulls": 2,
+   "sha256": "29416e41b117ab9b2ef60a1448d9f7eff8a3160f1e9a85c5d0c713d0efb5b5a3"
+  },
+  "maker_mill": {
+   "file": "pieces/maker_mill.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 75,
+   "triangles": 5724,
+   "hulls": 4,
+   "sha256": "798f43afb2ad1d2853907c412ce9cb81a1ebe82e294bcee2aeb5d049ac98ce91"
+  },
+  "maker_softbot": {
+   "file": "pieces/maker_softbot.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 218,
+   "triangles": 18984,
+   "hulls": 2,
+   "sha256": "581c887369c766289b1a90b46c80789f61eb1086a164c36538c90efda0fdb8fb"
+  },
+  "class_pair": {
+   "file": "pieces/class_pair.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 65,
+   "triangles": 4408,
+   "hulls": 2,
+   "sha256": "9972e929a7fe6bc27bf1c70fdc6a8f6efe8d4dd682f2f2bd121bbbc3a5ebb0c5"
+  },
+  "lab_pair": {
+   "file": "pieces/lab_pair.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 179,
+   "triangles": 7592,
+   "hulls": 3,
+   "sha256": "23a114465d075e0c8342aec818e80015a73b473c49a69fc6ee3dcee0bddc4067"
+  },
+  "lecture_wall": {
+   "file": "pieces/lecture_wall.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 42,
+   "triangles": 2932,
+   "hulls": 2,
+   "sha256": "0e41881529611511d37e59abef221630dbc657f5c986fcf2bbc3943b489604b3"
+  },
+  "lecture_compact": {
+   "file": "pieces/lecture_compact.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 33,
+   "triangles": 2428,
+   "hulls": 2,
+   "sha256": "08a32fc221509fc5085a027b4fc793cf053e6c25391a8b7e9d62359e052dbc9a"
+  },
+  "vision_rig": {
+   "file": "pieces/vision_rig.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 66,
+   "triangles": 2944,
+   "hulls": 1,
+   "sha256": "40dd2d8837ef5d7390ca6335565fb0bc61b8add773fc2de1c18d316e5d459b35"
+  },
+  "manipulation_cell": {
+   "file": "pieces/manipulation_cell.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 253,
+   "triangles": 13528,
+   "hulls": 2,
+   "sha256": "e6c827b2ed8926370c5efc1f9a990e3a20071de7fe5b4aebaec61977911d6cc1"
+  },
+  "research_rover": {
+   "file": "pieces/research_rover.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 165,
+   "triangles": 5412,
+   "hulls": 2,
+   "sha256": "d7dffbb72aa7606e00fb024b86ae7a87a5aadb83317862b6a8f91df37fbac4bb"
+  },
+  "field_submersible": {
+   "file": "pieces/field_submersible.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 43,
+   "triangles": 3828,
+   "hulls": 1,
+   "sha256": "12eb91a9ce7efcdb50c44cb6cb736ba81a3983686b02c8777b9336ffbc740a07"
+  },
+  "rehab_split_tread": {
+   "file": "pieces/rehab_split_tread.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 56,
+   "triangles": 2840,
+   "hulls": 3,
+   "sha256": "77c590791f5bde2cfd520c1e373168de6db75db3f3b4eda03f60f0e96a21c021"
+  },
+  "rehab_force_lane": {
+   "file": "pieces/rehab_force_lane.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 58,
+   "triangles": 1096,
+   "hulls": 3,
+   "sha256": "c287c6918e03bd98237c845446591370df6eed792297c3d631cd220283e912eb"
+  },
+  "rehab_stewart": {
+   "file": "pieces/rehab_stewart.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 67,
+   "triangles": 5792,
+   "hulls": 3,
+   "sha256": "6014814eb07e8140e5dbcbfdab1b86a22175bdbb1aff1a29a7e8ee24ae7d251b"
+  },
+  "rehab_gait_circuit": {
+   "file": "pieces/rehab_gait_circuit.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 78,
+   "triangles": 1104,
+   "hulls": 13,
+   "sha256": "e8963d61eb225d703c5dbffcfa21a5e71b7ef023c8a0f2db00a80492f7aaf6c6"
+  },
+  "rehab_capture": {
+   "file": "pieces/rehab_capture.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 118,
+   "triangles": 3688,
+   "hulls": 0,
+   "sha256": "05d5096740feafdade186a258d679c2302e51e65e1d816566375d429ef2f8198"
+  },
+  "rehab_stock": {
+   "file": "pieces/rehab_stock.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 148,
+   "triangles": 5420,
+   "hulls": 2,
+   "sha256": "2a958cf8077d9ac077d7fac81717de4d6a621beb61e80cc5bbf86fdba63e53e3"
+  },
+  "rehab_analysis": {
+   "file": "pieces/rehab_analysis.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 119,
+   "triangles": 4208,
+   "hulls": 2,
+   "sha256": "071c627353e53b3d41d11f189db7ba911c1a57047039166781365ed1d2e885af"
+  },
+  "rehab_dyno": {
+   "file": "pieces/rehab_dyno.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 94,
+   "triangles": 4880,
+   "hulls": 2,
+   "sha256": "ffce7c5a413cec4be544fb809f9ad974ecec8a22599f648f1f18f6a844e6b684"
+  },
+  "rehab_controls": {
+   "file": "pieces/rehab_controls.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 67,
+   "triangles": 3584,
+   "hulls": 2,
+   "sha256": "c1dc0846ce5d8e79c0344a937997406019e5a434d700579814b60e799897ef5d"
+  },
+  "rehab_recovery": {
+   "file": "pieces/rehab_recovery.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 51,
+   "triangles": 2188,
+   "hulls": 1,
+   "sha256": "c315c85035bd42899bd17c5f7d9c0cf07398a2469cc66f68cf1325e8603e0175"
+  },
+  "rehab_task_chair": {
+   "file": "pieces/rehab_task_chair.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 45,
+   "triangles": 4124,
+   "hulls": 1,
+   "sha256": "3ccc551abbe4ab0ffb597f46845c3218dc20ce4051d1f74d2ba61b01df24281e"
+  },
+  "rehab_fitting_cart": {
+   "file": "pieces/rehab_fitting_cart.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 92,
+   "triangles": 4408,
+   "hulls": 2,
+   "sha256": "b3cb828be27f057803fc67f67a6ed2071ad4a7003fe1044f2464be3774b212a5"
+  },
+  "rehab_signal_cart": {
+   "file": "pieces/rehab_signal_cart.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 111,
+   "triangles": 3752,
+   "hulls": 2,
+   "sha256": "d4a4ea5f807f73b22f15794448e5437f0bccb99774c1be5fdabe5099a493487d"
+  },
+  "ceiling_teaching": {
+   "file": "pieces/ceiling_teaching.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 26,
+   "triangles": 1472,
+   "hulls": 0,
+   "sha256": "35ccb63a3a521102bc78ccd7b3e31f1d2e31b2aa023c51d837cd5ae3a2726f92"
+  },
+  "ceiling_studio": {
+   "file": "pieces/ceiling_studio.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 26,
+   "triangles": 1472,
+   "hulls": 0,
+   "sha256": "2568cf50e58cc842d848b095450305e135ce5be7a4c64bb1713eee257f1fccb6"
+  },
+  "teaching_displays": {
+   "file": "pieces/teaching_displays.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 8,
+   "triangles": 456,
+   "hulls": 1,
+   "sha256": "289040c592fedfd888dbcf73d5ab59640bcb97afa3f6c7e9c04e5c3eaa29161b"
   },
   "lobby_inlays": {
    "file": "pieces/lobby_inlays.glb",

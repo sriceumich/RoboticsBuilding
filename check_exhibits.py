@@ -74,7 +74,8 @@ def main():
         assert len({(*p['xyz'],p['rz']) for p in rows})==1
         views={f:robots(f) for f in files}
         for key,count in views[files[0]]['triangles'].items():
-            assert kit['library'][key]['triangles']==count
+            instances=sum(p['module']==key for p in kit['placements'])
+            assert instances>0 and kit['library'][key]['triangles']*instances==count
         result[recipe]=dict(**aisle(hulls,goal),models=views)
     dump(ROOT/'checks/exhibits.json',dict(passed=True,layouts=result))
     print('Case, contact, approach and five lab robots checked in both layouts.')

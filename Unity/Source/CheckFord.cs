@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using FordRobotics;
 using NavBuilder = UnityEngine.AI.NavMeshBuilder;
 
 // Runs only in the empty consumer project. No source meshes or builder files are present.
@@ -26,6 +27,7 @@ public static class CheckFord
     [Serializable] class Expected
     {
         public int[] triangles;
+        public int roomCount, layoutCount, movablePieces;
         public int instances, pieces, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public float[] start;
         public Target[] targets;
@@ -40,6 +42,7 @@ public static class CheckFord
         public string scene;
         public bool passed;
         public float flightCeilingMetres, mabelCaseDistanceMetres;
+        public int roomCount, layoutCount, movablePieces;
         public int cameras;
         public int sitePlacements, siteTriangles, cutoutMaterials;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
@@ -155,6 +158,29 @@ public static class CheckFord
         Require(!GameObject.Find(taller ? "FordRobotics" : "FordRoboticsRoofHeight"), "Overlapping layouts");
         Require(b && b.transform.Find("Entrance") && GameObject.Find("HaywardSite"),"Assembly missing");
         Require(PrefabUtility.GetPrefabInstanceStatus(b)==PrefabInstanceStatus.Connected,"Disconnected building");
+        var rooms = b.GetComponent<FordRoomLayouts>();
+        Require(rooms && GameObject.Find("Walk and Ride").GetComponent<FordWalk>().layouts == rooms,
+                "Player has no room controller");
+        var inspector = Editor.CreateEditor(rooms);
+        Require(inspector.GetType().Name == "FordRoomLayoutsEditor", "Room inspector missing");
+        UnityEngine.Object.DestroyImmediate(inspector);
+        var assigned = new HashSet<Transform>();
+        foreach (var room in rooms.rooms)
+        {
+            Require(room.selected == 0 && rooms.At(b.transform.TransformPoint(room.safe)) == room,
+                    "Bad room anchor " + room.number);
+            foreach (var item in room.pieces)
+                Require(item && item.IsChildOf(b.transform) && assigned.Add(item), "Orphaned or shared room furniture");
+            foreach (var preset in room.layouts)
+            {
+                Require(preset.poses.Length == room.pieces.Length, "Incomplete preset in " + room.number);
+                ++report.layoutCount;
+            }
+            ++report.roomCount;
+        }
+        report.movablePieces = assigned.Count;
+        Require(report.roomCount == e.roomCount && report.layoutCount == e.layoutCount &&
+                report.movablePieces == e.movablePieces, "Room presets lost during import");
         report.pieces = AssetDatabase.FindAssets("t:Prefab",new[]{Root+"/Pieces"}).Length;
         Require(report.pieces == e.pieces,"Module count changed");
         var mats = new HashSet<Material>();
@@ -232,7 +258,7 @@ public static class CheckFord
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
         foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Eigen Market", "Window Study Counter",
-                                    "MABEL", "Robots", "Walk Lab", "Fly Lab", "Fly Office",
+                                    "MABEL", "Robots", "Room 1060", "Walk Lab", "Fly Lab", "Fly Office",
                                     "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
                                     "East Doors", "Coffee Station", "Forum"})
         {

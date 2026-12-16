@@ -48,8 +48,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 1982152
+   "furniture_placements": 575,
+   "furniture_triangles": 3227884
   },
   {
    "lod": 1,
@@ -88,6 +88,7 @@
     "stone",
     "oak",
     "fabric",
+    "fabric_blue",
     "yard_concrete",
     "mars_soil",
     "yard_grass",
@@ -95,8 +96,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 126944
+   "furniture_placements": 575,
+   "furniture_triangles": 398548
   },
   {
    "lod": 2,
@@ -135,6 +136,7 @@
     "stone",
     "oak",
     "fabric",
+    "fabric_blue",
     "yard_concrete",
     "mars_soil",
     "yard_grass",
@@ -142,8 +144,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 252,
-   "furniture_triangles": 45224
+   "furniture_placements": 575,
+   "furniture_triangles": 217268
   }
  ]
 }

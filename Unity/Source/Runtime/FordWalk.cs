@@ -10,6 +10,8 @@ namespace FordRobotics
     {
         public FordLiftSystem lifts;
         public Transform entrance;
+        public FordRoomLayouts layouts;
+        float blockedUntil;
         public CharacterController Body { get; private set; }
         Camera eye;
         float pitch, fall;
@@ -64,7 +66,7 @@ namespace FordRobotics
         {
             Vector2 motion = Vector2.zero, look = Vector2.zero;
             int stop = 0;
-            bool call = false;
+            bool call = false, change = false;
 #if ENABLE_INPUT_SYSTEM
             var keyboard = Keyboard.current;
             if (keyboard != null)
@@ -79,6 +81,7 @@ namespace FordRobotics
                 if (Tap(Key.Home)) Spawn(entrance.position + Vector3.up * .035f, -entrance.forward);
                 if (Tap(Key.Tab)) showHelp = !showHelp;
                 call = Tap(Key.E);
+                change = Tap(Key.L);
                 for (int i = 0; i < 4; ++i)
                     if (Tap(Key.Digit1+i) || Tap(Key.Numpad1+i)) stop = i+1;
             }
@@ -95,6 +98,7 @@ namespace FordRobotics
             if (Input.GetKeyDown(KeyCode.Home)) Spawn(entrance.position + Vector3.up * .035f, -entrance.forward);
             if (Input.GetKeyDown(KeyCode.Tab)) showHelp = !showHelp;
             call = Input.GetKeyDown(KeyCode.E);
+            change = Input.GetKeyDown(KeyCode.L);
             for (int i = 0; i < 4; ++i)
                 if (Input.GetKeyDown(KeyCode.Alpha1+i) || Input.GetKeyDown(KeyCode.Keypad1+i)) stop = i+1;
 #endif
@@ -102,7 +106,16 @@ namespace FordRobotics
             pitch = Mathf.Clamp(pitch - look.y, -78, 78);
             eye.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
             Walk(motion, Mathf.Min(Time.deltaTime, .08f));
+            if (change) NextLayout();
             if (call || stop != 0) Operate(call ? 0 : stop);
+        }
+
+        public bool NextLayout()
+        {
+            if (!layouts || layouts.At(transform.position) == null) return false;
+            bool changed = layouts.Cycle(Body);
+            blockedUntil = changed ? 0 : Time.unscaledTime + 2.5f;
+            return changed;
         }
 
         public bool Operate(int stop)
@@ -184,6 +197,16 @@ namespace FordRobotics
                 }
                 else GUI.Label(new Rect(29,90,290,40),"Inside, press 1–4 to ride.",note);
                 break;
+            }
+            var room = layouts ? layouts.At(transform.position) : null;
+            if (room != null)
+            {
+                RectFill(new Rect(16,16,330,124), Navy);
+                GUI.Label(new Rect(29,23,307,25), room.number + "   " + room.title, header);
+                GUI.Label(new Rect(29,51,307,24), Time.unscaledTime < blockedUntil
+                    ? "Layout unavailable. Check the aisle." : room.Current + "    " +
+                        (room.selected+1) + " / " + room.layouts.Length, note);
+                if (Button(new Rect(29,83,304,41),"L    Next layout",true)) NextLayout();
             }
             GUI.matrix = previous;
         }

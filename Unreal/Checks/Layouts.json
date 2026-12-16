@@ -1,0 +1,70 @@
+{
+  "version": "1.2.0",
+  "driver": "Tools/PlayTest/FRBRun.cpp",
+  "renderer": "NullRHI",
+  "fixed_step_hz": 60,
+  "manifest_sha256": "f3e05512109df38cf68a735bdfe19595042ee14903f8e3931046fb36bce4f307",
+  "collision_sha256": "dc7ea7272e2c79a71eefa0709e354db8530313606d705927a35b7e6bf190669c",
+  "runs": [
+    {
+      "engine": "5.5.4",
+      "map": "Building",
+      "map_sha256": "93e13c852489afabf558164534a9e96d0a53c112dc3a78a89b6b5eb38ccf23f2",
+      "rooms": 33,
+      "key_cycles": 99,
+      "nav_floor_checks": 99,
+      "transform_checks": 735,
+      "hud_captions": 99,
+      "held_key": true,
+      "outside_press": true,
+      "independent": true,
+      "reset": true,
+      "passed": true
+    },
+    {
+      "engine": "5.5.4",
+      "map": "RoofHeight",
+      "map_sha256": "21071e34abeaf153db2f7d40beac85c7db4d2d9be9f56dfec600a442345835e0",
+      "rooms": 33,
+      "key_cycles": 99,
+      "nav_floor_checks": 99,
+      "transform_checks": 735,
+      "hud_captions": 99,
+      "held_key": true,
+      "outside_press": true,
+      "independent": true,
+      "reset": true,
+      "passed": true
+    },
+    {
+      "engine": "5.8.0",
+      "map": "Building",
+      "map_sha256": "93e13c852489afabf558164534a9e96d0a53c112dc3a78a89b6b5eb38ccf23f2",
+      "rooms": 33,
+      "key_cycles": 99,
+      "nav_floor_checks": 99,
+      "transform_checks": 735,
+      "hud_captions": 99,
+      "held_key": true,
+      "outside_press": true,
+      "independent": true,
+      "reset": true,
+      "passed": true
+    },
+    {
+      "engine": "5.8.0",
+      "map": "RoofHeight",
+      "map_sha256": "21071e34abeaf153db2f7d40beac85c7db4d2d9be9f56dfec600a442345835e0",
+      "rooms": 33,
+      "key_cycles": 99,
+      "nav_floor_checks": 99,
+      "transform_checks": 735,
+      "hud_captions": 99,
+      "held_key": true,
+      "outside_press": true,
+      "independent": true,
+      "reset": true,
+      "passed": true
+    }
+  ]
+}

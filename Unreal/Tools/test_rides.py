@@ -48,9 +48,10 @@ def test(exe, tmp):
                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
         print(name)
         for line in run.stdout.splitlines():
-            if 'FRBTEST' in line or 'FRBNAV' in line or 'Error:' in line:
+            if 'FRBROOM' in line or 'FRBTEST' in line or 'FRBNAV' in line or 'Error:' in line:
                 print(line)
-        if run.returncode or 'FRBTEST PASS' not in run.stdout or 'FRBNAV initial PASS' not in run.stdout:
+        if (run.returncode or 'FRBTEST PASS' not in run.stdout or 'FRBNAV initial PASS' not in run.stdout
+                    or 'FRBROOM PASS' not in run.stdout or 'FRBROOM FAIL' in run.stdout):
             raise SystemExit(f'Ride test failed for {name}.')
 
 

@@ -156,6 +156,373 @@
       "crown_top_cm": 185.0
     }
   },
+  "layouts": {
+    "sha256": "f3e05512109df38cf68a735bdfe19595042ee14903f8e3931046fb36bce4f307",
+    "rooms": {
+      "1010": {
+        "presets": [
+          "Flight demo",
+          "Staging",
+          "Clear centre"
+        ],
+        "items": 2,
+        "restored": "Flight demo"
+      },
+      "1020": {
+        "presets": [
+          "Gait study",
+          "Team review",
+          "Open lane"
+        ],
+        "items": 3,
+        "restored": "Gait study"
+      },
+      "1050": {
+        "presets": [
+          "Lecture",
+          "Team pods",
+          "Two studios"
+        ],
+        "items": 35,
+        "restored": "Lecture"
+      },
+      "1060": {
+        "presets": [
+          "Lecture",
+          "Team pods",
+          "Two studios"
+        ],
+        "items": 64,
+        "restored": "Lecture",
+        "desk_floor_probes_cm": [
+          [
+            [
+              75.3,
+              75.3
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              75.3,
+              75.3
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              75.3,
+              75.3
+            ]
+          ],
+          [
+            [
+              75.3,
+              75.3
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      "1140": {
+        "presets": [
+          "Gait analysis",
+          "Treadmill",
+          "Platform"
+        ],
+        "items": 2,
+        "restored": "Gait analysis",
+        "proxy_probes_cm": [
+          45.7,
+          100.01,
+          0.0
+        ]
+      },
+      "1141": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 4,
+        "restored": "Projects"
+      },
+      "1150": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 10,
+        "restored": "Projects"
+      },
+      "1180": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 2,
+        "restored": "Projects"
+      },
+      "1180A": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 4,
+        "restored": "Projects"
+      },
+      "1230": {
+        "presets": [
+          "Monitoring",
+          "Field prep",
+          "Open access"
+        ],
+        "items": 2,
+        "restored": "Monitoring"
+      },
+      "1250": {
+        "presets": [
+          "Vehicle studies",
+          "Demo",
+          "Open bay"
+        ],
+        "items": 4,
+        "restored": "Vehicle studies"
+      },
+      "2010": {
+        "presets": [
+          "Instruction",
+          "Partners",
+          "Lab practical"
+        ],
+        "items": 16,
+        "restored": "Instruction"
+      },
+      "2020": {
+        "presets": [
+          "Instruction",
+          "Partners",
+          "Lab practical"
+        ],
+        "items": 16,
+        "restored": "Instruction"
+      },
+      "2100": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "2140": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 3,
+        "restored": "Research"
+      },
+      "2150": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "2160": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "2170": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "2284": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "3010": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 5,
+        "restored": "Projects"
+      },
+      "3020": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 4,
+        "restored": "Projects"
+      },
+      "3100": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "3140": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 3,
+        "restored": "Research"
+      },
+      "3150": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "3160": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "3170": {
+        "presets": [
+          "Research",
+          "Bench demo",
+          "Clear lane"
+        ],
+        "items": 5,
+        "restored": "Research"
+      },
+      "3284": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "3290": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "3300": {
+        "presets": [
+          "Mobile manipulation",
+          "Vehicle studies",
+          "Open course"
+        ],
+        "items": 7,
+        "restored": "Mobile manipulation"
+      },
+      "4150": {
+        "presets": [
+          "Engineering",
+          "Collaboration",
+          "Open bay"
+        ],
+        "items": 7,
+        "restored": "Engineering"
+      },
+      "4160": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "4170": {
+        "presets": [
+          "Projects",
+          "Review",
+          "Open floor"
+        ],
+        "items": 3,
+        "restored": "Projects"
+      },
+      "4170A": {
+        "presets": [
+          "Imaging",
+          "Alignment",
+          "Storage"
+        ],
+        "items": 1,
+        "restored": "Imaging"
+      }
+    },
+    "placements": 245,
+    "isolated": true
+  },
   "exhibits_cm": {
     "vitrine_hull": 219.2,
     "vitrine_mesh": 219.2,
@@ -214,28 +581,28 @@
       75.9
     ]
   },
-  "building_placements": 1665,
-  "building_meshes": 218,
-  "collision_hulls": 7645,
+  "building_placements": 1989,
+  "building_meshes": 247,
+  "collision_hulls": 8161,
   "building_triangles_by_lod": [
-    2923660,
-    402436,
-    189168
+    4169560,
+    674136,
+    361284
   ],
   "site_placements": 1062,
   "site_meshes": 17,
   "materials": 66,
   "textures": 70,
-  "cameras": 21,
+  "cameras": 66,
   "passed": true,
   "engine": "5.8.0",
-  "module_recipe_sha256": "1df069a29b00734c1ef7a5142eecd7b1ae37db7285dab82954c250a0334bb159",
+  "module_recipe_sha256": "bbd37639565a28cebb5ffaa55a789389b94298db3793cbff7617376e568547f6",
   "source_sha256": {
-    "LOD0.glb": "7745c3fd3ee318ea5a49f362e47f8b2c3d601c81dc44c4d8d0bf171c47ae07c3",
-    "LOD1.glb": "c7dd67bb1a6e07ace6336cafa76880310fa16992e7f422b09bd7c963f2d62c98",
-    "LOD2.glb": "a1ad6332f9f39eb512c885ba4bf5df39611f88b43e866223618ca267ac8fbcb7",
+    "LOD0.glb": "b16833ae8ee56df4d3082264c53626b452f956774b46fdc15cffce03f5176f91",
+    "LOD1.glb": "537450912e38598b3638c9ce2aa291bd1ebdd71194aa45e2729592f727296aa1",
+    "LOD2.glb": "e614996aa81c418f5a151bdadca5c10a42486b79a994a24552aaa0e4d054146a",
     "site.glb": "59a7ead1e64ea4013b68807066ad0d24c4d128206cb94de9a0bfd592d9fd1ee9",
-    "collision.glb": "28c100fd49f57ccf7e76a48c6fb04d206e63000163abebb5333b5420a11272b7"
+    "collision.glb": "dc7ea7272e2c79a71eefa0709e354db8530313606d705927a35b7e6bf190669c"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -395,6 +762,373 @@
         "crown_top_cm": 185.0
       }
     },
+    "layouts": {
+      "sha256": "f3e05512109df38cf68a735bdfe19595042ee14903f8e3931046fb36bce4f307",
+      "rooms": {
+        "1010": {
+          "presets": [
+            "Flight demo",
+            "Staging",
+            "Clear centre"
+          ],
+          "items": 2,
+          "restored": "Flight demo"
+        },
+        "1020": {
+          "presets": [
+            "Gait study",
+            "Team review",
+            "Open lane"
+          ],
+          "items": 3,
+          "restored": "Gait study"
+        },
+        "1050": {
+          "presets": [
+            "Lecture",
+            "Team pods",
+            "Two studios"
+          ],
+          "items": 35,
+          "restored": "Lecture"
+        },
+        "1060": {
+          "presets": [
+            "Lecture",
+            "Team pods",
+            "Two studios"
+          ],
+          "items": 64,
+          "restored": "Lecture",
+          "desk_floor_probes_cm": [
+            [
+              [
+                75.3,
+                75.3
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                75.3,
+                75.3
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                75.3,
+                75.3
+              ]
+            ],
+            [
+              [
+                75.3,
+                75.3
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        "1140": {
+          "presets": [
+            "Gait analysis",
+            "Treadmill",
+            "Platform"
+          ],
+          "items": 2,
+          "restored": "Gait analysis",
+          "proxy_probes_cm": [
+            45.7,
+            100.01,
+            0.0
+          ]
+        },
+        "1141": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 4,
+          "restored": "Projects"
+        },
+        "1150": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 10,
+          "restored": "Projects"
+        },
+        "1180": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 2,
+          "restored": "Projects"
+        },
+        "1180A": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 4,
+          "restored": "Projects"
+        },
+        "1230": {
+          "presets": [
+            "Monitoring",
+            "Field prep",
+            "Open access"
+          ],
+          "items": 2,
+          "restored": "Monitoring"
+        },
+        "1250": {
+          "presets": [
+            "Vehicle studies",
+            "Demo",
+            "Open bay"
+          ],
+          "items": 4,
+          "restored": "Vehicle studies"
+        },
+        "2010": {
+          "presets": [
+            "Instruction",
+            "Partners",
+            "Lab practical"
+          ],
+          "items": 16,
+          "restored": "Instruction"
+        },
+        "2020": {
+          "presets": [
+            "Instruction",
+            "Partners",
+            "Lab practical"
+          ],
+          "items": 16,
+          "restored": "Instruction"
+        },
+        "2100": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "2140": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 3,
+          "restored": "Research"
+        },
+        "2150": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "2160": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "2170": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "2284": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "3010": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 5,
+          "restored": "Projects"
+        },
+        "3020": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 4,
+          "restored": "Projects"
+        },
+        "3100": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "3140": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 3,
+          "restored": "Research"
+        },
+        "3150": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "3160": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "3170": {
+          "presets": [
+            "Research",
+            "Bench demo",
+            "Clear lane"
+          ],
+          "items": 5,
+          "restored": "Research"
+        },
+        "3284": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "3290": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "3300": {
+          "presets": [
+            "Mobile manipulation",
+            "Vehicle studies",
+            "Open course"
+          ],
+          "items": 7,
+          "restored": "Mobile manipulation"
+        },
+        "4150": {
+          "presets": [
+            "Engineering",
+            "Collaboration",
+            "Open bay"
+          ],
+          "items": 7,
+          "restored": "Engineering"
+        },
+        "4160": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "4170": {
+          "presets": [
+            "Projects",
+            "Review",
+            "Open floor"
+          ],
+          "items": 3,
+          "restored": "Projects"
+        },
+        "4170A": {
+          "presets": [
+            "Imaging",
+            "Alignment",
+            "Storage"
+          ],
+          "items": 1,
+          "restored": "Imaging"
+        }
+      },
+      "placements": 245,
+      "isolated": true
+    },
     "exhibits_cm": {
       "vitrine_hull": 219.2,
       "vitrine_mesh": 219.2,
@@ -453,20 +1187,20 @@
         75.9
       ]
     },
-    "building_placements": 1661,
-    "building_meshes": 217,
-    "collision_hulls": 7645,
+    "building_placements": 1985,
+    "building_meshes": 246,
+    "collision_hulls": 8161,
     "building_triangles_by_lod": [
-      2876288,
-      401780,
-      189076
+      4122188,
+      673480,
+      361192
     ],
     "site_placements": 1062,
     "site_meshes": 17,
     "materials": 66,
     "textures": 70,
-    "cameras": 21,
+    "cameras": 66,
     "passed": true,
-    "module_recipe_sha256": "2b87a37e1eb35e054dfb0a129f1fe481817d839a18aa0f0f5446a2615d5c1e5d"
+    "module_recipe_sha256": "032eb4101782bf3751359cc0a78f1a10a439f5f72da3648dd791f88252e42cfd"
   }
 }

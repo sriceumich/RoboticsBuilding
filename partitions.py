@@ -187,7 +187,7 @@ def north_offices(kit, i):
 
 def lab_core(kit, i):
     """North research support suite, risers, service rooms and connecting hall."""
-    w = Wing(kit,i,'north_services' if i in (2,3) else f'north_services_{i}',320,317)
+    w = Wing(kit,i,'north_services' if i==2 else f'north_services_{i}',320,317)
     H,V = w.hwall,w.vwall
     H(319,320,374)
     V(320,319,382)
@@ -241,8 +241,13 @@ def lab_core(kit, i):
         H(295,706,739,712,glass=True)
         H(295,759,822)
         V(759,295,401,(321,PAIR),387)
-        H(374,759,822,766,815)
-        V(791,374,401)
+        if i==2:
+            H(374,759,822,766,815)
+            V(791,374,401)
+        else:
+            # AC-03 shows two adjoining research labs instead of the
+            # second floor's two small support rooms below 2284.
+            H(348,759,822,790)
     H(401,759,822)
 
 
@@ -381,8 +386,8 @@ def east_core(kit, i):
     V(759,423,522,464,512)
     H(522,759,825,(806.5,23.5))
     V(790,453,522)
+    V(825,401,423,(412,PAIR))
     if i == 4:
-        V(825,401,423,(412,PAIR))
         H(436,825,856,841,glass=True)
         V(856,436,480)
 

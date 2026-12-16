@@ -237,7 +237,7 @@ def measure_shaft(world, top_cm):
 
 
 def check_elevators(world, actors):
-    for asset in ('BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
+    for asset in ('BP_FRBRoom','BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
         assert ue.EditorAssetLibrary.load_blueprint_class(root+'/Runtime/'+asset), asset
     bounds = actors['Building navigation']
     assert isinstance(bounds,ue.NavMeshBoundsVolume)
@@ -281,6 +281,91 @@ def check_elevators(world, actors):
         results[bank] = dict(start_floor=start, moving_parts=len(moving),
                              landing_pairs=4, cabin_pairs=1, doorway_checks=16, shaft_nav_area="Null")
     return results
+
+
+def check_rooms(world, path, actors):
+    """Exercise native Details panel controls without saving the test world."""
+    index = 'roof_index' if path.endswith('RoofHeight') else 'index'
+    # Actors outside the active room must keep their original transform,
+    # including architectural elements, the lifts and the other rooms.
+    def pose(a):
+        p = a.get_actor_location()
+        r = a.get_actor_rotation()
+        return p.x,p.y,p.z,r.pitch,r.yaw,r.roll
+    initial = {a:pose(a) for a in actors.values() if isinstance(a,ue.StaticMeshActor)}
+    results, claimed = {}, set()
+    for room in stage['rooms']:
+        number = room['id']
+        assert 'Room '+number+' view' in actors
+        if number not in ('1010','1020'):
+            panel = actors['Room '+number+' panel 1'].get_component_by_class(ue.RectLightComponent)
+            assert panel.get_editor_property('intensity') > 0
+        controller = actors['Room '+number+' - '+room['title']]
+        get = controller.get_editor_property
+        assert get('RoomNumber') == number and number not in results
+        assert str(controller.get_folder_path()) == 'FRB/Layouts/L'+str(room['level'])
+        assert get('LayoutCount') == len(room['layouts'])
+        assert get('ItemCount') == len(room['items'])
+        assert get('EdgeCount') == len(get('Boundary')) >= 2
+        assert len(get('Destinations')) == len(room['items'])*len(room['layouts'])
+        safe = get('StandPoint')
+        x,y,z = room['safe']
+        assert max(abs(safe.x-100*x),abs(safe.y+100*y),abs(safe.z-100*z-92)) < .05
+        props = list(get('Furnishings'))
+        assert len(props) == len(room['items'])
+        for obj, item in zip(props,room['items']):
+            i = item[index]
+            assert i not in claimed and actors[f"FRB_{i:04}_{item['module']}"] == obj
+            claimed.add(i)
+            component = obj.static_mesh_component
+            assert component.mobility == ue.ComponentMobility.MOVABLE
+        names = []
+        allowed = set(props)
+        probe_heights = []
+        for i in [*range(len(room['layouts'])),0]:
+            if i:
+                controller.call_method('NextLayout')
+            elif names:
+                controller.call_method('ResetLayout')
+            assert int(get('ActiveIndex')) == i
+            for obj,original in initial.items():
+                if obj not in allowed:
+                    now = pose(obj)
+                    # A reset round-trips an Euler angle through a quaternion.
+                    assert max(abs(a-b) for a,b in zip(now[:3],original[:3])) < .01, (number,i,obj,original,now)
+                    assert max(abs((a-b+180)%360-180) for a,b in zip(now[3:],original[3:])) < .001, (number,i,obj,original,now)
+            if number == '1060':
+                # Each point lies on one desk top in a different preset
+                # and in open floor in both alternatives. Test collision
+                # and rendered triangles to catch any stale duplicate.
+                heights = []
+                for slot,(px,py) in enumerate([(4805.366,-425.582),(5198.594,-606.642),(5562.669,-161.999)]):
+                    pair = [trace_z(world,px,py,-50,detailed) for detailed in (False,True)]
+                    target = 75.3 if i==slot else 0.
+                    assert max(abs(z-target) for z in pair)<.15, (number,i,slot,pair)
+                    heights.append([round(z,2) for z in pair])
+                probe_heights.append(heights)
+            layout = room['layouts'][i]
+            label = get('Labels')[i]
+            assert label.startswith(number) and label.endswith(layout['name'])
+            names.append(layout['name'])
+            for obj,(x,y,z,yaw) in zip(props,layout['poses']):
+                point = obj.get_actor_location()
+                turn = obj.get_actor_rotation()
+                assert max(abs(point.x-100*x),abs(point.y+100*y),abs(point.z-100*z)) < .05, (number,i,obj)
+                assert abs((turn.yaw+yaw+180)%360-180) < .001, (number,i,obj)
+        results[number] = dict(presets=names[:-1],items=len(props),restored=names[-1])
+        if probe_heights:
+            results[number]['desk_floor_probes_cm'] = probe_heights
+    if '1140' in results:
+        # Check that the revised tilt platform hull tapers toward its deck
+        # and that the inclined walkway rail ends flush with the upright.
+        plinth = trace_z(world,2485.5,-1148.,-50.)
+        rail = trace_z(world,2162.,-1116.,-50.)
+        beyond = trace_z(world,2162.,-1131.,-50.)
+        assert abs(plinth-45.7)<1. and 95.<rail<110. and abs(beyond)<.2, (plinth,rail,beyond)
+        results['1140']['proxy_probes_cm'] = [round(z,2) for z in (plinth,rail,beyond)]
+    return dict(sha256=stage['room_sha256'],rooms=results,placements=len(claimed),isolated=True)
 
 
 def check_map(path, placements, top_cm):
@@ -341,6 +426,7 @@ def check_map(path, placements, top_cm):
                 flight_shaft_cm=measure_shaft(world,top_cm),
                 robot_garden_cm=measure_garden(world,placements),
                 trees=check_trees(placements),
+                layouts=check_rooms(world,path,by_label),
                 exhibits_cm=measure_exhibits(world,placements),
                 eigen_cafe_cm=measure_cafe(world,placements,by_label),
                 study_counter_cm=measure_windows(world,placements,by_label),

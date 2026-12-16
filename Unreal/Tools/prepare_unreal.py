@@ -164,6 +164,11 @@ if '--test' in args:
                                      'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
            or n.startswith(('mabel_','walk_','lift_','eigen_','cafe_','garden_tread_')) or n in ('garden_scored_ramp','garden_field_hurdle')
            or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
+layout_bytes = (kit/'rooms'/'layouts.json').read_bytes()
+rooms = json.loads(layout_bytes)['rooms']
+if '--test' in args:
+    # Subsets do not share the full recipe's placement indices.
+    rooms = []
 result = {name:[] for name in names}
 for name in names:
     gl = read_glb((kit / recipe['library'][name]['file']).read_bytes())
@@ -222,7 +227,39 @@ cameras = [
     ('Entrance',(-5100,7700,650),(1300,400,780),57.),
     ('South',(10300,15300,6500),(3800,-600,500),50.7)
 ]
+# Additional perspectives shared with the Blender photography.
+lab_views = [
+    ('Rehabilitation',(26.1, 1.31, 2.27),(22.26, 7.27, 1.15),18,1.78),
+    ('Gait platform',(26.9, 13.95, 2.72),(22.69, 8.01, 1.05),20,1.76),
+    ('Classroom 1060',(37.91, 1.35, 3.1),(47.6, 8.2, 1.08),21,1.73),
+    ('Classroom 1050',(28.15, 1.22, 2.46),(31.71, 9.61, 1.23),21,1.72),
+    ('Instruction',(7.1, -0.5, 7.28),(2.2, 6.5, 6.01),22,1.74),
+    ('Electronics',(29.42, 18.75, 1.78),(24.5, 23.6, 1.07),22,1.76),
+    ('Fabrication',(56.41, 18.92, 1.73),(60.91, 23.47, 1.13),23,1.72),
+    ('ROAHM',(66.23, 7.36, 11.52),(71.33, 11.65, 10.28),21,1.74),
+    ('Manipulation',(22.61, 5.12, 6.78),(21.18, 7.63, 6.32),32,1.75),
+    ('Underwater',(43.89, 5.53, 6.9),(41.11, 7.71, 6.14),31,1.74),
+    ('Zoetic',(49.9206, 5.9053, 11.27),(50.4206, 7.7553, 10.843),32,1.92),
+    ('Insect scale',(49.9056, 7.3163, 10.71),(49.8196, 7.6633, 10.578),46,1.68),
+]
+for label,eye,aim,mm,ratio in lab_views:
+    x,y,z = eye
+    tx,ty,tz = aim
+    cameras.append((label,(x*100,-y*100,z*100),(tx*100,-ty*100,tz*100),
+                    math.degrees(2*math.atan(18/mm))))
+# Each room gets a pilotable camera at the same clear floor point used
+# after a layout change. Aim across the default group of movable pieces.
+for room in rooms:
+    x,y,z = room['safe']
+    poses = room['layouts'][0]['poses']
+    tx = sum(p[0] for p in poses)/len(poses)
+    ty = sum(p[1] for p in poses)/len(poses)
+    if math.hypot(tx-x,ty-y)<1.5:
+        tx,ty,*_ = max(poses,key=lambda p:math.hypot(p[0]-x,p[1]-y))
+    cameras.append(('Room '+room['id']+' view',(x*100,-y*100,z*100+156),
+                    (tx*100,-ty*100,z*100+103),math.degrees(2*math.atan(18/18.5))))
 doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
+           rooms=rooms, room_sha256=hashlib.sha256(layout_bytes).hexdigest(),
            cameras=cameras, camera_aspects={'Robot Garden elevation':1.905,
                                             'MABEL':1.45, 'Walk Lab robots':1.75,
                                             'Eigen Cafe':1.8,
@@ -233,5 +270,6 @@ doc = dict(modules=result,materials=material_data,placements=items,roof_placemen
            source_sha256={name:hashlib.sha256((kit/name).read_bytes()).hexdigest()
                           for name in ['LOD0.glb','LOD1.glb','LOD2.glb','site.glb','collision.glb']},
            entrance=recipe['entrance'],sha256=hashlib.sha256((kit/'modules.json').read_bytes()).hexdigest())
+doc['camera_aspects'].update({view[0]:view[-1] for view in lab_views})
 (destination/'stage.json').write_text(json.dumps(doc,indent=1)+'\n')
 print('FRB_EXPORT',len(items),len(names),len(material_data))

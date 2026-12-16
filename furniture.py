@@ -239,20 +239,6 @@ def tank(m):
                 detail(m,'steel',i*.851,s*2.488,1.541,.061,.073,2.484)
 
 
-def treadmill(m):
-    m.box('graphite',(0,0,.158),(1.782,3.119,.316))
-    for side in (-1,1):
-        detail(m,'black',side*.384,0,.329,.746,2.955,.026)
-        detail(m,'aluminium',side*.854,0,.748,.041,.071,.904)
-        detail(m,'black',side*.854,0,1.204,.058,1.937,.056)
-        if not m.lod:
-            for i in range(-8,9):
-                detail(m,'maize',side*.823,.164*i,.32,.111,.048,.008,32*side)
-    detail(m,'graphite',0,1.359,.804,.058,.062,1.005)
-    detail(m,'dark',0,1.359,1.382,.476,.067,.288)
-    detail(m,'screen',0,1.322,1.382,.439,.009,.25)
-
-
 def build(k):
     """Place independently replaceable clusters on all four levels."""
     levels=(0,5.18,9.60,14.02)
@@ -272,7 +258,6 @@ def build(k):
     collaboration(k.part('collaboration_bench'))
     bench(k.part('research_bench'))
     bench(k.part('teaching_bench'),True)
-    treadmill(k.part('lab_treadmill'))
     tank(k.part('research_tank'))
 
     # First floor cafe, along the south glazing, clear of the stair and columns.
@@ -284,25 +269,12 @@ def build(k):
         put('lounge_pair',1,x,y,37)
     for x,y in ((446,583),(446,627)):
         put('atrium_crescent',1,x,y,90)
-    # Cluster locations follow classroom furniture centre lines.
-    for x, rows in ((505,(450,479,505)),(553,(435,465,492,519)),
-                    (585,(428,459,488,515)),(619,(471,)),(653,(424,471,522)),
-                    (682,(424,471,522)),(710,(424,471,522)),(739,(424,471))):
-        for y in rows:
-            put('seminar_table',1,x,y,0 if x<610 else 90)
-    for x in (551,581,611):
-        put('project_table',1,x,336,90)
-        put('project_table',1,x,362,90)
-    for x,y,spin in ((470,325,0),(446,367,180),(476,346,-90),(694,269,90),
-                     (747,251,0),(781,250,0),(806,285,-90),(773,344,-90),(792,364,180),
-                     (475,304,180),(609,286,-90),(665,351,-90),(286,485,90),
-                     (286,524,90),(198,514,66),(408,435,90),(473,504,-90)):
+    # Fixed work surfaces in the McNeil Walking Robotics Lab.
+    for x,y,spin in ((286,485,90),(286,524,90),(198,514,66)):
         put('research_bench',1,x,y,spin)
     put('research_tank',1,428,273)
     import labs
     labs.build(k)
-    for x,y in ((452,442),(452,496)):
-        put('lab_treadmill',1,x,y)
     put('faculty_desk',1,694,351)
     # Upper offices use the registered column grid, including the 3rd sheet offset.
     for floor in (2,3):
@@ -312,24 +284,14 @@ def build(k):
         for x in (582,610,636):
             put('faculty_desk',floor,x,322,180)
         for x in (246,277):
-            for y in (316,371,425):
+            for y in (316,371):
                 put('project_table',floor,x,y,90)
         for x in (514,539,569,598):
             put('collaboration_bench',floor,x,363)
         put('lounge_pair',floor,636,363,90)
-        for x,y,angle in ((449,350,90),(686,359,90),(864,432,0),(775,491,90)):
+        for x,y,angle in ((449,350,90),(686,359,90),(775,491,90)):
             put('seminar_table',floor,x,y,angle)
-        for x in (433,512,595,680):
-            for y in (427,481):
-                put('project_table',floor,x,y,90)
-        for x in (410,463,498,558,584,640,666,729):
-            for y in (452,513):
-                put('research_bench',floor,x,y,90 if x in (410,498,584,666) else -90)
-        for y in (311,354):
-            put('research_bench',floor,800,y,-90)
-        for x,y,angle in ((226,479,-31),(263,481,-31),(277,526,-31),
-                          (232,557,38),(263,575,38)):
-            put('teaching_bench' if floor==2 else 'research_bench',floor,x,y,angle)
+        if floor==2:put('seminar_table',floor,864,432)
     # Ford office and research level.
     for x in (245,290,346,402,458):
         put('seminar_table',4,x,251,90 if x==245 else 0)
@@ -343,7 +305,5 @@ def build(k):
             put('faculty_desk',4,x,y)
     for x,y in ((247,308),(237,520),(262,517),(873,424),(900,424),(787,438)):
         put('lounge_pair',4,x,y)
-    for x in (430,482,526,597,633,676,720):
-        put('research_bench',4,x,515,90)
-    for x in (431,460,512,545,596,629,670,721):
-        put('research_bench',4,x,426,90)
+    import room_layouts
+    room_layouts.build(k)

@@ -68,11 +68,11 @@ def main():
     kit = assemble(0)
     floors = [storey(kit, i) for i in range(1, 5)]
     runs = list(stairs(kit))
-    assert sum(f['connected'] for f in floors) == 235 and len(runs) == 3
+    assert sum(f['connected'] for f in floors) == 236 and len(runs) == 3
     dump(ROOT/'checks/walk.json', dict(passed=True, frame='glTF XYZ metres, Y up',
          scope='Simulation only. Same-storey portal connectivity and stair surface samples. No NavMesh traversal test.',
          radius_m=RADIUS, obstacle_band_m=[.1, 1.9], floors=floors, maize_stairs=runs))
-    print('235 portal centres connected within their storeys. 82 treads and 3 landings match UCX.')
+    print('236 portal centres connected within their storeys. 82 treads and 3 landings match UCX.')
 
 
 if __name__ == '__main__':

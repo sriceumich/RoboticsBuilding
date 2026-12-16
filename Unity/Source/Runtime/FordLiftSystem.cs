@@ -189,6 +189,13 @@ namespace FordRobotics
             }
         }
 
+        internal void RefreshNavigation()
+        {
+            if (!buildNavigation || !navigation) return;
+            navigationState = -1;
+            UpdateNavigation();
+        }
+
         void UpdateNavigation()
         {
             int state = 0;

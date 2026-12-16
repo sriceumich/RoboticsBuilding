@@ -31,6 +31,7 @@ NOTICES = {
 }
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
+            "room_1060_1", "room_1060_2", "room_1060_3",
             "mabel", "robots", "window_study_counter", "south_lobby", "elevator_ride")
 
 
@@ -76,6 +77,48 @@ def alternate_layout(recipe, models):
                           xyz=[x, z, -y], quat=[0, math.sin(a), 0, math.cos(a)]))
     nodes.append(dict(name="Entrance", mesh=-1, group="", xyz=recipe['entrance'], quat=[0, 0, 0, 1]))
     return nodes
+
+
+def room_layouts(manifest, models, roof):
+    """Convert the shared Z-up room recipe into serializable Unity pose arrays."""
+    require(manifest["version"] == 1 and manifest["rooms"], "Unsupported room layout file")
+    result = []
+    numbers, assigned, assigned_roof = set(), set(), set()
+    for room in manifest["rooms"]:
+        key = str(room["id"])
+        require(key not in numbers and room["items"], f"Invalid room {key}")
+        numbers.add(key)
+        x, y, z = room["safe"]
+        require(abs(z - room["floor"]) < .08 and len(room["polygon"]) >= 3, f"Invalid room floor {key}")
+        output = dict(number=key, title=room["title"], safe=dict(x=-x,y=z,z=-y),
+                      polygon=[dict(x=-a,y=-b) for a,b in room["polygon"]], plan=[], roof=[], layouts=[])
+        for item in room["items"]:
+            for table, field, seen, section in ((models["nodes"],"index",assigned,"plan"),
+                                                (roof,"roof_index",assigned_roof,"roof")):
+                i = item[field]
+                require(0 <= i < len(table) and i not in seen, f"Invalid furniture index {i} in {key}")
+                seen.add(i)
+                require(table[i]["name"] == f"FRB_{i:04d}_{item['module']}", f"Changed furniture in {key}")
+                output[section].append(i)
+        require(len(room["layouts"]) >= 2, f"Room {key} has no alternate layout")
+        for layout in room["layouts"]:
+            require(len(layout["poses"]) == len(room["items"]), f"Wrong pose count in room {key}")
+            poses = [dict(x=-a, y=c, z=-b, w=-d) for a,b,c,d in layout["poses"]]
+            output["layouts"].append(dict(name=layout["name"], poses=poses))
+        for i, pose in enumerate(output["layouts"][0]["poses"]):
+            for table, section in ((models["nodes"],"plan"),(roof,"roof")):
+                source = table[output[section][i]]
+                target = (-pose["x"],pose["y"],pose["z"])
+                half = math.radians(-pose["w"]) / 2
+                rotation = source["quat"]
+                require(math.dist(source["xyz"], target) < .001 and
+                        abs(rotation[1]*math.sin(half)+rotation[3]*math.cos(half)) > .999999,
+                        f"Default layout disagrees with {section} in {key}")
+        result.append(output)
+    for rows, used in ((models["nodes"], assigned), (roof, assigned_roof)):
+        require(all(i in used for i, item in enumerate(rows) if item["group"].endswith("/movable")),
+                "Unassigned furniture found in room groups")
+    return result
 
 
 def stage(out):
@@ -188,7 +231,10 @@ def stage(out):
     table[3]['nodes'] = []
     recipe = ROOF.read_bytes()
     roof = alternate_layout(json.loads(recipe), models)
-    source = dict(scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
+    room_bytes = (KIT / "rooms/layouts.json").read_bytes()
+    rooms = room_layouts(json.loads(room_bytes),models,roof)
+    (out / "room_layouts.sha256").write_text(sha256(room_bytes).hexdigest(),encoding="ascii")
+    source = dict(rooms=rooms, scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
                   roof=roof)
     save(out / "table.json", source)
     plan = json.loads((KIT / 'engine_check.json').read_bytes())['plans'][0]
@@ -211,7 +257,8 @@ def stage(out):
                         for p in site["meshes"][node["mesh"]]["prims"])
         layout = [dict(name=r['name'], group=r['group'], module=models['meshes'][r['mesh']]['name'],
                        xyz=r['xyz'], quat=r['quat']) for r in placed]
-        return dict(triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
+        return dict(roomCount=len(rooms), layoutCount=sum(len(r["layouts"]) for r in rooms),
+                    movablePieces=sum(len(r["plan"]) for r in rooms), triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
                     sitePlacements=len(site["nodes"]), siteTriangles=site_tris,
                     cutouts=[dict(name=k, cutoff=materials[k]["cutoff"]) for k in sorted(palette)
                              if materials[k]["cutout"]],
@@ -235,7 +282,8 @@ def run_editor(editor, project, method, stage_dir):
     save(project / "Packages/manifest.json", {"dependencies": {"com.unity.modules." + m: "1.0.0" for m in MODULES}})
     script = "ExportFord" if method == "Build" else "CheckFord"
     if method == "Build":
-        shutil.copytree(SOURCE / "Runtime", project / "Assets/FordRobotics/Runtime")
+        for folder in ("Runtime", "Editor"):
+            shutil.copytree(SOURCE / folder, project / "Assets/FordRobotics" / folder)
         shutil.copy2(SOURCE / "ExportFord.cs", project / "Assets/Editor")
     log = project.parent / (method + ".log")
     env = dict(os.environ, FORD_STAGE=str(stage_dir.resolve()))
@@ -251,6 +299,9 @@ def run_editor(editor, project, method, stage_dir):
         for src in (SOURCE / "Runtime").glob("*.cs"):
             require(src.read_bytes() == (project / "Assets/FordRobotics/Runtime" / src.name).read_bytes(),
                     f"Missing or changed runtime script {src.name}")
+        for src in (SOURCE / "Editor").glob("*.cs"):
+            require(src.read_bytes() == (project / "Assets/FordRobotics/Editor" / src.name).read_bytes(),
+                    f"Missing or changed editor script {src.name}")
         shutil.copy2(SOURCE / "CheckFord.cs", project / "Assets/Editor")
         shutil.copy2(SOURCE / "RideFord.cs", project / "Assets/Editor")
     args += ["-executeMethod", f"{script}.Run", "-logFile", str(log)]
@@ -288,7 +339,12 @@ def collect(data, hashes, output):
         require(rides["passed"] and rides["scene"] == name and rides["occupiedTrips"] == 8
                 and rides["walkingExits"] == 8 and rides["reopened"] == 2 and rides["emptyCalls"] == 1,
                 "Incomplete Play Mode checks for " + name)
+        require(rides["layoutChanges"] == scene["layoutCount"] and rides["roomsChecked"] == scene["roomCount"],
+                "Incomplete furniture checks for " + name)
         scene["playMode"] = rides
+    report["room_layouts_sha256"] = (data / "room_layouts.sha256").read_text(encoding="ascii")
+    require(sha256((KIT / "rooms/layouts.json").read_bytes()).hexdigest() == report["room_layouts_sha256"],
+            "Room layouts changed during export")
     alternate['recipe_sha256'] = (data / 'roof_recipe.sha256').read_text(encoding='ascii')
     require(sha256(ROOF.read_bytes()).hexdigest() == alternate['recipe_sha256'], 'Roof recipe changed during export')
     for filename, digest in hashes.items():

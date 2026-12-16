@@ -2,6 +2,7 @@
 
     python3 rebuild.py --out rebuilt.glb --collision-out hulls.glb --verify
     python3 rebuild.py --out lobby.glb --hide roof L2/ L3/ L4/ L1/ceiling
+    python3 rebuild.py --layout "1060=Team pods" --layout 1140=Platform --out demo.glb
     python3 rebuild.py --modules variant.json --out variant.glb --collision-out variant_hulls.glb
 
 Each placement uses metres, Z up, -Y front and rz in degrees. Add --collision-out
@@ -107,6 +108,35 @@ def import_piece(name, raw, doc, binary, image_views):
         prim['material'] = materials[prim['material']]
     doc['meshes'].append(mesh)
     return triangles
+
+
+def arrange(recipe, schedule, selections, roof=False):
+    """Resolve room selections against the full recipe before filtering groups."""
+    rooms = {r['id'].upper():r for r in schedule['rooms']}
+    if schedule['version'] != 1:
+        raise ValueError('Unexpected layout format')
+    chosen = {}
+    for value in selections:
+        code, _, name = value.partition('=')
+        code = code.strip().upper()
+        if code not in rooms or code in chosen:
+            raise ValueError(f'Unknown or repeated room {code}')
+        room = rooms[code]
+        choices = {option['name'].casefold():option for option in room['layouts']}
+        if name.strip().casefold() not in choices:
+            raise ValueError(f'Choose a layout for {code} from {list(choices)}')
+        variant = choices[name.strip().casefold()]
+        for item,pose in zip(room['items'],variant['poses'],strict=True):
+            index = item['roof_index' if roof else 'index']
+            if not 0 <= index < len(recipe['placements']):
+                raise ValueError(f'Invalid placement index for room {code}')
+            row = recipe['placements'][index]
+            if row['module'] != item['module']:
+                raise ValueError(f'Layout and recipe disagree at placement {index}')
+            x,y,z,yaw = pose
+            row.update(xyz=[x,y,z],rz=yaw)
+        chosen[code] = variant['name']
+    return chosen
 
 
 def placements(source, hide):
@@ -234,6 +264,10 @@ def main():
     cli.add_argument('--modules', type=Path, default=ROOT / 'modules.json')
     cli.add_argument('--root', type=Path, help='Resolve piece paths here instead of beside the recipe')
     cli.add_argument('--hide', nargs='+', default=[], metavar='PREFIX', help='Omit placement group prefixes')
+    cli.add_argument('--layout', action='append', default=[], metavar='ROOM=NAME',
+                     help='Choose a preset for one room. Repeat for other rooms.')
+    cli.add_argument('--layouts', type=Path, default=ROOT/'rooms/layouts.json',
+                     help='Use an edited room schedule')
     cli.add_argument('--verify', action='store_true', help='Compare each output byte for byte with its original')
     args = cli.parse_args()
     is_roof = args.modules.resolve() == (ROOT / 'variants/roof_height.json').resolve()
@@ -243,6 +277,14 @@ def main():
     if hulls == output:
         cli.error('Visual and collision outputs require separate paths')
     recipe, rows = placements(args.modules, args.hide)
+    chosen = {}
+    if args.layout:
+        if args.verify:
+            cli.error('--verify compares to the unchanged building. Omit it for custom layouts.')
+        try:
+            chosen = arrange(recipe, json.loads(args.layouts.read_bytes()), args.layout, is_roof)
+        except (OSError, ValueError, KeyError) as exc:
+            cli.error(str(exc))
     protected = {(root / item['file']).resolve() for item in recipe['library'].values()}
     for base in (ROOT, root):
         protected.update((base / name).resolve() for name in
@@ -255,6 +297,8 @@ def main():
                 or (path.exists() and path.stat().st_nlink > 1)):
             cli.error('Choose a separate output GLB outside the source pieces')
     data, totals = visual(recipe, rows, root)
+    if chosen:
+        totals.update(room_layouts=chosen)
     if hulls:
         proxies, count = collision(recipe, rows, root)
         totals.update(collision=str(hulls), collision_hulls=count, collision_sha256=sha256(proxies).hexdigest())

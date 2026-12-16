@@ -50,11 +50,16 @@ def routes():
     for area,x,y,i in [('eigen_cafe',328,717,1),('walk_lab',261,552,1),
                        ('eigen_market',328,728.5,1),('window_counter',437.53,709.92,1),
                        ('robot_garden',158.14,413.28,1),('mars_yard',1007.08,365.58,1),
-                       ('east_vestibule',737,551,1),('fly_lab',173.23,611.48,1), ('fly_office',150.53,641.64,1), ('teaching_lab',536,466,1),
-                       ('team_studio',599,351,1), ('research_hall',593,388,1),
-                       ('east_gallery',711,555,2), ('west_instruction',275,556,2),
+                       ('east_vestibule',737,551,1),('fly_lab',173.23,611.48,1), ('fly_office',150.53,641.64,1), ('teaching_lab',506,534.9,1),
+                       ('team_studio',526,366,1), ('research_hall',593,388,1),
+                       ('east_gallery',711,555,2), ('west_instruction',283,592,2),
                        ('collaboration',534,379,3), ('lab_gallery',736,556,3),
-                       ('ford_gallery',616,556,4), ('ford_lounge',273,430,4), ('mabel',507,597,1)]:
+                       ('ford_gallery',616,556,4), ('ford_lounge',273,430,4), ('mabel',507,597,1),
+                       ('classroom_1060',590,534.9,1),('neurobionics',468.31,417.03,1),
+                       ('electronics',504,366,1),('digital_fabrication',750,365,1),
+                       ('robotics_studio',303,555,2),('arm_lab',444,410,2),
+                       ('field_robotics',611,410,2),('zoetic',695,410,3),
+                       ('roahm',836,412,3),('mechanical_lab',427,532,4)]:
         names.append(area)
         coords.append((x,y,i))
     def point(x,y,i):return frame([*xy(x,y),Z[i-1]])
@@ -87,6 +92,11 @@ def release(out):
     variant.mkdir(exist_ok=True)
     alt=dict(modules,placements=roof_placements(k.placements))
     dump(variant/'roof_height.json',alt)
+    from room_layouts import schedule
+    (out/'rooms').mkdir(exist_ok=True)
+    config=schedule(k,alt['placements'])
+    dump(out/'rooms/layouts.json',config)
+    print('Rooms',len(k.rooms),'movable',sum(len(r['items']) for r in k.rooms))
     payload,stats=visual(alt,alt['placements'],out)
     (variant/'roof_height.glb').write_bytes(payload)
     payload,nh=proxies(alt,alt['placements'],out)

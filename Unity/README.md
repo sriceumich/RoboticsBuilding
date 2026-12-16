@@ -28,6 +28,7 @@ Press **Play** in either scene and focus the Game view. You start in front of th
 | Choose a destination from inside | Press **1–4** on the keyboard or number pad, or click a level on the panel. |
 | Return to a first-floor lobby | Press **F1** for south or **F2** for north, or click the lobby buttons. |
 | Return to the building entrance | Press **Home** or click **Entrance**. |
+| Change the current room’s layout | Press **L** or click **Next layout** inside a room with presets. |
 | Hide or show the movement shortcuts | Press **Tab**. |
 
 Both elevators serve all four levels. The north car starts on level 2, so you can try calling it from level 1. If a character blocks the sill as the doors close, they reopen. Step fully inside and choose the destination again.
@@ -38,6 +39,24 @@ Both elevators serve all four levels. The north car starts on level 2, so you ca
 
 These Play Mode camera captures omit the on-screen controls.
 
+## Rearrange a room
+
+Both scenes offer three layouts in each of 33 rooms, covering 245 movable pieces. Walk into a room with alternate layouts. The panel shows its number, the current layout and how many arrangements are available. Press **L** to cycle through them. The room keeps its selection when you leave. Other rooms keep their own arrangements.
+
+The furniture, its colliders and the walking mesh change together. If a desk or chair would block your position or separate you from the clear aisle, you move to the room’s designated clear spot. If that space is occupied too, the room keeps its previous arrangement.
+
+In room 1060, 64 two-seat desks provide 128 seats. These three Play Mode captures use the **Room 1060** camera.
+
+| [Lecture](room_1060_1.png) | [Team pods](room_1060_2.png) | [Two studios](room_1060_3.png) |
+|---|---|---|
+| ![Rows facing north](room_1060_1.png) | ![Desk pairs facing each other](room_1060_2.png) | ![Two studios across a wide aisle](room_1060_3.png) |
+
+To choose the starting layouts, stop Play and select **FordRobotics** or **FordRoboticsRoofHeight** in the Hierarchy. In **Ford Room Layouts**, search for a room number or title and choose a preset. Save the scene to keep your selections. **Undo** restores the previous arrangement. To change all instances of a building prefab, open it in Prefab Mode.
+
+These choices use the room data stored on the building prefab. The [shared room recipe](../rooms/layouts.json) is only needed to rebuild the kit. The package includes a small Inspector script under `Editor`. Player builds only use the runtime scripts.
+
+For a simulation, call `layouts.At(body.transform.position)` on the building’s `FordRoomLayouts` component, where `body` is your `CharacterController`. When this returns a room, call `Select(room, index, body)` on the same component. The index starts at zero. Check the return value before continuing. Passing the controller enables the position and aisle checks.
+
 ## Explore the cameras
 
 For a fixed view during Play, disable the **Walk and Ride** GameObject before starting. Disable the active camera component and enable a camera from the table. Leave the camera GameObjects enabled.
@@ -47,6 +66,7 @@ For a fixed view during Play, disable the **Walk and Ride** GameObject before st
 | Hayward Street | South, Front, Portal, East Doors |
 | Atrium | Atrium, Forum, MABEL, Window Study Counter |
 | Eigen Café | Eigen, Eigen Market, Coffee Station |
+| Teaching | Room 1060 |
 | Walk Lab | Walk Lab, Robots, Treadmill |
 | Fly Lab | Fly Lab, Fly Office, Flight Shaft |
 | Outdoor testing | West Facade, Robot Garden, Mars Yard |
@@ -98,8 +118,8 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,665 | 2,923,660 | 402,436 | 189,168 | 1,446 |
-| Roof height | 1,661 | 2,876,288 | 401,780 | 189,076 | 1,442 |
+| Showcase | 1,989 | 4,169,560 | 674,136 | 361,284 | 1,692 |
+| Roof height | 1,985 | 4,122,188 | 673,480 | 361,192 | 1,688 |
 
 The optional **HaywardSite** adds 1,062 placements and 6,545,808 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
 
@@ -111,13 +131,13 @@ Use Python 3.10+ and a licensed Unity 6000.6.10f1 editor with a graphics device.
 python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 ```
 
-Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
+Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json`, the room presets in `rooms/layouts.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
 For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 25 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script, editor script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 35 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
 
-The clean-import test enters Play Mode in each scene. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
+The clean-import test enters Play Mode in each scene. It cycles each room through every preset, compares furniture transforms, checks that all other pieces stay in place and exercises recovery when furniture would surround the player. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)
 

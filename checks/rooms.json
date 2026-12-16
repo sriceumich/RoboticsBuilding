@@ -1,0 +1,253 @@
+{
+ "passed": true,
+ "rooms": [
+  {
+   "room": "1010",
+   "items": 2,
+   "safe_radius_m": 1.5828
+  },
+  {
+   "room": "1020",
+   "items": 3,
+   "safe_radius_m": 1.5202
+  },
+  {
+   "room": "1050",
+   "items": 35,
+   "safe_radius_m": 1.1615
+  },
+  {
+   "room": "1060",
+   "items": 64,
+   "safe_radius_m": 0.6904
+  },
+  {
+   "room": "1140",
+   "items": 2,
+   "safe_radius_m": 1.1316
+  },
+  {
+   "room": "1141",
+   "items": 4,
+   "safe_radius_m": 1.1265
+  },
+  {
+   "room": "1150",
+   "items": 10,
+   "safe_radius_m": 1.1265
+  },
+  {
+   "room": "1180",
+   "items": 2,
+   "safe_radius_m": 0.9623
+  },
+  {
+   "room": "1180A",
+   "items": 4,
+   "safe_radius_m": 1.5702
+  },
+  {
+   "room": "1230",
+   "items": 2,
+   "safe_radius_m": 0.619
+  },
+  {
+   "room": "1250",
+   "items": 4,
+   "safe_radius_m": 1.3813
+  },
+  {
+   "room": "2010",
+   "items": 16,
+   "safe_radius_m": 1.0995
+  },
+  {
+   "room": "2020",
+   "items": 16,
+   "safe_radius_m": 1.0973
+  },
+  {
+   "room": "2100",
+   "items": 3,
+   "safe_radius_m": 1.1274
+  },
+  {
+   "room": "2140",
+   "items": 3,
+   "safe_radius_m": 1.2609
+  },
+  {
+   "room": "2150",
+   "items": 5,
+   "safe_radius_m": 1.138
+  },
+  {
+   "room": "2160",
+   "items": 5,
+   "safe_radius_m": 0.9878
+  },
+  {
+   "room": "2170",
+   "items": 5,
+   "safe_radius_m": 0.9878
+  },
+  {
+   "room": "2284",
+   "items": 3,
+   "safe_radius_m": 0.8818
+  },
+  {
+   "room": "3010",
+   "items": 5,
+   "safe_radius_m": 1.72
+  },
+  {
+   "room": "3020",
+   "items": 4,
+   "safe_radius_m": 1.3873
+  },
+  {
+   "room": "3100",
+   "items": 3,
+   "safe_radius_m": 1.1274
+  },
+  {
+   "room": "3140",
+   "items": 3,
+   "safe_radius_m": 1.2609
+  },
+  {
+   "room": "3150",
+   "items": 5,
+   "safe_radius_m": 1.138
+  },
+  {
+   "room": "3160",
+   "items": 5,
+   "safe_radius_m": 0.9878
+  },
+  {
+   "room": "3170",
+   "items": 5,
+   "safe_radius_m": 0.9878
+  },
+  {
+   "room": "3284",
+   "items": 3,
+   "safe_radius_m": 0.8818
+  },
+  {
+   "room": "3290",
+   "items": 3,
+   "safe_radius_m": 1.1362
+  },
+  {
+   "room": "3300",
+   "items": 7,
+   "safe_radius_m": 1.3248
+  },
+  {
+   "room": "4150",
+   "items": 7,
+   "safe_radius_m": 0.628
+  },
+  {
+   "room": "4160",
+   "items": 3,
+   "safe_radius_m": 1.2358
+  },
+  {
+   "room": "4170",
+   "items": 3,
+   "safe_radius_m": 1.3204
+  },
+  {
+   "room": "4170A",
+   "items": 1,
+   "safe_radius_m": 1.1215
+  }
+ ],
+ "layouts": 99,
+ "movable": 245,
+ "radius_m": 0.32,
+ "storey_checks": [
+  [
+   {
+    "level": 1,
+    "portals": 52,
+    "connected": 52,
+    "component_m2": 2274.64
+   },
+   {
+    "level": 2,
+    "portals": 66,
+    "connected": 66,
+    "component_m2": 1856.98
+   },
+   {
+    "level": 3,
+    "portals": 65,
+    "connected": 65,
+    "component_m2": 1844.11
+   },
+   {
+    "level": 4,
+    "portals": 53,
+    "connected": 53,
+    "component_m2": 2129.83
+   }
+  ],
+  [
+   {
+    "level": 1,
+    "portals": 52,
+    "connected": 52,
+    "component_m2": 2301.63
+   },
+   {
+    "level": 2,
+    "portals": 66,
+    "connected": 66,
+    "component_m2": 1859.71
+   },
+   {
+    "level": 3,
+    "portals": 65,
+    "connected": 65,
+    "component_m2": 1845.6
+   },
+   {
+    "level": 4,
+    "portals": 53,
+    "connected": 53,
+    "component_m2": 2129.87
+   }
+  ],
+  [
+   {
+    "level": 1,
+    "portals": 52,
+    "connected": 52,
+    "component_m2": 2295.72
+   },
+   {
+    "level": 2,
+    "portals": 66,
+    "connected": 66,
+    "component_m2": 1857.14
+   },
+   {
+    "level": 3,
+    "portals": 65,
+    "connected": 65,
+    "component_m2": 1848.24
+   },
+   {
+    "level": 4,
+    "portals": 53,
+    "connected": 53,
+    "component_m2": 2130.63
+   }
+  ]
+ ]
+}

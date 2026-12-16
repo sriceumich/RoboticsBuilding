@@ -209,6 +209,51 @@ def connect_lifts(placements, instances):
               Depth=278. if bank=='south' else 354.)
 
 
+def connect_rooms(placements, instances, roof_height):
+    """Embed three preset transforms per furnishing and the exact floor boundary."""
+    asset = ue.load_asset(root+'/Runtime/BP_FRBRoom')
+    assert asset
+    bound = set()
+    for room in stage['rooms']:
+        points = [(100*x,-100*y) for x,y in room['polygon']]
+        x,y = zip(*points)
+        origin = ue.Vector((min(x)+max(x))/2,(min(y)+max(y))/2,room['floor']*100+100)
+        limits = ue.Vector((max(x)-min(x))/2,(max(y)-min(y))/2,112.)
+        # Each edge stores the half-open Y range and the slope and intercept
+        # of X(Y). Horizontal edges cannot cross the ray used by BP_FRBRoom.
+        boundary = []
+        for (ax,ay),(bx,by) in zip(points,points[1:]+points[:1]):
+            if abs(by-ay) < .00001:
+                continue
+            slope = (bx-ax)/(by-ay)
+            boundary.append(ue.Vector4(min(ay,by),max(ay,by),slope,ax-slope*ay))
+        x,y,z = room['safe']
+        stand = ue.Vector(x*100,-y*100,z*100+92)
+        controller = actors.spawn_actor_from_object(asset,origin,ue.Rotator())
+        controller.set_actor_location_and_rotation(origin,ue.Rotator(),False,True)
+        controller.set_actor_label('Room '+room['id']+' - '+room['title'])
+        controller.set_folder_path('FRB/Layouts/L'+str(room['level']))
+        props_ = []
+        for item in room['items']:
+            i = item['roof_index' if roof_height else 'index']
+            assert i not in bound and placements[i]['module']==item['module'], item
+            bound.add(i)
+            inst = instances[i]
+            inst.static_mesh_component.set_mobility(ue.ComponentMobility.MOVABLE)
+            props_.append(inst)
+        names, targets = [], []
+        for layout in room['layouts']:
+            names.append(room['id']+'   /   '+room['title']+'   /   '+layout['name'])
+            assert len(layout['poses']) == len(props_)
+            for x,y,z,yaw in layout['poses']:
+                targets.append(ue.Transform(
+                    ue.Vector(x*100,-y*100,z*100),ue.Rotator(yaw=-yaw),ue.Vector(1,1,1)))
+        assert names and boundary and props_
+        props(controller, RoomNumber=room['id'], Labels=names, Furnishings=props_,
+              Destinations=targets, Boundary=boundary, Origin=origin, Limits=limits, StandPoint=stand,
+              LayoutCount=len(names), ItemCount=len(props_), EdgeCount=len(boundary))
+
+
 def presentation(roof_height):
     sun = spawn(ue.DirectionalLight,'Southwest sunlight','Light',(0,0,4700),
                 ue.Rotator(pitch=-39,yaw=-59))
@@ -241,6 +286,31 @@ def presentation(roof_height):
         light.set_mobility(ue.ComponentMobility.MOVABLE)
         props(light, intensity=intensity, attenuation_radius=radius, source_radius=31.,
               cast_shadows=False, use_temperature=True, temperature=kelvin)
+    # Cover work areas with downward panels. Seed at furnished spots so
+    # irregular labs keep their lights inside the footprint. The two robot
+    # labs already have dedicated lights above.
+    for room in stage['rooms']:
+        if room['id'] in ('1010','1020'):
+            continue
+        points = [tuple(p[:2]) for p in room['layouts'][0]['poses']]
+        center = tuple(sum(p[i] for p in points)/len(points) for i in (0,1))
+        def distance(a,b):
+            return (a[0]-b[0])**2+(a[1]-b[1])**2
+        spots = [min(points,key=lambda p:distance(p,center))]
+        while True:
+            far = max(points,key=lambda p:min(distance(p,s) for s in spots))
+            if min(distance(far,s) for s in spots) <= 4.5**2:
+                break
+            spots.append(far)
+        for i,(x,y) in enumerate(spots):
+            label = 'Room '+room['id']+' panel '+str(i+1)
+            pos = (100*x,-100*y,100*room['floor']+341)
+            lamp = spawn(ue.RectLight,label,'Light/Rooms',pos,ue.Rotator(pitch=-90.))
+            light = lamp.get_component_by_class(ue.RectLightComponent)
+            light.set_mobility(ue.ComponentMobility.MOVABLE)
+            props(light, intensity_units=ue.LightUnits.LUMENS, intensity=4600.,
+                  attenuation_radius=620., source_width=120., source_height=51.,
+                  cast_shadows=False, use_temperature=True, temperature=4300.)
     for label,pos,aim,fov in stage['cameras']:
         rot = ue.MathLibrary.find_look_at_rotation(ue.Vector(*pos),ue.Vector(*aim))
         cam = spawn(ue.CameraActor,label,'Cameras',pos,rot)
@@ -269,6 +339,7 @@ assert ue.EditorAssetLibrary.save_loaded_assets(list(meshes.values()),False)
 def populate(placements, roof_height):
     instances = [place(i,p) for i,p in enumerate(placements)]
     connect_lifts(placements,instances)
+    connect_rooms(placements,instances,roof_height)
     presentation(roof_height)
     actors.clear_actor_selection_set()
     assert levels.save_current_level()

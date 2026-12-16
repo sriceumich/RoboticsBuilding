@@ -20,8 +20,93 @@ void press(APlayerController* PC,FKey Key,bool down){
    PC->InputKey(FInputKeyParams(Key,down?IE_Pressed:IE_Released,down?1.:0.,false));
    PRAGMA_ENABLE_DEPRECATION_WARNINGS
 }
-// The test drives real player input. Warp only between banks to isolate
-// the second route from the rest of the building.
+template<class T> T& field(UObject* object,const TCHAR* name){
+    FProperty* property=object->GetClass()->FindPropertyByName(name);
+    check(property && property->GetSize()==sizeof(T));
+    return *property->ContainerPtrToValuePtr<T>(object);
+}
+static bool verifyRoom(AActor* room,int32 index,int32& checked){
+    FArrayProperty* objects=FindFProperty<FArrayProperty>(room->GetClass(),TEXT("Furnishings"));
+    FArrayProperty* poses=FindFProperty<FArrayProperty>(room->GetClass(),TEXT("Destinations"));
+    FScriptArrayHelper refs(objects,objects->ContainerPtrToValuePtr<void>(room));
+    FScriptArrayHelper targets(poses,poses->ContainerPtrToValuePtr<void>(room));
+    FObjectPropertyBase* reference=CastFieldChecked<FObjectPropertyBase>(objects->Inner);
+    int32 count=field<int32>(room,TEXT("ItemCount"));
+    if(index!=field<int32>(room,TEXT("ActiveIndex"))||count<=0||count!=refs.Num()||targets.Num()!=count*field<int32>(room,TEXT("LayoutCount")))return false;
+    for(int32 j=0;j<count;j++){
+        AActor* piece=Cast<AActor>(reference->GetObjectPropertyValue(refs.GetRawPtr(j)));
+        FTransform* desired=reinterpret_cast<FTransform*>(targets.GetRawPtr(index*count+j));
+        if(!piece||!piece->GetActorTransform().Equals(*desired,.05))return false;
+        const auto* component=Cast<UStaticMeshComponent>(piece->GetRootComponent());
+        if(!component||component->Mobility!=EComponentMobility::Movable)return false;
+        if(component->IsCollisionEnabled()&&!component->CanEverAffectNavigation())return false;
+        checked++;
+    }
+    return true;
+}
+// Exercise room switching with actual key events, including a held key and
+// an outside press. Verify all rooms remain independent and reset to preset 0.
+static void rooms(UWorld* world,APlayerController* pc,APawn* pawn){
+    static TArray<AActor*> all;
+    static int32 room=-1, selected=0, step=0, passes=0, poses=0;
+    auto fail=[&](const TCHAR* test){
+        UE_LOG(LogTemp,Error,TEXT("FRBROOM FAIL %s room=%d preset=%d"),test,room,selected);
+        FPlatformMisc::RequestExit(false);
+    };
+    if(!all.Num()){
+        for(TActorIterator<AActor> it(world);it;++it)if(it->GetClass()->GetName()==TEXT("BP_FRBRoom_C"))all.Add(*it);
+        if(!all.Num()){fail(TEXT("No controllers"));return;}
+    }
+    AActor* current=room<0?nullptr:all[room];
+    step++;
+    if(step==1&&current){
+        FVector at=field<FVector>(current,TEXT("StandPoint"));
+        // Begin slightly off the clear spot so we check the controller
+        // actually relocates us before the furniture changes.
+        pawn->SetActorLocation(at+FVector(8.,0.,.5),false,nullptr,ETeleportType::TeleportPhysics);
+    }
+    if(step==5)press(pc,EKeys::L,true);
+    if(step==14)press(pc,EKeys::L,false);
+    if(step<20)return;
+    // Recast only needs to update changed areas. Wait for those jobs, then
+    // project the shared visitor point onto traversable floor in this preset.
+    static double started=0.;
+    if(step==20)started=FPlatformTime::Seconds();
+    if(current&&UNavigationSystemV1::IsNavigationBeingBuilt(world)){
+        if(FPlatformTime::Seconds()-started>20.){fail(TEXT("Nav update timeout"));return;}
+        FPlatformProcess::Sleep(.005f);
+        return;
+    }
+    if(current){
+        int32 count=field<int32>(current,TEXT("LayoutCount"));
+        selected=(selected+1)%count;
+        const FString id=field<FString>(current,TEXT("RoomNumber"));
+        const FString caption=field<FString>(pc->GetHUD(),TEXT("LayoutHint"));
+        auto labels=field<TArray<FString>>(current,TEXT("Labels"));
+        const FVector at=field<FVector>(current,TEXT("StandPoint"));
+        if(!caption.StartsWith(id)||caption!=labels[selected]){fail(TEXT("Caption"));return;}
+        if(FVector::Dist2D(pawn->GetActorLocation(),at)>4.||FMath::Abs(pawn->GetActorLocation().Z-at.Z)>6.){fail(TEXT("Clear point"));return;}
+        UNavigationSystemV1* nav=FNavigationSystem::GetCurrent<UNavigationSystemV1>(world);
+        FNavLocation projected;
+        if(!nav||!nav->ProjectPointToNavigation(at-FVector(0.,0.,87.),projected,FVector(45,45,45))){
+            UE_LOG(LogTemp,Error,TEXT("FRBROOM no floor at %s: %s"),*id,*at.ToString());
+            fail(TEXT("Nav floor"));return;
+        }
+        if(!verifyRoom(current,selected,poses)){fail(TEXT("Placement"));return;}
+        UE_LOG(LogTemp,Display,TEXT("FRBROOM id=%s preset=%d transforms=%d nav=1 hint=%s"),*id,selected,field<int32>(current,TEXT("ItemCount")),*caption);
+        passes++;
+    }
+    for(AActor* other:all)if(other!=current && field<int32>(other,TEXT("ActiveIndex"))!=0){fail(TEXT("Isolation"));return;}
+    step=0;
+    if(!selected)room++;
+    if(room==all.Num()){
+       UE_LOG(LogTemp,Display,TEXT("FRBROOM PASS rooms=%d cycles=%d transforms=%d"),all.Num(),passes,poses);
+       FPlatformMisc::RequestExit(false);
+    }
+}
+
+// Exercise real player input. Move the pawn directly between test areas
+// to isolate both elevator routes and individual room configurations.
 void tick(UWorld* W,ELevelTick Tick,float dt) {
  if(!W||!W->IsGameWorld())return;
  auto* PC=W->GetFirstPlayerController();
@@ -35,6 +120,7 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
  static TArray<AStaticMeshActor*> doors;
  static int doorSamples=0;
  static bool checked=false;
+ if(state==20){rooms(W,PC,Pawn);return;}
  const int i=state<10?0:1, n=state%10;
  const double dest=down?518.:(i?960.:1402.);
  FVector p=Pawn->GetActorLocation();
@@ -52,7 +138,7 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
  double y=p.Y-c.Y;
  elapsed+=dt;
  auto go=[&](int step){
-    UE_LOG(LogTemp,Display,TEXT("FRBTEST phase=%d sec=%.2f pawn=(%.2f %.2f %.2f) car=%.2f base=%s"),state,elapsed,p.X,p.Y,p.Z,c.Z,*GetNameSafe(Pawn->GetMovementBase()?Pawn->GetMovementBase()->GetOwner():nullptr));
+    UE_LOG(LogTemp,Display,TEXT("FRBTEST phase=%d sec=%.2f pawn=(%.2f %.2f %.2f) car=%.2f"),state,elapsed,p.X,p.Y,p.Z,c.Z);
     elapsed=0;state=step;
  };
  if(elapsed>14 || p.Z < -100.){
@@ -134,7 +220,6 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
     } else {
         go(20);
         UE_LOG(LogTemp,Display,TEXT("FRBTEST %s maxDriftCm=%.4f leafChecks=%d"),maxDrift<5.?TEXT("PASS"):TEXT("FAIL"),maxDrift,doorSamples);
-        FPlatformMisc::RequestExit(false);
     }
  }break;
  }
