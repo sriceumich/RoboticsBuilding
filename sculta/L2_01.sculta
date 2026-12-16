@@ -1,6 +1,6 @@
 units("m")
 smooth(0)
-frb_119_0 = load("shapes/d4ab44aaa786c957aaef.obj") | move(0,0,5.18) | mat("floor",color=(0.92158186,0.92158186,0.92158186),roughness=0.39,metallic=0.019,alpha=1) | group("L2/plate/slab_2")
+frb_119_0 = load("shapes/de8a5fc91ab8c8669eaf.obj") | move(0,0,5.18) | mat("floor",color=(0.92158186,0.92158186,0.92158186),roughness=0.39,metallic=0.019,alpha=1) | group("L2/plate/slab_2")
 frb_120_0 = box(0.013,0.022,1.233) | move(-0.59733333,-0.119,0.62) | rot(0,0,-79.8999652) | move(-1.4161327,33.1996091,5.18) | mat("graphite",color=(0.06847817,0.08650046,0.10224173),roughness=0.54,metallic=0.35,alpha=1) | group("L2/facade/frb_ribbon_1792_4420")
 frb_120_1 = box(0.013,0.022,1.622) | move(-0.59733333,-0.119,3.605) | rot(0,0,-79.8999652) | move(-1.4161327,33.1996091,5.18) | mat("graphite",color=(0.06847817,0.08650046,0.10224173),roughness=0.54,metallic=0.35,alpha=1) | group("L2/facade/frb_ribbon_1792_4420")
 frb_120_2 = box(0.013,0.022,1.233) | move(0,-0.119,0.62) | rot(0,0,-79.8999652) | move(-1.4161327,33.1996091,5.18) | mat("graphite",color=(0.06847817,0.08650046,0.10224173),roughness=0.54,metallic=0.35,alpha=1) | group("L2/facade/frb_ribbon_1792_4420")

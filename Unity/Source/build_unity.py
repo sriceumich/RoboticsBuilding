@@ -7,6 +7,7 @@ from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
 import json
+import math
 import os
 import re
 import shutil
@@ -20,6 +21,9 @@ PACKAGE = "FordRobotics.unitypackage"
 UNITY_VERSION = "6000.6.10f1"
 MODULES = ("ai", "physics", "imageconversion", "jsonserialize")
 INPUTS = ("LOD0.glb", "LOD1.glb", "LOD2.glb", "collision.glb", "site.glb")
+ROOF = KIT / "variants/roof_height.json"
+PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden",
+            "fly_lab", "fly_office", "flight_shaft", "roof_height")
 
 
 def save(path, obj):
@@ -43,12 +47,25 @@ def require(condition, explanation):
         raise ValueError(explanation)
 
 
+def alternate_layout(recipe, models):
+    """Reuse the same indexed mesh, LOD and collider library for the taller Fly Lab."""
+    lookup = {m['name']: i for i, m in enumerate(models['meshes'])}
+    nodes = []
+    for i, row in enumerate(recipe['placements']):
+        name = row['module']
+        x, y, z = row['xyz']
+        a = math.radians(row['rz']) / 2
+        nodes.append(dict(name=f"FRB_{i:04d}_{name}", mesh=lookup[name], group=row['group'],
+                          xyz=[x, z, -y], quat=[0, math.sin(a), 0, math.cos(a)]))
+    nodes.append(dict(name="Entrance", mesh=-1, group="", xyz=recipe['entrance'], quat=[0, 0, 0, 1]))
+    return nodes
+
+
 def stage(out):
     """Make a temporary flat table of offsets for Unity's built-in JsonUtility."""
     out.mkdir(parents=True, exist_ok=True)
     materials = {}
     table = []
-    counts = []
     hashes = {}
     for index, filename in enumerate(INPUTS):
         path = KIT / filename
@@ -126,12 +143,9 @@ def stage(out):
             layout.append(dict(name=node["name"], mesh=node.get("mesh", -1), group=attrs.get("group", ""),
                                piece=attrs.get("piece", -1), module=attrs.get("module", ""),
                                xyz=node["translation"], quat=node["rotation"]))
-        if index < 3:
-            counts.append(sum(part['indices']['count'] // 3 for row in layout if row['mesh'] >= 0
-                              for part in groups[row['mesh']]['prims']))
-            if index:
-                require(layout == table[0]["nodes"], "LOD transforms differ")
-                require([m['name'] for m in groups] == [m['name'] for m in table[0]["meshes"]], "LOD mesh order differs")
+        if index in (1, 2):
+            require(layout == table[0]["nodes"], "LOD transforms differ")
+            require([m['name'] for m in groups] == [m['name'] for m in table[0]["meshes"]], "LOD mesh order differs")
         filename_bin = str(index) + '.bin'
         (out / filename_bin).write_bytes(binary)
         table.append(dict(file=filename_bin, meshes=groups, nodes=layout))
@@ -149,18 +163,34 @@ def stage(out):
             continue
         require(hull_sets.setdefault(row['mesh'], by_piece[i]) == by_piece[i], "Collision varies across instances")
     table[3]['nodes'] = []
-    source = dict(scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))])
+    recipe = ROOF.read_bytes()
+    roof = alternate_layout(json.loads(recipe), models)
+    source = dict(scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
+                  roof=roof)
     save(out / "table.json", source)
     plan = json.loads((KIT / 'engine_check.json').read_bytes())['plans'][0]
     walk = plan['walk']
-    expect = dict(triangles=counts, pieces=len(models['meshes']), instances=sum(n['mesh'] >= 0 for n in models['nodes']),
-                  colliders=sum(bool(by_piece[i]) for i in range(len(models['nodes']))),
-                  hulls=sum(len(parts) for parts in by_piece.values()),
-                  start=walk['start'], targets=[dict(name=n, xyz=p) for n,p in zip(walk['target_rooms'],walk['targets'])])
-    expect.update(materials=len(materials), albedos=sum(bool(m['albedo']) for m in materials.values()),
-                  normalMaps=sum(bool(m['normal']) for m in materials.values()),
-                  metallicSmoothnessMaps=sum(bool(m['orm']) for m in materials.values()))
-    save(out / "expected.json", expect)
+
+    def expected(nodes):
+        placed = [r for r in nodes if r['mesh'] >= 0]
+        indices = [r['mesh'] for r in placed]
+        counts = [sum(p['indices']['count']//3 for i in indices for p in scene['meshes'][i]['prims'])
+                  for scene in table[:3]]
+        palette = {p['material'] for scene in table[:3] for i in set(indices)
+                   for p in scene['meshes'][i]['prims']}
+        palette.update(p['material'] for mesh in table[4]['meshes'] for p in mesh['prims'])
+        layout = [dict(name=r['name'], group=r['group'], module=models['meshes'][r['mesh']]['name'],
+                       xyz=r['xyz'], quat=r['quat']) for r in placed]
+        return dict(triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
+                    colliders=sum(bool(hull_sets[i]) for i in indices), hulls=sum(len(hull_sets[i]) for i in indices),
+                    start=walk['start'], targets=[dict(name=n, xyz=p) for n,p in zip(walk['target_rooms'],walk['targets'])],
+                    materials=len(palette), albedos=sum(bool(materials[k]['albedo']) for k in palette),
+                    normalMaps=sum(bool(materials[k]['normal']) for k in palette),
+                    metallicSmoothnessMaps=sum(bool(materials[k]['orm']) for k in palette))
+
+    save(out / "expected.json", expected(models['nodes']))
+    save(out / "expected_roof.json", expected(roof))
+    (out / "roof_recipe.sha256").write_text(sha256(recipe).hexdigest(), encoding="ascii")
     return hashes
 
 
@@ -188,6 +218,22 @@ def run_editor(editor, project, method, stage_dir):
     subprocess.run(args, env=env, check=True, cwd=project)
 
 
+def collect(data, hashes, output):
+    report = json.loads((data / "verification.json").read_bytes())
+    alternate = json.loads((data / "verification_roof.json").read_bytes())
+    require(report['passed'] and alternate['passed'], 'Unity checks failed')
+    alternate['recipe_sha256'] = (data / 'roof_recipe.sha256').read_text(encoding='ascii')
+    require(sha256(ROOF.read_bytes()).hexdigest() == alternate['recipe_sha256'], 'Roof recipe changed during export')
+    for filename, digest in hashes.items():
+        require(sha256((KIT / filename).read_bytes()).hexdigest() == digest, filename + ' changed during export')
+    report['roof_height'] = alternate
+    report['sha256'] = {**hashes, PACKAGE: sha256((data / PACKAGE).read_bytes()).hexdigest()}
+    output.mkdir(parents=True, exist_ok=True)
+    save(output / 'verification.json', report)
+    for file in [PACKAGE, *(name + '.png' for name in PREVIEWS)]:
+        shutil.copy2(data / file, output / file)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--editor", required=True, type=Path)
@@ -205,13 +251,7 @@ def main():
             for log in directory.glob('*.log'):
                 print(log.read_text(errors='replace')[-4000:])
             raise
-        report = json.loads((data / "verification.json").read_bytes())
-        require(report['passed'], 'Unity checks failed')
-        report['sha256'] = {**hashes, PACKAGE: sha256((data / PACKAGE).read_bytes()).hexdigest()}
-        args.output.mkdir(parents=True, exist_ok=True)
-        save(args.output / 'verification.json', report)
-        for file in [PACKAGE, 'showcase.png', 'atrium.png', 'portal.png', 'eigen.png', 'walk_lab.png', 'robot_garden.png']:
-            shutil.copy2(data / file, args.output / file)
+        collect(data, hashes, args.output)
         print(f"Imported {PACKAGE} in a separate project and verified scene, prefabs, materials, physics and LODs.")
 
 

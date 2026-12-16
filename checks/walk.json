@@ -10,27 +10,27 @@
  "floors": [
   {
    "level": 1,
-   "portals": 51,
-   "connected": 51,
-   "component_m2": 2627.99
+   "portals": 52,
+   "connected": 52,
+   "component_m2": 2601.76
   },
   {
    "level": 2,
    "portals": 65,
    "connected": 65,
-   "component_m2": 1929.01
+   "component_m2": 1947.69
   },
   {
    "level": 3,
    "portals": 65,
    "connected": 65,
-   "component_m2": 1927.71
+   "component_m2": 1946.39
   },
   {
    "level": 4,
-   "portals": 54,
-   "connected": 54,
-   "component_m2": 2209.76
+   "portals": 53,
+   "connected": 53,
+   "component_m2": 2178.1
   }
  ],
  "maize_stairs": [

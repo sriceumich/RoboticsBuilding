@@ -33,7 +33,7 @@ public static class ExportFord
         public bool transparent;
         public float metal, roughness, scale, strength;
     }
-    [Serializable] class Package { public Source[] scenes; public Finish[] materials; public Hulls[] hulls; }
+    [Serializable] class Package { public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
 #pragma warning restore 0649
 
     static Texture2D Raw(string path)
@@ -255,11 +255,11 @@ public static class ExportFord
         finally { foreach (var stream in readers) stream.Dispose(); }
     }
 
-    static GameObject Assemble(Source src, bool site)
+    static GameObject Assemble(Source src, bool site, Placement[] alternate = null)
     {
         Groups.Clear();
-        var root = new GameObject(site ? "HaywardSite" : "FordRobotics");
-        foreach (var row in src.nodes)
+        var root = new GameObject(site ? "HaywardSite" : alternate == null ? "FordRobotics" : "FordRoboticsRoofHeight");
+        foreach (var row in alternate ?? src.nodes)
         {
             var parent = root;
             string pathname = "";
@@ -325,8 +325,9 @@ public static class ExportFord
     {
         var building = Assemble(data.scenes[0],false);
         var site = Assemble(data.scenes[4],true);
+        var taller = Assemble(data.scenes[0],false,data.roof);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
-        PrefabUtility.InstantiatePrefab(building);
+        var baseline = PrefabUtility.InstantiatePrefab(building);
         PrefabUtility.InstantiatePrefab(site);
         var sun = new GameObject("Afternoon").AddComponent<Light>();
         sun.type = LightType.Directional;
@@ -350,7 +351,9 @@ public static class ExportFord
         CameraView("Portal",new Vector3(-108,4.3f,50),new Vector3(-47,8.3f,2),39,false);
         CameraView("Eigen",new Vector3(-8.36f,1.61f,12.92f),new Vector3(-8.11f,1.61f,19.78f),53,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
-        CameraView("Fly Lab",new Vector3(4.98f,1.35f,9.77f),new Vector3(9.56f,1.34f,8.14f),54,false);
+        CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
+        CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);
+        CameraView("Flight Shaft",new Vector3(5f,1.56f,8.08f),new Vector3(8.42f,9.6f,7.87f),96,false);
         CameraView("Treadmill",new Vector3(2.4f,1.47f,-4),new Vector3(.06f,.85f,-6.54f),38,false);
         CameraView("Robot Garden",new Vector3(6,1.7f,-10.9f),new Vector3(12.95f,.67f,-12.50f),58,false);
         CameraView("Mars Yard",new Vector3(-109,2.6f,-12),new Vector3(-89.5f,1.68f,-24.5f),37,false);
@@ -362,7 +365,21 @@ public static class ExportFord
         LightRoom("Kiosk",new Vector3(-11.34f,2.82f,19.48f),4.6f,.48f);
         LightRoom("Walk Lab",new Vector3(-.53f,3.4f,-3.82f),7.6f,.6f);
         LightRoom("Fly Lab",new Vector3(8.6f,4.5f,8.12f),8.8f,.63f);
+        LightRoom("Fly Office",new Vector3(11.4f,2.55f,12.72f),5.9f,.57f);
+        LightRoom("Flight Shaft",new Vector3(8.22f,10.9f,8.65f),9.2f,.54f);
         if (!EditorSceneManager.SaveScene(scene, Root + "/Showcase.unity")) throw new Exception("Scene save failed");
+
+        // Separate scenes keep inactive collision, NavMesh sources and lighting out of each other's layout.
+        Object.DestroyImmediate(baseline);
+        PrefabUtility.InstantiatePrefab(taller);
+        LightRoom("Upper Flight",new Vector3(8.22f,16.03f,8.65f),7.1f,.46f);
+        var south = Camera.main;
+        south.tag = "Untagged";
+        south.enabled = false;
+        var shaft = GameObject.Find("Flight Shaft").GetComponent<Camera>();
+        shaft.tag = "MainCamera";
+        shaft.enabled = true;
+        if (!EditorSceneManager.SaveScene(scene, Root + "/RoofHeight.unity")) throw new Exception("Alternate save failed");
     }
 
     public static void Run()

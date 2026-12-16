@@ -20,8 +20,8 @@ PINS = {
 def locate(lat,lon):
     return (np.array([lat,lon])-REFERENCE)@XY_PER_DEGREE+OFFSET
 
-def surfaces(file):
-    """Triangles for each outdoor module, from the actual GLB and its transforms."""
+def surfaces(file, prefixes=('garden_', 'mars_')):
+    """Triangles for the selected modules, from the actual GLB and its transforms."""
     doc,data=read_glb((ROOT/file).read_bytes())
     def read(index,dimension):
         a=doc['accessors'][index]
@@ -31,7 +31,7 @@ def surfaces(file):
             count=a['count']*dimension,offset=view.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,dimension)
     for node in doc['nodes']:
         module=node.get('extras',{}).get('module','')
-        if not module.startswith(('garden_', 'mars_')):continue
+        if 'mesh' not in node or (prefixes and not module.startswith(prefixes)):continue
         ax,ay,az,aw=node['rotation']
         assert abs(ax)+abs(az)<1e-6
         c,s=1-2*ay*ay,2*aw*ay

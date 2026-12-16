@@ -21,19 +21,23 @@ public static class CheckFord
 
 #pragma warning disable 0649
     [Serializable] class Target { public string name; public float[] xyz; }
+    [Serializable] class Placement { public string name, group, module; public float[] xyz, quat; }
     [Serializable] class Expected
     {
         public int[] triangles;
         public int instances, pieces, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public float[] start;
         public Target[] targets;
+        public Placement[] layout;
     }
 #pragma warning restore 0649
     [Serializable] class Report
     {
         public string unity = Application.unityVersion;
-        public string scene = Root + "/Showcase.unity";
+        public string scene;
         public bool passed;
+        public float flightCeilingMetres;
+        public int cameras;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public int[] triangles = new int[3];
         public List<string> walked = new();
@@ -90,7 +94,10 @@ public static class CheckFord
         QualitySettings.shadowResolution = ShadowResolution.VeryHigh;
         QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
         var old = RenderTexture.active;
-        var frame = RenderTexture.GetTemporary(1920,1080,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
+        // Matched square views preserve the office, shaft and upper galleries in both layouts.
+        bool shaft = camera.name == "Flight Shaft";
+        var frame = RenderTexture.GetTemporary(shaft ? 1440 : 1920,shaft ? 1440 : 1080,
+                                               24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
         try
         {
             camera.targetTexture = frame;
@@ -110,24 +117,47 @@ public static class CheckFord
         }
     }
 
-    public static void Run()
+    static float FlightClearance(float expected)
     {
-        Require(AssetDatabase.IsValidFolder(Root),"The .unitypackage was not imported");
-        var report = new Report();
-        var e = JsonUtility.FromJson<Expected>(File.ReadAllText(Input("expected.json")));
+        // Plan (-7.5, -8) in metres. Measure the first physical obstruction, including any leftover slabs.
+        var origin = new Vector3(7.5f,1.5f,8f);
+        Require(Physics.Raycast(origin, Vector3.down, out var floor, 2f), "Missing Fly Lab floor");
+        Require(Mathf.Abs(floor.point.y) < .01f, "Fly Lab floor is raised");
+        Require(Physics.Raycast(origin, Vector3.up, out var hit, 22f), "Missing Fly Lab roof");
+        var ceiling = hit.point.y - floor.point.y;
+        Require(Mathf.Abs(ceiling - expected) < .01f,
+                $"Unexpected Fly Lab ceiling at {ceiling} m on {hit.collider.name}");
+        return ceiling;
+    }
+
+    static void CheckScene(bool taller)
+    {
+        var suffix = taller ? "_roof" : "";
+        var report = new Report { scene = Root + (taller ? "/RoofHeight.unity" : "/Showcase.unity") };
+        var e = JsonUtility.FromJson<Expected>(File.ReadAllText(Input("expected"+suffix+".json")));
         var scene = EditorSceneManager.OpenScene(report.scene);
         Require(scene.IsValid() && scene.isLoaded,"Scene import failed");
-        var b = GameObject.Find("FordRobotics");
+        var b = GameObject.Find(taller ? "FordRoboticsRoofHeight" : "FordRobotics");
+        Require(!GameObject.Find(taller ? "FordRobotics" : "FordRoboticsRoofHeight"), "Overlapping layouts");
         Require(b && b.transform.Find("Entrance") && GameObject.Find("HaywardSite"),"Assembly missing");
         Require(PrefabUtility.GetPrefabInstanceStatus(b)==PrefabInstanceStatus.Connected,"Disconnected building");
         report.pieces = AssetDatabase.FindAssets("t:Prefab",new[]{Root+"/Pieces"}).Length;
         Require(report.pieces == e.pieces,"Module count changed");
         var mats = new HashSet<Material>();
+        var layout = e.layout.ToDictionary(x => x.name);
         foreach (var group in b.GetComponentsInChildren<LODGroup>(true))
         {
             ++report.instances;
             var source = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(group.gameObject);
-            Require(source.StartsWith(Root+"/Pieces/"),"Disconnected piece " + group.name);
+            var placement = layout[group.name];
+            layout.Remove(group.name);
+            Require(source == Root+"/Pieces/"+placement.module+".prefab","Disconnected piece " + group.name);
+            Require(group.transform.parent == b.transform.Find(placement.group), "Incorrect group " + group.name);
+            var q = placement.quat;
+            var rotation = new Quaternion(q[0], -q[1], -q[2], q[3]);
+            Require(Vector3.Distance(group.transform.position, Point(placement.xyz)) < .0002f
+                && Mathf.Abs(Quaternion.Dot(rotation, group.transform.rotation)) > .999999f
+                && group.transform.lossyScale == Vector3.one, "Wrong world transform " + group.name);
             var levels = group.GetLODs();
             Require(levels.Length == 3,"Wrong LOD count");
             for (int i = 0; i < levels.Length; ++i)
@@ -163,21 +193,33 @@ public static class CheckFord
         Require(report.colliders == e.colliders,"Collider count changed");
         report.hulls = e.hulls;
         Physics.SyncTransforms();
+        report.flightCeilingMetres = FlightClearance(taller ? 18.20f : 13.78f);
         Debug.Log("FRB imported " + report.pieces + " modules and " + report.instances + " placements");
-        Render(Camera.main,Input("showcase.png"));
-        Render(GameObject.Find("Atrium").GetComponent<Camera>(),Input("atrium.png"));
-        Render(GameObject.Find("Portal").GetComponent<Camera>(),Input("portal.png"));
-        foreach (var name in new[] {"Eigen", "Walk Lab", "Fly Lab", "Treadmill", "Robot Garden", "Mars Yard", "Front", "East Doors", "Coolers", "Forum"})
+        var primary = taller ? "Flight Shaft" : "South";
+        Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
+        Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
+        foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Walk Lab", "Fly Lab", "Fly Office",
+                                    "Flight Shaft", "Treadmill", "Robot Garden", "Mars Yard", "Front",
+                                    "East Doors", "Coolers", "Forum"})
         {
             var view = GameObject.Find(name).GetComponent<Camera>();
-            Require(view && !view.enabled, "Missing alternate camera " + name);
-            if (name == "Eigen" || name == "Walk Lab" || name == "Robot Garden")
+            Require(view && view.enabled == (name == primary), "Camera not configured " + name);
+            ++report.cameras;
+            if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Walk Lab"
+                || name == "Robot Garden" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
                 Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));
         }
         Navigate(b,e,report);
         Require(report.walked.Count == e.targets.Length,"Some destinations unreachable");
         report.passed = true;
-        File.WriteAllText(Input("verification.json"), JsonUtility.ToJson(report,true));
+        File.WriteAllText(Input("verification"+suffix+".json"), JsonUtility.ToJson(report,true));
+    }
+
+    public static void Run()
+    {
+        Require(AssetDatabase.IsValidFolder(Root),"The .unitypackage was not imported");
+        CheckScene(false);
+        CheckScene(true);
         Debug.Log("FRB clean import passed");
     }
 }

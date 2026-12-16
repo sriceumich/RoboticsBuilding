@@ -167,7 +167,7 @@ def place(i,p):
         component.set_collision_enabled(ue.CollisionEnabled.NO_COLLISION)
 
 
-def presentation():
+def presentation(roof_height):
     sun = spawn(ue.DirectionalLight,'Southwest sunlight','Light',(0,0,4700),
                 ue.Rotator(pitch=-39,yaw=-59))
     key = sun.get_component_by_class(ue.DirectionalLightComponent)
@@ -187,7 +187,9 @@ def presentation():
     for label,pos,intensity,radius,kelvin in [
         ('Walking Lab front',(187,-169,367),1480.,692.,4780.),
         ('Walking Lab rear',(-180,-730,378),1190.,573.,4810.),
-        ('Fly Lab',(-873,811,429),1440.,661.,4870.),
+        ('Fly Lab',(-795,777,429),1440.,661.,4870.),
+        ('Fly Lab office',(-1080,1320,287),810.,405.,4210.),
+        ('Flight shaft',(-790,787,1480 if roof_height else 1115),1890.,947.,4920.),
         ('Eigen counter',(680,1929,277),820.,456.,3530.),
         ('Eigen shop',(1060,2018,260),613.,310.,3700.)]:
         lamp = spawn(ue.PointLight,label+' fill','Light',pos)
@@ -198,8 +200,10 @@ def presentation():
     for label,pos,aim,fov in [
         ('Walking Lab',(456,184,121),(58,-320,93),78.6),
         ('Robot treadmill',(-240,-400,147),(-6,-654,85),61.9),
-        ('Fly Lab',(-498,977,135),(-956,814,134),81.2),
-        ('Flight bench',(-875,1008,136),(-1034,893,98),50.7),
+        ('Fly Lab',(-346,871,154),(-970,663,141),90.),
+        ('Fly Lab office',(-1014,1400,157),(-1103,756,132),84.),
+        ('Flight shaft',(-500,808,156),(-842,787,960),104.3),
+        ('Flight bench',(-641,564,142),(-793,503,98.5),55.8),
         ('Eigen Cafe',(836,1292,161),(811,1978,161),81.2),
         ('Cafe store',(1648,1603,157),(1220,1957,164),69.4),
         ('Robot Garden',(-600,-1090,170),(-1295,-1250,67),86.9),
@@ -227,9 +231,17 @@ materials = {name:material(name,row) for name,row in stage['materials'].items()}
 assert ue.EditorAssetLibrary.save_loaded_assets(list(textures.values())+list(materials.values()),False)
 meshes = {name:build_module(name,rows) for name,rows in stage['modules'].items()}
 assert ue.EditorAssetLibrary.save_loaded_assets(list(meshes.values()),False)
-for i,p in enumerate(stage['placements']):
-    place(i,p)
-presentation()
-actors.clear_actor_selection_set()
-assert levels.save_current_level()
+
+
+def populate(placements, roof_height):
+    for i,p in enumerate(placements):
+        place(i,p)
+    presentation(roof_height)
+    actors.clear_actor_selection_set()
+    assert levels.save_current_level()
+
+
+populate(stage['placements'],False)
+assert levels.new_level(root+'/RoofHeight')
+populate(stage['roof_placements'],True)
 ue.log('FRB_SAVED '+str((len(meshes),len(stage['placements']))))

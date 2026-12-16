@@ -4,9 +4,9 @@
   {
    "lod": 0,
    "rails": {
-    "flights": 18,
-    "sloped_rail_ends": 72,
-    "turns": 9
+    "flights": 24,
+    "sloped_rail_ends": 96,
+    "turns": 12
    },
    "elevators": {
     "shafts": 2,
@@ -50,9 +50,9 @@
   {
    "lod": 1,
    "rails": {
-    "flights": 18,
-    "sloped_rail_ends": 72,
-    "turns": 9
+    "flights": 24,
+    "sloped_rail_ends": 96,
+    "turns": 12
    },
    "elevators": {
     "shafts": 2,
@@ -93,9 +93,9 @@
   {
    "lod": 2,
    "rails": {
-    "flights": 18,
-    "sloped_rail_ends": 72,
-    "turns": 9
+    "flights": 24,
+    "sloped_rail_ends": 96,
+    "turns": 12
    },
    "elevators": {
     "shafts": 2,

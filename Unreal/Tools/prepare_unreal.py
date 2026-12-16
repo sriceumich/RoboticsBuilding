@@ -146,7 +146,9 @@ def export(name, source, idx, lod):
 
 names = list(recipe['library'])
 if '--test' in args:
-    names=[n for n in ('slab_1','frb_fins_1712_4420','forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518') if n in names]
+    names=[n for n in names if n in ('slab_1','slab_4','roof_deck','frb_fins_1712_4420',
+                                     'forum_turn_518','seminar_table','research_tank','faculty_desk','pier_518')
+           or any(p['module']==n and p['group']=='L4/flight_infill' for p in recipe['placements'])]
 result = {name:[] for name in names}
 for name in names:
     gl = read_glb((kit / recipe['library'][name]['file']).read_bytes())
@@ -158,6 +160,14 @@ for lod in (1,2):
         result[name].append(export(name,gl,lookup[name],lod))
 
 items = [p for p in recipe['placements'] if p['module'] in result]
+# Both floor plans use the same native mesh library. Keep the recipe order
+# independent in each map so the Outliner indices match the source.
+variant_path = kit / 'variants' / 'roof_height.json'
+variant_bytes = variant_path.read_bytes()
+roof_items = json.loads(variant_bytes)['placements']
+if '--test' in args:
+    roof_items = [p for p in roof_items if p['module'] in result]
+assert all(p['module'] in result for p in roof_items)
 site = read_glb((kit / 'site.glb').read_bytes())
 for idx, m in enumerate(site[0]['meshes']):
     label = 'Site_' + m['name']
@@ -167,9 +177,12 @@ for node in site[0]['nodes']:
     x, y, z = node['translation']
     a, b, c, d = node['rotation']
     assert abs(a)+abs(c) < 1e-6 and node.get('scale',[1,1,1]) == [1,1,1]
-    items.append(dict(module='Site_'+site[0]['meshes'][node['mesh']]['name'],
-                      group='Site', xyz=[x,-z,y], rz=math.degrees(2*math.atan2(b,d))))
-doc = dict(modules=result,materials=material_data,placements=items,
+    row = dict(module='Site_'+site[0]['meshes'][node['mesh']]['name'],
+               group='Site', xyz=[x,-z,y], rz=math.degrees(2*math.atan2(b,d)))
+    items.append(row)
+    roof_items.append(row)
+doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
+           roof_sha256=hashlib.sha256(variant_bytes).hexdigest(),
            source_sha256={name:hashlib.sha256((kit/name).read_bytes()).hexdigest()
                           for name in ['LOD0.glb','LOD1.glb','LOD2.glb','site.glb','collision.glb']},
            entrance=recipe['entrance'],sha256=hashlib.sha256((kit/'modules.json').read_bytes()).hexdigest())

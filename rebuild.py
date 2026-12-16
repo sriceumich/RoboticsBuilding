@@ -236,7 +236,8 @@ def main():
     cli.add_argument('--hide', nargs='+', default=[], metavar='PREFIX', help='Omit placement group prefixes')
     cli.add_argument('--verify', action='store_true', help='Compare each output byte for byte with its original')
     args = cli.parse_args()
-    root = (args.root or args.modules.parent).resolve()
+    is_roof = args.modules.resolve() == (ROOT / 'variants/roof_height.json').resolve()
+    root = (args.root or (ROOT if is_roof else args.modules.parent)).resolve()
     output = args.out.resolve()
     hulls = args.collision_out.resolve() if args.collision_out else None
     if hulls == output:
@@ -245,7 +246,8 @@ def main():
     protected = {(root / item['file']).resolve() for item in recipe['library'].values()}
     for base in (ROOT, root):
         protected.update((base / name).resolve() for name in
-                         ('LOD0.glb', 'LOD1.glb', 'LOD2.glb', 'collision.glb', 'site.glb'))
+                         ('LOD0.glb', 'LOD1.glb', 'LOD2.glb', 'collision.glb', 'site.glb',
+                          'variants/roof_height.glb', 'variants/roof_height_collision.glb'))
     for path in (output, hulls):
         if path is None:
             continue
@@ -257,9 +259,9 @@ def main():
         proxies, count = collision(recipe, rows, root)
         totals.update(collision=str(hulls), collision_hulls=count, collision_sha256=sha256(proxies).hexdigest())
     if args.verify:
-        verify(data, root / 'LOD0.glb')
+        verify(data, root / ('variants/roof_height.glb' if is_roof else 'LOD0.glb'))
         if hulls:
-            verify(proxies, root / 'collision.glb')
+            verify(proxies, root / ('variants/roof_height_collision.glb' if is_roof else 'collision.glb'))
         totals['verified_byte_identical'] = True
     output.parent.mkdir(parents=True, exist_ok=True)
     if hulls:

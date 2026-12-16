@@ -1,26 +1,47 @@
 # Ford Robotics Building in Unity
 
-Import [FordRobotics.unitypackage](FordRobotics.unitypackage) into a **Built-In Render Pipeline** project using **Assets → Import Package → Custom Package**. Select the entire package and open `Assets/FordRobotics/Showcase.unity`. The scene opens in daylight at **South**. To switch views, disable the active camera component and enable a camera from the table. Leave the camera GameObjects enabled.
+Import [FordRobotics.unitypackage](FordRobotics.unitypackage) into a **Built-In Render Pipeline** project using **Assets → Import Package → Custom Package**. Select the entire package and open one of the scenes in `Assets/FordRobotics/`.
+
+| Scene | Building prefab | Fly Lab | Opening camera |
+|---|---|---|---|
+| `Showcase.unity` | `FordRobotics.prefab` | Three storeys with 13.78 m from the ground floor to the slab under office 4020 | South |
+| `RoofHeight.unity` | `FordRoboticsRoofHeight.prefab` | Four storeys with 18.20 m from the ground floor to the underside of the roof | Flight Shaft |
+
+Both scenes include the glass-fronted control office (1002) beside the Fly Lab (1010). Expand `L1/control_1002` in the Hierarchy to edit the desks, equipment rack and overhead services. The two scenes share the same library of parts. Use one scene or building prefab at a time so that the two layouts and their colliders don’t overlap.
+
+To switch views, disable the active camera component and enable a camera from the table. Leave the camera GameObjects enabled.
 
 | Area | Cameras |
 |---|---|
 | Hayward Street | South, Front, Portal, East Doors |
 | Atrium and retail | Atrium, Forum, Eigen, Coolers |
-| First-floor labs | Walk Lab, Treadmill, Fly Lab |
+| Walk Lab | Walk Lab, Treadmill |
+| Fly Lab | Fly Lab, Fly Office, Flight Shaft |
 | Outdoor testing | Robot Garden, Mars Yard |
 
-![South elevation in Unity](showcase.png)
+| [Fly Lab](fly_lab.png) | [Fly Lab office](fly_office.png) |
+|---|---|
+| ![Inside the flight room](fly_lab.png) | ![Control office](fly_office.png) |
+| [Three-storey shaft](flight_shaft.png) | [Roof-height shaft](roof_height.png) |
+| ![View up toward the fourth-floor slab](flight_shaft.png) | ![View up to the roof deck from the same camera](roof_height.png) |
 
 The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Hierarchy for `research_tank` to select it.
 
 ## Reuse the kit
 
-- Place `FordRobotics.prefab` at the origin. Place `HaywardSite.prefab` at the same transform for landscaping. One Unity unit represents one metre. The glTF coordinates map to Unity as `(-x, y, z)`.
+- Place your chosen building prefab at the origin. Place `HaywardSite.prefab` at the same transform for landscaping. One Unity unit represents one metre. The glTF coordinates map to Unity as `(-x, y, z)`.
 - Expand the building hierarchy by storey and trade. Each placement links to a reusable prefab in `Pieces/`. Edit one prefab to update all matching placements, or override a single instance. The standalone landscape modules are under `Landscape/`.
-- Each building piece has a three-level `LODGroup`. Use `LODGroup.ForceLOD(0)` for a close-up, `ForceLOD(2)` for the coarsest mesh and `ForceLOD(-1)` to restore automatic switching. The full assembly has 2,511,600, 369,486 and 177,184 triangles at those three levels, including the two test courses and excluding the optional landscape prefab.
+- Each building piece has a three-level `LODGroup`. Use `LODGroup.ForceLOD(0)` for a close-up, `ForceLOD(2)` for the coarsest mesh and `ForceLOD(-1)` to restore automatic switching.
 - The two outdoor test areas, the café and the lab equipment stay in the building prefab. The laboratory robots and treadmill are static models.
 - Static `MeshCollider` shapes combine the source hull faces per piece, independently of visual LOD. Use the `Entrance` transform as a spawn reference. Lift cars and shafts are geometry. Supply your own movement and lift controls.
 - The package uses Unity meshes, textures and Standard materials, with no runtime scripts or glTF importer dependency. Standard uses metallic in red and smoothness in alpha. URP and HDRP projects require material conversion.
+
+These counts include both outdoor courses and exclude the optional landscape prefab.
+
+| Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
+|---|---:|---:|---:|---:|---:|
+| Showcase | 1,692 | 2,625,384 | 383,446 | 184,612 | 1,356 |
+| Roof height | 1,688 | 2,578,012 | 382,790 | 184,520 | 1,352 |
 
 ## Rebuild and verify
 
@@ -30,8 +51,8 @@ Use Python 3.10+ and a licensed Unity 6000.6.10f1 editor with a graphics device.
 python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 ```
 
-Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens the consumer before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
+Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
-[Verification results](verification.json) include file hashes, prefab and LOD checks, material bindings and complete paths from the entrance to the 21 test destinations. The test bakes a temporary NavMesh from the full extent of the building and test-course colliders using a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. A project can bake its own navigation data for its actual agents.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 22 navigation routes, including separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
 
-[Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)
+[South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)

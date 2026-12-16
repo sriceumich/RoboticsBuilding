@@ -40,7 +40,7 @@ def rail_check(kit):
             for a,b in rises:
                 assert joins[a] and joins[b]
             stair.append((row['module'],z,ends,rises))
-    assert len(stair)==9
+    assert len(stair)==12
     for name,z,ends,rises in stair:
         for pair in rises:
             for p in pair:assert joins[p]>=2,(name,p)

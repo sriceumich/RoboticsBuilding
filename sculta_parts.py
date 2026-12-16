@@ -49,9 +49,10 @@ def prototype(t):
         (OUT/name).write_text(obj)
         yield 'load("'+name+'")'
 def solids(m):
-    # Recover the single manifold plate from its separate soffit and finish primitives.
-    if m.name.startswith('slab_') or m.name in ('roof_deck','service_roof'):
-        key='roof' if m.name in ('roof_deck','service_roof') else 'polished' if m.name=='slab_1' else 'floor'
+    # Part.plate exports the finish and white soffit separately. Join these
+    # surfaces before splitting solids, including the removable Fly Lab deck.
+    if m.name.startswith('slab_') or m.name in ('roof_deck','service_roof','fly_office_4020_deck'):
+        key, = set(m.faces) - {'white'}
         for a in prototype(np.concatenate(m.faces['white']+m.faces[key])):yield a,key
         return
     for mat,arrays in m.faces.items():

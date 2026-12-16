@@ -13,12 +13,12 @@
     "LOD1.glb",
     "LOD2.glb"
    ],
-   "placements": 1665,
-   "unique_assets": 185,
+   "placements": 1692,
+   "unique_assets": 199,
    "triangles": [
-    2511600,
-    369486,
-    177184
+    2625384,
+    383446,
+    184612
    ],
    "storeys": 4,
    "size_m": [
@@ -414,9 +414,9 @@
    "kind": "architecture",
    "finish": "realistic",
    "parts": 2,
-   "triangles": 636,
-   "hulls": 162,
-   "sha256": "602c3a0c1f0fc0f9c38a9e36192a3e4c4f328dd80c71adfc60c745c797db1f3d"
+   "triangles": 660,
+   "hulls": 169,
+   "sha256": "97afdf1d1099bc930ddc848314f9d4ff88b499536b8dc57e83b17dec8c2fc4a3"
   },
   "frb_ribbon_1792_4420": {
    "file": "pieces/frb_ribbon_1792_4420.glb",
@@ -594,9 +594,9 @@
    "kind": "architecture",
    "finish": "realistic",
    "parts": 2,
-   "triangles": 636,
-   "hulls": 162,
-   "sha256": "db3443e6c667010ce7a1eeaff4956b44e97c60114089781a71753f9baeb599e9"
+   "triangles": 660,
+   "hulls": 169,
+   "sha256": "98f7ef6e9560e2cf9c9511e2409ad82aaf57d1f0eb599c0d28c9145903c4ea3f"
   },
   "forum_turn_442_top": {
    "file": "pieces/forum_turn_442_top.glb",
@@ -625,14 +625,23 @@
    "hulls": 56,
    "sha256": "ced5d341be0dd37f1b0a46167c63c70372b4333a69e4bb340b3ec0ce75a5f6ff"
   },
+  "fly_office_4020_deck": {
+   "file": "pieces/fly_office_4020_deck.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 2,
+   "triangles": 32,
+   "hulls": 7,
+   "sha256": "cceebe5bdc5c4fcf0e1943862161930d9b66db0c8e45d574f52250dc95bf1d7c"
+  },
   "slab_4": {
    "file": "pieces/slab_4.glb",
    "kind": "architecture",
    "finish": "realistic",
    "parts": 2,
-   "triangles": 640,
-   "hulls": 163,
-   "sha256": "fe16c41ceb69edc3e7bb71960220bead9cd0f2fa58b718bbba6ea7bb31911934"
+   "triangles": 660,
+   "hulls": 169,
+   "sha256": "80fc1db7b97697157b33e26d9ac3189edf1c8bb86e6ea96bc88245d977d61b13"
   },
   "portal_crown": {
    "file": "pieces/portal_crown.glb",
@@ -850,15 +859,6 @@
    "hulls": 3,
    "sha256": "059e165dada5e2f4971d48d3047e0d1e7a3ddc1e9af62d8be7bc50bfbd73d4d1"
   },
-  "partitions_fly_lab_ground": {
-   "file": "pieces/partitions_fly_lab_ground.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 145,
-   "triangles": 5700,
-   "hulls": 9,
-   "sha256": "1374e15796e5cc22c64e5e553f0c062cc6740ee1267b17ccb21ccf1cac1574d7"
-  },
   "partitions_core_upper": {
    "file": "pieces/partitions_core_upper.glb",
    "kind": "architecture",
@@ -948,15 +948,6 @@
    "triangles": 144,
    "hulls": 3,
    "sha256": "cbfd3d1f405bab2cff145ccf6eea4fca40387b3fa86c8c63f867806fd442972b"
-  },
-  "partitions_fly_lab_upper": {
-   "file": "pieces/partitions_fly_lab_upper.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 33,
-   "triangles": 396,
-   "hulls": 6,
-   "sha256": "72db1e95a39f7b98a68b1ee67511d558adf32884232d8762d274949da8902190"
   },
   "partitions_north_4210_left": {
    "file": "pieces/partitions_north_4210_left.glb",
@@ -1133,10 +1124,100 @@
    "file": "pieces/partitions_upper_suites.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 279,
-   "triangles": 3348,
-   "hulls": 86,
-   "sha256": "373d8a777a22aa3108ff5a9118571ba796bfb84ca5dfd6247e274fda92c73387"
+   "parts": 271,
+   "triangles": 3252,
+   "hulls": 84,
+   "sha256": "8f119914e6a4d2305ef62ff4e179aae933764988faf0d7ea2829585cfd0786b1"
+  },
+  "stair_1_enclosure_ground": {
+   "file": "pieces/stair_1_enclosure_ground.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 18,
+   "triangles": 216,
+   "hulls": 9,
+   "sha256": "ed9110869277ba2b63ebbb57bfc0ab4f8c9da604c1200e5d7ab943595f03d9a7"
+  },
+  "stair_1_turn_1": {
+   "file": "pieces/stair_1_turn_1.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 130,
+   "triangles": 3964,
+   "hulls": 36,
+   "sha256": "62a11592bc9983ed6383c7daa4f92cfed357197fab0f8c54818096ac5cdf5374"
+  },
+  "stair_1_enclosure_upper": {
+   "file": "pieces/stair_1_enclosure_upper.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 18,
+   "triangles": 216,
+   "hulls": 9,
+   "sha256": "17a40cbd47d44ca8ec8ba30f416d7b19e6048123c4ff66e03b41f0455292dfc4"
+  },
+  "stair_1_turn_2": {
+   "file": "pieces/stair_1_turn_2.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 117,
+   "triangles": 3616,
+   "hulls": 31,
+   "sha256": "ff3af6fd2d3fadfa43ec562cf18a7d3ca68e142f0159129178121ba6cb9af653"
+  },
+  "stair_1_turn_3": {
+   "file": "pieces/stair_1_turn_3.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 125,
+   "triangles": 4044,
+   "hulls": 32,
+   "sha256": "722acf42fe6ab4f2307af9fe4055e8c588f8b283493c28e324b1e7a90e7f36cd"
+  },
+  "partitions_fly_lab_ground": {
+   "file": "pieces/partitions_fly_lab_ground.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 152,
+   "triangles": 5784,
+   "hulls": 13,
+   "sha256": "84999585c7ffa1f388c4881b84368f2181026b54786996253b4b4f3dde73978b"
+  },
+  "portal_1682_4940": {
+   "file": "pieces/portal_1682_4940.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 3,
+   "sha256": "c27d799c801d54da51253ba0b9f58d5678861310e7c400e1297064396c9c785f"
+  },
+  "portal_1305_4940": {
+   "file": "pieces/portal_1305_4940.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 3,
+   "sha256": "9091d27a5fce93086aca3600f378ba4bcc65bba2f46e0fccc39240ac396f768b"
+  },
+  "partitions_fly_galleries": {
+   "file": "pieces/partitions_fly_galleries.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 34,
+   "triangles": 408,
+   "hulls": 8,
+   "sha256": "d520b1cebab2979cc68b015d65019e5ddbc30cc034015d561021ec9b8a3bc1b5"
+  },
+  "fly_stair_back": {
+   "file": "pieces/fly_stair_back.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 1,
+   "triangles": 12,
+   "hulls": 1,
+   "sha256": "0853e8c12261fcc4966526366c2dff1e90f9441d3f8cac589e31f161b7c5a038"
   },
   "lift_south_landing_1": {
    "file": "pieces/lift_south_landing_1.glb",
@@ -1471,15 +1552,6 @@
    "hulls": 1,
    "sha256": "e1cb4c23c002555745550feaff1b5fd7f3369361bcfeeb8bba83513690863c36"
   },
-  "fly_mocap": {
-   "file": "pieces/fly_mocap.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 272,
-   "triangles": 4704,
-   "hulls": 4,
-   "sha256": "ab98ad1a7427500a641b5c54a7c78122338348c865a61dab3f69d4bbf7d23759"
-  },
   "fly_demonstrator": {
    "file": "pieces/fly_demonstrator.glb",
    "kind": "architecture",
@@ -1507,14 +1579,68 @@
    "hulls": 0,
    "sha256": "f9e6733e6648a965084ee12bb84daa9e22f0e38ef034034da3ffa484fcf760a3"
   },
-  "fly_control": {
-   "file": "pieces/fly_control.glb",
+  "fly_control_rack": {
+   "file": "pieces/fly_control_rack.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 42,
-   "triangles": 720,
+   "parts": 57,
+   "triangles": 684,
    "hulls": 1,
-   "sha256": "19b9e6df34488ad2d508d76a28f478e461fce3ff78ee48d264aac055463b7247"
+   "sha256": "36cf5d570174aa5748841f6a3746b131921f9373f714eadb3e3eddb1b7be6711"
+  },
+  "fly_tracking_base": {
+   "file": "pieces/fly_tracking_base.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 188,
+   "triangles": 2544,
+   "hulls": 2,
+   "sha256": "fcb167c8bc6c8f7cf44fbc799153899276dae976e6b5a0103911d2fd91cf74df"
+  },
+  "fly_tracking_gallery": {
+   "file": "pieces/fly_tracking_gallery.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 218,
+   "triangles": 2904,
+   "hulls": 4,
+   "sha256": "0c9d944fd097f9139e0427a2e091c3743fbf36c7047b08074aed1150ecb24de3"
+  },
+  "fly_ceiling_rails": {
+   "file": "pieces/fly_ceiling_rails.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 14,
+   "triangles": 384,
+   "hulls": 0,
+   "sha256": "f2603e257773d7032c680cbedf426c4d87ad1e376398103119a43cfa8a1f8786"
+  },
+  "fly_header": {
+   "file": "pieces/fly_header.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 7,
+   "triangles": 84,
+   "hulls": 0,
+   "sha256": "8ab12dbf0271251a60d0ac52c65941eea3c176e610676a77d577686b7adc7271"
+  },
+  "fly_lining": {
+   "file": "pieces/fly_lining.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 798,
+   "triangles": 9576,
+   "hulls": 0,
+   "sha256": "048a103f4bbe88fa4bceb29ca7e8aa9d8cada1bea48afca548dfa81a0cdfce49"
+  },
+  "fly_control_services": {
+   "file": "pieces/fly_control_services.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 27,
+   "triangles": 648,
+   "hulls": 0,
+   "sha256": "a10cf38aff6b499296ff8eef70280ecc6f239a3bb0e842443d7d2d08e46e435d"
   },
   "lobby_inlays": {
    "file": "pieces/lobby_inlays.glb",

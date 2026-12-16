@@ -1,5 +1,5 @@
 """Blender batch import and daylight photography of the exported kit."""
-import bpy, sys, os
+import bpy, sys, os, json
 from mathutils import Vector
 from pathlib import Path
 from math import radians
@@ -147,6 +147,8 @@ for mat in bpy.data.materials:
         wire(bev.outputs[0],p.inputs['Normal'])
 lamp('Walk diffuse','AREA',(1.6,3,4),(.78,4.63,0),449,(.94,.97,1.),6.1,True)
 lamp('Walk fill','AREA',(-2.3,8,4),(.78,4.63,0),205,(.94,.97,1.),3.1,True)
+lamp('Flight overhead','AREA',(-8.1,-7.4,13.28),(-7,-7.88,0),1350,(1,.975,.95),6.5,True)
+lamp('Control desks','AREA',(-10.55,-9.92,3.38),(-10.6,-10.27,0),295,(1,.96,.90),4.7,True)
 lamp('Fly diffuse','AREA',(-8.6,-8.12,5),(-9.22,-7.27,0),402,(.94,.97,1.),4.1,True)
 lamp('Counter','AREA',(6.06,-21.04,2.73),(6.36,-21.75,1.67),70,(1,.945,.84),2.46,True)
 lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
@@ -158,8 +160,12 @@ views={
  'atrium_wide':((37,-7.67,1.55),(13.76,-10.4,6.65),23,0,1.63),
  'walk_lab':((4.56,-1.84,1.21),(.58,3.2,.93),22,0,1.62),
  'treadmill':((-3.44,4.45,1.79),(-.06,6.54,.55),26,0,1.62),
- 'fly_lab':((-4.98,-9.77,1.35),(-9.56,-8.14,1.34),21,0,1.62),
- 'airframe':((-8.75,-10.08,1.36),(-10.34,-8.93,.985),38,0,1.62),
+ 'fly_lab':((-3.46,-8.71,1.54),(-9.70,-6.63,1.41),18,0,1.62),
+ 'fly_office':((-10.14,-14.,1.57),(-11.03,-7.56,1.32),20,0,1.62),
+ 'fly_shaft':((-5.,-8.08,1.56),(-8.42,-7.87,9.60),14,0,1.02),
+ 'fly_gallery':((-11.36,-12.80,6.74),(-8.15,-6.92,4.31),18,0,1.62),
+ 'fly_plan':((-8.52,-8.95,44),(-8.52,-8.95,0),30,19.6,1.0),
+ 'airframe':((-6.41,-5.64,1.42),(-7.93,-5.03,.985),34,0,1.62),
  'mars':((109,12,2.6),(89.5,24.5,1.68),31,0,1.6),
  'garden':((-6.0,10.9,1.7),(-12.95,12.50,.67),19,0,1.6),
  'eigen':((8.36,-12.92,1.61),(8.11,-19.78,1.61),21,0,1.80),
@@ -194,11 +200,11 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','airframe','eigen','coolers','treadmill','concrete','walk_view','atrium_wide')
-    cut=name.startswith('level_')
+    inside=name in ('atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','treadmill','concrete','walk_view','atrium_wide')
+    cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')
-        o.hide_render=cut and (not label.startswith('L'+name[-1]+'/') or label.endswith('ceiling'))
+        o.hide_render=cut and (not label.startswith('L'+('1' if name=='fly_plan' else name[-1])+'/') or label.endswith('ceiling'))
     for o in lights.objects:
         if o.get('interior'):o.hide_render=cut
     sc.view_settings.exposure=.42 if inside else .13
@@ -206,11 +212,52 @@ def compose(name):
     bg.inputs[1].default_value=.97 if inside else .86
     sun.data.energy=2.6 if inside else 3.15
     look(sun,(43,-45,45) if name in ('atrium','portal') else (-31,-55,45),(0,0,0))
+def add_roof_scene():
+    # Each placement shares its original mesh. Read the same alternate recipe
+    # as the native editors so changes to the assembly never need hand copying.
+    sc.name='Plan'
+    roof=sc.copy()
+    roof.name='Roof height'
+    roof.use_fake_user=True
+    roof.camera=cams['fly_shaft']
+    roof.render.filepath='//variants/roof_height.png'
+    roof.render.resolution_y=round(roof.render.resolution_x/views['fly_shaft'][-1])
+    roof.view_settings.exposure=.42
+    for child in list(roof.collection.children):
+        roof.collection.children.unlink(child)
+    for child in (lights,cameras,site):
+        roof.collection.children.link(child)
+    assembly=collection('Ford Robotics Building • Roof height',roof.collection)
+    by_group={}
+    prototypes={o['module']:o for o in objects if o.get('module')}
+    for o in objects:
+        if not o.get('module'):assembly.objects.link(o)
+    for item in json.loads((ROOT/'variants/roof_height.json').read_bytes())['placements']:
+        key=item['group']
+        if key not in by_group:by_group[key]=collection('Roof • '+key,assembly)
+        obj=prototypes[item['module']].copy()
+        obj['group']=key
+        obj.location=item['xyz']
+        obj.rotation_mode='XYZ'
+        obj.rotation_euler=(0,0,radians(item['rz']))
+        by_group[key].objects.link(obj)
+    bpy.context.window.scene=roof
+    bpy.context.view_layer.update()
+    bpy.context.window.scene=sc
+    return roof
+
 if targets==['all']:targets=list(views)
 for name in targets:
     compose(name)
     bpy.ops.render.render(write_still=True)
 if not fast:
+    compose('fly_shaft')
+    roof=add_roof_scene()
+    if 'fly_shaft' in targets:
+        roof.render.filepath=str(OUT.parent/'variants/roof_height.png')
+        bpy.ops.render.render(scene=roof.name,write_still=True)
+    roof.cycles.device='CPU'
+    roof.render.filepath='//variants/roof_height.png'
     compose('south')
     sc.render.filepath='//views/south.png'
     sc.cycles.device='CPU'

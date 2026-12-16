@@ -9,20 +9,6 @@ stage = json.loads((data / 'stage.json').read_bytes())
 root = '/Game/FRB'
 editor = (ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
           or ue.StaticMeshEditorSubsystem.get_default_object())
-world = ue.EditorLoadingAndSavingUtils.load_map(root+'/Building')
-assert world is not None
-all_actors = ue.GameplayStatics.get_all_actors_of_class(world,ue.Actor)
-by_label = {a.get_actor_label():a for a in all_actors}
-assert len([a for a in all_actors if isinstance(a,ue.StaticMeshActor)]) == len(stage['placements'])
-for key in ['South','Entrance','Atrium','South approach','Southwest sunlight','Sky fill']:
-    assert key in by_label, key
-
-for key in ['Walking Lab','Robot treadmill','Fly Lab','Flight bench','Eigen Cafe','Robot Garden','Mars Yard',
-            'Cafe store','Hayward approach','East doors','Forum']:
-    assert isinstance(by_label[key],ue.CameraActor)
-for key in ['Walking Lab front','Walking Lab rear','Fly Lab','Eigen counter','Eigen shop']:
-    lamp = by_label[key+' fill'].get_component_by_class(ue.PointLightComponent)
-    assert lamp.get_editor_property('intensity') > 0 and lamp.get_editor_property('use_temperature')
 
 materials = {}
 textures = set()
@@ -69,33 +55,80 @@ for name,rows in stage['modules'].items():
             sections.append(key)
         assert sorted(sections) == sorted(row['materials']), (name,lod,sections,row['materials'])
 
-building = []
-for i,p in enumerate(stage['placements']):
-    name = p['module']
-    label = f'FRB_{i:04}_{name}'
-    a = by_label[label]
-    comp = a.static_mesh_component
-    assert comp.static_mesh == meshes[name], label
-    assert str(a.get_folder_path()) == 'FRB/'+p['group'], label
-    t = a.get_actor_location()
-    x,y,z = p['xyz']
-    assert max(abs(t.x-100*x),abs(t.y+100*y),abs(t.z-100*z)) < .05, (label,t,p)
-    r = a.get_actor_rotation()
-    assert max(abs((r.yaw+p['rz']+180)%360-180),abs(r.pitch),abs(r.roll)) < .001, (label,r,p)
-    if p['group'] != 'Site':
-        building.append(name)
-        if hulls[name]:
-            assert comp.get_collision_enabled() != ue.CollisionEnabled.NO_COLLISION, name
 
-result = dict(engine=ue.SystemLibrary.get_engine_version().split('-')[0],
-              map=root+'/Building', module_recipe_sha256=stage['sha256'],
-              source_sha256=stage.get('source_sha256',{}),
-              building_placements=len(building), building_meshes=len(set(building)),
-              collision_hulls=sum(hulls[k] for k in building),
-              building_triangles_by_lod=[sum(triangles[k][i] for k in building) for i in range(3)],
-              site_placements=len(stage['placements'])-len(building),
-              site_meshes=len(meshes)-len(set(building)), materials=len(materials),
-              textures=len(textures), cameras=sum(isinstance(a,ue.CameraActor) for a in all_actors),
-              passed=True)
+def measure_shaft(world, top_cm):
+    # Test simple and complex collision after mesh compilation. The flight volume
+    # must be continuous through the upper slabs, with a real floor and ceiling.
+    points = [(-750,800),(-650,800),(-750,700),(-650,700)]
+    hits = []
+    for x,y in points:
+        def cast(z, complex_collision=False):
+            hit = ue.SystemLibrary.line_trace_single(
+                world, ue.Vector(x,y,200), ue.Vector(x,y,z),
+                ue.TraceTypeQuery.TRACE_TYPE_QUERY1, complex_collision, [], ue.DrawDebugTrace.NONE, True)
+            assert hit, (x,y,z,'No surface')
+            return hit.to_tuple()[5].z  # ImpactPoint
+        floor, ceiling = cast(-100), cast(1960)
+        assert abs(floor) < .1 and abs(ceiling-top_cm) < .1, (x,y,floor,ceiling,top_cm)
+        mesh_floor, mesh_top = cast(-100,True), cast(1960,True)
+        assert abs(mesh_floor-floor) < .1 and abs(mesh_top-ceiling) < .1, (x,y,mesh_floor,mesh_top)
+        hits.append(dict(x=x, y=y, floor=round(floor,2), ceiling=round(ceiling,2),
+                         mesh_floor=round(mesh_floor,2), mesh_ceiling=round(mesh_top,2)))
+    return hits
+
+
+def check_map(path, placements, top_cm):
+    world = ue.EditorLoadingAndSavingUtils.load_map(path)
+    assert world is not None
+    all_actors = ue.GameplayStatics.get_all_actors_of_class(world,ue.Actor)
+    by_label = {a.get_actor_label():a for a in all_actors}
+    assert len([a for a in all_actors if isinstance(a,ue.StaticMeshActor)]) == len(placements)
+    for key in ['South','Entrance','Atrium','South approach','Southwest sunlight','Sky fill']:
+        assert key in by_label, key
+
+    for key in ['Walking Lab','Robot treadmill','Fly Lab','Flight bench','Fly Lab office','Flight shaft',
+                'Eigen Cafe','Robot Garden','Mars Yard',
+                'Cafe store','Hayward approach','East doors','Forum']:
+        assert isinstance(by_label[key],ue.CameraActor)
+    for key in ['Walking Lab front','Walking Lab rear','Fly Lab','Fly Lab office','Flight shaft',
+                'Eigen counter','Eigen shop']:
+        lamp = by_label[key+' fill'].get_component_by_class(ue.PointLightComponent)
+        assert lamp.get_editor_property('intensity') > 0 and lamp.get_editor_property('use_temperature')
+
+    building = []
+    for i,p in enumerate(placements):
+        name = p['module']
+        label = f'FRB_{i:04}_{name}'
+        a = by_label[label]
+        comp = a.static_mesh_component
+        assert comp.static_mesh == meshes[name], label
+        assert str(a.get_folder_path()) == 'FRB/'+p['group'], label
+        t = a.get_actor_location()
+        x,y,z = p['xyz']
+        assert max(abs(t.x-100*x),abs(t.y+100*y),abs(t.z-100*z)) < .05, (label,t,p)
+        r = a.get_actor_rotation()
+        assert max(abs((r.yaw+p['rz']+180)%360-180),abs(r.pitch),abs(r.roll)) < .001, (label,r,p)
+        if p['group'] != 'Site':
+            building.append(name)
+            if hulls[name]:
+                assert comp.get_collision_enabled() != ue.CollisionEnabled.NO_COLLISION, name
+
+    return dict(map=path, flight_shaft_cm=measure_shaft(world,top_cm),
+                building_placements=len(building), building_meshes=len(set(building)),
+                collision_hulls=sum(hulls[k] for k in building),
+                building_triangles_by_lod=[sum(triangles[k][i] for k in building) for i in range(3)],
+                site_placements=len(placements)-len(building),
+                site_meshes=len({p['module'] for p in placements if p['group']=='Site'}),
+                materials=len(materials),
+                textures=len(textures), cameras=sum(isinstance(a,ue.CameraActor) for a in all_actors),
+                passed=True)
+
+
+result = check_map(root+'/Building', stage['placements'], 1378.)
+result.update(engine=ue.SystemLibrary.get_engine_version().split('-')[0],
+              module_recipe_sha256=stage['sha256'], source_sha256=stage['source_sha256'])
+roof = check_map(root+'/RoofHeight', stage['roof_placements'], 1820.)
+roof['module_recipe_sha256'] = stage['roof_sha256']
+result['roof_height'] = roof
 (data/'check.json').write_text(json.dumps(result,indent=2)+'\n')
 ue.log('FRB_VERIFIED '+str(result))

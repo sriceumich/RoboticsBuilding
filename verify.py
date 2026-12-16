@@ -17,6 +17,12 @@ def check():
     coll,n=rebuild.collision(recipe,rows,ROOT)
     assert mesh==(ROOT/'LOD0.glb').read_bytes()
     assert coll==(ROOT/'collision.glb').read_bytes()
+    high,high_rows=rebuild.placements(ROOT/'variants/roof_height.json',())
+    assert high['library']==recipe['library']
+    high_mesh,high_stats=rebuild.visual(high,high_rows,ROOT)
+    high_coll,high_count=rebuild.collision(high,high_rows,ROOT)
+    assert high_mesh==(ROOT/'variants/roof_height.glb').read_bytes()
+    assert high_coll==(ROOT/'variants/roof_height_collision.glb').read_bytes()
     ref=read('engine_check.json')['plans'][0]
     assert set(ref['modules'])=={m['file'] for m in recipe['library'].values()}
     assert (ROOT/'engine_check.json').is_file()
@@ -49,7 +55,9 @@ def check():
     _,cut=rebuild.visual(recipe,selected,ROOT)
     _,nh=rebuild.collision(recipe,selected,ROOT)
     files=['engine_check.json','modules.json','placement.json','LOD0.glb','LOD1.glb','LOD2.glb','collision.glb']
-    return dict(**stats,unique_modules=len(recipe['library']),hulls=n,matched_visual=True,
+    files.extend(['variants/roof_height.json','variants/roof_height.glb','variants/roof_height_collision.glb'])
+    return dict(roof_height=dict(**high_stats,hulls=high_count,matched_visual=True,matched_collision=True),
+                **stats,unique_modules=len(recipe['library']),hulls=n,matched_visual=True,
                 matched_collision=True,lods=totals,edited_placement_matched=True,
                 ground_cutaway=dict(**cut,hulls=nh),sha256={p:digest(p) for p in files})
 def engine():

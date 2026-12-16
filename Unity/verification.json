@@ -2,18 +2,20 @@
   "unity": "6000.6.10f1",
   "scene": "Assets/FordRobotics/Showcase.unity",
   "passed": true,
-  "pieces": 185,
-  "instances": 1665,
-  "colliders": 1333,
-  "hulls": 7143,
+  "flightCeilingMetres": 13.780000686645508,
+  "cameras": 15,
+  "pieces": 199,
+  "instances": 1692,
+  "colliders": 1356,
+  "hulls": 7330,
   "materials": 49,
   "albedos": 20,
   "normalMaps": 17,
   "metallicSmoothnessMaps": 17,
   "triangles": [
-    2511600,
-    369486,
-    177184
+    2625384,
+    383446,
+    184612
   ],
   "walked": [
     "entrance_lobby",
@@ -28,6 +30,7 @@
     "mars_yard",
     "east_vestibule",
     "fly_lab",
+    "fly_office",
     "teaching_lab",
     "team_studio",
     "research_hall",
@@ -38,12 +41,57 @@
     "ford_gallery",
     "ford_lounge"
   ],
+  "roof_height": {
+    "unity": "6000.6.10f1",
+    "scene": "Assets/FordRobotics/RoofHeight.unity",
+    "passed": true,
+    "flightCeilingMetres": 18.200000762939453,
+    "cameras": 15,
+    "pieces": 199,
+    "instances": 1688,
+    "colliders": 1352,
+    "hulls": 7330,
+    "materials": 49,
+    "albedos": 20,
+    "normalMaps": 17,
+    "metallicSmoothnessMaps": 17,
+    "triangles": [
+      2578012,
+      382790,
+      184520
+    ],
+    "walked": [
+      "entrance_lobby",
+      "forum",
+      "ground_gallery",
+      "level_2_bridge",
+      "level_3_bridge",
+      "level_4_bridge",
+      "eigen_cafe",
+      "walk_lab",
+      "robot_garden",
+      "mars_yard",
+      "east_vestibule",
+      "fly_lab",
+      "fly_office",
+      "teaching_lab",
+      "team_studio",
+      "research_hall",
+      "east_gallery",
+      "west_instruction",
+      "collaboration",
+      "lab_gallery",
+      "ford_gallery",
+      "ford_lounge"
+    ],
+    "recipe_sha256": "80628c757ffd3e91695472f937e85f6983e654c9cb78bcb880bc2fe712f0d0bb"
+  },
   "sha256": {
-    "LOD0.glb": "254f8903e3311d1e658cb3e09d1e99739b3f6cdcd6cc0d3db0eb466c85b0f01a",
-    "LOD1.glb": "b60eddd9651401101d375b7c759c6e6a91982fd4c81f14d4bf300ff538188428",
-    "LOD2.glb": "10bac419d6a77bc61ee17dd35b420062b69499ffb9d432848b495512a2133b63",
-    "collision.glb": "4ebbae44ac1455a355aa511578dcc37b792ebf7f89dd343766843ea56419611f",
+    "LOD0.glb": "0cc0b61e212feef6b13f183f91af957bab468df2f161a756b477a8e535382a93",
+    "LOD1.glb": "392a7542dd115eb88e3e30af282ed4b33285db8694cd5d3645ecdc1dd1613893",
+    "LOD2.glb": "b37b724907a72660d84fb1a1afe466e119a0343156d5172e743568ee04a9dce5",
+    "collision.glb": "8f5bb0712046430889133611e5c85a9b6a7b85310ccf4683a87c2a88e88ed17b",
     "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
-    "FordRobotics.unitypackage": "7c5b848298fe46372cb6bb1f6b2eb14c5649797d045df002f8b6aa070f659e44"
+    "FordRobotics.unitypackage": "e55687ecae7b0b9be4a3c50951e3e6a35c4ebcff5708b6c4b8973a93e4dace22"
   }
 }

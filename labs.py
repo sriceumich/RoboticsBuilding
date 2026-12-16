@@ -194,37 +194,6 @@ def tool_cart(m):
     panel(m,'screen',(-.35,-.09,1.15),(.312,.011,.193))
     for i in range(7):panel(m,'teal',(-.453+.035*i,-.097,1.15),(.021,.004,.016+i*.012))
 
-def fly_frame(m):
-    # A full-height perimeter with camera bars and two fine rear screens.
-    for s in (-1,1):
-        m.box('graphite',(s*4.53,2.337,6.835),(.078,4.73,.11),solid=False)
-        for x in [-4.53,4.53]:
-            m.box('graphite',(x,s*4.683,6.82),(.101,.098,13.64))
-        for z in [3.115,7.18,12.91]:
-            panel(m,'steel',(0,s*4.683,z),(9.2,.109,.087))
-            panel(m,'steel',(s*4.53,0,z),(.073,9.36,.094))
-            if m.lod==2:continue
-            for x in [-3.92,-.659,3.92]:
-                panel(m,'black',(x,s*4.619,z-.153),(.132,.211,.265))
-                link(m,'graphite',(x,s*4.528,z-.137),(x,s*4.483,z-.137),.063)
-                link(m,'screen',(x,s*4.48,z-.137),(x,s*4.471,z-.137),.04)
-                panel(m,'display',(x,s*4.51,z-.235),(.026,.012,.011))
-    # A fine open mesh over the upper field.
-    for s in (-1,1):
-        for y in (-.73,1.481):
-            panel(m,'dark',(s*4.53,y,1.557),(.101,.102,3.114))
-            panel(m,'trim',(s*4.53,y,2.975),(.192,.21,.074))
-
-    if not m.lod:
-        for x in np.linspace(-4.53,4.53,82):
-            panel(m,'dark',(x,4.683,8.103),(.005,.005,9.771))
-        for z in np.linspace(3.245,12.96,86):
-            panel(m,'dark',(0,4.68,z),(9.06,.006,.006))
-    for x in [-3.,3.]:
-        panel(m,'light',(x,0,13.71),(.144,8.74,.089))
-        for y in [-3.,3.]:
-            link(m,'steel',(x,y,13.72),(x,y,13.794),.016)
-
 def rotorcraft(m):
     # Bench-top display with segmented outer hoops, visible wiring and rotor disks.
     proxy(m,(0,0,.522),(1.36,.916,1.044))
@@ -284,30 +253,11 @@ def ceiling(m):
                             (x+.278,y+.114,1.297),(x+.466,y+.114,1.681),
                             (x+.585,y+.114,1.871),(x+.59,y+.114,3.982)],.008)
 
-def flight_console(m):
-    """High control window, overhead duct and test instruments behind the drone table."""
-    m.box('charcoal',(0,0,1.609),(6.477,.17,3.218))
-    panel(m,'screen',(0,-.09,1.897),(5.571,.043,1.406))
-    panel(m,'satin',(0,-.135,1.187),(5.647,.236,.059))
-    panel(m,'graphite',(0,0,3.23),(6.483,.311,.102))
-    for x in (-2.793,0,2.793):
-        panel(m,'steel',(x,-.112,1.9),(.066,.072,1.411))
-    link(m,'aluminium',(-4.542,.028,3.718),(4.542,.028,3.718),.174)
-    for x in [-3.62,-1.82,0,1.82,3.62]:
-        link(m,'steel',(x-.038,.028,3.718),(x+.038,.028,3.718),.187)
-        panel(m,'dark',(x,.028,3.343),(.039,.044,.483))
-    if m.lod==2:return
-    for x in [-2.13,-1.64,-.65,.44,1.086,2.14]:
-        panel(m,'trim',(x,-.195,1.315),(.355,.116,.2))
-        panel(m,'dark',(x,-.262,1.328),(.26,.024,.127))
-        panel(m,'teal',(x-.051,-.279,1.326),(.133,.01,.089))
-        panel(m,'display',(x+.088,-.28,1.328),(.028,.011,.021))
-
 def build(k):
     parts={'walk_recess':deck,'walk_biped':walker,'walk_yellow':lambda m:dog(m,'maize'),
            'walk_teal':lambda m:dog(m,'teal'),'walk_mobile_arm':manipulator,
            'walk_marker_board':whiteboard,'walk_tool_cart':tool_cart,
-           'fly_mocap':fly_frame,'fly_demonstrator':rotorcraft}
+           'fly_demonstrator':rotorcraft}
     for name,draw in parts.items():draw(k.part(name))
     def add(name,x,y,yaw=0,z=0):
         k.place(name,(*xy(x,y),z),yaw,group='L1/'+('fly_lab' if name.startswith('fly') else 'walk_lab'))
@@ -331,14 +281,5 @@ def build(k):
         add('faculty_desk',x,441)
     for y in (457,476,495,514):
         add('faculty_desk',309,y,-90)
-    # AC-01 Fly Lab is rotated to align with the southwest end of the envelope.
-    add('fly_mocap',159,623,41.35)
-    def place(name,x,y,yaw):
-        loc=np.array([*xy(159,623),0])+rot(41.35)@np.array([x,y,0])
-        k.place(name,loc,41.35+yaw,group='L1/fly_lab')
-    flight_console(k.part('fly_control'))
-    place('fly_control',0,4.872,0)
-    place('fly_demonstrator',-1.63,1.33,-22)
-    place('research_bench',-3.92,-1.727,90)
-    place('faculty_desk',1.957,3.8,0)
-    place('walk_tool_cart',3.916,1.221,-90)
+    import flight_room
+    flight_room.fitout(k)

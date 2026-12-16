@@ -49,7 +49,7 @@ def routes():
     coords=[(225,707,1),(311,631,1),(390,583,1),(390,587,2),(390,587,3),(390,587,4)]
     for area,x,y,i in [('eigen_cafe',328,717,1),('walk_lab',261,552,1),
                        ('robot_garden',158.14,413.28,1),('mars_yard',1007.08,365.58,1),
-                       ('east_vestibule',737,551,1),('fly_lab',155,615,1), ('teaching_lab',536,466,1),
+                       ('east_vestibule',737,551,1),('fly_lab',173.23,611.48,1), ('fly_office',150.53,641.64,1), ('teaching_lab',536,466,1),
                        ('team_studio',599,351,1), ('research_hall',593,388,1),
                        ('east_gallery',711,555,2), ('west_instruction',275,556,2),
                        ('collaboration',534,379,3), ('lab_gallery',736,556,3),
@@ -79,6 +79,18 @@ def release(out):
     print('LOD triangles',tris,flush=True)
     assert tris[0]>tris[1]>tris[2]
     n=collision(k,out)
+    # The same meshes and collision library serve both layouts.
+    from flight_room import roof_placements
+    from rebuild import visual,collision as proxies
+    variant=out/'variants'
+    variant.mkdir(exist_ok=True)
+    alt=dict(modules,placements=roof_placements(k.placements))
+    dump(variant/'roof_height.json',alt)
+    payload,stats=visual(alt,alt['placements'],out)
+    (variant/'roof_height.glb').write_bytes(payload)
+    payload,nh=proxies(alt,alt['placements'],out)
+    (variant/'roof_height_collision.glb').write_bytes(payload)
+    print('Roof option',stats,'hulls',nh,flush=True)
     paths=[row['file'] for row in lib.values()]
     nav=routes()
     check=dict(id=ID,finish='realistic',glb=LEVELS[0],lod1=LEVELS[1],lod2=LEVELS[2],

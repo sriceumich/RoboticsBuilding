@@ -78,6 +78,7 @@
     "pieces/forum_turn_442_top.glb",
     "pieces/west_turn_442_top.glb",
     "pieces/east_turn_442_top.glb",
+    "pieces/fly_office_4020_deck.glb",
     "pieces/slab_4.glb",
     "pieces/portal_crown.glb",
     "pieces/upper_guard.glb",
@@ -103,7 +104,6 @@
     "pieces/soffit_teaching_g.glb",
     "pieces/partitions_north_services_1.glb",
     "pieces/portal_2567_4940.glb",
-    "pieces/partitions_fly_lab_ground.glb",
     "pieces/partitions_core_upper.glb",
     "pieces/portal_1114_4180.glb",
     "pieces/portal_2010_4180.glb",
@@ -114,7 +114,6 @@
     "pieces/soffit_office_u.glb",
     "pieces/partitions_north_services.glb",
     "pieces/portal_2567_4180.glb",
-    "pieces/partitions_fly_lab_upper.glb",
     "pieces/partitions_north_4210_left.glb",
     "pieces/partitions_north_2790_left.glb",
     "pieces/partitions_north_2790_right.glb",
@@ -135,6 +134,16 @@
     "pieces/portal_2348_4940.glb",
     "pieces/partitions_ground_support.glb",
     "pieces/partitions_upper_suites.glb",
+    "pieces/stair_1_enclosure_ground.glb",
+    "pieces/stair_1_turn_1.glb",
+    "pieces/stair_1_enclosure_upper.glb",
+    "pieces/stair_1_turn_2.glb",
+    "pieces/stair_1_turn_3.glb",
+    "pieces/partitions_fly_lab_ground.glb",
+    "pieces/portal_1682_4940.glb",
+    "pieces/portal_1305_4940.glb",
+    "pieces/partitions_fly_galleries.glb",
+    "pieces/fly_stair_back.glb",
     "pieces/lift_south_landing_1.glb",
     "pieces/lift_south_base.glb",
     "pieces/lift_south_car.glb",
@@ -172,11 +181,16 @@
     "pieces/walk_mobile_arm.glb",
     "pieces/walk_marker_board.glb",
     "pieces/walk_tool_cart.glb",
-    "pieces/fly_mocap.glb",
     "pieces/fly_demonstrator.glb",
     "pieces/walk_services.glb",
     "pieces/walk_training_mats.glb",
-    "pieces/fly_control.glb",
+    "pieces/fly_control_rack.glb",
+    "pieces/fly_tracking_base.glb",
+    "pieces/fly_tracking_gallery.glb",
+    "pieces/fly_ceiling_rails.glb",
+    "pieces/fly_header.glb",
+    "pieces/fly_lining.glb",
+    "pieces/fly_control_services.glb",
     "pieces/lobby_inlays.glb",
     "pieces/atrium_acoustic_rafts.glb",
     "pieces/gallery_screen.glb",
@@ -471,20 +485,44 @@
      "floor_y": 0.0,
      "polygon": [
       [
-       -9.655932,
-       6.99072
+       -7.664669100000001,
+       6.606230400000001
       ],
       [
-       -7.689792,
-       6.99072
+       -5.698529100000002,
+       6.606230400000001
       ],
       [
-       -7.689792,
-       8.956859999999999
+       -5.698529100000002,
+       8.572370400000002
       ],
       [
-       -9.655932,
-       8.956859999999999
+       -7.664669100000001,
+       8.572370400000002
+      ]
+     ],
+     "holes": []
+    },
+    {
+     "id": "fly_office",
+     "storey": 0,
+     "floor_y": 0.0,
+     "polygon": [
+      [
+       -10.1441901,
+       9.900607199999998
+      ],
+      [
+       -8.1780501,
+       9.900607199999998
+      ],
+      [
+       -8.1780501,
+       11.866747199999997
+      ],
+      [
+       -10.1441901,
+       11.866747199999997
       ]
      ],
      "holes": []
@@ -769,9 +807,14 @@
       0.9830699999999999
      ],
      [
-      -8.672862,
+      -6.6815991000000015,
       0.0,
-      7.973789999999999
+      7.589300400000002
+     ],
+     [
+      -9.1611201,
+      0.0,
+      10.883677199999997
      ],
      [
       32.943768,
@@ -832,6 +875,7 @@
      "mars_yard",
      "east_vestibule",
      "fly_lab",
+     "fly_office",
      "teaching_lab",
      "team_studio",
      "research_hall",

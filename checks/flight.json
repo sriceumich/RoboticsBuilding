@@ -1,0 +1,257 @@
+{
+ "passed": true,
+ "samples": {
+  "LOD0.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   }
+  ],
+  "LOD1.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   }
+  ],
+  "LOD2.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   }
+  ],
+  "collision.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 13.78,
+    "floor_module": "slab_1",
+    "ceiling_module": "fly_office_4020_deck"
+   }
+  ],
+  "variants/roof_height.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   }
+  ],
+  "variants/roof_height_collision.glb": [
+   {
+    "plan_xy_m": [
+     -7.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -7.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -8
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   },
+   {
+    "plan_xy_m": [
+     -6.5,
+     -7
+    ],
+    "floor_m": 0.0,
+    "ceiling_m": 18.2,
+    "floor_module": "slab_1",
+    "ceiling_module": "roof_deck"
+   }
+  ]
+ }
+}

@@ -9,7 +9,7 @@ import shapely as sh
 from geometry import Kit,rot,BOX,ROOT,Part
 import json
 from partitions import xy,PX,Z
-import lifts,entries
+import lifts,entries,flight_stair,flight_room
 
 # Survey of the south curtain-wall baseline and west recess taken off AC-02.
 SOUTH=[(70,774),(153,776),(235,772),(318,762),(402,746),(486,724),
@@ -92,15 +92,17 @@ def outline(i):
     chains=[p for t,p in envelope(i)]
     return sh.Polygon([xy(*v) for v in chain(chains)])
 
-def slab(i):
+def slab(i, roof_height=False):
     p=outline(i)
     if i>1:
         # The curtain wall encloses the multistorey atrium and its stair.
         opening=[(235,799),(235,676),(318,609),(400,609),(400,568),(740,568),
                  (740,630),(520,790),(420,810)]
         p=p.difference(sh.Polygon([xy(*a) for a in opening]))
-        if i<=3:
-            p=p.difference(sh.Polygon([xy(*a) for a in [(88,621),(157,543),(231,631),(156,697)]]))
+        # Both observation walkways stay on the floor side of the cut.
+        p=p.difference(flight_stair.cutout())
+        if i<=3 or roof_height:
+            p=p.difference(flight_room.aperture())
         for shaft in lifts.cutouts():p=p.difference(shaft)
         for x,y,w,d in [(321,320,27,56),(791,455,31,57)]:
             p=p.difference(sh.box(*xy(x,y+d),*xy(x+w,y)))
@@ -375,7 +377,12 @@ def make_structure(k):
     for i in range(1,5):
         z=Z[i-1]
         h=Z[i]-z
-        plate=slab(i)
+        plate=slab(i,roof_height=True)
+        if i==4:
+            # The removable patch and office furniture share a group in the plan.
+            cap=k.part('fly_office_4020_deck')
+            cap.plate('floor',slab(4).difference(plate),-.24,0)
+            k.place(cap.name,(0,0,z),group='L4/flight_infill')
         m=k.part('slab_'+str(i))
         m.plate('polished' if i==1 else 'floor',plate,-.24,0)
         k.place(m.name,(0,0,z),group=f'L{i}/plate')
@@ -462,6 +469,8 @@ def assemble(lod=0):
     make_structure(k)
     entries.vestibules(k)
     partitions.build(k)
+    flight_stair.build(k)
+    flight_room.boundaries(k)
     lifts.build(k)
     furniture.build(k)
     import atrium,yards

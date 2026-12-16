@@ -1,8 +1,13 @@
 {
   "version": "5.2.4 LTS",
-  "pieces": 1665,
-  "shared_meshes": 185,
-  "triangles": 2511600,
+  "pieces": 1692,
+  "shared_meshes": 199,
+  "triangles": 2625384,
+  "roof_height": {
+    "pieces": 1688,
+    "shared_meshes": 198,
+    "triangles": 2578012
+  },
   "packed_images": [
     "Metal024",
     "Metal024_mr",
@@ -69,7 +74,11 @@
     "eigen",
     "elevator",
     "entrance",
+    "fly_gallery",
     "fly_lab",
+    "fly_office",
+    "fly_plan",
+    "fly_shaft",
     "forum",
     "garden",
     "garden_axis",

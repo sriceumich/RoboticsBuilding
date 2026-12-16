@@ -1,26 +1,112 @@
 {
-  "engine": "5.8.0",
   "map": "/Game/FRB/Building",
-  "module_recipe_sha256": "ffc3debae959316852ed0cd9e1835db5e467ac35c57fdda9717cf39717a8567f",
-  "source_sha256": {
-    "LOD0.glb": "254f8903e3311d1e658cb3e09d1e99739b3f6cdcd6cc0d3db0eb466c85b0f01a",
-    "LOD1.glb": "b60eddd9651401101d375b7c759c6e6a91982fd4c81f14d4bf300ff538188428",
-    "LOD2.glb": "10bac419d6a77bc61ee17dd35b420062b69499ffb9d432848b495512a2133b63",
-    "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
-    "collision.glb": "4ebbae44ac1455a355aa511578dcc37b792ebf7f89dd343766843ea56419611f"
-  },
-  "building_placements": 1665,
-  "building_meshes": 185,
-  "collision_hulls": 7143,
+  "flight_shaft_cm": [
+    {
+      "x": -750,
+      "y": 800,
+      "floor": 0.0,
+      "ceiling": 1378.0,
+      "mesh_floor": 0.0,
+      "mesh_ceiling": 1378.0
+    },
+    {
+      "x": -650,
+      "y": 800,
+      "floor": 0.0,
+      "ceiling": 1378.0,
+      "mesh_floor": 0.0,
+      "mesh_ceiling": 1378.0
+    },
+    {
+      "x": -750,
+      "y": 700,
+      "floor": 0.0,
+      "ceiling": 1378.0,
+      "mesh_floor": 0.0,
+      "mesh_ceiling": 1378.0
+    },
+    {
+      "x": -650,
+      "y": 700,
+      "floor": 0.0,
+      "ceiling": 1378.0,
+      "mesh_floor": 0.0,
+      "mesh_ceiling": 1378.0
+    }
+  ],
+  "building_placements": 1692,
+  "building_meshes": 199,
+  "collision_hulls": 7330,
   "building_triangles_by_lod": [
-    2511600,
-    369486,
-    177184
+    2625384,
+    383446,
+    184612
   ],
   "site_placements": 339,
   "site_meshes": 8,
   "materials": 49,
   "textures": 40,
-  "cameras": 14,
-  "passed": true
+  "cameras": 16,
+  "passed": true,
+  "engine": "5.8.0",
+  "module_recipe_sha256": "aa1be65f031e396f707bac632bde0c672934604c3955977bb1110745caba7390",
+  "source_sha256": {
+    "LOD0.glb": "0cc0b61e212feef6b13f183f91af957bab468df2f161a756b477a8e535382a93",
+    "LOD1.glb": "392a7542dd115eb88e3e30af282ed4b33285db8694cd5d3645ecdc1dd1613893",
+    "LOD2.glb": "b37b724907a72660d84fb1a1afe466e119a0343156d5172e743568ee04a9dce5",
+    "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
+    "collision.glb": "8f5bb0712046430889133611e5c85a9b6a7b85310ccf4683a87c2a88e88ed17b"
+  },
+  "roof_height": {
+    "map": "/Game/FRB/RoofHeight",
+    "flight_shaft_cm": [
+      {
+        "x": -750,
+        "y": 800,
+        "floor": 0.0,
+        "ceiling": 1820.0,
+        "mesh_floor": 0.0,
+        "mesh_ceiling": 1820.0
+      },
+      {
+        "x": -650,
+        "y": 800,
+        "floor": 0.0,
+        "ceiling": 1820.0,
+        "mesh_floor": 0.0,
+        "mesh_ceiling": 1820.0
+      },
+      {
+        "x": -750,
+        "y": 700,
+        "floor": 0.0,
+        "ceiling": 1820.0,
+        "mesh_floor": 0.0,
+        "mesh_ceiling": 1820.0
+      },
+      {
+        "x": -650,
+        "y": 700,
+        "floor": 0.0,
+        "ceiling": 1820.0,
+        "mesh_floor": 0.0,
+        "mesh_ceiling": 1820.0
+      }
+    ],
+    "building_placements": 1688,
+    "building_meshes": 198,
+    "collision_hulls": 7330,
+    "building_triangles_by_lod": [
+      2578012,
+      382790,
+      184520
+    ],
+    "site_placements": 339,
+    "site_meshes": 8,
+    "materials": 49,
+    "textures": 40,
+    "cameras": 16,
+    "passed": true,
+    "module_recipe_sha256": "80628c757ffd3e91695472f937e85f6983e654c9cb78bcb880bc2fe712f0d0bb"
+  }
 }

@@ -362,11 +362,10 @@ def executive_floor(kit):
     w.run((280,530),(318,542))
     H(491,294,316)
     # Fourth-floor conference rooms around the angled west stair.
-    w.run((318,578),(171,694),103,glass=True)
-    w.run((171,694),(151,671),8)
-    w.run((151,671),(212,620))
+    w.run((318,578),(219.06,654.03),103,glass=True)
+    w.run((201.09,631.84),(212,620))
     w.run((212,620),(265,550),10,34,67)
-    for p,q in [((208,623),(226,651)),((223,605),(246,635)),((242,581),(268,617)),
+    for p,q in [((209,623.2),(226,649.4)),((223,605),(246,635)),((242,581),(268,617)),
                 ((265,550),(297,594))]:
         w.run(p,q)
     w.run((158,707),(190,735))
@@ -388,19 +387,11 @@ def east_core(kit, i):
         V(856,436,480)
 
 
-def fly_zone(kit, i):
-    w = Wing(kit,i,'fly_lab_ground' if i==1 else 'fly_lab_upper',157,543)
-    w.run((157,543),(231,631),glass=True)
-    w.run((231,631),(156,697),*([(48,PAIR)] if i == 1 else []),glass=True)
-
-
 def build(kit):
     for i in range(1,5):
         center_core(kit,i)
         corridor_ceilings(kit,i)
         lab_core(kit,i)
-        if i < 4:
-            fly_zone(kit,i)
         if i > 1:
             north_offices(kit,i)
             east_core(kit,i)
