@@ -223,7 +223,7 @@ def bench(m, course=False):
 
 
 def tank(m):
-    """Freestanding research tank shown at the north of the tour cutaway."""
+    """Research water tank in Bay 1 (Garage 1230 on sheet AC-01)."""
     m.box('graphite',(0,0,.113),(3.548,4.94,.226))
     m.box('teal',(0,0,1.427),(3.328,4.731,2.402))
     for s in (-1,1):

@@ -53,7 +53,11 @@ The Hayward entrance has two angled banks of four glazed leaves. The smaller eas
 
 The [Walk Lab](https://audio.robotics.umich.edu/120-walk-lab.html) includes two quadrupeds, a mobile manipulator and a tethered biped. The treadmill is represented by a near-flush deck 4 mm above the floor with a marked surround. The [Fly Lab](https://audio.robotics.umich.edu/110-fly-lab.html) includes a netted testing space, overhead framing, tracking equipment and a quadrotor. Doors, robots and lab equipment are static. Use [the lab sightline](views/walk_view.png) and [floor plan](views/level_1.png) to review the layout.
 
-Researchers use U-M’s [10,000-gallon water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/) to test underwater robots. You’ll find a simplified [model of the tank](pieces/research_tank.glb) on the first floor under `L1/furniture`. The water is a static surface. The kit doesn’t simulate currents or buoyancy.
+### Bay 1 water tank
+
+The [10,000-gallon research water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/) is in **Bay 1**, the westernmost garage on the north side of the first floor. The 2021 floor plan labels it **Garage 1230**.
+
+[Find Bay 1 on the floor plan](views/bay_1.svg) or search for `research_tank` under `L1/furniture` in the model. The [tank](pieces/research_tank.glb) is a static model for visualization. The kit doesn’t simulate currents or buoyancy.
 
 ### Interior details
 
@@ -86,7 +90,7 @@ Load the pieces below at their saved transforms to stack them. Each floor includ
 
 | Level | Elevation | Main features | Cutaway |
 |---|---:|---|---|
-| [L1](levels/L1.glb) | 0 m | Entrances, atrium, Eigen Café, Walk and Fly Labs, tank, garages and both outdoor courses | [View](views/level_1.png) |
+| [L1](levels/L1.glb) | 0 m | Entrances, atrium, Eigen Café, Walk and Fly Labs, [Bay 1 water tank](#bay-1-water-tank), garages and both outdoor courses | [View](views/level_1.png) |
 | [L2](levels/L2.glb) | 5.18 m | Gallery, instructional labs, research suites and offices | [View](views/level_2.png) |
 | [L3](levels/L3.glb) | 9.60 m | Gallery, teaching and collaboration areas, research suites and offices | [View](views/level_3.png) |
 | [L4](levels/L4.glb) | 14.02 m | Ford office and lab layout based on the fourth sheet | [View](views/level_4.png) |
@@ -153,7 +157,7 @@ python3 -B build.py --out ../frb_variant
 | [Unreal 5.5.4](Unreal/Checks/UE5.5.4.json) and [5.8.0](Unreal/Checks/UE5.8.0.json) | The editors reopened independent copies and verified transforms, three mesh levels, collision, materials and cameras. The installed 5.8 build includes CARLA. These were headless editor checks. GPU lighting and packaged gameplay remain untested. |
 | [Unity KitCheck](checks/unity/report.json) | All 185 modules imported cleanly. All 21 routes completed with zero body hits and zero unsupported route samples. The independent floor coverage check passed at 2,437 of 2,438 points. |
 | [Walk checks](checks/walk.json) | All 235 ordinary portals connected within their respective storeys at 0.32 m clearance radius. The 82 main stair treads and three turning landings matched collision geometry. |
-| [Detail checks](checks/details.json) | All 72 inclined rail endpoints met adjoining rails at every LOD. The shaft openings, cab approaches and closed landing collision passed. |
+| [Detail checks](checks/details.json) | All 72 inclined rail endpoints met adjoining rails at every LOD. The shaft openings, cab approaches and closed landing collision passed. The tank and its collision hulls fit inside Bay 1. |
 | [Sculta](checks/sculta.json) | 67,888 solids passed strict evaluation. |
 | [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 195 files. |
 | [Blender](checks/blender.json) | Reopened with packed resources, shared meshes and 30 cameras. |

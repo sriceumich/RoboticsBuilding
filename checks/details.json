@@ -14,6 +14,17 @@
     "closed_landings": 6,
     "accessible_cars": 2
    },
+   "bay_1": {
+    "room": "Garage 1230",
+    "module": "research_tank",
+    "group": "L1/furniture",
+    "xyz_m": [
+     21.146928,
+     29.38287,
+     0.0
+    ],
+    "hulls": 6
+   },
    "pbr_materials": [
     "polished",
     "satin",
@@ -49,6 +60,17 @@
     "closed_landings": 6,
     "accessible_cars": 2
    },
+   "bay_1": {
+    "room": "Garage 1230",
+    "module": "research_tank",
+    "group": "L1/furniture",
+    "xyz_m": [
+     21.146928,
+     29.38287,
+     0.0
+    ],
+    "hulls": 6
+   },
    "pbr_materials": [
     "polished",
     "satin",
@@ -80,6 +102,17 @@
     "slab_voids": 6,
     "closed_landings": 6,
     "accessible_cars": 2
+   },
+   "bay_1": {
+    "room": "Garage 1230",
+    "module": "research_tank",
+    "group": "L1/furniture",
+    "xyz_m": [
+     21.146928,
+     29.38287,
+     0.0
+    ],
+    "hulls": 6
    },
    "pbr_materials": [
     "polished",

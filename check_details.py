@@ -1,4 +1,4 @@
-"""Verify rail continuity, elevator entrances, floor voids and furniture in the three builds."""
+"""Verify rails, elevators, Bay 1 and furniture at all three detail levels."""
 from collections import Counter
 import numpy as np
 import shapely as sh
@@ -80,6 +80,20 @@ def lift_check(kit):
             assert blocked==(level!=stop),(bank,level)
     return dict(shafts=2,slab_voids=6,closed_landings=6,accessible_cars=2)
 
+def bay_1_check(kit):
+    """Bay 1 is the single garage between the west end wall and Garage 1250."""
+    tank, = (p for p in kit.placements if p['module']=='research_tank')
+    assert tank['group']=='L1/furniture'
+    part=kit.parts['research_tank']
+    # AC-01 wall lines from ground_labs, with a margin for wall thickness.
+    room=sh.box(*xy(399,315),*xy(456,232)).buffer(-.15)
+    for shapes in (part.hulls, [face for faces in part.faces.values() for face in faces]):
+        pts=np.concatenate([f.reshape(-1,3) for f in shapes]) @ rot(tank['rz']).T + tank['xyz']
+        assert room.covers(sh.MultiPoint(pts[:,:2]).convex_hull), 'Tank outside Bay 1'
+        assert abs(pts[:,2].min()-Z[0])<.001 and pts[:,2].max()<Z[1]
+    return dict(room='Garage 1230',module=tank['module'],group=tank['group'],
+                xyz_m=tank['xyz'],hulls=len(part.hulls))
+
 def main():
     results=[]
     for lod in range(3):
@@ -90,10 +104,10 @@ def main():
         assert all('TANGENT' in p['attributes'] for m in gl['meshes'] for p in m['primitives'])
         furniture=[row for row in kit.placements if row['group'].endswith('/furniture')]
         assert len(furniture)==252
-        results.append(dict(lod=lod,rails=rail_check(kit),elevators=lift_check(kit),
+        results.append(dict(lod=lod,rails=rail_check(kit),elevators=lift_check(kit),bay_1=bay_1_check(kit),
            pbr_materials=[m['name'] for m in materials],furniture_placements=len(furniture),
            furniture_triangles=sum(kit.parts[row['module']].count for row in furniture)))
     dump(ROOT/'checks/details.json',dict(passed=True,levels_of_detail=results))
-    print('All three detail levels passed the rail, shaft, cab and furniture checks.')
+    print('All three detail levels passed the rail, shaft, cab, Bay 1 and furniture checks.')
 
 if __name__=='__main__':main()

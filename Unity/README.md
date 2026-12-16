@@ -11,6 +11,8 @@ Import [FordRobotics.unitypackage](FordRobotics.unitypackage) into a **Built-In 
 
 ![South elevation in Unity](showcase.png)
 
+The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Hierarchy for `research_tank` to select it.
+
 ## Reuse the kit
 
 - Place `FordRobotics.prefab` at the origin. Place `HaywardSite.prefab` at the same transform for landscaping. One Unity unit represents one metre. The glTF coordinates map to Unity as `(-x, y, z)`.

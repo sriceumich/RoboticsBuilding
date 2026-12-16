@@ -4,6 +4,7 @@ Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5
 
 ## Explore and reuse
 
+- The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
 - In the Outliner, pilot any of the 14 views under **FRB / Cameras**. Choose **Walking Lab**, **Robot treadmill**, **Fly Lab** or **Flight bench** for the two research volumes. Choose **Robot Garden** and **Mars Yard** for the two outdoor courses, or **Eigen Cafe** and **Cafe store** for the shop. The remaining cameras are **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
 - The building has 1,665 placed actors sharing 185 static meshes. Hide the roof and upper floors in the Outliner to expose lower levels. **FRB / Site** holds 339 optional landscape and plaza actors. Site collision is disabled. Both research courses are separate from that collection. Their collision is included in **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`. The building uses 2,511,600 / 369,486 / 177,184 triangles respectively. Native simple collision uses the kit's 7,143 placed convex hulls.
