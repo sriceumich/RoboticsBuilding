@@ -12,9 +12,10 @@ abstract: >-
   three levels of detail for robotics simulation and visualization.
 authors:
   - name: "Sean Rice - University of Michigan"
-version: "1.1.1"
+version: "1.1.2"
 date-released: 2026-12-15
 license: CC-BY-NC-4.0
+license-url: "https://github.com/sriceumich/RoboticsBuilding/blob/main/LICENSE"
 repository-code: "https://github.com/sriceumich/RoboticsBuilding"
 url: "https://github.com/sriceumich/RoboticsBuilding"
 keywords:

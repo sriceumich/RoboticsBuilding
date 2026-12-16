@@ -45,7 +45,13 @@ assert images and all(im.packed_file and im.packed_file.size for im in images)
 sky,=[im for im in images if im.name.endswith('.hdr')]
 assert sha256(sky.packed_file.data).digest()==sha256((root/'textures'/sky.name).read_bytes()).digest()
 assert set(cameras)=={p.stem for p in (root/'views').glob('*.png')}
-report=dict(version=bpy.app.version_string,**summary,roof_height=roof,
+notices=['LICENSE','CITATION.cff','textures/SOURCES.md',
+         'textures/Sky.txt','textures/DejaVu.txt','textures/Metal024.txt','textures/Plaster007.txt']
+for filename in notices:
+    text=bpy.data.texts[Path(filename).name]
+    assert not text.filepath and text.as_string()==(root/filename).read_text(encoding='utf-8'),filename
+assert all(scene['Credit']=='Sean Rice, University of Michigan' for scene in bpy.data.scenes)
+report=dict(notices=notices,version=bpy.app.version_string,**summary,roof_height=roof,
             packed_images=sorted(im.name for im in images),
             cameras=cameras,passed=True)
 (root/'checks/blender.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -34,28 +34,111 @@
       "mesh_ceiling": 1378.0
     }
   ],
-  "building_placements": 1692,
-  "building_meshes": 199,
-  "collision_hulls": 7330,
+  "robot_garden_cm": {
+    "treads": [
+      {
+        "module": "garden_tread_01",
+        "x": -1075.11,
+        "y": -1162.58,
+        "hull": 16.0,
+        "mesh": 16.0
+      },
+      {
+        "module": "garden_tread_02",
+        "x": -1109.6,
+        "y": -1171.82,
+        "hull": 29.1,
+        "mesh": 29.1
+      },
+      {
+        "module": "garden_tread_03",
+        "x": -1144.08,
+        "y": -1181.06,
+        "hull": 42.2,
+        "mesh": 42.2
+      },
+      {
+        "module": "garden_tread_04",
+        "x": -1178.56,
+        "y": -1190.3,
+        "hull": 55.3,
+        "mesh": 55.3
+      },
+      {
+        "module": "garden_tread_05",
+        "x": -1213.05,
+        "y": -1199.54,
+        "hull": 68.4,
+        "mesh": 68.4
+      },
+      {
+        "module": "garden_tread_06",
+        "x": -1247.53,
+        "y": -1208.78,
+        "hull": 81.5,
+        "mesh": 81.5
+      },
+      {
+        "module": "garden_tread_07",
+        "x": -1282.01,
+        "y": -1218.02,
+        "hull": 94.6,
+        "mesh": 94.6
+      }
+    ],
+    "ramp": [
+      {
+        "module": "garden_scored_ramp",
+        "x": -1712.77,
+        "y": -177.61,
+        "hull": 14.25,
+        "mesh": 14.25
+      },
+      {
+        "module": "garden_scored_ramp",
+        "x": -1650.05,
+        "y": -411.68,
+        "hull": 45.27,
+        "mesh": 45.27
+      },
+      {
+        "module": "garden_scored_ramp",
+        "x": -1568.04,
+        "y": -717.76,
+        "hull": 85.85,
+        "mesh": 85.85
+      }
+    ],
+    "hurdle": {
+      "module": "garden_field_hurdle",
+      "x": -1038.46,
+      "y": -2130.06,
+      "hull": 156.55,
+      "mesh": 157.25
+    }
+  },
+  "building_placements": 1698,
+  "building_meshes": 207,
+  "collision_hulls": 7451,
   "building_triangles_by_lod": [
-    2625384,
-    383446,
-    184612
+    2681436,
+    399744,
+    186780
   ],
-  "site_placements": 339,
-  "site_meshes": 8,
-  "materials": 49,
+  "site_placements": 368,
+  "site_meshes": 17,
+  "materials": 53,
   "textures": 40,
-  "cameras": 16,
+  "cameras": 17,
   "passed": true,
   "engine": "5.5.4",
-  "module_recipe_sha256": "aa1be65f031e396f707bac632bde0c672934604c3955977bb1110745caba7390",
+  "module_recipe_sha256": "5f98dcd1fbdc2332b74fd1e0185b17656f238942535f9643f2f2784bef00537e",
   "source_sha256": {
-    "LOD0.glb": "0cc0b61e212feef6b13f183f91af957bab468df2f161a756b477a8e535382a93",
-    "LOD1.glb": "392a7542dd115eb88e3e30af282ed4b33285db8694cd5d3645ecdc1dd1613893",
-    "LOD2.glb": "b37b724907a72660d84fb1a1afe466e119a0343156d5172e743568ee04a9dce5",
-    "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
-    "collision.glb": "8f5bb0712046430889133611e5c85a9b6a7b85310ccf4683a87c2a88e88ed17b"
+    "LOD0.glb": "2ed8f67ddcd6ae07c43c4d19f68950609a10688b25855563827fcd30651678a2",
+    "LOD1.glb": "380e80c2b932655948ffe0d5ab46080ef68901eb720362488aa61c3a07f91c71",
+    "LOD2.glb": "3b007242872e7c30b4c3a4bf19cfae7bb1721c1c503234b19d7774d33f04d312",
+    "site.glb": "ddbed058bc12986fe18b4816805f45859d3731b1f75c5a460c5625b711ae86d7",
+    "collision.glb": "11b6cfc28df3745797f0bd1832a0e200bbf7d26232c8597843f6065b9b152811"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -93,20 +176,103 @@
         "mesh_ceiling": 1820.0
       }
     ],
-    "building_placements": 1688,
-    "building_meshes": 198,
-    "collision_hulls": 7330,
+    "robot_garden_cm": {
+      "treads": [
+        {
+          "module": "garden_tread_01",
+          "x": -1075.11,
+          "y": -1162.58,
+          "hull": 16.0,
+          "mesh": 16.0
+        },
+        {
+          "module": "garden_tread_02",
+          "x": -1109.6,
+          "y": -1171.82,
+          "hull": 29.1,
+          "mesh": 29.1
+        },
+        {
+          "module": "garden_tread_03",
+          "x": -1144.08,
+          "y": -1181.06,
+          "hull": 42.2,
+          "mesh": 42.2
+        },
+        {
+          "module": "garden_tread_04",
+          "x": -1178.56,
+          "y": -1190.3,
+          "hull": 55.3,
+          "mesh": 55.3
+        },
+        {
+          "module": "garden_tread_05",
+          "x": -1213.05,
+          "y": -1199.54,
+          "hull": 68.4,
+          "mesh": 68.4
+        },
+        {
+          "module": "garden_tread_06",
+          "x": -1247.53,
+          "y": -1208.78,
+          "hull": 81.5,
+          "mesh": 81.5
+        },
+        {
+          "module": "garden_tread_07",
+          "x": -1282.01,
+          "y": -1218.02,
+          "hull": 94.6,
+          "mesh": 94.6
+        }
+      ],
+      "ramp": [
+        {
+          "module": "garden_scored_ramp",
+          "x": -1712.77,
+          "y": -177.61,
+          "hull": 14.25,
+          "mesh": 14.25
+        },
+        {
+          "module": "garden_scored_ramp",
+          "x": -1650.05,
+          "y": -411.68,
+          "hull": 45.27,
+          "mesh": 45.27
+        },
+        {
+          "module": "garden_scored_ramp",
+          "x": -1568.04,
+          "y": -717.76,
+          "hull": 85.85,
+          "mesh": 85.85
+        }
+      ],
+      "hurdle": {
+        "module": "garden_field_hurdle",
+        "x": -1038.46,
+        "y": -2130.06,
+        "hull": 156.55,
+        "mesh": 157.25
+      }
+    },
+    "building_placements": 1694,
+    "building_meshes": 206,
+    "collision_hulls": 7451,
     "building_triangles_by_lod": [
-      2578012,
-      382790,
-      184520
+      2634064,
+      399088,
+      186688
     ],
-    "site_placements": 339,
-    "site_meshes": 8,
-    "materials": 49,
+    "site_placements": 368,
+    "site_meshes": 17,
+    "materials": 53,
     "textures": 40,
-    "cameras": 16,
+    "cameras": 17,
     "passed": true,
-    "module_recipe_sha256": "80628c757ffd3e91695472f937e85f6983e654c9cb78bcb880bc2fe712f0d0bb"
+    "module_recipe_sha256": "a6e5a9f5ada3308cb503473379ba68f00a27d8e243d9af52d775874ac29064e5"
   }
 }

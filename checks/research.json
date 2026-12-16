@@ -15,7 +15,7 @@
    "mars_apron": -0.014,
    "mars_regolith": 0.65026
   },
-  "floor_probe_0": {
+  "garden_lane": {
    "garden_apron": -0.014,
    "garden_test_lane": 0.002
   }
@@ -37,7 +37,7 @@
     "mars_apron": -0.014,
     "mars_regolith": 0.65096
    },
-   "floor_probe_0": {
+   "garden_lane": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
    }
@@ -58,7 +58,7 @@
     "mars_apron": -0.014,
     "mars_regolith": 0.65361
    },
-   "floor_probe_0": {
+   "garden_lane": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
    }
@@ -79,22 +79,11 @@
     "mars_apron": -0.014,
     "mars_regolith": 0.65493
    },
-   "floor_probe_0": {
+   "garden_lane": {
     "garden_apron": -0.014,
     "garden_test_lane": 0.002
    }
   }
  ],
- "source_floor_probes_gltf": [
-  [
-   -9.14,
-   0.63,
-   -16.92,
-   [
-    -0.01,
-    0.95,
-    0.95
-   ]
-  ]
- ]
+ "source_floor_probes_gltf": []
 }

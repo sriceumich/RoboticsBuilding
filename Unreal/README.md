@@ -2,6 +2,15 @@
 
 Open [RoboticsBuilding.uproject](RoboticsBuilding.uproject) in Unreal Engine 5.5. The default map is [Building](Content/FRB/Building.umap). For Unreal 5.8, open a copy and associate the copy with 5.8. Keep the original for 5.5 users. This is a native content project with no runtime code or external asset dependencies.
 
+[Usage and attribution](../LICENSE)
+
+## Robot Garden
+
+Pilot **Robot Garden elevation** under **FRB / Cameras** in the Outliner to see the course against the curved façade. The camera uses a 24.48 mm equivalent lens and a 1.905 aspect ratio. Switch to **Robot Garden** for a closer look at ground level.
+
+- Search the Outliner for `garden_tread`, `garden_scored_ramp`, `garden_sand_hummocks` or `garden_field_hurdle` to select individual obstacles.
+- Both maps use the same daylight for all cameras. To match the sun direction in the elevation preview, set **Southwest sunlight** to pitch -28.5° and yaw 13.0° in a copy of the map.
+
 ## Fly Lab
 
 Both maps include the first-floor Fly Lab (1010) and its control office (1002). The office desks, cart, rack and services are grouped under **FRB / L1 / control_1002**. To look through the glass from the office, pilot **Fly Lab office** under **FRB / Cameras** in the Outliner. Switch to **Fly Lab** for the inner room, **Flight bench** for the quadrotor or **Flight shaft** to look up through the upper floors.
@@ -13,14 +22,14 @@ The maps share the same static meshes, materials and textures. Load one map at a
 
 | Map | Building placements | Meshes used | Collision hulls | LOD0 triangles | LOD1 triangles | LOD2 triangles |
 |---|---:|---:|---:|---:|---:|---:|
-| [Building](Content/FRB/Building.umap) | 1,692 | 199 | 7,330 | 2,625,384 | 383,446 | 184,612 |
-| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,688 | 198 | 7,330 | 2,578,012 | 382,790 | 184,520 |
+| [Building](Content/FRB/Building.umap) | 1,698 | 207 | 7,451 | 2,681,436 | 399,744 | 186,780 |
+| [RoofHeight](Content/FRB/RoofHeight.umap) | 1,694 | 206 | 7,451 | 2,634,064 | 399,088 | 186,688 |
 
 ## Explore and reuse
 
 - The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Outliner for `research_tank` to select it.
-- Each map has 16 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Robot Garden**, **Mars Yard**, **Eigen Cafe**, **Cafe store**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
-- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude the 339 optional landscape and plaza actors under **FRB / Site**. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
+- Each map has 17 cameras. Other views include **Walking Lab**, **Robot treadmill**, **Mars Yard**, **Eigen Cafe**, **Cafe store**, **South**, **Entrance**, **Hayward approach**, **East doors**, **Forum** and **Atrium**. Play starts above the south approach with Unreal's default flying pawn.
+- Hide the roof and upper floors in the Outliner to expose lower levels. The counts above exclude **FRB / Site**. Its 368 optional actors share 17 meshes and add 1,015,378 triangles of scenery. Hide that folder for a lighter viewport. Site collision is disabled. Both research courses include collision under **FRB / L1 / outdoors**.
 - Use the Static Mesh Editor's LOD selector for a single module. For a whole-scene comparison, run `r.ForceLOD 0`, `r.ForceLOD 1` or `r.ForceLOD 2` in the console. Restore automatic selection with `r.ForceLOD -1`.
 - Under **Content / FRB / Materials**, create a material instance to adjust tint, roughness, metallic response and available texture maps. Normal maps have the green channel flipped for Unreal. NormalScale controls the tangent-space X and Y strengths. Use **Asset Actions → Migrate** on the map or selected assets to bring them and their dependencies into another project.
 - Both maps use dynamic lighting. The lift assemblies and robots are static models.
@@ -49,6 +58,6 @@ Check the report before copying the resulting `Content/FRB` into a new project w
 
 ## Verification
 
-Each editor reopens both maps and checks actor transforms, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. Vertical traces at four positions per map check the Fly Lab floor and ceiling against both the convex collision hulls and the triangle mesh. The reports record their coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
+Each editor reopens both maps and checks actor transforms, camera positions, viewing directions, fields of view, shared meshes, local bounds, all three building LODs, materials, textures and convex collision counts. In each map, vertical traces check all seven garden treads, three points on the scored ramp, the field hurdle and four positions on the Fly Lab floor and ceiling. The hurdle’s metal cap sits 7 mm above the collision surface. Each measurement tests both the collision hulls and the triangle mesh. The reports record their coordinates in Unreal centimetres. These tests use the null renderer. GPU lighting and standalone game builds remain untested.
 
 Both [Unreal 5.5.4](Checks/UE5.5.4.json) and [Unreal 5.8.0](Checks/UE5.8.0.json) passed on Linux. The 5.8 check used the locally installed CARLA engine build with a separate project copy. The assets do not require CARLA.

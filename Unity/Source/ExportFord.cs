@@ -356,6 +356,8 @@ public static class ExportFord
         CameraView("Flight Shaft",new Vector3(5f,1.56f,8.08f),new Vector3(8.42f,9.6f,7.87f),96,false);
         CameraView("Treadmill",new Vector3(2.4f,1.47f,-4),new Vector3(.06f,.85f,-6.54f),38,false);
         CameraView("Robot Garden",new Vector3(6,1.7f,-10.9f),new Vector3(12.95f,.67f,-12.50f),58,false);
+        // 24.48 mm on a 36 mm sensor, cropped to the campus photo's 40:21 aspect.
+        CameraView("West Facade",new Vector3(15.01f,11.65f,-47.96f),new Vector3(3.76f,4.07f,-12),42.21611f,false);
         CameraView("Mars Yard",new Vector3(-109,2.6f,-12),new Vector3(-89.5f,1.68f,-24.5f),37,false);
         CameraView("Front",new Vector3(16,1.73f,31),new Vector3(2,3.76f,19),45,false);
         CameraView("East Doors",new Vector3(-81,1.75f,10),new Vector3(-60,3.89f,-1.48f),42,false);
@@ -390,6 +392,9 @@ public static class ExportFord
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         foreach (string dir in new[]{"Meshes", "Collision", "Materials", "Textures", "Pieces", "Landscape"})
             Directory.CreateDirectory(Root + "/" + dir);
+        var notices = Input("notices");
+        foreach (var file in Directory.EnumerateFiles(notices, "*.txt", SearchOption.AllDirectories))
+            File.Copy(file, Path.Combine(Root, Path.GetRelativePath(notices, file)));
         AssetDatabase.Refresh();
         foreach (var finish in data.materials) FinishAsset(finish);
         Debug.Log("FRB materials " + Materials.Count);

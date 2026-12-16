@@ -3,19 +3,19 @@
   "scene": "Assets/FordRobotics/Showcase.unity",
   "passed": true,
   "flightCeilingMetres": 13.780000686645508,
-  "cameras": 15,
-  "pieces": 199,
-  "instances": 1692,
-  "colliders": 1356,
-  "hulls": 7330,
-  "materials": 49,
-  "albedos": 20,
-  "normalMaps": 17,
-  "metallicSmoothnessMaps": 17,
+  "cameras": 16,
+  "pieces": 207,
+  "instances": 1698,
+  "colliders": 1362,
+  "hulls": 7451,
+  "materials": 53,
+  "albedos": 23,
+  "normalMaps": 18,
+  "metallicSmoothnessMaps": 18,
   "triangles": [
-    2625384,
-    383446,
-    184612
+    2681436,
+    399744,
+    186780
   ],
   "walked": [
     "entrance_lobby",
@@ -41,24 +41,34 @@
     "ford_gallery",
     "ford_lounge"
   ],
+  "packaged_notices_sha256": {
+    "LICENSE.txt": "ff664bdcf214def3ccf4a532a68aa5350c0c4af3e2dcac495bd9628eb16346f8",
+    "CITATION.txt": "290beb78c20c6fcf5b02e0f3aec8e9fbaed0f4ae721022133287f01c39b94a6d",
+    "Textures/SOURCES.txt": "f082040baeab159990a363e55ce1dd802d6c0f735b764485425f820f54cbf9eb",
+    "Textures/Sky.txt": "ecb834f223d7177ec631d81c586c38c198eedb873495bfc31c333e3bcf6ae41b",
+    "Textures/DejaVu.txt": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c",
+    "Textures/Metal024.txt": "a80464280ed74e4e511981e3a02d31c4289a4de363690a083dea3e151be1bd29",
+    "Textures/Plaster007.txt": "29f41866f325e9c3f080a73586b881b8141119620540a75de4c69cc67cb671d7",
+    "ATTRIBUTION.txt": "cac0dfb1e8cf805efcf10317330d3769590d8cbbf613816e7f76c8c35656ebae"
+  },
   "roof_height": {
     "unity": "6000.6.10f1",
     "scene": "Assets/FordRobotics/RoofHeight.unity",
     "passed": true,
     "flightCeilingMetres": 18.200000762939453,
-    "cameras": 15,
-    "pieces": 199,
-    "instances": 1688,
-    "colliders": 1352,
-    "hulls": 7330,
-    "materials": 49,
-    "albedos": 20,
-    "normalMaps": 17,
-    "metallicSmoothnessMaps": 17,
+    "cameras": 16,
+    "pieces": 207,
+    "instances": 1694,
+    "colliders": 1358,
+    "hulls": 7451,
+    "materials": 53,
+    "albedos": 23,
+    "normalMaps": 18,
+    "metallicSmoothnessMaps": 18,
     "triangles": [
-      2578012,
-      382790,
-      184520
+      2634064,
+      399088,
+      186688
     ],
     "walked": [
       "entrance_lobby",
@@ -84,14 +94,14 @@
       "ford_gallery",
       "ford_lounge"
     ],
-    "recipe_sha256": "80628c757ffd3e91695472f937e85f6983e654c9cb78bcb880bc2fe712f0d0bb"
+    "recipe_sha256": "a6e5a9f5ada3308cb503473379ba68f00a27d8e243d9af52d775874ac29064e5"
   },
   "sha256": {
-    "LOD0.glb": "0cc0b61e212feef6b13f183f91af957bab468df2f161a756b477a8e535382a93",
-    "LOD1.glb": "392a7542dd115eb88e3e30af282ed4b33285db8694cd5d3645ecdc1dd1613893",
-    "LOD2.glb": "b37b724907a72660d84fb1a1afe466e119a0343156d5172e743568ee04a9dce5",
-    "collision.glb": "8f5bb0712046430889133611e5c85a9b6a7b85310ccf4683a87c2a88e88ed17b",
-    "site.glb": "7a78a3f40a3b09f4c738db7575135eacff0c5c3d5dd007203e00bc1956e843ca",
-    "FordRobotics.unitypackage": "e55687ecae7b0b9be4a3c50951e3e6a35c4ebcff5708b6c4b8973a93e4dace22"
+    "LOD0.glb": "2ed8f67ddcd6ae07c43c4d19f68950609a10688b25855563827fcd30651678a2",
+    "LOD1.glb": "380e80c2b932655948ffe0d5ab46080ef68901eb720362488aa61c3a07f91c71",
+    "LOD2.glb": "3b007242872e7c30b4c3a4bf19cfae7bb1721c1c503234b19d7774d33f04d312",
+    "collision.glb": "11b6cfc28df3745797f0bd1832a0e200bbf7d26232c8597843f6065b9b152811",
+    "site.glb": "ddbed058bc12986fe18b4816805f45859d3731b1f75c5a460c5625b711ae86d7",
+    "FordRobotics.unitypackage": "af7210752250c09ab7e032608007142aa75d0dc0b994d2026d56fec8468c594a"
   }
 }

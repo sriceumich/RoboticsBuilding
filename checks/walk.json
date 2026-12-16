@@ -12,25 +12,25 @@
    "level": 1,
    "portals": 52,
    "connected": 52,
-   "component_m2": 2601.76
+   "component_m2": 2601.78
   },
   {
    "level": 2,
    "portals": 65,
    "connected": 65,
-   "component_m2": 1947.69
+   "component_m2": 1947.59
   },
   {
    "level": 3,
    "portals": 65,
    "connected": 65,
-   "component_m2": 1946.39
+   "component_m2": 1946.29
   },
   {
    "level": 4,
    "portals": 53,
    "connected": 53,
-   "component_m2": 2178.1
+   "component_m2": 2177.96
   }
  ],
  "maize_stairs": [

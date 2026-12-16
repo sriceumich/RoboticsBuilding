@@ -9,7 +9,7 @@ import shapely as sh
 from geometry import Kit,rot,BOX,ROOT,Part
 import json
 from partitions import xy,PX,Z
-import lifts,entries,flight_stair,flight_room
+import lifts,entries,flight_stair,flight_room,garden_wall
 
 # Survey of the south curtain-wall baseline and west recess taken off AC-02.
 SOUTH=[(70,774),(153,776),(235,772),(318,762),(402,746),(486,724),
@@ -54,12 +54,19 @@ def envelope(i):
         sections.append((kind,divide(pts,pitch) if pitch else pts))
     if lower:
         run('base',[(191,144),(204,175),(220,230)])
-        for start,end,kind in [(230,378,'high_sill'),(378,396,'garden_pair'),(396,432,'base'),
-                               (432,512,'high_sill'),(512,524,'service_leaf'),(524,542,'base')]:
+        # AC-01 has a single door, a double vestibule and a further
+        # single door. The high glazing continues over all three openings.
+        for start,end,kind in [(230,260,'plinth'),(260,271,'vent'),(271,283,'single'),
+                               (283,378,'sill'),(378,396,'double'),(396,499,'sill'),
+                               (499,512,'vent'),(512,524,'single'),(524,542,'plinth')]:
             line=west(start,end)
-            run(kind,[line[0],line[-1]] if kind in ('garden_pair','service_leaf') else line)
-    else:run('ribbon',west(230,542))
-    run('base' if lower else 'ribbon',west(542,621))
+            run('west_'+kind,[line[0],line[-1]] if kind in ('single','double') else line)
+        run('west_plinth',west(542,621))
+    else:
+        for line in (west(230,542),west(542,621)):
+            for a,b in segments(line):
+                kind='west_ribbon' if 262<=(a[1]+b[1])/2<=520 else 'west_blank'
+                run(kind,[a,b])
     run('podium' if lower else 'clear',[(88,621),(158,705)],16)
     if lower:
         run('base',[(158,705),(166,714),(180,702)])
@@ -109,6 +116,8 @@ def slab(i, roof_height=False):
     return sh.set_precision(p,.001)
 
 def facade_panel(m,kind,w,h):
+    if kind.startswith('west_'):
+        return garden_wall.panel(m,kind[5:],w,h)
     def b(c,y,z,d,a,length=None,x=0,solid=False):
         m.box(c,(x,y,z), (w if length is None else length,d,a), solid=solid)
     if kind in ('base','ribbon','high_sill'):

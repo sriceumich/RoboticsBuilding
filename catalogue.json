@@ -13,12 +13,12 @@
     "LOD1.glb",
     "LOD2.glb"
    ],
-   "placements": 1692,
-   "unique_assets": 199,
+   "placements": 1698,
+   "unique_assets": 207,
    "triangles": [
-    2625384,
-    383446,
-    184612
+    2681436,
+    399744,
+    186780
    ],
    "storeys": 4,
    "size_m": [
@@ -36,9 +36,9 @@
    "kind": "architecture",
    "finish": "realistic",
    "parts": 2,
-   "triangles": 384,
-   "hulls": 95,
-   "sha256": "d4db97966b27eea00616382918bfd2d5fc782d1e08ce1d53eb706f175092654b"
+   "triangles": 392,
+   "hulls": 97,
+   "sha256": "67106de6853d81f04773e629485f23f9be1f5cb5db48a28e803684e574f3e229"
   },
   "frb_base_3672_5180": {
    "file": "pieces/frb_base_3672_5180.glb",
@@ -58,68 +58,86 @@
    "hulls": 1,
    "sha256": "1a20b0e4c343a134a97fc4788eef630d46ad4ada5f1c016d5b865f307b9e9756"
   },
-  "frb_high_sill_1808_5180": {
-   "file": "pieces/frb_high_sill_1808_5180.glb",
+  "frb_west_plinth_1664_5180": {
+   "file": "pieces/frb_west_plinth_1664_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 7,
+   "triangles": 84,
+   "hulls": 1,
+   "sha256": "deb0e2f5be376d28e9202c17cbec77469292825a18c3bdab1e6c7df154a3b455"
+  },
+  "frb_west_vent_1216_5180": {
+   "file": "pieces/frb_west_vent_1216_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 26,
+   "triangles": 312,
    "hulls": 3,
-   "sha256": "f61398035f6365f2a6812ff5bfeeb57fb917cd74cb47e0a77c9377f8a4214f65"
+   "sha256": "034fd3022252aa738269ccce953bfa20f9438b0e180db9e5fe020478dee4e1d6"
   },
-  "frb_garden_pair_2016_5180": {
-   "file": "pieces/frb_garden_pair_2016_5180.glb",
+  "frb_west_single_1320_5180": {
+   "file": "pieces/frb_west_single_1320_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 42,
-   "triangles": 1040,
-   "hulls": 7,
-   "sha256": "4001a33b8a4a8ff910f6b615e101a135849059c75d928aaa45d8002949aa72d0"
+   "parts": 41,
+   "triangles": 760,
+   "hulls": 10,
+   "sha256": "e4edbc809f8e43caa5aee8c448d5196641b18dfdc2e556f81e8af9a5f0a13e24"
   },
-  "frb_base_2048_5180": {
-   "file": "pieces/frb_base_2048_5180.glb",
+  "frb_west_sill_1736_5180": {
+   "file": "pieces/frb_west_sill_1736_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
-   "hulls": 1,
-   "sha256": "3c534d3d2ffa9601109410a1b1dca62aa9e9b7431f57f4bf44a9921f8e0439a4"
-  },
-  "frb_high_sill_1928_5180": {
-   "file": "pieces/frb_high_sill_1928_5180.glb",
-   "kind": "architecture",
-   "finish": "realistic",
-   "parts": 9,
-   "triangles": 108,
+   "parts": 16,
+   "triangles": 192,
    "hulls": 3,
-   "sha256": "7477fbd8be4fa3c6ac591ee0809cdd64f637a259e04f19deabb5067b9c9de572"
+   "sha256": "7e43aec1cb32d83f30cb8588fd062f7139edecb4b28cc7335b32e4d5f98c4579"
   },
-  "frb_service_leaf_1456_5180": {
-   "file": "pieces/frb_service_leaf_1456_5180.glb",
+  "frb_west_double_2016_5180": {
+   "file": "pieces/frb_west_double_2016_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 31,
-   "triangles": 640,
-   "hulls": 8,
-   "sha256": "0f05ab468d04a165ebaa3051dcf1add04c2ef6379c733dfb143b369cf2d7184f"
+   "parts": 53,
+   "triangles": 1172,
+   "hulls": 9,
+   "sha256": "0a48ce13b5cedd5d7a0b3fc1fd1e9a07626bd1131ff316034b74c9a182043367"
   },
-  "frb_base_2272_5180": {
-   "file": "pieces/frb_base_2272_5180.glb",
+  "frb_west_vent_1576_5180": {
+   "file": "pieces/frb_west_vent_1576_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
+   "parts": 26,
+   "triangles": 312,
+   "hulls": 3,
+   "sha256": "0b2908f1fca191603f6a5e948d1b634ec83cd39b50c3567685602706d95ecbba"
+  },
+  "frb_west_single_1456_5180": {
+   "file": "pieces/frb_west_single_1456_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 41,
+   "triangles": 760,
+   "hulls": 10,
+   "sha256": "6172cbd6a3df9ffb4321f2586c79879aa512c207a7de357236ed2f6af5142fea"
+  },
+  "frb_west_plinth_2272_5180": {
+   "file": "pieces/frb_west_plinth_2272_5180.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 7,
+   "triangles": 84,
    "hulls": 1,
-   "sha256": "d045434c8cf5b23cb3a887b693b1b70d65e349d1e38751f7167cd1573ca863db"
+   "sha256": "dc230e9511ac48d60f8ee653e7b1e80bb8f0fd8cc4c62a43451ca54412ce417c"
   },
-  "frb_base_1912_5180": {
-   "file": "pieces/frb_base_1912_5180.glb",
+  "frb_west_plinth_1912_5180": {
+   "file": "pieces/frb_west_plinth_1912_5180.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 5,
-   "triangles": 60,
+   "parts": 7,
+   "triangles": 84,
    "hulls": 1,
-   "sha256": "d60b17b931b263e41632280598083ec47d8d4353614ea1a58d90c0dcf4810577"
+   "sha256": "4cdb4dccfae2217a10a1f9b5880447e1169b910be7310205e169558e71347558"
   },
   "frb_podium_1704_5180": {
    "file": "pieces/frb_podium_1704_5180.glb",
@@ -418,32 +436,50 @@
    "hulls": 169,
    "sha256": "97afdf1d1099bc930ddc848314f9d4ff88b499536b8dc57e83b17dec8c2fc4a3"
   },
-  "frb_ribbon_1792_4420": {
-   "file": "pieces/frb_ribbon_1792_4420.glb",
+  "frb_west_blank_1792_4420": {
+   "file": "pieces/frb_west_blank_1792_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 15,
-   "triangles": 180,
-   "hulls": 6,
-   "sha256": "7591b6d2b83c97caf55847d68729535d581f816ed120987b8bc342fc3845e930"
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 1,
+   "sha256": "083ecc374477ce679ca16f9d0a2e9c319a73c8b2e0a13dc25a7c1041ff75e86c"
   },
-  "frb_ribbon_1784_4420": {
-   "file": "pieces/frb_ribbon_1784_4420.glb",
+  "frb_west_blank_1784_4420": {
+   "file": "pieces/frb_west_blank_1784_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 15,
-   "triangles": 180,
-   "hulls": 6,
-   "sha256": "b18f20360a1b76b0b44bda183805f55d0040bab622199c7ff27b9d1b1fa3aacc"
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 1,
+   "sha256": "b8897433498d74bdfa8a1518f50395b69f8742b63002cb7f5d71ba9c5b3c65b3"
   },
-  "frb_ribbon_1912_4420": {
-   "file": "pieces/frb_ribbon_1912_4420.glb",
+  "frb_west_ribbon_1784_4420": {
+   "file": "pieces/frb_west_ribbon_1784_4420.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 15,
-   "triangles": 180,
-   "hulls": 6,
-   "sha256": "aba523baa5c95c414cc372d57310933daa11ad3142f82808a3e9e13012337a04"
+   "parts": 32,
+   "triangles": 384,
+   "hulls": 3,
+   "sha256": "397d14c1771791a22f83b7c6564374d50801add2fa7a886e5fd0faf5708d7ddd"
+  },
+  "frb_west_ribbon_1792_4420": {
+   "file": "pieces/frb_west_ribbon_1792_4420.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 32,
+   "triangles": 384,
+   "hulls": 3,
+   "sha256": "33bbc17aca8d95b0c8dda79eb8b8e0286dcee48c1149874879d3c50b80ffd782"
+  },
+  "frb_west_blank_1912_4420": {
+   "file": "pieces/frb_west_blank_1912_4420.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 12,
+   "triangles": 144,
+   "hulls": 1,
+   "sha256": "8be55a9f8dadb6ce3829bb5437a7cc546e0c9943c3f6cdafe0f55201a452c759"
   },
   "frb_clear_1704_4420": {
    "file": "pieces/frb_clear_1704_4420.glb",
@@ -1674,9 +1710,9 @@
    "kind": "architecture",
    "finish": "realistic",
    "parts": 1,
-   "triangles": 92,
-   "hulls": 22,
-   "sha256": "ccb97c0066382e84b40587e0d6f66693d66c9484d3a757339dbd510fd594ee68"
+   "triangles": 100,
+   "hulls": 24,
+   "sha256": "7807c76c4548c999166718050394c6ec7ba5316dffe8432bc2c491990ee706c1"
   },
   "mars_apron": {
    "file": "pieces/mars_apron.glb",
@@ -1718,19 +1754,19 @@
    "file": "pieces/garden_test_lane.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 9,
-   "triangles": 212,
+   "parts": 23,
+   "triangles": 572,
    "hulls": 30,
-   "sha256": "7f035496b7a38d4d2734cc70b7573c84d339cfd64fcfe86f8711f3eabe91de16"
+   "sha256": "652e18f61cad4b303b59410ea8090ae6925646736038db31098c45884f63f44d"
   },
   "garden_cobbles": {
    "file": "pieces/garden_cobbles.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 108,
-   "triangles": 7776,
-   "hulls": 12,
-   "sha256": "ff1f36a751929e4f1d893517abe8d0ffd9312df600d5540bca92a2aabd553750"
+   "parts": 512,
+   "triangles": 36864,
+   "hulls": 7,
+   "sha256": "5c79eb05e3ded18762a9eeaf20ca1356718a4be54463ea7c239c4ee4f8fff193"
   },
   "garden_tread_01": {
    "file": "pieces/garden_tread_01.glb",
@@ -1795,14 +1831,50 @@
    "hulls": 22,
    "sha256": "4143e2c65422a93ab0eda7714f521ec37e442dc3883f53e423eb69da45a4a6f3"
   },
+  "garden_scored_ramp": {
+   "file": "pieces/garden_scored_ramp.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 19,
+   "triangles": 968,
+   "hulls": 128,
+   "sha256": "b1a38113169df24f1b281ad6085f8cd7a6a54283bddb6e4f687890f556169e43"
+  },
+  "garden_sand_hummocks": {
+   "file": "pieces/garden_sand_hummocks.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 82,
+   "triangles": 8976,
+   "hulls": 226,
+   "sha256": "bf072e3b39afd3eebc60d124dc0515343106dfbcf197df11b21c3c2634574430"
+  },
+  "garden_field_hurdle": {
+   "file": "pieces/garden_field_hurdle.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 26,
+   "triangles": 632,
+   "hulls": 4,
+   "sha256": "fab8b0ebc2ae429c65a64e9c9d49e79681c7ee429d603f911882efb246282841"
+  },
   "garden_retaining_wall": {
    "file": "pieces/garden_retaining_wall.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 3,
-   "triangles": 1776,
-   "hulls": 41,
-   "sha256": "49bdffdaad6b82c86a5e8104960dd5ffea09cdbeb051b6521d4daa8d1eb09f0c"
+   "parts": 57,
+   "triangles": 2424,
+   "hulls": 68,
+   "sha256": "663643861d6087bc590075f0d44948d151d1bb54b24108d867d0252c39852056"
+  },
+  "garden_bank_boulders": {
+   "file": "pieces/garden_bank_boulders.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 53,
+   "triangles": 3816,
+   "hulls": 14,
+   "sha256": "efba5ad648abc5d28708b9ad4593ebb8e2cae03763a2cda1b46b2743447c5b50"
   },
   "garden_prairie_clump": {
    "file": "pieces/garden_prairie_clump.glb",

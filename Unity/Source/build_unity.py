@@ -22,7 +22,13 @@ UNITY_VERSION = "6000.6.10f1"
 MODULES = ("ai", "physics", "imageconversion", "jsonserialize")
 INPUTS = ("LOD0.glb", "LOD1.glb", "LOD2.glb", "collision.glb", "site.glb")
 ROOF = KIT / "variants/roof_height.json"
-PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden",
+NOTICES = {
+    "LICENSE": "LICENSE.txt",
+    "CITATION.cff": "CITATION.txt",
+    "textures/SOURCES.md": "Textures/SOURCES.txt",
+    **{f"textures/{name}.txt": f"Textures/{name}.txt" for name in ("Sky", "DejaVu", "Metal024", "Plaster007")},
+}
+PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height")
 
 
@@ -47,6 +53,15 @@ def require(condition, explanation):
         raise ValueError(explanation)
 
 
+def package_notices():
+    """Make the project's usage and attribution notice easy to find beside the full license."""
+    files = {dest: (KIT / src).read_bytes() for src, dest in NOTICES.items()}
+    terms, separator, _ = files["LICENSE.txt"].partition(b"\nAttribution-NonCommercial 4.0 International")
+    require(separator and b"Copyright" in terms and b"Attribution" in terms, "Check the LICENSE preamble")
+    files["ATTRIBUTION.txt"] = terms
+    return files
+
+
 def alternate_layout(recipe, models):
     """Reuse the same indexed mesh, LOD and collider library for the taller Fly Lab."""
     lookup = {m['name']: i for i, m in enumerate(models['meshes'])}
@@ -64,6 +79,10 @@ def alternate_layout(recipe, models):
 def stage(out):
     """Make a temporary flat table of offsets for Unity's built-in JsonUtility."""
     out.mkdir(parents=True, exist_ok=True)
+    for destination, content in package_notices().items():
+        path = out / "notices" / destination
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
     materials = {}
     table = []
     hashes = {}
@@ -226,6 +245,10 @@ def collect(data, hashes, output):
     require(sha256(ROOF.read_bytes()).hexdigest() == alternate['recipe_sha256'], 'Roof recipe changed during export')
     for filename, digest in hashes.items():
         require(sha256((KIT / filename).read_bytes()).hexdigest() == digest, filename + ' changed during export')
+    report["packaged_notices_sha256"] = {}
+    for destination, content in package_notices().items():
+        require((data / "notices" / destination).read_bytes() == content, destination + " changed during export")
+        report["packaged_notices_sha256"][destination] = sha256(content).hexdigest()
     report['roof_height'] = alternate
     report['sha256'] = {**hashes, PACKAGE: sha256((data / PACKAGE).read_bytes()).hexdigest()}
     output.mkdir(parents=True, exist_ok=True)

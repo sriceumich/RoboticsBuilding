@@ -9,6 +9,7 @@ import shapely as sh
 ROOT=Path(__file__).resolve().parent
 # sRGB tint, perceptual roughness, metallic, opacity, optional scanned base
 COLORS={
+    'garden_metal':('827e7b',.49,.58,1,'Metal024'),
     'mirror':('ededec',.087,.96),'cranberry':('9d302b',.49,0),'mars_soil':('ffddd8',1.,0,1,'red_dirt_mud_01'),
     'mars_stone':('ffe9e6',.98,0,1,'rock_face_03'),'yard_gravel':('f4eee7',.92,0,1,'gravel_floor_02'),
     'yard_sand':('faf6e9',.96,0,1,'sandy_gravel_02'),'yard_grass':('adcf84',1.,0,1,'grass_ground'),

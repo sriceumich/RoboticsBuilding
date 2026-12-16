@@ -1,6 +1,10 @@
 # Ford Robotics Building in Unity
 
+Sean Rice · University of Michigan · [Usage and license](../LICENSE) · [How to cite](../README.md#how-to-cite)
+
 Import [FordRobotics.unitypackage](FordRobotics.unitypackage) into a **Built-In Render Pipeline** project using **Assets → Import Package → Custom Package**. Select the entire package and open one of the scenes in `Assets/FordRobotics/`.
+
+If you use the kit in your work, please credit Sean Rice, University of Michigan. The [license](../LICENSE) includes additional permission for University of Michigan use. After import, you’ll find the suggested credit in `ATTRIBUTION.txt`, the full terms in `LICENSE.txt` and the citation in `CITATION.txt`. The `Textures` folder includes the [source credits](../textures/SOURCES.md) as `SOURCES.txt` alongside the font and material notices.
 
 | Scene | Building prefab | Fly Lab | Opening camera |
 |---|---|---|---|
@@ -17,7 +21,11 @@ To switch views, disable the active camera component and enable a camera from th
 | Atrium and retail | Atrium, Forum, Eigen, Coolers |
 | Walk Lab | Walk Lab, Treadmill |
 | Fly Lab | Fly Lab, Fly Office, Flight Shaft |
-| Outdoor testing | Robot Garden, Mars Yard |
+| Outdoor testing | West Facade, Robot Garden, Mars Yard |
+
+![Robot Garden and the west side of the building in Unity](west_facade.png)
+
+Choose **West Facade** for the view along the curved wall. Set the Game view to 40:21 to match the image above. Choose **Robot Garden** to inspect the course from ground level.
 
 | [Fly Lab](fly_lab.png) | [Fly Lab office](fly_office.png) |
 |---|---|
@@ -40,8 +48,8 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 1,692 | 2,625,384 | 383,446 | 184,612 | 1,356 |
-| Roof height | 1,688 | 2,578,012 | 382,790 | 184,520 | 1,352 |
+| Showcase | 1,698 | 2,681,436 | 399,744 | 186,780 | 1,362 |
+| Roof height | 1,694 | 2,634,064 | 399,088 | 186,688 | 1,358 |
 
 ## Rebuild and verify
 
@@ -53,6 +61,6 @@ python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 
 Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 22 navigation routes, including separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels and material bindings. They also compare every imported notice byte for byte with its source file. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 22 navigation routes, including separate destinations for 1002 and 1010. The temporary NavMesh bake uses a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size. Bake your own navigation data for your project’s agents.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)

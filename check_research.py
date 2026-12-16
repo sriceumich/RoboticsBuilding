@@ -66,6 +66,9 @@ def sample(path,points):
 
 def main():
     points={name:locate(*pin) for name,pin in PINS.items()}
+    # Keep the 1.1.1 KitCheck miss as a fixed regression sample even
+    # when a new navigation bake chooses a different set of points.
+    points['garden_lane']=(-9.14,16.92)
     report=json.loads((ROOT/'checks/unity/report.json').read_text())
     probes=report['floor_cover']['spots_gltf_with_tri_y']
     for i,(x,y,z,_) in enumerate(probes):points['floor_probe_'+str(i)]=(x,-z)
@@ -83,6 +86,9 @@ def main():
             markers[name]=dict(lat_lon=PINS[name],plan_xy_m=[round(x,5),round(y,5)],
                 gltf_xyz_m=[round(x,5),z,round(-y,5)],unity_xyz_m=[round(-x,5),z,round(-y,5)],
                 unreal_xyz_cm=[round(x*100,3), round(-y*100,3), round(z*100,3)])
+        elif name=='garden_lane':
+            assert surface=='garden_test_lane' and z==.002 and heights==[z]*3
+            assert collision[name]['garden_apron']==-.014
         else:
             assert 'garden_test_lane' in collision[name] and 'garden_apron' in collision[name]
         print(name, surface, 'physical',z, 'visual',heights)

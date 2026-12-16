@@ -153,6 +153,7 @@ lamp('Fly diffuse','AREA',(-8.6,-8.12,5),(-9.22,-7.27,0),402,(.94,.97,1.),4.1,Tr
 lamp('Counter','AREA',(6.06,-21.04,2.73),(6.36,-21.75,1.67),70,(1,.945,.84),2.46,True)
 lamp('Merchandise','AREA',(11.34,-19.48,2.82),(12.11,-20.9,1.38),69,(1,.965,.92),2.15,True)
 views={
+ 'garden_elevation':((-15.01,47.96,11.65),(-3.76,12,4.07),24.48,0,1.905),
  'garden_axis':((-12.6,.25,1.55),(-11.37,12.6,.88),21,0,1.72),
  'mars_course':((90.3,14.23,1.34),(93.23,25.16,.61),24,0,1.77),
  'concrete':((23.52,-15.27,.575),(23.92,-15.83,0),38,0,1.6),
@@ -211,7 +212,12 @@ def compose(name):
     sc.render.filepath=str(OUT/(name+'.png'))
     bg.inputs[1].default_value=.97 if inside else .86
     sun.data.energy=2.6 if inside else 3.15
-    look(sun,(43,-45,45) if name in ('atrium','portal') else (-31,-55,45),(0,0,0))
+    direction=(43,-45,45) if name in ('atrium','portal') else (-31,-55,45)
+    if name=='garden_elevation':
+        direction=(-52,12,29)
+        sun.data.energy=4.2
+        sc.view_settings.exposure=.35
+    look(sun,direction,(0,0,0))
 def add_roof_scene():
     # Each placement shares its original mesh. Read the same alternate recipe
     # as the native editors so changes to the assembly never need hand copying.
@@ -273,6 +279,16 @@ if not fast:
                 v.shading.color_type='MATERIAL'
                 v.overlay.show_extras=False
                 v.overlay.show_floor=False
+    # Internal text blocks survive sending the blend file on its own.
+    for filename in ['LICENSE','CITATION.cff','textures/SOURCES.md',
+                     'textures/Sky.txt','textures/DejaVu.txt','textures/Metal024.txt',
+                     'textures/Plaster007.txt']:
+        notice=bpy.data.texts.new(Path(filename).name)
+        notice.use_fake_user=True
+        notice.write((ROOT/filename).read_text(encoding='utf-8'))
+    for scene in (sc,roof):
+        scene['Credit']='Sean Rice, University of Michigan'
+        scene['Terms']='See LICENSE and CITATION.cff in the Text Editor'
     bpy.ops.file.pack_all()
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Ford_Robotics.blend'),compress=True)

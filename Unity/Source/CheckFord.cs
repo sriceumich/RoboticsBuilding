@@ -96,7 +96,9 @@ public static class CheckFord
         var old = RenderTexture.active;
         // Matched square views preserve the office, shaft and upper galleries in both layouts.
         bool shaft = camera.name == "Flight Shaft";
-        var frame = RenderTexture.GetTemporary(shaft ? 1440 : 1920,shaft ? 1440 : 1080,
+        // The west camera follows the 40:21 framing of the Robot Garden reference.
+        int height = shaft ? 1440 : camera.name == "West Facade" ? 1008 : 1080;
+        var frame = RenderTexture.GetTemporary(shaft ? 1440 : 1920, height,
                                                24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Default,4);
         try
         {
@@ -199,14 +201,14 @@ public static class CheckFord
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
         foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Walk Lab", "Fly Lab", "Fly Office",
-                                    "Flight Shaft", "Treadmill", "Robot Garden", "Mars Yard", "Front",
+                                    "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
                                     "East Doors", "Coolers", "Forum"})
         {
             var view = GameObject.Find(name).GetComponent<Camera>();
             Require(view && view.enabled == (name == primary), "Camera not configured " + name);
             ++report.cameras;
             if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Walk Lab"
-                || name == "Robot Garden" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
+                || name == "Robot Garden" || name == "West Facade" || name == "Fly Lab" || name == "Fly Office" || name == "Flight Shaft"))
                 Render(view,Input(name.ToLowerInvariant().Replace(" ","_")+".png"));
         }
         Navigate(b,e,report);
@@ -218,6 +220,13 @@ public static class CheckFord
     public static void Run()
     {
         Require(AssetDatabase.IsValidFolder(Root),"The .unitypackage was not imported");
+        var notices = Input("notices");
+        foreach (var file in Directory.EnumerateFiles(notices, "*.txt", SearchOption.AllDirectories))
+        {
+            var path = Root + "/" + Path.GetRelativePath(notices, file).Replace('\\', '/');
+            var notice = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+            Require(notice && notice.bytes.SequenceEqual(File.ReadAllBytes(file)), "Missing or altered notice " + path);
+        }
         CheckScene(false);
         CheckScene(true);
         Debug.Log("FRB clean import passed");

@@ -1,16 +1,56 @@
 RoboticsBuilding
 Copyright 2026 Sean Rice
 
-You're welcome to use and adapt RoboticsBuilding for non-commercial
-projects under Creative Commons Attribution-NonCommercial 4.0 International
-(CC BY-NC 4.0). When you share it, please credit Sean Rice, University of
-Michigan, link to the project and license below, and mention any changes
-you made.
-
 https://github.com/sriceumich/RoboticsBuilding
+
+Noncommercial use
+
+Everyone, including other universities and research departments, may
+use, copy, adapt and share this model and kit for noncommercial purposes
+under Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0). This includes teaching, research and publication.
 https://creativecommons.org/licenses/by-nc/4.0/
 
-This license covers the original work in this repository. Third-party
+Additional permission for the University of Michigan
+
+Sean Rice also grants the University of Michigan and its current
+employees and students permission to use, copy, adapt and share the
+model and kit for any official University of Michigan business,
+including sponsored work. This covers research, teaching, operations
+and publications, including when the University's own use would be
+commercial. No separate request is needed.
+
+Current University of Michigan employees and students may use the
+model in their research and include it and its renderings in papers,
+theses, presentations and other publications, including work published
+through commercial journals. Publishers may reproduce the credited
+material as part of those publications.
+
+Commercial use outside University of Michigan business is prohibited.
+The additional permission gives sponsors, collaborators, publishers
+and other third parties no independent right to use the model
+commercially. It does not cover an employee's or student's private
+commercial work.
+
+Attribution
+
+Please credit Sean Rice, University of Michigan, in publications and
+other shared work. Include the project and license links above, retain
+the notices required by CC BY-NC 4.0 and indicate any changes. A figure
+caption, references section or credits page is a good place for this.
+For example, you can use the following credit and add any changes.
+
+Ford Motor Company Robotics Building Kit, Sean Rice, University of
+Michigan. https://github.com/sriceumich/RoboticsBuilding
+CC BY-NC 4.0 with additional permission for University of Michigan use.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+The additional permission is separate from the public license below.
+It waives the noncommercial restriction only for the uses described
+above. All other applicable conditions, including attribution, remain
+in effect.
+
+These permissions cover the original work in this repository. Third-party
 materials retain their own terms as described in textures/SOURCES.md.
 University and company names identify the building. No endorsement or
 rights in trademarks are granted.

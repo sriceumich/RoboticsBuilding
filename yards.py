@@ -183,6 +183,57 @@ def course_steps(k):
                 m.beam('charcoal',(*a,top-.133),(*a,top-.004),.009,.01)
         place(k,m,garden(-.88,0),angle=ANGLE)
 
+def garden_ramp(k):
+    # South extension of the cast steps. Hold the south run planar so each
+    # score follows the actual slope at every resolution.
+    m=k.part('garden_scored_ramp')
+    def ramp(s,t):
+        return -3.02+(3.68-1.93*t*t)*s,-12+9.32*t,.047+.895*min(1,t/.75)
+    hill(m,'yard_concrete',ramp,[(8,32),(6,16),(4,8)][k.lod],-.137,(4,16))
+    if k.lod<2:
+        for i in range(7):
+            x=-2.22+i*.245
+            a,b=[(x,y,z-.004) for _,y,z in (ramp(0,.245),ramp(0,.427))]
+            m.beam('charcoal',a,b,.043,.014)
+            if not k.lod:
+                m.beam('concrete',np.add(a,[.026,0,.004]),np.add(b,[.026,0,.004]),.009,.01)
+        for t in (.125,.5,.75,.875):
+            m.beam('charcoal',ramp(.006,t),ramp(.994,t),.011,.008)
+    place(k,m,garden(0,0),angle=ANGLE)
+
+def sand(u,v):
+    # Corrugated sand approach, fading at the edge of the crushed rock.
+    x,y=-2.95+3.71*u,6.58+4.56*v
+    h=(.35+.11*cos(6*u+14*v)+.145*sin(19*v-1.9*u))*sin(pi*u)*sin(pi*v)
+    return x,y,.018+h
+
+def garden_hurdle(k):
+    m=k.part('garden_sand_hummocks')
+    hill(m,'yard_sand',sand,[(28,48),(14,24),(7,12)][k.lod],-.102,(6,18))
+    rng=Random(1254)
+    for i in range((100,35,12)[k.lod]):
+        x,y,z=sand(rng.uniform(.07,.94),rng.uniform(.05,.96))
+        if abs(y-9.35)<.36:continue
+        r=rng.uniform(.15,.35) if i<12 else rng.uniform(.04,.115)
+        rock(m,'mars_stone' if i%3 else 'yard_gravel',(x,y,z),r,780+i,i<12)
+    place(k,m,garden(0,0),angle=ANGLE)
+    m=k.part('garden_field_hurdle')
+    for d in (-1,1):
+        x=1.04*d
+        m.box('satin',(x,0,.78),(.208,.251,1.582))
+        if k.lod<2:
+            m.box('graphite',(x,0,.087),(.36,.41,.173),solid=False)
+            m.box('aluminium',(x,0,1.574),(.219,.257,.026),solid=False)
+            if not k.lod:
+                for y in (-.126,.126):
+                    for z in (.711,.862,1.385,1.521):
+                        m.rod('steel',(x,y,z),(x,y*1.077,z),.015,8)
+    for z in (.78,1.45):
+        m.box('satin',(0,0,z),(1.89,.155,.231))
+        if k.lod<2:
+            m.box('aluminium',(0,0,z+.114),(1.89,.161,.017),solid=False)
+    place(k,m,garden(-1.04,9.35),angle=ANGLE)
+
 def garden_bed(k):
     m=k.part('garden_test_lane')
     # Separate quiet strips for crushed rock, exposed sand and the stepping area.
@@ -192,27 +243,62 @@ def garden_bed(k):
     edge=[garden(.24*sin(i*.70)+1.39,-10+.91*i) for i in range(23)]
     m.plate('yard_sand',sh.Polygon([garden(-3.25,-11.32),garden(.82,-11.32),*edge,
                                     garden(.82,11.2),garden(-3.20,11.2)]),-.072,.014)
+    # Darker bedding beneath the mixed stones, beside a pale gravel verge.
+    ribbon=[(1.19+.23*sin(.82*v)+.57*exp(-((v-5.44)/.93)**2),v)
+            for v in np.linspace(-10.1,10,26)]
+    outline=[garden(u,v) for u,v in ribbon]+[garden(u+.805,v) for u,v in reversed(ribbon)]
+    m.plate('charcoal',sh.Polygon(outline),-.052,.017,False)
     rail(m,'yard_concrete',list(poly.exterior.coords),.008,.124,.086)
+    if k.lod<2:
+        # Saw cuts in the existing apron slab. No lip across lab entrances.
+        for v,w in [(-10,6.31),(-7.5,6.97),(-5,7.51),(-2.5,8.06),(0,8.44),
+                    (2.5,8.68),(5,8.77),(7.5,8.73),(10,8.52),(12.5,8.17),
+                    (15,7.46),(17.5,6.73)]:
+            a=-4.85 if v>12.5 else 2.38
+            rail(m,'charcoal',[garden(a,v),garden(w,v)],-.016,.013,.008)
+        rail(m,'charcoal',[garden(4.16,-11.2),garden(4.16,17.5)],-.015,.016,.008)
     place(k,m)
     m=k.part('garden_cobbles')
     rng=Random(421)
-    for i in range([108,41,13][k.lod]):
-        if i<12:x,y=garden(rng.uniform(-2.45,.50),rng.uniform(-10.64,-7.56))
-        else:x,y=garden(rng.uniform(1.68,2.88),rng.uniform(-9.42,9.64))
-        r=rng.uniform(.15,.426) if i<12 else rng.uniform(.029,.081)
-        rock(m,'mars_stone' if i%3 else 'yard_gravel',(x,y,.016+r*.04),r,332+i,i<12)
+    # Larger loose pieces sit on the inside edge of the gravel. Keep the
+    # apron and the flat walking strip east of the course clear.
+    for i,(u,v,r) in enumerate([(-1.95,7.24,.355),(-2.34,7.63,.253),(.45,7.8,.26),
+              (.88,-8.2,.25),(.89,-8.98,.36),(.84,-7.07,.33),(.43,-6.26,.21)]):
+        rock(m,'mars_stone',(*garden(u,v),.046),r,552+i,True)
+    for i in range((536,162,41)[k.lod]):
+        v=rng.uniform(-10.15,10.1)
+        band=rng.random()
+        u=1.15+.23*sin(.82*v)+1.34*band
+        if (u-2.82)**2+(v-2.89)**2<1.24 or (u-1.30)**2+(v-5.44)**2<.14:continue
+        r=rng.uniform(.044,.119) if band<.65 else rng.uniform(.028,.064)
+        mat=('charcoal','mars_stone','graphite','charcoal','yard_gravel')[i%5] if band<.65 else 'yard_gravel'
+        rock(m,mat,(*garden(u,v),.014),r,332+i)
     place(k,m)
     course_steps(k)
+    garden_ramp(k)
+    garden_hurdle(k)
+
+def curve(v):
+    return -3.61+.67*(v/15)**2
 
 def berm(u,v):
-    x,y=garden(-5.66+2.31*u,-13.8+28.8*v)
+    t=-13.8+28.8*v
+    x,y=garden(-5.82+(curve(t)+5.82)*u,t)
     return x,y,.022+.85*(.97-.31*u+.18*sin(8*v))*min(1,12*v,12*(1-v))
 
 def garden_retaining(k):
     m=k.part('garden_retaining_wall')
     hill(m,'yard_grass',berm,[(12,56),(6,28),(4,14)][k.lod],-.156,(2,10))
-    rail(m,'yard_concrete',[garden(-3.33,y) for y in [-13.6,13.8]],.40,.18,.89,True)
-    rail(m,'yard_concrete',[garden(-3.33,y) for y in [-13.6,13.8]],.847,.19,.021)
+    path=[garden(curve(y),y) for y in np.linspace(-13.6,13.8,29)]
+    rail(m,'yard_concrete',path,.40,.18,.89,True)
+    rail(m,'yard_concrete',path,.847,.19,.021)
+    place(k,m)
+    m=k.part('garden_bank_boulders')
+    rng=Random(712)
+    for i in range((53,28,14)[k.lod]):
+        r=rng.uniform(.29,.65) if i<14 else rng.uniform(.111,.25)
+        p=berm(rng.uniform(.28,.7),.09+.83*((i*.618)%1))
+        rock(m,'mars_stone' if i%3 else 'yard_gravel',p,r,1204+i,i<14)
     place(k,m)
     m=k.part('garden_prairie_clump')
     rng=Random(101)

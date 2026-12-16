@@ -197,29 +197,18 @@ def presentation(roof_height):
         light.set_mobility(ue.ComponentMobility.MOVABLE)
         props(light, intensity=intensity, attenuation_radius=radius, source_radius=31.,
               cast_shadows=False, use_temperature=True, temperature=kelvin)
-    for label,pos,aim,fov in [
-        ('Walking Lab',(456,184,121),(58,-320,93),78.6),
-        ('Robot treadmill',(-240,-400,147),(-6,-654,85),61.9),
-        ('Fly Lab',(-346,871,154),(-970,663,141),90.),
-        ('Fly Lab office',(-1014,1400,157),(-1103,756,132),84.),
-        ('Flight shaft',(-500,808,156),(-842,787,960),104.3),
-        ('Flight bench',(-641,564,142),(-793,503,98.5),55.8),
-        ('Eigen Cafe',(836,1292,161),(811,1978,161),81.2),
-        ('Cafe store',(1648,1603,157),(1220,1957,164),69.4),
-        ('Robot Garden',(-600,-1090,170),(-1295,-1250,67),86.9),
-        ('Mars Yard',(10900,-1200,260),(8950,-2450,168),60.3),
-        ('Hayward approach',(-1600,3100,173),(-200,1900,376),71.5),
-        ('East doors',(8100,1000,175),(6000,-148,389),67.4),
-        ('Forum',(3330,842,157),(1460,1087,568),73.7),
-        ('Atrium',(156,1834,160),(1674,1002,435),87.),
-        ('Entrance',(-5100,7700,650),(1300,400,780),57.),
-        ('South',(10300,15300,6500),(3800,-600,500),50.7)]:
+    for label,pos,aim,fov in stage['cameras']:
         rot = ue.MathLibrary.find_look_at_rotation(ue.Vector(*pos),ue.Vector(*aim))
         cam = spawn(ue.CameraActor,label,'Cameras',pos,rot)
-        props(cam.get_component_by_class(ue.CameraComponent), field_of_view=fov)
-    spawn(ue.PlayerStart,'South approach','Cameras',pos,rot)
+        lens = cam.get_component_by_class(ue.CameraComponent)
+        props(lens, field_of_view=fov)
+        if label in stage['camera_aspects']:
+            props(lens, constrain_aspect_ratio=True, aspect_ratio=stage['camera_aspects'][label])
+        if label == 'South':
+            start, facing = pos, rot
+    spawn(ue.PlayerStart,'South approach','Cameras',start,facing)
     viewport = ue.get_editor_subsystem(ue.UnrealEditorSubsystem)
-    viewport.set_level_viewport_camera_info(ue.Vector(*pos),rot)
+    viewport.set_level_viewport_camera_info(ue.Vector(*start),facing)
 
 
 if not editor:
