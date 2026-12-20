@@ -32,6 +32,7 @@ NOTICES = {
 PREVIEWS = ("showcase", "atrium", "portal", "eigen", "walk_lab", "robot_garden", "west_facade",
             "fly_lab", "fly_office", "flight_shaft", "roof_height", "coffee_station", "eigen_market",
             "room_1060_1", "room_1060_2", "room_1060_3", "walk_entry_open", "walk_entry_closed",
+            "partition_closed", "partition_open", "marsh", "mcneil", "workshop", "road_course",
             "robot_glass", "blinds", "tracks", "rc_pair", "storage_doors", "commons_stair",
             "mabel", "robots", "window_study_counter", "south_lobby", "elevator_ride")
 
@@ -159,6 +160,38 @@ def swing_doors(manifest, models, roof, hull_sets):
     return settings
 
 
+def sliding_partition(manifest, models, roof, hull_sets):
+    """Bind the same closed module instances in both buildings, preserving each track."""
+    require(manifest["version"] == 1 and manifest["panels"], "Missing partition panels")
+
+    def unity(point):
+        x, y, z = point
+        return dict(x=-x, y=z, z=-y)
+
+    angle = math.radians(manifest["yaw"])
+    wall = dict(center=unity(manifest["center"]), yaw=-manifest["yaw"], width=manifest["width"],
+                height=manifest["height"], radius=manifest["radius"],
+                travelSeconds=manifest["travel_seconds"], panels=[])
+    require(min(wall[k] for k in ("radius", "width", "height", "travelSeconds")) > 0,
+            "Invalid partition size, reach or duration")
+    plan_ids, roof_ids = set(), set()
+    for panel in manifest["panels"]:
+        x, y, z = panel["closed"]
+        u, v, w = panel["open"]
+        require(abs(w - z) < .001 and abs((u-x)*math.sin(angle) - (v-y)*math.cos(angle)) < .001,
+                "A glass panel leaves its track")
+        for rows, field, used in ((models["nodes"], "index", plan_ids), (roof, "roof_index", roof_ids)):
+            i = panel[field]
+            require(0 <= i < len(rows) and i not in used, "Invalid panel placement")
+            used.add(i)
+            row = rows[i]
+            require(row["name"] == f"FRB_{i:04d}_{panel['module']}" and hull_sets[row["mesh"]] and
+                    math.dist(row["xyz"],(x,z,-y)) < .001, "Check closed panel and collision")
+        wall["panels"].append(dict(plan=panel["index"], roof=panel["roof_index"],
+                                   closed=unity(panel["closed"]), open=unity(panel["open"])))
+    return wall
+
+
 def stage(out):
     """Make a temporary flat table of offsets for Unity's built-in JsonUtility."""
     out.mkdir(parents=True, exist_ok=True)
@@ -275,7 +308,10 @@ def stage(out):
     door_bytes = (KIT / "doors/doors.json").read_bytes()
     doors = swing_doors(json.loads(door_bytes),models,roof,hull_sets)
     (out / "doors.sha256").write_text(sha256(door_bytes).hexdigest(),encoding="ascii")
-    source = dict(doors=doors, rooms=rooms, scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
+    partition_bytes = (KIT / "doors/partition.json").read_bytes()
+    partition = sliding_partition(json.loads(partition_bytes),models,roof,hull_sets)
+    (out / "partition.sha256").write_text(sha256(partition_bytes).hexdigest(),encoding="ascii")
+    source = dict(partition=partition, doors=doors, rooms=rooms, scenes=table, materials=list(materials.values()), hulls=[dict(parts=hull_sets[i]) for i in range(len(hull_sets))],
                   roof=roof)
     save(out / "table.json", source)
     plan = json.loads((KIT / 'engine_check.json').read_bytes())['plans'][0]
@@ -298,7 +334,7 @@ def stage(out):
                         for p in site["meshes"][node["mesh"]]["prims"])
         layout = [dict(name=r['name'], group=r['group'], module=models['meshes'][r['mesh']]['name'],
                        xyz=r['xyz'], quat=r['quat']) for r in placed]
-        return dict(doorPairs=len(doors["pairs"]), roomCount=len(rooms), layoutCount=sum(len(r["layouts"]) for r in rooms),
+        return dict(slidingPanels=len(partition["panels"]), doorPairs=len(doors["pairs"]), roomCount=len(rooms), layoutCount=sum(len(r["layouts"]) for r in rooms),
                     movablePieces=sum(len(r["plan"]) for r in rooms), triangles=counts, pieces=len(models['meshes']), instances=len(indices), layout=layout,
                     sitePlacements=len(site["nodes"]), siteTriangles=site_tris,
                     cutouts=[dict(name=k, cutoff=materials[k]["cutoff"]) for k in sorted(palette)
@@ -387,7 +423,12 @@ def collect(data, hashes, output):
                 rides["blockedSwings"] == scene["doorPairs"] and
                 rides["thresholdChecks"] == 5 * scene["doorPairs"],
                 "Incomplete swing door tests for " + name)
+        require(rides["partitionCrossings"] == 2 and rides["partitionReversals"] >= 1 and
+                rides["partitionChecks"] >= 4 and rides["partitionPauses"] >= 1, "Incomplete partition checks for " + name)
         scene["playMode"] = rides
+    report["partition_sha256"] = (data / "partition.sha256").read_text(encoding="ascii")
+    require(sha256((KIT / "doors/partition.json").read_bytes()).hexdigest() == report["partition_sha256"],
+            "Partition changed during export")
     report["doors_sha256"] = (data / "doors.sha256").read_text(encoding="ascii")
     require(sha256((KIT / "doors/doors.json").read_bytes()).hexdigest() == report["doors_sha256"],
             "Door definitions changed during export")

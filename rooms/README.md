@@ -30,13 +30,13 @@ The room numbers follow the four AC sheets listed in [the source notes](../READM
 
 | Floor | Rooms | Evidence and modeled use |
 |---|---|---|
-| 1 | 1010 | [Fly Lab](https://audio.robotics.umich.edu/110-fly-lab.html) with aircraft staging, a movable cart and adjoining control office 1002. |
-| 1 | 1020 | [McNeil Walking Robotics Lab](https://audio.robotics.umich.edu/120-walk-lab.html) and [ROAHM](https://www.roahmlab.com/labresearch). The biped, quadrupeds and mobile arm remain in place while the whiteboard and carts move. |
+| 1 | 1010 | [Fly Lab](https://audio.robotics.umich.edu/110-fly-lab.html) with a [driving course](../views/road_course.png), movable flight equipment, a [sliding wall to 1020](../facilities/README.md) and adjoining control office 1002. |
+| 1 | 1020 | [McNeil Walking Robotics Lab](https://audio.robotics.umich.edu/120-walk-lab.html) and [ROAHM](https://www.roahmlab.com/labresearch). The [dual-carriage gantry](../views/mcneil.png), biped, quadrupeds and mobile arm remain in place while the whiteboard and carts move. |
 | 1 | 1050, 1060 | The model follows [CAEN room search](https://caen.engin.umich.edu/classrooms/roomsearch/) with 70 and 128 seats. [Lecture recording availability](https://caen.engin.umich.edu/services/lecrecording/lecture-capture/availability/) lists 158 for 1060. These are modeled seat counts only. |
 | 1 | 1140 | Neurobionics and rehabilitation. See the equipment and photos above. |
-| 1 | 1141, 1150 | The [Wilson Center](https://teamprojects.engin.umich.edu/makerspace-facilities/) identifies electronics and student team spaces. The team room opens into garage 1250. |
-| 1 | 1180, 1180A | [Digital fabrication and machine shop](https://teamprojects.engin.umich.edu/makerspace-facilities/) with printer stations, mill enclosures, worktables and rolling storage. |
-| 1 | 1230, 1250 | Bay 1 includes the [research water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/). The adjoining vehicle garage has a movable test area. |
+| 1 | 1141, 1150 | The [Wilson Center](https://teamprojects.engin.umich.edu/makerspace-facilities/) identifies electronics and student team spaces. 1141 has a pick-and-place and reflow bench. The team room opens into garage 1250. |
+| 1 | 1180, 1180A | [Digital fabrication and machine shop](https://teamprojects.engin.umich.edu/makerspace-facilities/) with twin laser cutters, printer stations, a lathe, mill enclosures, worktables and rolling storage. |
+| 1 | 1230, 1250 | Bay 1 includes the [research water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/). The adjoining vehicle garage has a movable test area and two wall chargers. |
 | 2 | 2010, 2020 | [AC-02 instructional labs and 32 seats per room](https://cc.engin.umich.edu/wp-content/uploads/sites/547/2022/06/Minutes-for-09.28.21-CC-Meeting-FINAL.pdf#page=52). Undergraduate and [ROB 550](https://audio.robotics.umich.edu/210-rob-550.html) study layouts show two-wheel robots, workstations and a camera bench. Course assignments can change. |
 | 2 | 2100, 2284 | AC-02 research labs. Studies for imaging and prototyping. |
 | 2 | 2140, 2150 | [ARM](https://arm.robotics.umich.edu/) and [MMint](https://www.mmintlab.com/) list these addresses. Manipulation cells, imaging and a mobile arm reflect [the tour](https://audio.robotics.umich.edu/230-manipulation.html). |

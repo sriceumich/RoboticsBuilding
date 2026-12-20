@@ -222,23 +222,6 @@ def bench(m, course=False):
             detail(m,'black',.341,-.031,1.048,.163,.009,.123)
 
 
-def tank(m):
-    """Research water tank in Bay 1 (Garage 1230 on sheet AC-01)."""
-    m.box('graphite',(0,0,.113),(3.548,4.94,.226))
-    m.box('teal',(0,0,1.427),(3.328,4.731,2.402))
-    for s in (-1,1):
-        m.box('blue',(0,s*2.418,1.516),(3.55,.103,2.58))
-        m.box('glass_clear',(s*1.719,0,1.516),(.102,4.732,2.58))
-        for z in (.323,2.79):
-            detail(m,'steel',0,s*2.426,z,3.582,.122,.135)
-            detail(m,'steel',s*1.73,0,z,.122,4.86,.135)
-        if m.lod<2:
-            for i in range(-2,3):
-                detail(m,'blue',s*1.772,i*1.166,1.541,.11,.077,2.484)
-            for i in range(-2,3):
-                detail(m,'steel',i*.851,s*2.488,1.541,.061,.073,2.484)
-
-
 def build(k):
     """Place independently replaceable clusters on all four levels."""
     levels=(0,5.18,9.60,14.02)
@@ -258,7 +241,8 @@ def build(k):
     collaboration(k.part('collaboration_bench'))
     bench(k.part('research_bench'))
     bench(k.part('teaching_bench'),True)
-    tank(k.part('research_tank'))
+    import marsh
+    marsh.tank(k.part('research_tank'))
 
     # First floor cafe, along the south glazing, clear of the stair and columns.
     for i,(x,y,angle) in enumerate(((388,706,13),(419,699,15),(447,691,15),
@@ -272,7 +256,7 @@ def build(k):
     # Fixed work surfaces in the McNeil Walking Robotics Lab.
     for x,y,spin in ((286,485,90),(286,524,90),(198,514,66)):
         put('research_bench',1,x,y,spin)
-    put('research_tank',1,428,273)
+    put('research_tank',1,429,273)
     import labs
     labs.build(k)
     put('faculty_desk',1,694,351)

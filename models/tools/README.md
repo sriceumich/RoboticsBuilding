@@ -19,7 +19,7 @@ blender -b --factory-startup --python-exit-code 1 -P models/tools/check_fbx.py -
 "$py" models/tools/check_archives.py "$work/meshes" "$work/fbx"
 ```
 
-The checks cover three whole-building detail levels, four floors, a roof, 323 local modules and three vehicles extracted from shared displays. Each format has 334 distinct exports. The robot collection also groups 13 of the modules for convenience.
+The checks cover three whole-building detail levels, four floors, a roof, 338 local modules and three vehicles extracted from shared displays. Each format has 349 distinct exports. The robot collection also groups 13 of the modules for convenience.
 
 - Blender reopens each OBJ and checks UVs, materials, mesh counts, triangle counts and bounds. The matching binary STL is checked for record count, dimensions and normal direction.
 - The FBX check compares source transforms, corner positions, UVs, materials and embedded image hashes after import. Blender may warn about shared material slots during export. The face assignments are checked on reimport.

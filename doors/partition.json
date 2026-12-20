@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "id": "mcneil_flight",
+ "center": [
+  -4.412892,
+  -4.860735,
+  0.0
+ ],
+ "yaw": -50.2578092,
+ "width": 5.6,
+ "height": 2.95,
+ "travel_seconds": 3.0,
+ "radius": 3.0,
+ "panels": [
+  {
+   "module": "fly_sliding_glass",
+   "index": 1223,
+   "closed": [
+    -4.8227484,
+    -4.2911573,
+    0.0
+   ],
+   "open": [
+    -6.6192775,
+    -2.1304669,
+    0.0
+   ],
+   "roof_index": 1222
+  },
+  {
+   "module": "fly_sliding_glass",
+   "index": 1224,
+   "closed": [
+    -5.6709116,
+    -3.1756574,
+    0.0
+   ],
+   "open": [
+    -6.5723729,
+    -2.0914675,
+    0.0
+   ],
+   "roof_index": 1223
+  },
+  {
+   "module": "fly_sliding_glass",
+   "index": 1225,
+   "closed": [
+    -3.9276805,
+    -5.3676579,
+    0.0
+   ],
+   "open": [
+    -2.1311514,
+    -7.5283483,
+    0.0
+   ],
+   "roof_index": 1224
+  },
+  {
+   "module": "fly_sliding_glass",
+   "index": 1226,
+   "closed": [
+    -2.985708,
+    -6.4051591,
+    0.0
+   ],
+   "open": [
+    -2.0842468,
+    -7.489349,
+    0.0
+   ],
+   "roof_index": 1225
+  }
+ ]
+}

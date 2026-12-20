@@ -1,15 +1,15 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "driver": "Tools/PlayTest/FRBRun.cpp",
   "renderer": "NullRHI",
   "fixed_step_hz": 60,
-  "manifest_sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
-  "collision_sha256": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8",
+  "manifest_sha256": "b247aee848ffe1d599916c84cdc027d3064e8db42530e25eeb63ba831a44feca",
+  "collision_sha256": "43f68dc968ded71fa2ddd4f62209384945737260d78ffbe2cb7c2c8d223928d4",
   "runs": [
     {
       "engine": "5.5.4",
       "map": "Building",
-      "map_sha256": "cf9369c66c655eb553bd62adec4e019118448e317efb181ab3dfae8f9e7cd2ef",
+      "map_sha256": "b137fe99cf54d13ed3cfe28d3e1bbc0a6338648eaeb14711149f20772f24c4ac",
       "rooms": 33,
       "key_cycles": 99,
       "nav_floor_checks": 99,
@@ -24,7 +24,7 @@
     {
       "engine": "5.5.4",
       "map": "RoofHeight",
-      "map_sha256": "75578f8bfa32b6161cdd3c1c42e503d77effbf2ed828d4e8d8c6517cbfe95d80",
+      "map_sha256": "32247cf9c4b5c8a77def9e7383808729331d4b5232ce5a90119b4453c8ab2bfe",
       "rooms": 33,
       "key_cycles": 99,
       "nav_floor_checks": 99,
@@ -39,7 +39,7 @@
     {
       "engine": "5.8.0",
       "map": "Building",
-      "map_sha256": "cf9369c66c655eb553bd62adec4e019118448e317efb181ab3dfae8f9e7cd2ef",
+      "map_sha256": "b137fe99cf54d13ed3cfe28d3e1bbc0a6338648eaeb14711149f20772f24c4ac",
       "rooms": 33,
       "key_cycles": 99,
       "nav_floor_checks": 99,
@@ -54,7 +54,7 @@
     {
       "engine": "5.8.0",
       "map": "RoofHeight",
-      "map_sha256": "75578f8bfa32b6161cdd3c1c42e503d77effbf2ed828d4e8d8c6517cbfe95d80",
+      "map_sha256": "32247cf9c4b5c8a77def9e7383808729331d4b5232ce5a90119b4453c8ab2bfe",
       "rooms": 33,
       "key_cycles": 99,
       "nav_floor_checks": 99,

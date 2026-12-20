@@ -21,6 +21,7 @@ public static class RideFord
     [Serializable] class Report
     {
         public string scene;
+        public int partitionChecks, partitionCrossings, partitionReversals, partitionPauses;
         public int doorPairs, walkThroughs, thresholdChecks, doorReversals, blockedSwings;
         public int roomsChecked, layoutChanges, relocations;
         public List<string> arrangements = new();
@@ -361,6 +362,87 @@ public static class RideFord
         }
     }
 
+    static void CheckPartition(FordSlidingPartition wall, bool open)
+    {
+        Check(open ? wall.IsOpen : wall.IsClosed, "Wrong glass wall state");
+        var n = wall.Normal;
+        foreach (var panel in wall.panels)
+        {
+            var at = wall.transform.TransformPoint(open ? panel.open : panel.closed);
+            Check(Vector3.Distance(at,panel.pivot.position) < .001f, "Panel missed its stop");
+            var collider = panel.pivot.GetComponent<MeshCollider>();
+            var sample = wall.transform.TransformPoint(panel.closed) + Vector3.up;
+            foreach (int sign in new[] {-1,1})
+            {
+                var ray = new Ray(at + Vector3.up + n * (.4f * sign),-sign * n);
+                Check(collider.Raycast(ray,out _,.8f), "Collision did not follow sliding panel");
+                if (open) Check(!Physics.Raycast(sample + n*(.4f*sign),-sign*n,.8f), "Wall gap blocked");
+            }
+        }
+        Check(NavMesh.SamplePosition(wall.Center+n*.65f,out var a,.28f,NavMesh.AllAreas), "Missing Fly Lab floor");
+        Check(NavMesh.SamplePosition(wall.Center-n*.65f,out var b,.28f,NavMesh.AllAreas), "Missing Walk Lab floor");
+        Check(NavMesh.Raycast(a.position,b.position,out _,NavMesh.AllAreas) != open, "Partition route state");
+        ++report.partitionChecks;
+    }
+
+    static IEnumerable<int> ExercisePartition()
+    {
+        var wall = player.partition;
+        Check(wall && !player.TogglePartition(), "Partition operates from elevator lobby");
+        var c = wall.Center + Vector3.up * .035f;
+        var n = wall.Normal;
+        var end = c + wall.Axis * (wall.width * .5f);
+        Check(wall.InRange(end + n*(wall.radius-.01f)) && !wall.InRange(end+n*(wall.radius+.01f)) &&
+              !wall.InRange(c+Vector3.up), "Wrong partition control range");
+        CheckPartition(wall,false);
+        var camera = GameObject.Find("Glass Partition").GetComponent<Camera>();
+        var stage = Environment.GetEnvironmentVariable("FORD_STAGE");
+        if (SceneIndex == 0) CheckFord.Render(camera, Path.Combine(stage,"partition_closed.png"));
+
+        // Put a small movable body at one pocket. An opening request waits for it.
+        Stand(c-n*.95f);
+        var obstruction = new GameObject("Test cart");
+        obstruction.transform.position = wall.transform.TransformPoint(wall.panels[0].open)+Vector3.up;
+        obstruction.AddComponent<SphereCollider>().radius = .10f;
+        obstruction.AddComponent<Rigidbody>().isKinematic = true;
+        Physics.SyncTransforms();
+        Check(player.TogglePartition(), "Wall ignored F on Walk Lab side");
+        yield return 0;
+        yield return 0;
+        Check(wall.IsClosed && wall.Blocked, "Panel entered occupied pocket");
+        obstruction.SetActive(false);
+        UnityEngine.Object.Destroy(obstruction);
+        ++report.partitionPauses;
+        for (int i=0; !wall.IsOpen && i<60; ++i) yield return 0;
+        CheckPartition(wall,true);
+        if (SceneIndex == 0) CheckFord.Render(camera, Path.Combine(stage,"partition_open.png"));
+
+        foreach (int sign in new[] {1,-1})
+        {
+            var direction = n * sign;
+            Stand(c - direction * .95f);
+            player.transform.rotation = Quaternion.LookRotation(direction);
+            for (int i = 0; i < 19; ++i) player.Walk(Vector2.up,.04f);
+            yield return 0;
+            Check(Vector3.Dot(player.transform.position-c,direction) > .8f, "Cannot walk through partition");
+            ++report.partitionCrossings;
+            if (sign < 0) break;
+
+            Check(player.TogglePartition(), "Wall ignored F on Fly Lab side");
+            for (int i=0; i<20 && wall.Opening>.65f; ++i) yield return 0;
+            Check(wall.Opening > .3f && wall.Opening <= .65f, "Glass panels failed to slide");
+            Stand(c);
+            for (int i=0; i<30 && !wall.IsOpen; ++i) yield return 0;
+            CheckPartition(wall,true);
+            ++report.partitionReversals;
+        }
+        Check(player.TogglePartition(), "Glass wall cannot reclose");
+        for (int i=0; !wall.IsClosed && i<60; ++i) yield return 0;
+        CheckPartition(wall,false);
+        player.GoToLobby(0,1);
+        Debug.Log("FRB sliding partition passed both directions, obstruction and pocket checks");
+    }
+
     static IEnumerable<int> Exercise()
     {
         yield return 0;
@@ -371,6 +453,7 @@ public static class RideFord
         if (SceneIndex == 0) Capture("south_lobby");
         var doors = player.lifts.GetComponent<FordSwingDoors>();
         Check(doors, "Missing automatic doors");
+        foreach (int step in ExercisePartition()) yield return step;
         foreach (int step in ExerciseDoors(doors)) yield return step;
         // Hold doors still while checking that room presets only move their own furniture.
         foreach (var pair in doors.pairs) pair.holdOpen = true;

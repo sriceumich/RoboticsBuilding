@@ -2,17 +2,17 @@
 
 RoboticsBuilding is a 3D model of the Ford Motor Company Robotics Building on the University of Michigan’s North Campus in Ann Arbor. You can use the whole building for a simulation or take individual rooms, stairs and test courses into your own scene.
 
-Sean Rice · University of Michigan · Version 1.3.0 · [How to cite](#how-to-cite) · [Usage and attribution](#license)
+Sean Rice · University of Michigan · Version 1.4.0 · [How to cite](#how-to-cite) · [Usage and attribution](#license)
 
 You’re welcome to use this model for University of Michigan business, including sponsored work. Other universities and research departments are welcome to use it for noncommercial research, teaching and publications. Please [credit Sean Rice, University of Michigan](#how-to-cite). [Full terms](LICENSE)
 
 ![View down the atrium toward Eigen Café, the maize stair and the glass lab walls](views/atrium_wide.png)
 
-[Exterior](views/south.png) · [Robot Garden elevation](views/garden_elevation.png) · [Entry](views/entrance.png) · [East portal](views/portal.png) · [Aerial](views/aerial.png) · [MABEL](#mabel-in-the-atrium) · [Walk Lab doors](#walk-lab-1020) · [Robots](views/robots.png) · [Eigen Café](#eigen-café) · [Stair](views/stair.png) · [Ride the elevators](#ride-the-elevators) · [Office](views/office.png) · [Lounge](views/lounge.png)
+[Exterior](views/south.png) · [Robot Garden elevation](views/garden_elevation.png) · [Entry](views/entrance.png) · [East portal](views/portal.png) · [Aerial](views/aerial.png) · [MABEL](#mabel-in-the-atrium) · [Fly Lab course](#fly-lab-1010-and-control-room-1002) · [Walk Lab doors](#walk-lab-1020) · [Robots](views/robots.png) · [Eigen Café](#eigen-café) · [Stair](views/stair.png) · [Ride the elevators](#ride-the-elevators) · [Office](views/office.png) · [Lounge](views/lounge.png)
 
 ## Open the building
 
-[**STL, OBJ and FBX downloads**](models/README.md) · [323 kit parts](models/README.md#kit-parts) · [Robots](models/README.md#robots) · [Individual floors](models/README.md#individual-floors)
+[**STL, OBJ and FBX downloads**](models/README.md) · [338 kit parts](models/README.md#kit-parts) · [Robots](models/README.md#robots) · [Individual floors](models/README.md#individual-floors)
 
 Looking for a visitor gift? [Download the print pack](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/print/Visitor_Gifts.zip) for a 1:600 building, a Walk Lab quadruped and printable visitor cards. The [print guide](models/print/README.md) shows how the two-piece building fits together.
 
@@ -25,13 +25,13 @@ Looking for a visitor gift? [Download the print pack](https://github.com/sriceum
 | Blender | Open [Ford_Robotics.blend](Ford_Robotics.blend). The Text Editor includes `LICENSE` and `CITATION.cff`. Expand **Ford Robotics Building** in the Outliner. Hide the roof, upper floors and ceiling collections to expose the interior. |
 | AssetGen and Sculta | Use [the assembly manifest](engine_check.json), [the recipe](modules.json) or [editable solid batches](sculta/). |
 
-The four floors and two outdoor courses share **323 modules across 2,746 placements**. A single edit to a shared mesh updates all its instances. Make the mesh single-user to change only one copy. The context collection, lights and cameras belong to the presentation. The separate [site model](site.glb) contains the illustrative base, landscaping and paths.
+The four floors and two outdoor courses share **338 modules across 2,770 placements**. A single edit to a shared mesh updates all its instances. Make the mesh single-user to change only one copy. The context collection, lights and cameras belong to the presentation. The separate [site model](site.glb) contains the illustrative base, landscaping and paths.
 
 | Model | Building triangles | Intended use |
 |---|---:|---|
-| [LOD0](LOD0.glb) | 4,705,688 | Close views of the robots, stair, café and elevator interiors |
-| [LOD1](LOD1.glb) | 797,776 | General walkthroughs |
-| [LOD2](LOD2.glb) | 405,044 | Distant views and lighter simulations |
+| [LOD0](LOD0.glb) | 4,817,392 | Close views of the robots, stair, café and elevator interiors |
+| [LOD1](LOD1.glb) | 834,522 | General walkthroughs |
+| [LOD2](LOD2.glb) | 423,328 | Distant views and lighter simulations |
 
 ![Curved south elevation of the building kit](views/south.png)
 
@@ -74,6 +74,16 @@ Both layouts in Unity and Unreal start you in the south lobby. Press **Play**, w
 The two banks run independently. The south car starts on L1 and the north car on L2. Each landing stays closed until the car is there. The scene handles movement, door timing and collision. In Unity, navigation into the car follows the doors. In Unreal, automated paths reach the lobby and a player can walk aboard. Automatic route planning between floors is outside the scope of these controls. The [Unity guide](Unity/README.md) and [Unreal guide](Unreal/README.md) describe the controls for each engine.
 
 ## Fly Lab 1010 and Control Room 1002
+
+The [driving course](pieces/fly_driving_course.glb) in **1010** uses the smaller [Quanser floor map](https://www.quanser.com/products/self-driving-car-lab/) size of 4.8 × 2.8 m. The junctions, turns and lane markings are an original layout. The course shares the slab collider, so wheels can cross the markings without a bump. Hide the single `fly_driving_course` mesh to expose the plain floor.
+
+![Fly Lab floor course viewed from above](views/road_course.png)
+
+**To open the wall between 1010 and 1020**, stand within 3 m of its center and press **F** in Unity or Unreal. Press **F** again to close it. The four panels slide in pairs along two tracks. The [partition schedule](doors/partition.json) gives their positions in both building plans.
+
+| [Closed](views/partition_closed.png) | [Open](views/partition_open.png) |
+|---|---|
+| ![Framed glass separating the labs](views/partition_closed.png) | ![The panels retract to give a 5.6 m opening](views/partition_open.png) |
 
 From the [ground floor](views/fly_plan.png), enter the flight bay and pass through the door in the glass partition to reach the control office. The office has five workstations facing the lab and the outer wall, a rolling cabinet and an equipment rack. The quadrotor sits on the [workbench](views/airframe.png) in the bay.
 
@@ -144,6 +154,12 @@ In Unity and Unreal, press **Play** and walk up to the glazed doors beside **102
 | [Rosie on the lab glass](views/robot_glass.png) | [Office blinds](views/blinds.png) |
 | ![Rosie rover silhouette and caption](views/robot_glass.png) | ![Roller shades above an office desk](views/blinds.png) |
 
+The McNeil Walking Lab has two carriages on a 10 m overhead gantry. Follow the glass wall to the soldering benches in 1100. The [lab and equipment guide](facilities/README.md) covers the fabrication rooms, electronics workbench, high bays and building services.
+
+| [Treadmill and overhead gantry](views/mcneil.png) | [Workshop in 1100](views/workshop.png) |
+|---|---|
+| ![Treadmill and lifting equipment in 1020](views/mcneil.png) | ![Soldering benches and fume extraction arms](views/workshop.png) |
+
 The [drawing review](doors/README.md) covers the four floor plans, conference rooms, glazing and the [stair between 2247 and 3245](views/commons_stair.png). It distinguishes the four working pairs from open interior leaves and explains which details were estimated. The [door schedule](doors/doors.json) includes hinge positions and both sets of placement indices.
 
 ### Ground floor
@@ -201,6 +217,10 @@ The [service counter](pieces/cafe_servery.glb) is in `L1/furniture`. The [shop](
 The [10,000-gallon research water tank](https://robotics.umich.edu/news/2025/new-robotics-research-water-tank/) is in **Bay 1**, the westernmost garage on the north side of the first floor. The 2021 floor plan labels it **Garage 1230**.
 
 [Find Bay 1 on the floor plan](views/bay_1.svg) or search for `research_tank` under `L1/furniture` in the model. The [tank](pieces/research_tank.glb) is a static model for visualization. The kit doesn’t simulate currents or buoyancy.
+
+A raised service platform runs along the side of the tank. The [MARSH assembly](marsh.py) includes three viewing panes, eight underwater cameras and four overhead cameras.
+
+![Research tank, viewing panes and service platform in Bay 1](views/marsh.png)
 
 ### Interior details
 
@@ -275,7 +295,7 @@ To use the shared catalogue reader, pass this folder as its `root` and request `
 
 ### Sculta and authoring
 
-Sculta 0.4.6 has a 200,000-face inspection limit. The exporter inspects the five levels in 28 sections. Use the 130 strict source batches under `sculta/` for editing individual solids. The batches share an origin and reference local shape files. They retain the geometry and material tints. Use the engine GLBs for the scanned surface maps.
+Sculta 0.4.6 has a 200,000-face inspection limit. The exporter inspects the five levels in 28 sections. Use the 133 strict source batches under `sculta/` for editing individual solids. The batches share an origin and reference local shape files. They retain the geometry and material tints. Use the engine GLBs for the scanned surface maps.
 
 ```sh
 sculta inspect --json pieces/lift_south_car.glb
@@ -289,6 +309,8 @@ For procedural changes, use Python with NumPy and Shapely 2.1 or newer. The test
 python3 -B build.py --out ../frb_variant
 ```
 
+[Lab checks](check_facilities.py) cover the [driving course](driving_course.py), [sliding glass](lab_partition.py), and [equipment](support_equipment.py). The [McNeil gantry](mcneil.py) shares the treadmill’s orientation.
+
 [Room layout sources](room_layouts.py) place the [teaching equipment](learning.py), [rehabilitation lab](rehab.py) and [makerspace stations](maker.py). [Garden wall](garden_wall.py) defines the west cladding and window bands. [Yards](yards.py), [entries](entries.py), [atrium](atrium.py), [café](eigen.py) and [labs](labs.py) define the research spaces and arrival areas. [Fly Lab](flight_room.py) defines the control office, flight equipment and alternate layout. [Stair 1](flight_stair.py) connects the four floors beside the lab. [Fabric](fabric.py) defines major outlines, stair flights, storeys, glazing and the roof. [Partitions](partitions.py) defines internal wall runs and portals. [Elevators](lifts.py) defines the two cores and the car interiors. [Furniture](furniture.py) and [seating](seating.py) define the removable interior modules. [Geometry](geometry.py) handles material and GLB output. [Campus](campus.py) builds the optional display site. [Sculta export](sculta_parts.py) regenerates level files and batch sources from the local kit. [Preview](preview.py) imports the exported model in Blender. The sky is packed in the supplied blend. The original HDR is also in `textures/`. To change the lighting, set `FRB_SKY` to another HDR file.
 
 ## Verification
@@ -297,12 +319,14 @@ python3 -B build.py --out ../frb_variant
 |---|---|
 | [Room layouts](checks/rooms.json) | All 99 arrangements passed the room boundary, collision and clear-point checks. Both Blender scenes passed 1,470 furniture transform checks in total. |
 | [Unreal layout tests](Unreal/Checks/Layouts.json) | The four runs tested 396 layout switches across the two engine versions and two maps. |
-| [Independent rebuild](checks/rebuild.json) | Both layouts and their 8,450 collision hulls per layout rebuilt byte for byte. Edited and repeated placement tests passed. |
+| [Independent rebuild](checks/rebuild.json) | Both layouts and their 8,477 collision hulls per layout rebuilt byte for byte. Edited and repeated placement tests passed. |
 | [Unity project](Unity/project-check.json) | A clean launch opened Showcase with both scenes in the build list. Each scene passed eight occupied rides and walk-offs, one empty-car call and two door obstruction tests. |
 | [Campus vegetation](checks/planting.json) | All seven source models have embedded two-sided leaf masks. Projected crowns clear the garden path and the rear drive by at least 1.38 m. |
 | [Native Unity import](Unity/verification.json) | Unity 6000.6.10f1 imported the package in a fresh project and reopened both scenes. All 35 test paths completed in each scene. The room controls move the colliders with the furniture. |
 | [Unreal 5.5.4](Unreal/Checks/UE5.5.4.json) and [5.8.0](Unreal/Checks/UE5.8.0.json) | The editors reopened independent copies and verified transforms, three mesh levels, collision, materials and cameras. The [keyboard ride tests](Unreal/Checks/Rides.json) completed four trips per map in both versions and checked all eight lobbies. The tests ran headlessly. GPU lighting and packaged gameplay remain untested. |
-| [Unity KitCheck](checks/unity/report.json) | All 323 modules imported cleanly. All 35 routes completed with zero body hits and zero unsupported route samples. All 2,806 sampled floor positions had physical support. |
+| [Unity KitCheck](checks/unity/report.json) | All 338 modules imported cleanly. All 35 routes completed with zero body hits and zero unsupported route samples. All 2,804 sampled floor positions had physical support. |
+| [Glass partition in Unreal](Unreal/Checks/Partition.json) and [Unity](Unity/project-check.json) | Both plans passed crossings, blocked closures and recovery after an obstruction cleared. |
+| [Lab equipment](checks/facilities.json) | All three Fly Lab presets leave at least 1.93 m between the course and the bench or movable equipment. Four panels cleared the frame at 101 positions per detail level. All 12 classroom layouts and 169 placements match version 1.3.0. |
 | [Flight clearance](checks/flight.json) | Four vertical probes per model reached the office slab or the roof deck. Collision agreed with the visual surfaces in both layouts. |
 | [Unity door tests](Unity/project-check.json) and [Unreal door tests](Unreal/Checks/Doors.json) | Both layouts passed crossings in both directions at all four pairs. Unity also tested interrupted swings. Unreal tested the navigation path with each pair open and closed. |
 | [Walk Lab doors](checks/doors.json) | Each pair passed 91 swing positions at each detail level. The test includes furniture from every preset and verifies the route between the open leaves. |
@@ -310,9 +334,9 @@ python3 -B build.py --out ../frb_variant
 | [Detail checks](checks/details.json) | The original switchback stairs passed all 96 inclined rail endpoint checks at every detail level. The new commons stair passed separate cap and handrail checks. Both cars fit the slab openings and all 20 sliding panels cleared their passages when open and blocked them when closed. The tank and its collision hulls fit inside Bay 1. |
 | [Eigen Café](checks/eigen.json) | Checks covered register, pastry case and pickup heights, inward-facing snack displays, window seating and both walking destinations. |
 | [MABEL and lab robots](checks/exhibits.json) | Both layouts include the five lab models and MABEL. Checks cover the case, support height and approach. The supporting foot rests on the deck at all three detail levels. |
-| [Sculta](checks/sculta.json) | 115,715 solids passed strict evaluation. |
-| [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 342 files. |
-| [Blender](checks/blender.json) | Both scenes reopened with packed resources, shared meshes and 62 cameras. All placement transforms matched the two recipes. |
+| [Sculta](checks/sculta.json) | 118,301 solids passed strict evaluation. |
+| [glTF](checks/gltf.json) | The Khronos validator reported zero errors and warnings across 357 files. |
+| [Blender](checks/blender.json) | Both scenes reopened with packed resources, shared meshes and 68 cameras. All placement transforms matched the two recipes. |
 
 **Use collision geometry for ground contact.** An earlier navigation bake interpolated a point 0.63 m above the ground datum at the Robot Garden steps. A [direct mesh check](checks/research.json) found the actual lane below it. All three visual levels and the collision model agree on the lane surface at 0.002 m, above the apron at −0.014 m.
 
@@ -356,7 +380,7 @@ If you use RoboticsBuilding in your research, teaching, or a publication, please
 
 You can copy the citation below or choose **Cite this repository** in the [GitHub sidebar](https://github.com/sriceumich/RoboticsBuilding). GitHub uses [`CITATION.cff`](CITATION.cff) to provide both APA and BibTeX.
 
-> Sean Rice - University of Michigan. (2026). *Ford Motor Company Robotics Building Kit* (Version 1.3.0) [Computer software].
+> Sean Rice - University of Michigan. (2026). *Ford Motor Company Robotics Building Kit* (Version 1.4.0) [Computer software].
 > https://github.com/sriceumich/RoboticsBuilding
 
 ```bibtex
@@ -364,7 +388,7 @@ You can copy the citation below or choose **Cite this repository** in the [GitHu
   author  = {{Sean Rice - University of Michigan}},
   title   = {{Ford Motor Company Robotics Building Kit}},
   year    = {2026},
-  version = {1.3.0},
+  version = {1.4.0},
   url     = {https://github.com/sriceumich/RoboticsBuilding},
   license = {CC-BY-NC-4.0}
 }

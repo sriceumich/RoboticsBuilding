@@ -32,7 +32,7 @@ CREDIT = """Ford Motor Company Robotics Building Kit
 Sean Rice, University of Michigan
 https://github.com/sriceumich/RoboticsBuilding
 
-Converted from the version 1.3.0 display meshes. The robot selection includes
+Converted from the version 1.4.0 display meshes. The robot selection includes
 separate exports of both cars and the quadrotor. Please retain this credit
 and note any changes. See LICENSE for University of Michigan permission and
 CC BY-NC 4.0 terms. Third-party notices are in textures/.
@@ -74,7 +74,7 @@ def archive(job):
     with ZipFile(target, "w") as out:
 
         def add(path, data):
-            item = ZipInfo(target.stem + "/" + path, (2026, 12, 16, 0, 0, 0))
+            item = ZipInfo(target.stem + "/" + path, (2026, 12, 20, 0, 0, 0))
             item.external_attr = 0o100644 << 16
             out.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=6)
 

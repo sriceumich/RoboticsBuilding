@@ -32,7 +32,7 @@ folder = models / "print"
 with ZipFile(folder / "Visitor_Gifts.zip", "w") as pack:
 
     def add(name, data):
-        info = ZipInfo("Visitor_Gifts/" + name, (2026, 12, 16, 0, 0, 0))
+        info = ZipInfo("Visitor_Gifts/" + name, (2026, 12, 20, 0, 0, 0))
         info.external_attr = 0o100644 << 16
         pack.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=6)
 

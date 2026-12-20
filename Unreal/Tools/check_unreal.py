@@ -237,7 +237,7 @@ def measure_shaft(world, top_cm):
 
 
 def check_elevators(world, actors):
-    for asset in ('BP_FRBDoor','BP_FRBRoom','BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
+    for asset in ('BP_FRBPartition','BP_FRBDoor','BP_FRBRoom','BP_FRBVisitor','BP_FRBVisit','BP_FRBGuide','BP_FRBLift'):
         assert ue.EditorAssetLibrary.load_blueprint_class(root+'/Runtime/'+asset), asset
     bounds = actors['Building navigation']
     assert isinstance(bounds,ue.NavMeshBoundsVolume)
@@ -366,6 +366,125 @@ def check_doors(world, path, actors):
         report[key] = dict(leaves=[leaf['module'] for leaf,actor in leaves],
                            hinge_positions_fixed=True,closed_blocks=True,open_clear=True)
     return dict(sha256=stage['door_sha256'],pairs=report,leaves=len(claimed))
+
+
+def check_lab_equipment(world, path, placements, actors):
+    """Measure the gantry span, carriage spacing and fixed guards at the shaft."""
+    def instances(name, count):
+        matches = [actors[f'FRB_{i:04}_{name}'] for i,p in enumerate(placements) if p['module']==name]
+        assert len(matches)==count, (name,len(matches))
+        return matches
+
+    runway, = instances('walk_runway',1)
+    left,right = sorted((a.get_actor_location() for a in instances('walk_carriage',2)),key=lambda v:v.y)
+    hook, = instances('walk_hook',1)
+    assert max(abs(getattr(left-hook.get_actor_location(),axis)) for axis in "xyz")<.02
+    bounds = runway.static_mesh_component.static_mesh.get_bounding_box()
+    span = bounds.max.y - bounds.min.y
+    assert abs(span-1000)<.1
+    center = runway.get_actor_location()
+    assert 0 < right.y-left.y < span and max(abs(c.x-center.x) for c in (left,right))<.02
+    assert max(abs(c.y-center.y) for c in (left,right))<span/2
+    instances('walk_mocap',1)
+    instances('research_tank',1)
+    instances('control_soldering',1)
+    service = dict(mail_copier=2,receiving_shelf=1,ev_charger=2,smt_bench=1,
+                   maker_lathe=1,maker_lasers=1)
+    for name,count in service.items():
+        instances(name,count)
+        assert hulls[name]>0
+    expected = [518.,518.,960.,960.]
+    if path.endswith('RoofHeight'):
+        expected.extend([1402.,1402.])
+    guards = []
+    for door in instances('fly_gallery_leaf',len(expected)):
+        pos = door.get_actor_location()
+        yaw = radians(door.get_actor_rotation().yaw)
+        a = pos.x-40*sin(yaw), pos.y+40*cos(yaw), pos.z+120
+        b = pos.x+40*sin(yaw), pos.y-40*cos(yaw), pos.z+120
+        hit = trace(world,a,b,False)
+        assert hit and hit.to_tuple()[0], door.get_actor_label()
+        guards.append(round(pos.z,1))
+    assert sorted(guards)==expected
+    return dict(runway_cm=round(span,2),carriages=2,separation_cm=round(right.y-left.y,2),
+                parked_hook_aligned=True,closed_gallery_guards_cm=sorted(guards),
+                service_equipment=service,
+                tank_triangles=triangles['research_tank'],workshop_triangles=triangles['control_soldering'])
+
+
+def check_course(world, placements, actors):
+    """Check the modular road surface and wheel contact across both lane markings."""
+    name = 'fly_driving_course'
+    matches = [(i,p) for i,p in enumerate(placements) if p['module']==name]
+    assert len(matches)==1
+    i,p = matches[0]
+    assert p['group']=='L1/fly_lab'
+    actor = actors[f'FRB_{i:04}_{name}']
+    comp = actor.static_mesh_component
+    assert comp.get_collision_enabled()==ue.CollisionEnabled.NO_COLLISION and not hulls[name]
+    bb = comp.static_mesh.get_bounding_box()
+    span = bb.max-bb.min
+    assert abs(span.x-480.)<.1 and abs(span.y-280.)<.1, span
+    assert 0.<span.z<1. and len(triangles[name])==3
+    required = {'white','maize','green','black'}
+    for lod in stage['modules'][name]:
+        assert required.issubset(lod['materials']), lod['materials']
+    # Probe the slab through the crossings, curves, median and side margins.
+    origin = actor.get_actor_location()
+    yaw = radians(actor.get_actor_rotation().yaw)
+    heights = []
+    for u in (-224.,-59.5,0.,59.5,224.):
+        for v in (-109.,-92.5,0.,92.5,109.):
+            x = origin.x + u*cos(yaw)-v*sin(yaw)
+            y = origin.y + u*sin(yaw)+v*cos(yaw)
+            for detailed in (False,True):
+                hit = trace(world,(x,y,4.),(x,y,-4.),detailed)
+                assert hit and hit.to_tuple()[0], (u,v,detailed)
+                z = hit.to_tuple()[5].z
+                assert abs(z)<.1, (u,v,detailed,z)
+                heights.append(z)
+    return dict(module=name,placement=i,dimensions_cm=[round(span.x,2),round(span.y,2)],
+                triangles_by_lod=triangles[name],nonblocking=True,slab_probes=len(heights),
+                max_floor_error_cm=round(max(map(abs,heights)),3))
+
+
+def check_partition(world, path, actors):
+    """Verify both editor actions and the clear opening across all four panels."""
+    i_key = 'roof_index' if path.endswith('RoofHeight') else 'index'
+    spec = stage['partition']
+    ctrl = actors['Glass wall - 1020 and 1010']
+    read = ctrl.get_editor_property
+    assert read('Count')==len(spec['panels'])==4
+    assert abs(read('TravelRate')*spec['travel_seconds']-1)<.00001
+    assert abs(read('Radius')-100*spec['radius'])<.001
+    assert str(ctrl.get_folder_path())=='FRB/Doors/L1'
+    assert abs((read('Orientation').yaw+spec['yaw']+180)%360-180)<.001
+    origin = ctrl.get_actor_location()
+    x,y,z = spec['center']
+    assert max(abs(origin.x-100*x),abs(origin.y+100*y),abs(origin.z-100*z-90)) < .05
+    nx,ny = sin(radians(spec['yaw'])),cos(radians(spec['yaw']))
+    panes = list(read('Panels'))
+    assert len(panes)==4
+    for state in ('open','closed'):
+        ctrl.call_method('OpenPartition' if state=='open' else 'ClosePartition')
+        assert read('Progress') == int(state=='open')
+        for panel,actor in zip(spec['panels'],panes):
+            assert actor == actors[f"FRB_{panel[i_key]:04}_{panel['module']}"]
+            comp = actor.static_mesh_component
+            assert comp.mobility==ue.ComponentMobility.MOVABLE
+            assert comp.get_collision_enabled()==ue.CollisionEnabled.QUERY_AND_PHYSICS
+            assert hulls[panel['module']]>0
+            x,y,z = panel[state]
+            loc = actor.get_actor_location()
+            assert max(abs(loc.x-100*x),abs(loc.y+100*y),abs(loc.z-100*z)) < .05
+            assert abs((actor.get_actor_rotation().yaw+spec['yaw']+180)%360-180)<.001
+            x,y,z = panel['closed']
+            a = 100*x-35*nx,-100*y-35*ny,100*z+90
+            b = 100*x+35*nx,-100*y+35*ny,100*z+90
+            hit = trace(world,a,b,False)
+            assert bool(hit and hit.to_tuple()[0]) == (state=='closed'), (state,panel)
+    return dict(sha256=stage['partition_sha256'],id=spec['id'],panels=len(panes),
+                closed_blocks=True,open_clear=True,editor_restores_closed=True)
 
 
 def check_rooms(world, path, actors):
@@ -512,6 +631,9 @@ def check_map(path, placements, top_cm):
                 robot_garden_cm=measure_garden(world,placements),
                 trees=check_trees(placements),
                 layouts=check_rooms(world,path,by_label),
+                lab_equipment=check_lab_equipment(world,path,placements,by_label),
+                driving_course=check_course(world,placements,by_label),
+                partition=check_partition(world,path,by_label),
                 doors=check_doors(world,path,by_label),
                 walk_details=check_walk_details(world,placements,by_label),
                 exhibits_cm=measure_exhibits(world,placements),

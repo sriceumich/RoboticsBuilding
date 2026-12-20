@@ -98,6 +98,8 @@ def release(out):
     dump(out/'rooms/layouts.json',config)
     import doors
     dump(out/'doors/doors.json',doors.schedule(k,alt['placements']))
+    import lab_partition
+    dump(out/'doors/partition.json',lab_partition.schedule(k,alt['placements']))
     print('Rooms',len(k.rooms),'movable',sum(len(r['items']) for r in k.rooms))
     payload,stats=visual(alt,alt['placements'],out)
     (variant/'roof_height.glb').write_bytes(payload)

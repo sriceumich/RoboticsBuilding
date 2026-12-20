@@ -157,7 +157,7 @@
     }
   },
   "layouts": {
-    "sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
+    "sha256": "b247aee848ffe1d599916c84cdc027d3064e8db42530e25eeb63ba831a44feca",
     "rooms": {
       "1010": {
         "presets": [
@@ -523,8 +523,62 @@
     "placements": 245,
     "isolated": true
   },
+  "lab_equipment": {
+    "runway_cm": 1000.0,
+    "carriages": 2,
+    "separation_cm": 216.0,
+    "parked_hook_aligned": true,
+    "closed_gallery_guards_cm": [
+      518.0,
+      518.0,
+      960.0,
+      960.0
+    ],
+    "service_equipment": {
+      "mail_copier": 2,
+      "receiving_shelf": 1,
+      "ev_charger": 2,
+      "smt_bench": 1,
+      "maker_lathe": 1,
+      "maker_lasers": 1
+    },
+    "tank_triangles": [
+      26780,
+      5858,
+      3348
+    ],
+    "workshop_triangles": [
+      13164,
+      2876,
+      1224
+    ]
+  },
+  "driving_course": {
+    "module": "fly_driving_course",
+    "placement": 2757,
+    "dimensions_cm": [
+      480.0,
+      280.0
+    ],
+    "triangles_by_lod": [
+      14256,
+      9120,
+      5584
+    ],
+    "nonblocking": true,
+    "slab_probes": 50,
+    "max_floor_error_cm": 0.0
+  },
+  "partition": {
+    "sha256": "170cfc63921eca350dfc514a96db0213fb8cfa99f9484c35f626cc2c69919d1b",
+    "id": "mcneil_flight",
+    "panels": 4,
+    "closed_blocks": true,
+    "open_clear": true,
+    "editor_restores_closed": true
+  },
   "doors": {
-    "sha256": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
+    "sha256": "fae0025ba6dc6c16e0a2d2585688ac9150533f839d3d99e716afe30535912cb2",
     "pairs": {
       "walk_garden": {
         "leaves": [
@@ -722,28 +776,28 @@
       75.9
     ]
   },
-  "building_placements": 2746,
-  "building_meshes": 323,
-  "collision_hulls": 8450,
+  "building_placements": 2770,
+  "building_meshes": 338,
+  "collision_hulls": 8477,
   "building_triangles_by_lod": [
-    4705688,
-    797776,
-    405044
+    4817392,
+    834522,
+    423328
   ],
   "site_placements": 1062,
   "site_meshes": 17,
   "materials": 66,
   "textures": 70,
-  "cameras": 73,
+  "cameras": 78,
   "passed": true,
   "engine": "5.5.4",
-  "module_recipe_sha256": "d7576bfc3b3476f62dda78f11cef1cc08e5705c82a93a00c3ac4d4f0a927e3bf",
+  "module_recipe_sha256": "00e77a7d26b9fd37640616f9fa5dc24d23b2de7d32feb34d153ff63ccdcfde6b",
   "source_sha256": {
-    "LOD0.glb": "aae4e65848335aa70589ebb58dabc3c1a922a542eb95e3dd6004a928a827d89d",
-    "LOD1.glb": "b17025d738ed06e027eb00d03c048b343d931e605bb80ea62fe5c03f642740ed",
-    "LOD2.glb": "b83e89d478788e778e82a183e9d98686d8791cd3a98fc3dba2f24a5957e3f713",
+    "LOD0.glb": "d51f0c723ff1f6aed50eeef1c0a56119a66314ca27ca90a33d7e5b8fc39295f9",
+    "LOD1.glb": "6b1b60e91bc4033c2a9e3bc9e043b46b6937c556052d938e47ca8370673b3709",
+    "LOD2.glb": "54d0270938b7d6d7491dd32b9e3d07ea788afe48602aac25234b44a906c6e0ce",
     "site.glb": "59a7ead1e64ea4013b68807066ad0d24c4d128206cb94de9a0bfd592d9fd1ee9",
-    "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8"
+    "collision.glb": "43f68dc968ded71fa2ddd4f62209384945737260d78ffbe2cb7c2c8d223928d4"
   },
   "roof_height": {
     "map": "/Game/FRB/RoofHeight",
@@ -904,7 +958,7 @@
       }
     },
     "layouts": {
-      "sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
+      "sha256": "b247aee848ffe1d599916c84cdc027d3064e8db42530e25eeb63ba831a44feca",
       "rooms": {
         "1010": {
           "presets": [
@@ -1270,8 +1324,64 @@
       "placements": 245,
       "isolated": true
     },
+    "lab_equipment": {
+      "runway_cm": 1000.0,
+      "carriages": 2,
+      "separation_cm": 216.0,
+      "parked_hook_aligned": true,
+      "closed_gallery_guards_cm": [
+        518.0,
+        518.0,
+        960.0,
+        960.0,
+        1402.0,
+        1402.0
+      ],
+      "service_equipment": {
+        "mail_copier": 2,
+        "receiving_shelf": 1,
+        "ev_charger": 2,
+        "smt_bench": 1,
+        "maker_lathe": 1,
+        "maker_lasers": 1
+      },
+      "tank_triangles": [
+        26780,
+        5858,
+        3348
+      ],
+      "workshop_triangles": [
+        13164,
+        2876,
+        1224
+      ]
+    },
+    "driving_course": {
+      "module": "fly_driving_course",
+      "placement": 2753,
+      "dimensions_cm": [
+        480.0,
+        280.0
+      ],
+      "triangles_by_lod": [
+        14256,
+        9120,
+        5584
+      ],
+      "nonblocking": true,
+      "slab_probes": 50,
+      "max_floor_error_cm": 0.0
+    },
+    "partition": {
+      "sha256": "170cfc63921eca350dfc514a96db0213fb8cfa99f9484c35f626cc2c69919d1b",
+      "id": "mcneil_flight",
+      "panels": 4,
+      "closed_blocks": true,
+      "open_clear": true,
+      "editor_restores_closed": true
+    },
     "doors": {
-      "sha256": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
+      "sha256": "fae0025ba6dc6c16e0a2d2585688ac9150533f839d3d99e716afe30535912cb2",
       "pairs": {
         "walk_garden": {
           "leaves": [
@@ -1469,20 +1579,20 @@
         75.9
       ]
     },
-    "building_placements": 2742,
-    "building_meshes": 322,
-    "collision_hulls": 8450,
+    "building_placements": 2768,
+    "building_meshes": 337,
+    "collision_hulls": 8477,
     "building_triangles_by_lod": [
-      4658316,
-      797120,
-      404952
+      4771084,
+      834930,
+      423452
     ],
     "site_placements": 1062,
     "site_meshes": 17,
     "materials": 66,
     "textures": 70,
-    "cameras": 73,
+    "cameras": 78,
     "passed": true,
-    "module_recipe_sha256": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0"
+    "module_recipe_sha256": "695c0746434e70fb01b2c74cd04620b77877883246b81c9742c3d9c2949fe39a"
   }
 }

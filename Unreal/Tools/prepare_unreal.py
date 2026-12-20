@@ -167,11 +167,14 @@ if '--test' in args:
 layout_bytes = (kit/'rooms'/'layouts.json').read_bytes()
 door_bytes = (kit/'doors'/'doors.json').read_bytes()
 doors = json.loads(door_bytes)
+partition_bytes = (kit/'doors'/'partition.json').read_bytes()
+partition = json.loads(partition_bytes)
 rooms = json.loads(layout_bytes)['rooms']
 if '--test' in args:
     # Subsets do not share the full recipe's placement indices.
     rooms = []
     doors['doors'] = []
+    partition['panels'] = []
 result = {name:[] for name in names}
 for name in names:
     gl = read_glb((kit / recipe['library'][name]['file']).read_bytes())
@@ -232,6 +235,11 @@ cameras = [
 ]
 # Additional perspectives shared with the Blender photography.
 lab_views = [
+    ('Quanser course', (-4.359, -9.504, 4.71), (-5.026, -8.68, 0.001), 28, 1.39),
+    ('Sliding glass wall', (-7.934, -7.6, 1.44), (-4.413, -4.861, 1.51), 19, 1.73),
+    ('MARSH tank', (18.37, 25.28, 3.12), (21.07, 29.56, 1.22), 19, 1.49),
+    ('McNeil rig', (3.85, 1.32, 1.36), (0.13, 6.4, 2.55), 20, 1.48),
+    ('Electronics workshop', (0.46, 12.91, 1.58), (-1.4, 13.6, 1.204), 26, 1.59),
     ('Walk Lab doors', (12.97, -3.34, 1.53), (9.13, -1.94, 1.34), 29, 1.57),
     ('Robot glass', (6.07, -8.66, 1.42), (5.22, -6.94, 1.25), 43, 1.59),
     ('Window blinds', (25.39, 30.99, 6.7), (25.91, 33.92, 6.8), 25, 1.5),
@@ -269,6 +277,7 @@ for room in rooms:
     cameras.append(('Room '+room['id']+' view',(x*100,-y*100,z*100+156),
                     (tx*100,-ty*100,z*100+103),math.degrees(2*math.atan(18/18.5))))
 doc = dict(modules=result,materials=material_data,placements=items,roof_placements=roof_items,
+           partition=partition, partition_sha256=hashlib.sha256(partition_bytes).hexdigest(),
            doors=doors, door_sha256=hashlib.sha256(door_bytes).hexdigest(),
            rooms=rooms, room_sha256=hashlib.sha256(layout_bytes).hexdigest(),
            cameras=cameras, camera_aspects={'Robot Garden elevation':1.905,

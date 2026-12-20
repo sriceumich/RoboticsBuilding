@@ -7,7 +7,7 @@ stage, fbx = map(Path, sys.argv[1:])
 direct = Path("models")
 library = json.load(open("modules.json"))["library"]
 counts = {k: v["triangles"] for k, v in library.items()}
-assert len(counts) == 323
+assert len(counts) == 338
 counts.update(rc_scanner=12804, rc_target=12564, quadrotor=6972)
 for label, name in [
     ("Ford_Robotics", "LOD0"),

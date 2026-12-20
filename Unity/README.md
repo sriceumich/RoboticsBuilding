@@ -28,6 +28,7 @@ Press **Play** in either scene and focus the Game view. You start in front of th
 | Choose a destination from inside | Press **1–4** on the keyboard or number pad, or click a level on the panel. |
 | Return to a first-floor lobby | Press **F1** for south or **F2** for north, or click the lobby buttons. |
 | Return to the building entrance | Press **Home** or click **Entrance**. |
+| Open or close the glass wall between the Walk and Fly Labs | Press **F** or click the glass wall control within 3 m of the opening. |
 | Change the current room’s layout | Press **L** or click **Next layout** inside a room with presets. |
 | Hide or show the movement shortcuts | Press **Tab**. |
 
@@ -38,6 +39,18 @@ Both elevators serve all four levels. The north car starts on level 2, so you ca
 | ![Open south elevator on level 1](south_lobby.png) | ![Closed cabin doors during a ride](elevator_ride.png) |
 
 These Play Mode camera captures omit the on-screen controls.
+
+## Retractable glass wall
+
+Approach the glass wall between Walk Lab 1020 and Fly Lab 1010 from either side. Press **F** to open it. Four panels slide on two parallel tracks and stack at the ends in three seconds. Press **F** again to close the wall or reverse it mid-travel. The control appears within 3 m of the nearest point of the opening. The wall starts closed in both scenes.
+
+| [Closed](partition_closed.png) | [Open](partition_open.png) |
+|---|---|
+| ![Glazed partition between the labs](partition_closed.png) | ![Passage between the labs with panels stacked](partition_open.png) |
+
+If a person or robot enters while the wall is closing, it reopens. A body in a panel’s path pauses retraction until the track is clear. Each collider moves with its panel. The NavMesh connects the two labs across the threshold only when the wall is fully open.
+
+For scripted access, call `Request(true)` on the building’s `FordSlidingPartition` component. Wait for `IsOpen` before planning a path through the gap. Call `Request(false)` once the crossing is clear. Use a `CharacterController` or a collider with a `Rigidbody` for obstruction detection.
 
 ## Walk Lab doors
 
@@ -86,9 +99,9 @@ For a fixed view during Play, disable the **Walk and Ride** GameObject before st
 | Atrium | Atrium, Forum, MABEL, Window Study Counter |
 | Eigen Café | Eigen, Eigen Market, Coffee Station |
 | Teaching | Room 1060 |
-| Walk Lab | Walk Entry, Storage Doors, Robot Glass, Walk Lab, Robots, RC Pair, Treadmill |
-| Research and common spaces | Tracks, Blinds, Commons Stair |
-| Fly Lab | Fly Lab, Fly Office, Flight Shaft |
+| Walk Lab | Walk Entry, Glass Partition, Storage Doors, Robot Glass, Walk Lab, McNeil, Robots, RC Pair, Treadmill |
+| Research and common spaces | Tracks, Blinds, Commons Stair, Marsh, Workshop |
+| Fly Lab | Fly Lab, Fly Office, Flight Shaft, Road Course |
 | Outdoor testing | West Facade, Robot Garden, Mars Yard |
 
 | [Glass graphics](robot_glass.png) | [Walk Lab to storage](storage_doors.png) | [RC vehicles](rc_pair.png) |
@@ -125,7 +138,31 @@ Choose **West Facade** for the view along the curved wall. Set the Game view to 
 | [Three-storey shaft](flight_shaft.png) | [Roof-height shaft](roof_height.png) |
 | ![View up toward the fourth-floor slab](flight_shaft.png) | ![View up to the roof deck from the same camera](roof_height.png) |
 
-The research water tank is in **Bay 1** on the first floor (Garage 1230). Search the Hierarchy for `research_tank` to select it.
+The **Road Course** camera looks into Fly Lab 1010. Expand **L1 → fly_lab** and select `fly_driving_course` to move or hide the 4.8 × 2.8 m Quanser course. The course sits on the original slab, which supplies collision for wheels and feet.
+
+Find the closed catwalk doors under **flight_boundary** on levels 2 and 3, and on level 4 in **RoofHeight**. Each gallery has two `fly_gallery_leaf` instances. The doors stay closed during Play.
+
+| [Quanser course](road_course.png) | [McNeil](mcneil.png) |
+|---|---|
+| ![Driving course in Fly Lab 1010](road_course.png) | ![Biped and overhead gantry in the McNeil Walk Lab](mcneil.png) |
+| [Marsh](marsh.png) | [Workshop](workshop.png) |
+| ![Research tank in Bay 1](marsh.png) | ![Two electronics benches with extraction hoses](workshop.png) |
+
+The **Marsh** camera shows the research water tank in **Bay 1** on the first floor (Garage 1230). Search the Hierarchy for `research_tank` to select it.
+
+### Find individual equipment
+
+Search for these names in the Hierarchy to select or replace each assembly. Equipment types, counts and positions are representative. The **L** key moves each room’s designated furniture while leaving this equipment in place.
+
+| Equipment | Group | Piece |
+|---|---|---|
+| Two soldering stations in the **Workshop** view | `L1/storage` | `control_soldering` |
+| Electronics assembly bench | `L1/rooms/1141/fixed` | `smt_bench` |
+| Laser cutters | `L1/rooms/1180/fixed` | `maker_lasers` |
+| Lathe | `L1/rooms/1180A/fixed` | `maker_lathe` |
+| Vehicle chargers | `L1/garage` | `ev_charger` |
+| Receiving shelf | `L1/receiving` | `receiving_shelf` |
+| Copiers | `L2/office_service` and `L3/office_service` | `mail_copier` |
 
 ## Reuse the kit
 
@@ -133,7 +170,7 @@ The research water tank is in **Bay 1** on the first floor (Garage 1230). Search
 - Expand the building hierarchy by storey and trade. Each placement links to a reusable prefab in `Pieces/`. Edit one prefab to update all matching placements, or override a single instance. The standalone landscape modules are under `Landscape/`.
 - Each building piece has a three-level `LODGroup`. Use `LODGroup.ForceLOD(0)` for a close-up, `ForceLOD(2)` for the coarsest mesh and `ForceLOD(-1)` to restore automatic switching.
 - The two outdoor test areas, the café and the lab equipment stay in the building prefab. The laboratory robots and treadmill are static models.
-- Each `MeshCollider` combines the source hull faces for one piece, independently of visual LOD. Lift cars, sliding elevator doors and the eight swinging leaves carry kinematic rigidbodies. The building prefab includes `FordLiftSystem`. The scenes also include `FordWalk` on **Walk and Ride**. Keep the `Runtime` folder when importing.
+- Each `MeshCollider` combines the source hull faces for one piece, independently of visual LOD. Lift cars, sliding elevator doors, the glass partition and the eight swinging leaves carry kinematic rigidbodies. The building prefab includes `FordLiftSystem`. The scenes also include `FordWalk` on **Walk and Ride**. Keep the `Runtime` folder when importing.
 - The package uses Unity meshes, textures and Standard materials without a glTF importer. Standard uses metallic in red and smoothness in alpha. The foliage uses alpha cutouts and triangles facing both ways. URP and HDRP projects require material conversion.
 
 ### Using the elevators in a simulation
@@ -146,8 +183,8 @@ These counts include both outdoor courses and exclude the optional landscape pre
 
 | Layout | Placements | LOD0 triangles | LOD1 triangles | LOD2 triangles | Mesh colliders |
 |---|---:|---:|---:|---:|---:|
-| Showcase | 2,746 | 4,705,688 | 797,776 | 405,044 | 1,806 |
-| Roof height | 2,742 | 4,658,316 | 797,120 | 404,952 | 1,802 |
+| Showcase | 2,770 | 4,817,392 | 834,522 | 423,328 | 1,820 |
+| Roof height | 2,768 | 4,771,084 | 834,930 | 423,452 | 1,816 |
 
 The optional **HaywardSite** adds 1,062 placements and 6,545,808 triangles across all instances, including the reverse faces of the leaves and grasses. Disable `HaywardSite/planting` to keep the paths and paving while reducing rendering cost.
 
@@ -159,13 +196,13 @@ Use Python 3.10+ and a licensed Unity 6000.6.10f1 editor with a graphics device.
 python3 Unity/Source/build_unity.py --editor "/path/to/Unity"
 ```
 
-Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json`, the room presets in `rooms/layouts.json`, hinge data in `doors/doors.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
+Use `--output /path/to/results` to keep a separate build. The builder reads the five root GLBs, the alternate placements in `variants/roof_height.json`, the room presets in `rooms/layouts.json`, hinge data in `doors/doors.json`, panel tracks in `doors/partition.json` and the navigation targets in `engine_check.json`. It creates an isolated producer project, exports the package, imports it into a second empty project and reopens both scenes before testing. New exports get fresh Unity asset GUIDs. For a scene with existing overrides, keep the original package or migrate in a separate project.
 
 For a smaller download, add `--compact` with 7-Zip installed. The builder recompresses the outer gzip stream and checks that the uncompressed archive is identical before opening it in Unity.
 
-[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They also compare each runtime script, editor script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 35 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
+[Verification results](verification.json) cover both scenes. The checks compare prefab links, world transforms, mesh detail levels, material bindings and foliage cutouts. They check the footprint of the Quanser course at all three levels, record triangle counts and confirm that the course adds no second floor collider. The importer compares each runtime script, editor script and notice byte for byte with its source. The MABEL camera has a clear view to the glass case. Its center ray hits the case collider 2.82 m away in both scenes. Physics rays at Unity X = 7.5 m and Z = 8 m measure the distance from the floor to the first overhead collider. Both scenes passed all 35 navigation routes, including the MABEL exhibit, market, window counter and separate destinations for 1002 and 1010. The navigation tests and the runtime use a 0.25 m agent radius, 1.7 m height, 0.35 m climb and 0.06 m voxel size.
 
-The clean-import test enters Play Mode in each scene. It crosses each Walk Lab doorway in both directions, checks the closed and open colliders against the walking mesh, interrupts each closing cycle and places an obstruction in each swing. It cycles each room through every preset, compares furniture transforms, checks that all other pieces stay in place and exercises recovery when furniture would surround the player. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
+The clean-import test enters Play Mode in each scene. It walks through the glass partition both ways, blocks a panel pocket and interrupts a closing cycle. It crosses each Walk Lab doorway in both directions, checks the closed and open colliders against the walking mesh, interrupts each closing cycle and places an obstruction in each swing. It cycles each room through every preset, compares furniture transforms, checks that all other pieces stay in place and exercises recovery when furniture would surround the player. It drives the walking controller through eight occupied trips and exits, calls the empty north car and tests both banks with a rider in the doorway. It checks physical door collisions, rider height and the availability of walking paths as each car departs and arrives.
 
 [South elevation](showcase.png) · [Atrium](atrium.png) · [Entrance](portal.png) · [Eigen Café](eigen.png) · [Walk Lab](walk_lab.png) · [Robot Garden](robot_garden.png)
 

@@ -1,16 +1,20 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "unity": "6000.6.10f1",
   "startup": "Showcase",
   "build_scenes": [
     "Showcase",
     "RoofHeight"
   ],
-  "project_sha256": "9ba49c7bbc5e638b41eaf1c498fd4aad41a7612c3e1a733f34a6df8c32c89e2c",
-  "package_sha256": "b0032c96ec8c8b42fc3d2502bcec4ec791507bcbc355b9dabbf5da92258ffbe2",
+  "project_sha256": "96ebbb0249b1af46fa36ae963dd16ff853458db924c3d83d12c587ae9cecf102",
+  "package_sha256": "b2fca02bc5ee767931c1b1268ea706bde61e824e043dc3a1d439bacda70ebaf2",
   "play_mode": [
     {
       "scene": "Showcase",
+      "partitionChecks": 4,
+      "partitionCrossings": 2,
+      "partitionReversals": 1,
+      "partitionPauses": 1,
       "doorPairs": 4,
       "walkThroughs": 8,
       "thresholdChecks": 20,
@@ -132,6 +136,10 @@
     },
     {
       "scene": "RoofHeight",
+      "partitionChecks": 4,
+      "partitionCrossings": 2,
+      "partitionReversals": 1,
+      "partitionPauses": 1,
       "doorPairs": 4,
       "walkThroughs": 8,
       "thresholdChecks": 20,

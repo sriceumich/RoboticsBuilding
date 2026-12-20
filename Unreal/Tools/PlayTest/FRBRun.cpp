@@ -10,6 +10,7 @@
 #include "Engine/StaticMeshActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Components/BoxComponent.h"
 #include "InputCoreTypes.h"
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
@@ -104,6 +105,150 @@ static bool commons(UWorld* world,APlayerController* pc,APawn* pawn,float dt){
         press(pc,EKeys::W,true);
     }
     return phase==5;
+}
+
+// Test both approaches, collision on the moving panes, clear-path navigation,
+// a held key, trapped-pawn protection and manual reversal during travel.
+static bool runPanel=false;
+static void partition(UWorld* world,APlayerController* pc,APawn* pawn,float dt){
+    static AActor* wall=nullptr;
+    static int32 phase=0,checks=0;
+    static UBoxComponent* obstacle=nullptr;
+    static double stopped=0.;
+    static float timer=0.;
+    static double navWait=0.,low=1.,last=-1.;
+    if(!wall){
+        for(TActorIterator<AActor> it(world);it;++it)if(it->GetClass()->GetName()==TEXT("BP_FRBPartition_C"))wall=*it;
+        if(!wall){UE_LOG(LogTemp,Error,TEXT("FRBGLASS FAIL missing controller"));FPlatformMisc::RequestExit(false);return;}
+    }
+    const double p=field<double>(wall,TEXT("Progress")),goal=field<double>(wall,TEXT("Goal"));
+    const double rate=field<double>(wall,TEXT("TravelRate"));
+    const FVector center=wall->GetActorLocation();
+    const FVector axis=(field<FVector>(wall,TEXT("EdgeB"))-field<FVector>(wall,TEXT("EdgeA"))).GetSafeNormal2D();
+    const FVector normal(-axis.Y,axis.X,0.);
+    const FVector player=pawn->GetActorLocation();
+    const double side=FVector::DotProduct(player-center,normal);
+    auto fail=[&](const TCHAR* reason){
+        UE_LOG(LogTemp,Error,TEXT("FRBGLASS FAIL %s phase=%d time=%.3f p=%.5f goal=%.2f side=%.1f player=%s"),
+            reason,phase,timer,p,goal,side,*player.ToString());
+        FPlatformMisc::RequestExit(false);
+    };
+    auto move=[&](int step){
+        timer=0.;phase=step;navWait=FPlatformTime::Seconds();
+        UE_LOG(LogTemp,Display,TEXT("FRBGLASS phase=%d p=%.4f d=%.1f"),phase,p,side);
+    };
+    auto place=[&](double gap){
+        pawn->GetMovementComponent()->StopMovementImmediately();
+        pc->SetControlRotation(normal.Rotation());
+        pawn->SetActorLocationAndRotation(center+normal*gap+FVector(0,0,2),normal.Rotation(),false,nullptr,ETeleportType::TeleportPhysics);
+    };
+    auto refs=[&](const TCHAR* name){
+        auto* prop=FindFProperty<FArrayProperty>(wall->GetClass(),name);
+        return FScriptArrayHelper(prop,prop->ContainerPtrToValuePtr<void>(wall));
+    };
+    auto panes=refs(TEXT("Panels")),stops=refs(TEXT("Shut")),stacks=refs(TEXT("Stacked"));
+    auto* ref=CastFieldChecked<FObjectPropertyBase>(FindFProperty<FArrayProperty>(wall->GetClass(),TEXT("Panels"))->Inner);
+    if(panes.Num()!=4||stops.Num()!=4||stacks.Num()!=4){fail(TEXT("Count"));return;}
+    FCollisionQueryParams params;
+    params.AddIgnoredActor(pawn);
+    for(int32 i=0;i<4;i++){
+        AActor* pane=Cast<AActor>(ref->GetObjectPropertyValue(panes.GetRawPtr(i)));
+        auto* comp=pane?Cast<UStaticMeshComponent>(pane->GetRootComponent()):nullptr;
+        const FVector stop=*reinterpret_cast<FVector*>(stops.GetRawPtr(i));
+        const FVector stack=*reinterpret_cast<FVector*>(stacks.GetRawPtr(i));
+        if(!comp||comp->Mobility!=EComponentMobility::Movable||!comp->IsCollisionEnabled()||!comp->CanEverAffectNavigation()||
+           FVector::Dist(pane->GetActorLocation(),FMath::Lerp(stop,stack,p))>.04){fail(TEXT("Track"));return;}
+        if(p<.001||p>.999){
+            FHitResult hit;
+            FVector pos=stop+FVector(0,0,90.);
+            bool blocked=world->LineTraceSingleByChannel(hit,pos-normal*35.,pos+normal*35.,ECC_Visibility,params);
+            if(p<.001?(!blocked||hit.GetActor()!=pane):blocked){fail(TEXT("Collision"));return;}
+        }
+        ++checks;
+    }
+    if(last>=0.&&FMath::Abs(last-p)>rate*dt+.00001){fail(TEXT("Travel rate"));return;}
+    last=p;
+    auto clear=[&](){
+        auto* nav=FNavigationSystem::GetCurrent<UNavigationSystemV1>(world);
+        FNavLocation a,b;
+        const FVector foot=center-FVector(0.,0.,85.);
+        if(!nav||!nav->ProjectPointToNavigation(foot-normal*80.,a,FVector(21.,21.,34.))||
+           !nav->ProjectPointToNavigation(foot+normal*80.,b,FVector(21.,21.,34.)))return false;
+        auto* path=UNavigationSystemV1::FindPathToLocationSynchronously(world,a.Location,b.Location);
+        return path&&path->IsValid()&&!path->IsPartial()&&path->GetPathLength()<205.;
+    };
+    timer+=dt;
+    if(timer>14.){fail(TEXT("Timeout"));return;}
+    if((phase==3||phase==8)&&timer>1./rate+.6&&UNavigationSystemV1::IsNavigationBeingBuilt(world)){
+        if(FPlatformTime::Seconds()-navWait>20.){fail(TEXT("Navigation timeout"));return;}
+        FPlatformProcess::Sleep(.005f);timer-=dt;return;
+    }
+    if(phase>=2&&FMath::Abs(player.Z-center.Z)>15.){fail(TEXT("Floor"));return;}
+    if(phase==0){
+        press(pc,EKeys::F,true);move(1);
+    }else if(phase==1&&timer>.22){
+        if(p>.0001||goal>.0001||clear()){fail(TEXT("Outside"));return;}
+        press(pc,EKeys::F,false);place(-152.);move(2);
+    }else if(phase==2&&timer>.30){
+        if(!pc->GetHUD()||!field<FString>(pc->GetHUD(),TEXT("PartitionHint")).Contains(TEXT("Open glass"))){fail(TEXT("HUD"));return;}
+        press(pc,EKeys::F,true);move(3);
+    }else if(phase==3&&timer>1./rate+.6){
+        if(p<.999||!clear()){fail(TEXT("Open route"));return;}
+        press(pc,EKeys::F,false);place(0.);move(4);
+    }else if(phase==4&&timer>.24){
+        press(pc,EKeys::F,true);move(5);
+    }else if(phase==5){
+        if(timer>.09)press(pc,EKeys::F,false);
+        low=FMath::Min(low,p);
+        if(timer>2./rate+.3){
+            if(p<.999||low>.7||low<.08||FMath::Abs(side)>5.){fail(TEXT("Obstruction"));return;}
+            place(-140.);move(6);
+        }
+    }else if(phase==6&&timer>.2){
+        press(pc,EKeys::W,true);move(7);
+    }else if(phase==7&&side>96.){
+        press(pc,EKeys::W,false);press(pc,EKeys::F,true);move(8);
+    }else if(phase==8&&timer>1./rate+.6){
+        if(p>.0001||clear()||side<90.){fail(TEXT("Closed route"));return;}
+        press(pc,EKeys::F,false);move(9);
+    }else if(phase==9&&timer>.2){
+        press(pc,EKeys::F,true);move(10);
+    }else if(phase==10){
+        if(timer>.08)press(pc,EKeys::F,false);
+        if(timer>.35/rate){
+            if(FMath::Abs(p-.35)>.025){fail(TEXT("Linear travel"));return;}
+            press(pc,EKeys::F,true);move(11);
+        }
+    }else if(phase==11&&timer>.5/rate){
+        if(p>.0001||goal>.0001){fail(TEXT("Reverse"));return;}
+        press(pc,EKeys::F,false);
+        // Put a physics-body test shape in one parking track. Opening
+        // must pause until the obstruction clears, then resume unaided.
+        auto* fixture=world->SpawnActor<AActor>();
+        obstacle=NewObject<UBoxComponent>(fixture);
+        fixture->SetRootComponent(obstacle);
+        obstacle->SetBoxExtent(FVector(5.,5.,10.));
+        obstacle->SetCanEverAffectNavigation(false);
+        obstacle->SetCollisionObjectType(ECC_PhysicsBody);
+        obstacle->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        obstacle->SetCollisionResponseToAllChannels(ECR_Block);
+        obstacle->SetWorldLocation(*reinterpret_cast<FVector*>(stacks.GetRawPtr(0))+FVector(0.,0.,110.));
+        obstacle->RegisterComponent();
+        move(12);
+    }else if(phase==12&&timer>.2){
+        press(pc,EKeys::F,true);move(13);
+    }else if(phase==13&&timer>1./rate+.4){
+        if(p<.04||p>.95||goal<.99){fail(TEXT("Stack obstruction"));return;}
+        stopped=p;move(14);
+    }else if(phase==14&&timer>.5){
+        if(FMath::Abs(p-stopped)>.0001){fail(TEXT("Paused travel"));return;}
+        obstacle->GetOwner()->Destroy();move(15);
+    }else if(phase==15&&timer>1./rate+.2){
+        if(p<.999){fail(TEXT("Resume"));return;}
+        UE_LOG(LogTemp,Display,TEXT("FRBGLASS pause=%.4f resumed=1"),stopped);
+        UE_LOG(LogTemp,Display,TEXT("FRBGLASS PASS panels=4 samples=%d obstruction=%.4f nav=1 crossed=1 reverse=1"),checks,low);
+        FPlatformMisc::RequestExit(false);
+    }
 }
 
 static bool runDoors=false;
@@ -246,7 +391,7 @@ static void testDoors(UWorld* world,APlayerController* pc,APawn* pawn,float dt){
             trial++;
             if(trial==2*pairs.Num()){
                 UE_LOG(LogTemp,Display,TEXT("FRBDOOR PASS pairs=%d crossings=%d samples=%d"),pairs.Num(),trial,checkedLeaves);
-                FPlatformMisc::RequestExit(false);
+                runPanel=true;
             }else advance(0);
         }
     }else if(phase==3){
@@ -340,6 +485,7 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
  static TArray<AStaticMeshActor*> doors;
  static int doorSamples=0;
  static bool checked=false;
+ if(runPanel){partition(W,PC,Pawn,dt);return;}
  if(runDoors){testDoors(W,PC,Pawn,dt);return;}
  if(state==20){if(commons(W,PC,Pawn,dt))rooms(W,PC,Pawn);return;}
  const int i=state<10?0:1, n=state%10;
@@ -397,11 +543,19 @@ void tick(UWorld* W,ELevelTick Tick,float dt) {
     UE_LOG(LogTemp,Display,TEXT("FRBNAV phase=%d bank=%d z=%.1f car=%.1f lobby=%d cabin=%d route=%d"),state,bank,z,pos.Z,lobby,cabin,route);
     return lobby && !cabin && !route;
  };
- if(!checked&&elapsed>1.){
-    static double started=FPlatformTime::Seconds();
-    if(UNavigationSystemV1::IsNavigationBeingBuilt(W)&&FPlatformTime::Seconds()-started<20.){
+ // Wait for the empty swing doors to settle and for Recast to finish
+ // each queued tile update before testing all eight landing surfaces.
+ if(!checked&&elapsed>3.){
+    static double started=FPlatformTime::Seconds(),idleSince=started;
+    const double now=FPlatformTime::Seconds();
+    if(UNavigationSystemV1::IsNavigationBeingBuilt(W))idleSince=now;
+    if(now-started>30.){
+        UE_LOG(LogTemp,Error,TEXT("FRBNAV startup timed out"));
+        FPlatformMisc::RequestExit(false);return;
+    }
+    if(now-idleSince<.20){
         FPlatformProcess::Sleep(.005f);
-        elapsed=1.f;
+        elapsed=3.f;
         return;
     }
     checked=true;

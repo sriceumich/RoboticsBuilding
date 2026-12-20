@@ -31,9 +31,9 @@
   "LOD2.glb"
  ],
  "triangles": [
-  4705688,
-  797776,
-  405044
+  4817392,
+  834522,
+  423328
  ],
  "levels": [
   {
@@ -2703,7 +2703,7 @@
    "mechanical_lab"
   ]
  },
- "collision_hulls": 8450,
+ "collision_hulls": 8477,
  "modules": "modules.json",
  "collision": "collision.glb",
  "walk_regions": [

@@ -11,6 +11,7 @@ namespace FordRobotics
         public FordLiftSystem lifts;
         public Transform entrance;
         public FordRoomLayouts layouts;
+        public FordSlidingPartition partition;
         float blockedUntil;
         public CharacterController Body { get; private set; }
         Camera eye;
@@ -66,7 +67,7 @@ namespace FordRobotics
         {
             Vector2 motion = Vector2.zero, look = Vector2.zero;
             int stop = 0;
-            bool call = false, change = false;
+            bool call = false, change = false, slide = false;
 #if ENABLE_INPUT_SYSTEM
             var keyboard = Keyboard.current;
             if (keyboard != null)
@@ -82,6 +83,7 @@ namespace FordRobotics
                 if (Tap(Key.Tab)) showHelp = !showHelp;
                 call = Tap(Key.E);
                 change = Tap(Key.L);
+                slide = Tap(Key.F);
                 for (int i = 0; i < 4; ++i)
                     if (Tap(Key.Digit1+i) || Tap(Key.Numpad1+i)) stop = i+1;
             }
@@ -99,6 +101,7 @@ namespace FordRobotics
             if (Input.GetKeyDown(KeyCode.Tab)) showHelp = !showHelp;
             call = Input.GetKeyDown(KeyCode.E);
             change = Input.GetKeyDown(KeyCode.L);
+            slide = Input.GetKeyDown(KeyCode.F);
             for (int i = 0; i < 4; ++i)
                 if (Input.GetKeyDown(KeyCode.Alpha1+i) || Input.GetKeyDown(KeyCode.Keypad1+i)) stop = i+1;
 #endif
@@ -107,8 +110,11 @@ namespace FordRobotics
             eye.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
             Walk(motion, Mathf.Min(Time.deltaTime, .08f));
             if (change) NextLayout();
+            if (slide) TogglePartition();
             if (call || stop != 0) Operate(call ? 0 : stop);
         }
+
+        public bool TogglePartition() => partition && partition.Toggle(transform.position);
 
         public bool NextLayout()
         {
@@ -207,6 +213,18 @@ namespace FordRobotics
                     ? "Layout unavailable. Check the aisle." : room.Current + "    " +
                         (room.selected+1) + " / " + room.layouts.Length, note);
                 if (Button(new Rect(29,83,304,41),"L    Next layout",true)) NextLayout();
+            }
+            if (partition && partition.InRange(transform.position))
+            {
+                float y = room == null ? 16 : 150;
+                RectFill(new Rect(16,y,330,116),Navy);
+                GUI.Label(new Rect(29,y+8,307,24),"Glass wall     /     1020 and 1010",header);
+                string state = partition.Blocked ? "Please clear the track" :
+                    partition.IsOpen ? "Open" : partition.IsClosed ? "Closed" :
+                    partition.TargetOpen ? "Opening" : "Closing";
+                GUI.Label(new Rect(29,y+35,307,22),state,note);
+                if (Button(new Rect(29,y+65,304,38),partition.TargetOpen ?
+                    "F    Close glass wall" : "F    Open glass wall",true)) TogglePartition();
             }
             GUI.matrix = previous;
         }

@@ -1229,10 +1229,28 @@
    "file": "pieces/partitions_fly_lab_ground.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 160,
-   "triangles": 5952,
-   "hulls": 15,
-   "sha256": "a5ea8b4e0c6070f299882a87557d952011e6e479d2a280ab994e220e1d269431"
+   "parts": 80,
+   "triangles": 2652,
+   "hulls": 12,
+   "sha256": "0c4b5e2e25d34f1820cba59e1d5a996ba2e7a491afdde21f624abf05ad7ec15b"
+  },
+  "fly_partition_track": {
+   "file": "pieces/fly_partition_track.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 58,
+   "triangles": 996,
+   "hulls": 17,
+   "sha256": "04137d965fe9eed688ebce499e06520b1ec6bf5e8043e0c7dd1e673735c0b041"
+  },
+  "fly_sliding_glass": {
+   "file": "pieces/fly_sliding_glass.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 34,
+   "triangles": 956,
+   "hulls": 1,
+   "sha256": "49cdb8b0fd04e02e07b2c5db87fae007be6b07f61b3ea413ea9b3b0c56037540"
   },
   "portal_1682_4940_transom": {
    "file": "pieces/portal_1682_4940_transom.glb",
@@ -1616,19 +1634,19 @@
    "file": "pieces/research_tank.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 34,
-   "triangles": 408,
-   "hulls": 6,
-   "sha256": "f7399121536c82fed872a7fc2f368d03f5c5e7d69ee36f4b18833e952947f879"
+   "parts": 700,
+   "triangles": 26780,
+   "hulls": 4,
+   "sha256": "d7eb941aea5b4dfe06b95cfb49c985d19682240b3cac28b10f7356c815c863fd"
   },
   "walk_recess": {
    "file": "pieces/walk_recess.glb",
    "kind": "architecture",
    "finish": "realistic",
-   "parts": 148,
-   "triangles": 3456,
+   "parts": 142,
+   "triangles": 3204,
    "hulls": 1,
-   "sha256": "b608d62fabcdb3c3ff48d7c9cbdc808cfb94c83af715210d1cf38f9af3d38156"
+   "sha256": "1bfe166b7c65f23bcb922420be8f7e28d2e0bf89ccf17ee0a22cd56276fc5d29"
   },
   "walk_biped": {
    "file": "pieces/walk_biped.glb",
@@ -1673,7 +1691,7 @@
    "parts": 161,
    "triangles": 4564,
    "hulls": 1,
-   "sha256": "e319e8938ec40f0db569a7f9dc2875cc8e30a7b3f4dba5275e3be30ab3746ee3"
+   "sha256": "c9776b354de3ca354ce72924ba71f658455433167c29a69def3e29249e8c190a"
   },
   "walk_tool_cart": {
    "file": "pieces/walk_tool_cart.glb",
@@ -1682,7 +1700,7 @@
    "parts": 51,
    "triangles": 2416,
    "hulls": 1,
-   "sha256": "e1cb4c23c002555745550feaff1b5fd7f3369361bcfeeb8bba83513690863c36"
+   "sha256": "8e6eef3e4653d3bf0d066ab936c920b2ac7e27b5645d656b60e2aa6516996839"
   },
   "fly_demonstrator": {
    "file": "pieces/fly_demonstrator.glb",
@@ -1693,6 +1711,51 @@
    "hulls": 1,
    "sha256": "9f689b80b3816978779e32fecf319924860b8e68d8a106aa4928160fae43b9a0"
   },
+  "walk_runway": {
+   "file": "pieces/walk_runway.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 114,
+   "triangles": 3504,
+   "hulls": 0,
+   "sha256": "c9610ebadf7819e6a54cdf1751d0403abb16adbe6e0ecf4fdd7d9e0608b16188"
+  },
+  "walk_carriage": {
+   "file": "pieces/walk_carriage.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 61,
+   "triangles": 4048,
+   "hulls": 0,
+   "sha256": "cc04a1a2c8191fd983893ecdeaafbd6dcd92743c991904f7df14d3b9cd7e477f"
+  },
+  "walk_hook": {
+   "file": "pieces/walk_hook.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 3,
+   "triangles": 400,
+   "hulls": 0,
+   "sha256": "42664532a2e2dd442f25938119c949e4bf36b7406f1584ab1a5425901e33e497"
+  },
+  "walk_mocap": {
+   "file": "pieces/walk_mocap.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 413,
+   "triangles": 12416,
+   "hulls": 0,
+   "sha256": "82b49b72d779582f9fbbc27b56b42a39ae75cfbfb8a678e3b65124e66a0d6508"
+  },
+  "control_soldering": {
+   "file": "pieces/control_soldering.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 309,
+   "triangles": 13164,
+   "hulls": 2,
+   "sha256": "085a6fcc14421af57d49d0bad26ee1fd68a29341d6e52e19a55fd43d0df57ae0"
+  },
   "walk_services": {
    "file": "pieces/walk_services.glb",
    "kind": "architecture",
@@ -1700,7 +1763,7 @@
    "parts": 262,
    "triangles": 7128,
    "hulls": 0,
-   "sha256": "c83cc4699a5604e4808ffe63cd7b327faed0dea5aa77500bfc08947259991300"
+   "sha256": "1799a903a982c23d64169dfd27c7712bed1a6292175d220fdce9cb185df53a93"
   },
   "walk_training_mats": {
    "file": "pieces/walk_training_mats.glb",
@@ -2907,6 +2970,78 @@
    "triangles": 1620,
    "hulls": 0,
    "sha256": "87127de601f70922290dbfca9a4a4c58722d8d7de02616bd8e2014f56c137adb"
+  },
+  "fly_driving_course": {
+   "file": "pieces/fly_driving_course.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 105,
+   "triangles": 14256,
+   "hulls": 0,
+   "sha256": "3d1f396fd8dd27e3da97f1d1206e23c2fd3c6fb951840d68c55ba1c32bb96da6"
+  },
+  "fly_gallery_leaf": {
+   "file": "pieces/fly_gallery_leaf.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 22,
+   "triangles": 532,
+   "hulls": 0,
+   "sha256": "046d6def97948a6320a4e29d7dd6773a210d1b218adbd7d997df3bbd8e93ede6"
+  },
+  "mail_copier": {
+   "file": "pieces/mail_copier.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 55,
+   "triangles": 3296,
+   "hulls": 1,
+   "sha256": "928630a57c2c848997c0b9fb7fc5fd31849b3cdb2044c770968c7db5574b762e"
+  },
+  "receiving_shelf": {
+   "file": "pieces/receiving_shelf.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 220,
+   "triangles": 4576,
+   "hulls": 1,
+   "sha256": "8ee64d384c6a20ce61370e39b79e88eb2de690c3e985403b4effc7ef557457f2"
+  },
+  "ev_charger": {
+   "file": "pieces/ev_charger.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 19,
+   "triangles": 3776,
+   "hulls": 1,
+   "sha256": "5e2d3b20bdfdbc9a426a514368f063f81240095710e7664cbbb2138c0ff44fe4"
+  },
+  "smt_bench": {
+   "file": "pieces/smt_bench.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 139,
+   "triangles": 3832,
+   "hulls": 2,
+   "sha256": "25e8ee7a7baeeae4e123521d0046a222e312541d6cb522315d9d7dd822059946"
+  },
+  "maker_lathe": {
+   "file": "pieces/maker_lathe.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 69,
+   "triangles": 4612,
+   "hulls": 1,
+   "sha256": "35d8e5864f8fda9a1328976d040a2a36e75b056305625dc6079e46a18608a957"
+  },
+  "maker_lasers": {
+   "file": "pieces/maker_lasers.glb",
+   "kind": "architecture",
+   "finish": "realistic",
+   "parts": 82,
+   "triangles": 2936,
+   "hulls": 1,
+   "sha256": "b929489c445f8abc36ca0f3dc9f8c4b4af4d5226c792b58edb156933ddbaf341"
   }
  },
  "entrance": [
@@ -15126,6 +15261,56 @@
    "group": "L1/partitions"
   },
   {
+   "module": "fly_partition_track",
+   "xyz": [
+    -4.412892,
+    -4.860735,
+    0.0
+   ],
+   "rz": -50.2578092,
+   "group": "L1/partition_frame"
+  },
+  {
+   "module": "fly_sliding_glass",
+   "xyz": [
+    -4.8227484,
+    -4.2911573,
+    0.0
+   ],
+   "rz": -50.2578092,
+   "group": "L1/partition"
+  },
+  {
+   "module": "fly_sliding_glass",
+   "xyz": [
+    -5.6709116,
+    -3.1756574,
+    0.0
+   ],
+   "rz": -50.2578092,
+   "group": "L1/partition"
+  },
+  {
+   "module": "fly_sliding_glass",
+   "xyz": [
+    -3.9276805,
+    -5.3676579,
+    0.0
+   ],
+   "rz": -50.2578092,
+   "group": "L1/partition"
+  },
+  {
+   "module": "fly_sliding_glass",
+   "xyz": [
+    -2.985708,
+    -6.4051591,
+    0.0
+   ],
+   "rz": -50.2578092,
+   "group": "L1/partition"
+  },
+  {
    "module": "portal_1682_4940_transom",
    "xyz": [
     -0.6297925,
@@ -16528,12 +16713,72 @@
   {
    "module": "research_tank",
    "xyz": [
-    21.146928,
+    21.256158,
     29.38287,
     0.0
    ],
    "rz": 0.0,
    "group": "L1/furniture"
+  },
+  {
+   "module": "walk_runway",
+   "xyz": [
+    -0.043692,
+    6.33534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_carriage",
+   "xyz": [
+    -0.043692,
+    6.33534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_carriage",
+   "xyz": [
+    -0.043692,
+    8.49534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_hook",
+   "xyz": [
+    -0.043692,
+    8.49534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "walk_mocap",
+   "xyz": [
+    -0.043692,
+    6.33534,
+    0.0
+   ],
+   "rz": 0.0,
+   "group": "L1/walk_lab"
+  },
+  {
+   "module": "control_soldering",
+   "xyz": [
+    -1.387221,
+    13.599135,
+    0.0
+   ],
+   "rz": 74.0,
+   "group": "L1/storage"
   },
   {
    "module": "walk_services",
@@ -30334,6 +30579,156 @@
    ],
    "rz": 180.0,
    "group": "L1/graphics"
+  },
+  {
+   "module": "fly_driving_course",
+   "xyz": [
+    -5.025947,
+    -8.6802029,
+    0.0
+   ],
+   "rz": 39.0,
+   "group": "L1/fly_lab"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -3.2191641,
+    -6.5225914,
+    5.18
+   ],
+   "rz": 128.7516283,
+   "group": "L2/flight_boundary"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -7.0266099,
+    -1.7788886,
+    5.18
+   ],
+   "rz": 128.7516283,
+   "group": "L2/flight_boundary"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -3.2191641,
+    -6.5225914,
+    9.6
+   ],
+   "rz": 128.7516283,
+   "group": "L3/flight_boundary"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -3.2191641,
+    -6.5225914,
+    14.02
+   ],
+   "rz": 128.7516283,
+   "group": "L4/flight_boundary"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -7.0266099,
+    -1.7788886,
+    9.6
+   ],
+   "rz": 128.7516283,
+   "group": "L3/flight_boundary"
+  },
+  {
+   "module": "fly_gallery_leaf",
+   "xyz": [
+    -7.0266099,
+    -1.7788886,
+    14.02
+   ],
+   "rz": 128.7516283,
+   "group": "L4/flight_boundary"
+  },
+  {
+   "module": "mail_copier",
+   "xyz": [
+    12.954678,
+    26.389968,
+    5.18
+   ],
+   "rz": 0.0,
+   "group": "L2/office_service"
+  },
+  {
+   "module": "mail_copier",
+   "xyz": [
+    12.954678,
+    26.389968,
+    9.6
+   ],
+   "rz": 0.0,
+   "group": "L3/office_service"
+  },
+  {
+   "module": "receiving_shelf",
+   "xyz": [
+    12.441297,
+    32.277465,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/receiving"
+  },
+  {
+   "module": "ev_charger",
+   "xyz": [
+    24.444368,
+    31.23978,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/garage"
+  },
+  {
+   "module": "ev_charger",
+   "xyz": [
+    24.444368,
+    28.61826,
+    0.0
+   ],
+   "rz": 90.0,
+   "group": "L1/garage"
+  },
+  {
+   "module": "smt_bench",
+   "xyz": [
+    30.049173,
+    23.517219,
+    0.0
+   ],
+   "rz": -90.0,
+   "group": "L1/rooms/1141/fixed"
+  },
+  {
+   "module": "maker_lathe",
+   "xyz": [
+    62.545098,
+    25.23213,
+    0.0
+   ],
+   "rz": 180.0,
+   "group": "L1/rooms/1180A/fixed"
+  },
+  {
+   "module": "maker_lasers",
+   "xyz": [
+    63.200478,
+    18.78756,
+    0.0
+   ],
+   "rz": 180.0,
+   "group": "L1/rooms/1180/fixed"
   }
  ]
 }

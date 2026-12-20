@@ -9,13 +9,13 @@
     "textures/Plaster007.txt"
   ],
   "version": "5.2.4 LTS",
-  "pieces": 2746,
-  "shared_meshes": 323,
-  "triangles": 4705688,
+  "pieces": 2770,
+  "shared_meshes": 338,
+  "triangles": 4817392,
   "roof_height": {
-    "pieces": 2742,
-    "shared_meshes": 322,
-    "triangles": 4658316
+    "pieces": 2768,
+    "shared_meshes": 337,
+    "triangles": 4771084
   },
   "packed_images": [
     "Metal024",
@@ -148,11 +148,16 @@
     "manipulator",
     "mars",
     "mars_course",
+    "marsh",
+    "mcneil",
     "office",
+    "partition_closed",
+    "partition_open",
     "portal",
     "quadruped",
     "rc_pair",
     "rehab",
+    "road_course",
     "roahm",
     "robot_glass",
     "robots",
@@ -168,6 +173,7 @@
     "walk_lab",
     "walk_view",
     "window_counter",
+    "workshop",
     "zoetic"
   ],
   "passed": true

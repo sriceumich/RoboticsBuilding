@@ -8,6 +8,7 @@ from math import sin,cos,pi
 import numpy as np
 from partitions import xy
 import lab_robots
+import mcneil
 from seating import round_box, tube, proxy
 
 def panel(m,c,p,s,a=0):
@@ -27,7 +28,7 @@ def hub(m,p,r,w):
     if m.lod:return
     for s in (-1,1):
         for i,(c,rad) in enumerate([('aluminium',.84),('dark',.54),('satin',.31)]):
-            m.rod(c,(x+s*(w+i*.003),y,z),(x+s*(w+(i+1)*.003),y,z),rad*r,14)
+            m.rod(c,(x+s*(w+i*.003-.0008),y,z),(x+s*(w+(i+1)*.003),y,z),rad*r,14)
 
 def deck(m):
     # Exposed surface of a recessed rig, almost level with the concrete finish.
@@ -54,17 +55,11 @@ def deck(m):
                 panel(m,'satin',(s*1.438,j*1.01+.255,.013),(.224,.09,.003))
                 for t in range(3):
                     panel(m,'dark',(s*1.438,j*1.01+.23+t*.022,.015),(.162,.009,.001))
-    # Overhead test carriage. Pivot marked by the suspension line.
-    for s in (-1,1):
-        panel(m,'steel',(s*.52,0,4.82),(.112,5.1,.24))
-        panel(m,'graphite',(s*.52,0,4.702),(.133,5.1,.022))
-    panel(m,'blue',(0,0,4.635),(1.26,.195,.123))
-    casing(m,'maize',(0,0,4.494),(.321,.274,.204))
     # The lanyard attaches to the silver shoulder eye, clear of the scanner.
     if m.lod:
-        link(m,'blue',(.131,0,4.4),(.131,0,1.367),.009)
+        link(m,'blue',(mcneil.PICKUP,0,4.369),(.131,0,1.367),.009)
     else:
-        tube(m,'blue',[(.131,0,4.4),(.131,-.001,1.484),(.131,-.007,1.421),
+        tube(m,'blue',[(mcneil.PICKUP,0,4.369),(.131,-.001,1.484),(.131,-.007,1.421),
             (.131,-.011,1.384),(.131,-.009,1.377),(.131,0,1.374),
             (.131,.009,1.377),(.131,.012,1.414),(.131,.011,1.492)],.005,10)
         for z in (1.453,1.489,4.32):
@@ -236,8 +231,9 @@ def ceiling(m):
             panel(m,'trim',(x,y,4.36),(.212,2.96,.076))
             panel(m,'light',(x,y,4.316),(.16,2.934,.017))
     for x in [-2.623,5.962]:
-        link(m,'satin',(x,-5.73,4.629),(x,5.53,4.629),.151)
-        for y in np.linspace(-5.62,5.41,8):
+        end=4.37 if x<0 else 5.39
+        link(m,'satin',(x,-5.73,4.629),(x,end,4.629),.151)
+        for y in np.linspace(-5.62,end-.11,8):
             link(m,'aluminium',(x,y-.032,4.629),(x,y+.032,4.629),.169)
             link(m,'graphite',(x,y,4.777),(x,y,4.94),.018)
     if m.lod==2:return
@@ -266,6 +262,7 @@ def build(k):
     for name,draw in parts.items():draw(k.part(name))
     def add(name,x,y,yaw=0,z=0):
         k.place(name,(*xy(x,y),z),yaw,group='L1/'+('fly_lab' if name.startswith('fly') else 'walk_lab'))
+    mcneil.build(k)
     ceiling(k.part('walk_services'))
     add('walk_services',234,484)
     add('walk_recess',234,484)

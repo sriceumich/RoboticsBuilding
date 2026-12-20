@@ -49,7 +49,7 @@
   {
    "room": "1230",
    "items": 2,
-   "safe_radius_m": 0.619
+   "safe_radius_m": 0.5371
   },
   {
    "room": "1250",
@@ -176,19 +176,19 @@
     "level": 1,
     "portals": 52,
     "connected": 52,
-    "component_m2": 2242.45
+    "component_m2": 2227.87
    },
    {
     "level": 2,
     "portals": 68,
     "connected": 68,
-    "component_m2": 1823.69
+    "component_m2": 1822.79
    },
    {
     "level": 3,
     "portals": 66,
     "connected": 66,
-    "component_m2": 1784.52
+    "component_m2": 1783.62
    },
    {
     "level": 4,
@@ -202,19 +202,19 @@
     "level": 1,
     "portals": 52,
     "connected": 52,
-    "component_m2": 2269.33
+    "component_m2": 2254.84
    },
    {
     "level": 2,
     "portals": 68,
     "connected": 68,
-    "component_m2": 1826.42
+    "component_m2": 1825.52
    },
    {
     "level": 3,
     "portals": 66,
     "connected": 66,
-    "component_m2": 1786.0
+    "component_m2": 1785.1
    },
    {
     "level": 4,
@@ -228,19 +228,19 @@
     "level": 1,
     "portals": 52,
     "connected": 52,
-    "component_m2": 2263.35
+    "component_m2": 2245.38
    },
    {
     "level": 2,
     "portals": 68,
     "connected": 68,
-    "component_m2": 1823.84
+    "component_m2": 1822.95
    },
    {
     "level": 3,
     "portals": 66,
     "connected": 66,
-    "component_m2": 1788.64
+    "component_m2": 1787.74
    },
    {
     "level": 4,

@@ -1,5 +1,6 @@
 """Build /Game/FRB in a clean editor project after prepare_unreal.py."""
 import json
+from math import cos, radians, sin
 from pathlib import Path
 
 import unreal as ue
@@ -169,6 +170,12 @@ def place(i,p):
     actor.set_actor_label(label)
     actor.set_folder_path('FRB/'+p['group'])
     component = actor.static_mesh_component
+    # The road markings use the continuous Fly Lab slab below them.
+    if p['module'] == 'fly_driving_course':
+        # Persist the profile through reloads. An enabled flag alone can be
+        # replaced by the default static mesh profile when the map opens.
+        component.set_collision_profile_name('NoCollision')
+        actor.set_actor_enable_collision(False)
     if p['group'] == 'Site':
         component.set_collision_enabled(ue.CollisionEnabled.NO_COLLISION)
 
@@ -241,6 +248,45 @@ def connect_doors(placements, instances, roof_height):
             controller.set_editor_property(side+'Turn',leaf['closed']-leaf['open'])
         # Match the source layout in editor. At Play doors respond to visitors.
         controller.call_method('OpenDoors')
+
+
+def connect_partition(placements, instances, roof_height):
+    """Wire the four panes to a single slider with exact absolute end stops."""
+    spec = stage['partition']
+    if not spec['panels']:
+        return
+    def xyz(point):
+        x,y,z = point
+        return ue.Vector(x*100,-y*100,z*100)
+    bp = ue.load_asset(root+'/Runtime/BP_FRBPartition')
+    assert bp
+    center = xyz(spec['center']) + ue.Vector(0,0,90)
+    theta = radians(-spec['yaw'])
+    axis = ue.Vector(cos(theta),sin(theta),0) * (50*spec['width'])
+    controller = actors.spawn_actor_from_object(bp,center,ue.Rotator())
+    controller.set_actor_location_and_rotation(center,ue.Rotator(),False,True)
+    controller.set_actor_label('Glass wall - 1020 and 1010')
+    controller.set_folder_path('FRB/Doors/L1')
+    panes, shut, stacked = [], [], []
+    for panel in spec['panels']:
+        i = panel['roof_index' if roof_height else 'index']
+        assert placements[i]['module']==panel['module'] and instances[i] not in panes
+        assert max(abs(a-b) for a,b in zip(placements[i]['xyz'],panel['closed'])) < .0002
+        assert abs((placements[i]['rz']-spec['yaw']+180)%360-180) < .001
+        actor = instances[i]
+        mesh = actor.static_mesh_component
+        mesh.set_mobility(ue.ComponentMobility.MOVABLE)
+        mesh.set_collision_enabled(ue.CollisionEnabled.QUERY_AND_PHYSICS)
+        panes.append(actor)
+        shut.append(xyz(panel['closed']))
+        stacked.append(xyz(panel['open']))
+    assert len(panes)==4
+    # Box sweeps include the frame plus a small margin around each panel.
+    props(controller,Panels=panes,Shut=shut,Stacked=stacked,Count=len(panes),
+          EdgeA=center-axis,EdgeB=center+axis,Orientation=ue.Rotator(yaw=-spec["yaw"]),
+          HalfSize=ue.Vector(50*spec['width']/len(panes)+1.,4.,50*spec['height']),
+          TravelRate=1./spec['travel_seconds'],Radius=100*spec['radius'])
+    controller.call_method('ClosePartition')
 
 
 def connect_rooms(placements, instances, roof_height):
@@ -375,6 +421,7 @@ def populate(placements, roof_height):
     connect_lifts(placements,instances)
     connect_rooms(placements,instances,roof_height)
     connect_doors(placements,instances,roof_height)
+    connect_partition(placements,instances,roof_height)
     presentation(roof_height)
     actors.clear_actor_selection_set()
     assert levels.save_current_level()

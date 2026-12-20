@@ -29,4 +29,11 @@ for name in ('Building','RoofHeight'):
         assert 'NavArea_Null' in zone.get_editor_property('area_class').get_name()
     editor.clear_actor_selection_set()
     assert levels.save_current_level()
+
+# Loading the saved bounds initializes the navigation system on a fresh map.
+# Build the initial tiles before the doors, lifts and furniture move in Play.
+for name in ('Building','RoofHeight'):
+    world = ue.EditorLoadingAndSavingUtils.load_map('/Game/FRB/'+name)
+    ue.SystemLibrary.execute_console_command(world, 'RebuildNavigation')
+    assert levels.save_current_level()
 ue.log('FRBNAV DONE')

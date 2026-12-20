@@ -53,11 +53,11 @@
   "film_1060"
  ],
  "sha256": {
-  "doors/doors.json": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
-  "rooms/layouts.json": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
-  "modules.json": "d7576bfc3b3476f62dda78f11cef1cc08e5705c82a93a00c3ac4d4f0a927e3bf",
-  "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8",
-  "variants/roof_height.json": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0",
-  "variants/roof_height_collision.glb": "caace71e4594c14e6383bef44cb0ec1cf88b4d61fd9c657649d7876b811c109a"
+  "doors/doors.json": "fae0025ba6dc6c16e0a2d2585688ac9150533f839d3d99e716afe30535912cb2",
+  "rooms/layouts.json": "b247aee848ffe1d599916c84cdc027d3064e8db42530e25eeb63ba831a44feca",
+  "modules.json": "00e77a7d26b9fd37640616f9fa5dc24d23b2de7d32feb34d153ff63ccdcfde6b",
+  "collision.glb": "43f68dc968ded71fa2ddd4f62209384945737260d78ffbe2cb7c2c8d223928d4",
+  "variants/roof_height.json": "695c0746434e70fb01b2c74cd04620b77877883246b81c9742c3d9c2949fe39a",
+  "variants/roof_height_collision.glb": "85238c46125e65b5fb8997c57964b2c456cf96c9902ee02cf71e6a92643deb35"
  }
 }

@@ -32,13 +32,13 @@
    "items": [
     {
      "module": "fly_demonstrator",
-     "index": 1384,
-     "roof_index": 1385
+     "index": 1395,
+     "roof_index": 1396
     },
     {
      "module": "walk_tool_cart",
-     "index": 1386,
-     "roof_index": 1387
+     "index": 1397,
+     "roof_index": 1398
     }
    ],
    "layouts": [
@@ -130,18 +130,18 @@
    "items": [
     {
      "module": "walk_marker_board",
-     "index": 1368,
-     "roof_index": 1369
+     "index": 1379,
+     "roof_index": 1380
     },
     {
      "module": "walk_tool_cart",
-     "index": 1369,
-     "roof_index": 1370
+     "index": 1380,
+     "roof_index": 1381
     },
     {
      "module": "walk_tool_cart",
-     "index": 1370,
-     "roof_index": 1371
+     "index": 1381,
+     "roof_index": 1382
     }
    ],
    "layouts": [
@@ -245,61 +245,6 @@
     0.0
    ],
    "items": [
-    {
-     "module": "class_pair",
-     "index": 1509,
-     "roof_index": 1505
-    },
-    {
-     "module": "class_pair",
-     "index": 1510,
-     "roof_index": 1506
-    },
-    {
-     "module": "class_pair",
-     "index": 1511,
-     "roof_index": 1507
-    },
-    {
-     "module": "class_pair",
-     "index": 1512,
-     "roof_index": 1508
-    },
-    {
-     "module": "class_pair",
-     "index": 1513,
-     "roof_index": 1509
-    },
-    {
-     "module": "class_pair",
-     "index": 1514,
-     "roof_index": 1510
-    },
-    {
-     "module": "class_pair",
-     "index": 1515,
-     "roof_index": 1511
-    },
-    {
-     "module": "class_pair",
-     "index": 1516,
-     "roof_index": 1512
-    },
-    {
-     "module": "class_pair",
-     "index": 1517,
-     "roof_index": 1513
-    },
-    {
-     "module": "class_pair",
-     "index": 1518,
-     "roof_index": 1514
-    },
-    {
-     "module": "class_pair",
-     "index": 1519,
-     "roof_index": 1515
-    },
     {
      "module": "class_pair",
      "index": 1520,
@@ -419,6 +364,61 @@
      "module": "class_pair",
      "index": 1543,
      "roof_index": 1539
+    },
+    {
+     "module": "class_pair",
+     "index": 1544,
+     "roof_index": 1540
+    },
+    {
+     "module": "class_pair",
+     "index": 1545,
+     "roof_index": 1541
+    },
+    {
+     "module": "class_pair",
+     "index": 1546,
+     "roof_index": 1542
+    },
+    {
+     "module": "class_pair",
+     "index": 1547,
+     "roof_index": 1543
+    },
+    {
+     "module": "class_pair",
+     "index": 1548,
+     "roof_index": 1544
+    },
+    {
+     "module": "class_pair",
+     "index": 1549,
+     "roof_index": 1545
+    },
+    {
+     "module": "class_pair",
+     "index": 1550,
+     "roof_index": 1546
+    },
+    {
+     "module": "class_pair",
+     "index": 1551,
+     "roof_index": 1547
+    },
+    {
+     "module": "class_pair",
+     "index": 1552,
+     "roof_index": 1548
+    },
+    {
+     "module": "class_pair",
+     "index": 1553,
+     "roof_index": 1549
+    },
+    {
+     "module": "class_pair",
+     "index": 1554,
+     "roof_index": 1550
     }
    ],
    "layouts": [
@@ -1101,61 +1101,6 @@
    "items": [
     {
      "module": "class_pair",
-     "index": 1545,
-     "roof_index": 1541
-    },
-    {
-     "module": "class_pair",
-     "index": 1546,
-     "roof_index": 1542
-    },
-    {
-     "module": "class_pair",
-     "index": 1547,
-     "roof_index": 1543
-    },
-    {
-     "module": "class_pair",
-     "index": 1548,
-     "roof_index": 1544
-    },
-    {
-     "module": "class_pair",
-     "index": 1549,
-     "roof_index": 1545
-    },
-    {
-     "module": "class_pair",
-     "index": 1550,
-     "roof_index": 1546
-    },
-    {
-     "module": "class_pair",
-     "index": 1551,
-     "roof_index": 1547
-    },
-    {
-     "module": "class_pair",
-     "index": 1552,
-     "roof_index": 1548
-    },
-    {
-     "module": "class_pair",
-     "index": 1553,
-     "roof_index": 1549
-    },
-    {
-     "module": "class_pair",
-     "index": 1554,
-     "roof_index": 1550
-    },
-    {
-     "module": "class_pair",
-     "index": 1555,
-     "roof_index": 1551
-    },
-    {
-     "module": "class_pair",
      "index": 1556,
      "roof_index": 1552
     },
@@ -1418,6 +1363,61 @@
      "module": "class_pair",
      "index": 1608,
      "roof_index": 1604
+    },
+    {
+     "module": "class_pair",
+     "index": 1609,
+     "roof_index": 1605
+    },
+    {
+     "module": "class_pair",
+     "index": 1610,
+     "roof_index": 1606
+    },
+    {
+     "module": "class_pair",
+     "index": 1611,
+     "roof_index": 1607
+    },
+    {
+     "module": "class_pair",
+     "index": 1612,
+     "roof_index": 1608
+    },
+    {
+     "module": "class_pair",
+     "index": 1613,
+     "roof_index": 1609
+    },
+    {
+     "module": "class_pair",
+     "index": 1614,
+     "roof_index": 1610
+    },
+    {
+     "module": "class_pair",
+     "index": 1615,
+     "roof_index": 1611
+    },
+    {
+     "module": "class_pair",
+     "index": 1616,
+     "roof_index": 1612
+    },
+    {
+     "module": "class_pair",
+     "index": 1617,
+     "roof_index": 1613
+    },
+    {
+     "module": "class_pair",
+     "index": 1618,
+     "roof_index": 1614
+    },
+    {
+     "module": "class_pair",
+     "index": 1619,
+     "roof_index": 1615
     }
    ],
    "layouts": [
@@ -2622,13 +2622,13 @@
    "items": [
     {
      "module": "rehab_signal_cart",
-     "index": 1664,
-     "roof_index": 1660
+     "index": 1675,
+     "roof_index": 1671
     },
     {
      "module": "rehab_fitting_cart",
-     "index": 1663,
-     "roof_index": 1659
+     "index": 1674,
+     "roof_index": 1670
     }
    ],
    "layouts": [
@@ -2716,23 +2716,23 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1668,
-     "roof_index": 1664
+     "index": 1679,
+     "roof_index": 1675
     },
     {
      "module": "lab_pair",
-     "index": 1669,
-     "roof_index": 1665
+     "index": 1680,
+     "roof_index": 1676
     },
     {
      "module": "lab_pair",
-     "index": 1670,
-     "roof_index": 1666
+     "index": 1681,
+     "roof_index": 1677
     },
     {
      "module": "walk_tool_cart",
-     "index": 1671,
-     "roof_index": 1667
+     "index": 1682,
+     "roof_index": 1678
     }
    ],
    "layouts": [
@@ -2864,53 +2864,53 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1675,
-     "roof_index": 1671
+     "index": 1686,
+     "roof_index": 1682
     },
     {
      "module": "project_table",
-     "index": 1676,
-     "roof_index": 1672
+     "index": 1687,
+     "roof_index": 1683
     },
     {
      "module": "project_table",
-     "index": 1677,
-     "roof_index": 1673
+     "index": 1688,
+     "roof_index": 1684
     },
     {
      "module": "project_table",
-     "index": 1678,
-     "roof_index": 1674
+     "index": 1689,
+     "roof_index": 1685
     },
     {
      "module": "project_table",
-     "index": 1679,
-     "roof_index": 1675
+     "index": 1690,
+     "roof_index": 1686
     },
     {
      "module": "project_table",
-     "index": 1680,
-     "roof_index": 1676
+     "index": 1691,
+     "roof_index": 1687
     },
     {
      "module": "project_table",
-     "index": 1681,
-     "roof_index": 1677
+     "index": 1692,
+     "roof_index": 1688
     },
     {
      "module": "project_table",
-     "index": 1682,
-     "roof_index": 1678
+     "index": 1693,
+     "roof_index": 1689
     },
     {
      "module": "research_rover",
-     "index": 1683,
-     "roof_index": 1679
+     "index": 1694,
+     "roof_index": 1690
     },
     {
      "module": "walk_marker_board",
-     "index": 1684,
-     "roof_index": 1680
+     "index": 1695,
+     "roof_index": 1691
     }
    ],
    "layouts": [
@@ -3142,13 +3142,13 @@
    "items": [
     {
      "module": "research_bench",
-     "index": 1697,
-     "roof_index": 1693
+     "index": 1708,
+     "roof_index": 1704
     },
     {
      "module": "walk_tool_cart",
-     "index": 1698,
-     "roof_index": 1694
+     "index": 1709,
+     "roof_index": 1705
     }
    ],
    "layouts": [
@@ -3244,23 +3244,23 @@
    "items": [
     {
      "module": "maker_electronics",
-     "index": 1690,
-     "roof_index": 1686
+     "index": 1701,
+     "roof_index": 1697
     },
     {
      "module": "maker_electronics",
-     "index": 1691,
-     "roof_index": 1687
+     "index": 1702,
+     "roof_index": 1698
     },
     {
      "module": "maker_electronics",
-     "index": 1692,
-     "roof_index": 1688
+     "index": 1703,
+     "roof_index": 1699
     },
     {
      "module": "walk_tool_cart",
-     "index": 1693,
-     "roof_index": 1689
+     "index": 1704,
+     "roof_index": 1700
     }
    ],
    "layouts": [
@@ -3384,13 +3384,13 @@
    "items": [
     {
      "module": "walk_tool_cart",
-     "index": 1699,
-     "roof_index": 1695
+     "index": 1710,
+     "roof_index": 1706
     },
     {
      "module": "vision_rig",
-     "index": 1700,
-     "roof_index": 1696
+     "index": 1711,
+     "roof_index": 1707
     }
    ],
    "layouts": [
@@ -3478,23 +3478,23 @@
    "items": [
     {
      "module": "research_rover",
-     "index": 1705,
-     "roof_index": 1701
+     "index": 1716,
+     "roof_index": 1712
     },
     {
      "module": "vision_rig",
-     "index": 1706,
-     "roof_index": 1702
+     "index": 1717,
+     "roof_index": 1713
     },
     {
      "module": "walk_tool_cart",
-     "index": 1707,
-     "roof_index": 1703
+     "index": 1718,
+     "roof_index": 1714
     },
     {
      "module": "field_submersible",
-     "index": 1708,
-     "roof_index": 1704
+     "index": 1719,
+     "roof_index": 1715
     }
    ],
    "layouts": [
@@ -3622,61 +3622,6 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1609,
-     "roof_index": 1605
-    },
-    {
-     "module": "lab_pair",
-     "index": 1610,
-     "roof_index": 1606
-    },
-    {
-     "module": "lab_pair",
-     "index": 1611,
-     "roof_index": 1607
-    },
-    {
-     "module": "lab_pair",
-     "index": 1612,
-     "roof_index": 1608
-    },
-    {
-     "module": "lab_pair",
-     "index": 1613,
-     "roof_index": 1609
-    },
-    {
-     "module": "lab_pair",
-     "index": 1614,
-     "roof_index": 1610
-    },
-    {
-     "module": "lab_pair",
-     "index": 1615,
-     "roof_index": 1611
-    },
-    {
-     "module": "lab_pair",
-     "index": 1616,
-     "roof_index": 1612
-    },
-    {
-     "module": "lab_pair",
-     "index": 1617,
-     "roof_index": 1613
-    },
-    {
-     "module": "lab_pair",
-     "index": 1618,
-     "roof_index": 1614
-    },
-    {
-     "module": "lab_pair",
-     "index": 1619,
-     "roof_index": 1615
-    },
-    {
-     "module": "lab_pair",
      "index": 1620,
      "roof_index": 1616
     },
@@ -3699,6 +3644,61 @@
      "module": "lab_pair",
      "index": 1624,
      "roof_index": 1620
+    },
+    {
+     "module": "lab_pair",
+     "index": 1625,
+     "roof_index": 1621
+    },
+    {
+     "module": "lab_pair",
+     "index": 1626,
+     "roof_index": 1622
+    },
+    {
+     "module": "lab_pair",
+     "index": 1627,
+     "roof_index": 1623
+    },
+    {
+     "module": "lab_pair",
+     "index": 1628,
+     "roof_index": 1624
+    },
+    {
+     "module": "lab_pair",
+     "index": 1629,
+     "roof_index": 1625
+    },
+    {
+     "module": "lab_pair",
+     "index": 1630,
+     "roof_index": 1626
+    },
+    {
+     "module": "lab_pair",
+     "index": 1631,
+     "roof_index": 1627
+    },
+    {
+     "module": "lab_pair",
+     "index": 1632,
+     "roof_index": 1628
+    },
+    {
+     "module": "lab_pair",
+     "index": 1633,
+     "roof_index": 1629
+    },
+    {
+     "module": "lab_pair",
+     "index": 1634,
+     "roof_index": 1630
+    },
+    {
+     "module": "lab_pair",
+     "index": 1635,
+     "roof_index": 1631
     }
    ],
    "layouts": [
@@ -4047,61 +4047,6 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1625,
-     "roof_index": 1621
-    },
-    {
-     "module": "lab_pair",
-     "index": 1626,
-     "roof_index": 1622
-    },
-    {
-     "module": "lab_pair",
-     "index": 1627,
-     "roof_index": 1623
-    },
-    {
-     "module": "lab_pair",
-     "index": 1628,
-     "roof_index": 1624
-    },
-    {
-     "module": "lab_pair",
-     "index": 1629,
-     "roof_index": 1625
-    },
-    {
-     "module": "lab_pair",
-     "index": 1630,
-     "roof_index": 1626
-    },
-    {
-     "module": "lab_pair",
-     "index": 1631,
-     "roof_index": 1627
-    },
-    {
-     "module": "lab_pair",
-     "index": 1632,
-     "roof_index": 1628
-    },
-    {
-     "module": "lab_pair",
-     "index": 1633,
-     "roof_index": 1629
-    },
-    {
-     "module": "lab_pair",
-     "index": 1634,
-     "roof_index": 1630
-    },
-    {
-     "module": "lab_pair",
-     "index": 1635,
-     "roof_index": 1631
-    },
-    {
-     "module": "lab_pair",
      "index": 1636,
      "roof_index": 1632
     },
@@ -4124,6 +4069,61 @@
      "module": "lab_pair",
      "index": 1640,
      "roof_index": 1636
+    },
+    {
+     "module": "lab_pair",
+     "index": 1641,
+     "roof_index": 1637
+    },
+    {
+     "module": "lab_pair",
+     "index": 1642,
+     "roof_index": 1638
+    },
+    {
+     "module": "lab_pair",
+     "index": 1643,
+     "roof_index": 1639
+    },
+    {
+     "module": "lab_pair",
+     "index": 1644,
+     "roof_index": 1640
+    },
+    {
+     "module": "lab_pair",
+     "index": 1645,
+     "roof_index": 1641
+    },
+    {
+     "module": "lab_pair",
+     "index": 1646,
+     "roof_index": 1642
+    },
+    {
+     "module": "lab_pair",
+     "index": 1647,
+     "roof_index": 1643
+    },
+    {
+     "module": "lab_pair",
+     "index": 1648,
+     "roof_index": 1644
+    },
+    {
+     "module": "lab_pair",
+     "index": 1649,
+     "roof_index": 1645
+    },
+    {
+     "module": "lab_pair",
+     "index": 1650,
+     "roof_index": 1646
+    },
+    {
+     "module": "lab_pair",
+     "index": 1651,
+     "roof_index": 1647
     }
    ],
    "layouts": [
@@ -4464,18 +4464,18 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1799,
-     "roof_index": 1795
+     "index": 1810,
+     "roof_index": 1806
     },
     {
      "module": "vision_rig",
-     "index": 1800,
-     "roof_index": 1796
+     "index": 1811,
+     "roof_index": 1807
     },
     {
      "module": "walk_tool_cart",
-     "index": 1801,
-     "roof_index": 1797
+     "index": 1812,
+     "roof_index": 1808
     }
    ],
    "layouts": [
@@ -4581,18 +4581,18 @@
    "items": [
     {
      "module": "manipulation_cell",
-     "index": 1714,
-     "roof_index": 1710
+     "index": 1725,
+     "roof_index": 1721
     },
     {
      "module": "walk_mobile_arm",
-     "index": 1715,
-     "roof_index": 1711
+     "index": 1726,
+     "roof_index": 1722
     },
     {
      "module": "walk_marker_board",
-     "index": 1716,
-     "roof_index": 1712
+     "index": 1727,
+     "roof_index": 1723
     }
    ],
    "layouts": [
@@ -4698,28 +4698,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1724,
-     "roof_index": 1720
+     "index": 1735,
+     "roof_index": 1731
     },
     {
      "module": "walk_tool_cart",
-     "index": 1725,
-     "roof_index": 1721
+     "index": 1736,
+     "roof_index": 1732
     },
     {
      "module": "vision_rig",
-     "index": 1726,
-     "roof_index": 1722
+     "index": 1737,
+     "roof_index": 1733
     },
     {
      "module": "walk_mobile_arm",
-     "index": 1727,
-     "roof_index": 1723
+     "index": 1738,
+     "roof_index": 1734
     },
     {
      "module": "walk_marker_board",
-     "index": 1728,
-     "roof_index": 1724
+     "index": 1739,
+     "roof_index": 1735
     }
    ],
    "layouts": [
@@ -4861,28 +4861,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1736,
-     "roof_index": 1732
+     "index": 1747,
+     "roof_index": 1743
     },
     {
      "module": "walk_tool_cart",
-     "index": 1737,
-     "roof_index": 1733
+     "index": 1748,
+     "roof_index": 1744
     },
     {
      "module": "field_submersible",
-     "index": 1738,
-     "roof_index": 1734
+     "index": 1749,
+     "roof_index": 1745
     },
     {
      "module": "research_rover",
-     "index": 1739,
-     "roof_index": 1735
+     "index": 1750,
+     "roof_index": 1746
     },
     {
      "module": "walk_marker_board",
-     "index": 1740,
-     "roof_index": 1736
+     "index": 1751,
+     "roof_index": 1747
     }
    ],
    "layouts": [
@@ -5024,28 +5024,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1748,
-     "roof_index": 1744
+     "index": 1759,
+     "roof_index": 1755
     },
     {
      "module": "walk_tool_cart",
-     "index": 1749,
-     "roof_index": 1745
+     "index": 1760,
+     "roof_index": 1756
     },
     {
      "module": "research_rover",
-     "index": 1750,
-     "roof_index": 1746
+     "index": 1761,
+     "roof_index": 1757
     },
     {
      "module": "vision_rig",
-     "index": 1751,
-     "roof_index": 1747
+     "index": 1762,
+     "roof_index": 1758
     },
     {
      "module": "walk_marker_board",
-     "index": 1752,
-     "roof_index": 1748
+     "index": 1763,
+     "roof_index": 1759
     }
    ],
    "layouts": [
@@ -5187,18 +5187,18 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1823,
-     "roof_index": 1819
+     "index": 1834,
+     "roof_index": 1830
     },
     {
      "module": "vision_rig",
-     "index": 1824,
-     "roof_index": 1820
+     "index": 1835,
+     "roof_index": 1831
     },
     {
      "module": "walk_tool_cart",
-     "index": 1825,
-     "roof_index": 1821
+     "index": 1836,
+     "roof_index": 1832
     }
    ],
    "layouts": [
@@ -5308,28 +5308,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1815,
-     "roof_index": 1811
+     "index": 1826,
+     "roof_index": 1822
     },
     {
      "module": "research_rover",
-     "index": 1816,
-     "roof_index": 1812
+     "index": 1827,
+     "roof_index": 1823
     },
     {
      "module": "research_rover",
-     "index": 1817,
-     "roof_index": 1813
+     "index": 1828,
+     "roof_index": 1824
     },
     {
      "module": "research_rover",
-     "index": 1818,
-     "roof_index": 1814
+     "index": 1829,
+     "roof_index": 1825
     },
     {
      "module": "fly_demonstrator",
-     "index": 1819,
-     "roof_index": 1815
+     "index": 1830,
+     "roof_index": 1826
     }
    ],
    "layouts": [
@@ -5479,23 +5479,23 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1810,
-     "roof_index": 1806
+     "index": 1821,
+     "roof_index": 1817
     },
     {
      "module": "fly_demonstrator",
-     "index": 1811,
-     "roof_index": 1807
+     "index": 1822,
+     "roof_index": 1818
     },
     {
      "module": "vision_rig",
-     "index": 1812,
-     "roof_index": 1808
+     "index": 1823,
+     "roof_index": 1819
     },
     {
      "module": "walk_tool_cart",
-     "index": 1813,
-     "roof_index": 1809
+     "index": 1824,
+     "roof_index": 1820
     }
    ],
    "layouts": [
@@ -5619,18 +5619,18 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1804,
-     "roof_index": 1800
+     "index": 1815,
+     "roof_index": 1811
     },
     {
      "module": "fly_demonstrator",
-     "index": 1805,
-     "roof_index": 1801
+     "index": 1816,
+     "roof_index": 1812
     },
     {
      "module": "walk_tool_cart",
-     "index": 1806,
-     "roof_index": 1802
+     "index": 1817,
+     "roof_index": 1813
     }
    ],
    "layouts": [
@@ -5736,18 +5736,18 @@
    "items": [
     {
      "module": "maker_mill",
-     "index": 1758,
-     "roof_index": 1754
+     "index": 1769,
+     "roof_index": 1765
     },
     {
      "module": "manipulation_cell",
-     "index": 1759,
-     "roof_index": 1755
+     "index": 1770,
+     "roof_index": 1766
     },
     {
      "module": "walk_marker_board",
-     "index": 1760,
-     "roof_index": 1756
+     "index": 1771,
+     "roof_index": 1767
     }
    ],
    "layouts": [
@@ -5853,28 +5853,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1768,
-     "roof_index": 1764
+     "index": 1779,
+     "roof_index": 1775
     },
     {
      "module": "walk_tool_cart",
-     "index": 1769,
-     "roof_index": 1765
+     "index": 1780,
+     "roof_index": 1776
     },
     {
      "module": "manipulation_cell",
-     "index": 1770,
-     "roof_index": 1766
+     "index": 1781,
+     "roof_index": 1777
     },
     {
      "module": "maker_printers",
-     "index": 1771,
-     "roof_index": 1767
+     "index": 1782,
+     "roof_index": 1778
     },
     {
      "module": "walk_marker_board",
-     "index": 1772,
-     "roof_index": 1768
+     "index": 1783,
+     "roof_index": 1779
     }
    ],
    "layouts": [
@@ -6016,28 +6016,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1780,
-     "roof_index": 1776
+     "index": 1791,
+     "roof_index": 1787
     },
     {
      "module": "walk_tool_cart",
-     "index": 1781,
-     "roof_index": 1777
+     "index": 1792,
+     "roof_index": 1788
     },
     {
      "module": "vision_rig",
-     "index": 1782,
-     "roof_index": 1778
+     "index": 1793,
+     "roof_index": 1789
     },
     {
      "module": "walk_marker_board",
-     "index": 1783,
-     "roof_index": 1779
+     "index": 1794,
+     "roof_index": 1790
     },
     {
      "module": "walk_marker_board",
-     "index": 1784,
-     "roof_index": 1780
+     "index": 1795,
+     "roof_index": 1791
     }
    ],
    "layouts": [
@@ -6179,28 +6179,28 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1792,
-     "roof_index": 1788
+     "index": 1803,
+     "roof_index": 1799
     },
     {
      "module": "walk_tool_cart",
-     "index": 1793,
-     "roof_index": 1789
+     "index": 1804,
+     "roof_index": 1800
     },
     {
      "module": "maker_softbot",
-     "index": 1794,
-     "roof_index": 1790
+     "index": 1805,
+     "roof_index": 1801
     },
     {
      "module": "vision_rig",
-     "index": 1795,
-     "roof_index": 1791
+     "index": 1806,
+     "roof_index": 1802
     },
     {
      "module": "walk_marker_board",
-     "index": 1796,
-     "roof_index": 1792
+     "index": 1807,
+     "roof_index": 1803
     }
    ],
    "layouts": [
@@ -6342,18 +6342,18 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1828,
-     "roof_index": 1824
+     "index": 1839,
+     "roof_index": 1835
     },
     {
      "module": "vision_rig",
-     "index": 1829,
-     "roof_index": 1825
+     "index": 1840,
+     "roof_index": 1836
     },
     {
      "module": "walk_tool_cart",
-     "index": 1830,
-     "roof_index": 1826
+     "index": 1841,
+     "roof_index": 1837
     }
    ],
    "layouts": [
@@ -6459,18 +6459,18 @@
    "items": [
     {
      "module": "lab_pair",
-     "index": 1833,
-     "roof_index": 1829
+     "index": 1844,
+     "roof_index": 1840
     },
     {
      "module": "vision_rig",
-     "index": 1834,
-     "roof_index": 1830
+     "index": 1845,
+     "roof_index": 1841
     },
     {
      "module": "walk_tool_cart",
-     "index": 1835,
-     "roof_index": 1831
+     "index": 1846,
+     "roof_index": 1842
     }
    ],
    "layouts": [
@@ -6576,38 +6576,38 @@
    "items": [
     {
      "module": "manipulation_cell",
-     "index": 1843,
-     "roof_index": 1839
+     "index": 1854,
+     "roof_index": 1850
     },
     {
      "module": "walk_mobile_arm",
-     "index": 1844,
-     "roof_index": 1840
+     "index": 1855,
+     "roof_index": 1851
     },
     {
      "module": "walk_yellow",
-     "index": 1845,
-     "roof_index": 1841
+     "index": 1856,
+     "roof_index": 1852
     },
     {
      "module": "research_rover",
-     "index": 1846,
-     "roof_index": 1842
+     "index": 1857,
+     "roof_index": 1853
     },
     {
      "module": "vision_rig",
-     "index": 1847,
-     "roof_index": 1843
+     "index": 1858,
+     "roof_index": 1854
     },
     {
      "module": "walk_marker_board",
-     "index": 1848,
-     "roof_index": 1844
+     "index": 1859,
+     "roof_index": 1855
     },
     {
      "module": "walk_tool_cart",
-     "index": 1849,
-     "roof_index": 1845
+     "index": 1860,
+     "roof_index": 1856
     }
    ],
    "layouts": [
@@ -6801,38 +6801,38 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1856,
-     "roof_index": 1852
+     "index": 1867,
+     "roof_index": 1863
     },
     {
      "module": "project_table",
-     "index": 1857,
-     "roof_index": 1853
+     "index": 1868,
+     "roof_index": 1864
     },
     {
      "module": "project_table",
-     "index": 1858,
-     "roof_index": 1854
+     "index": 1869,
+     "roof_index": 1865
     },
     {
      "module": "project_table",
-     "index": 1859,
-     "roof_index": 1855
+     "index": 1870,
+     "roof_index": 1866
     },
     {
      "module": "manipulation_cell",
-     "index": 1860,
-     "roof_index": 1856
+     "index": 1871,
+     "roof_index": 1867
     },
     {
      "module": "research_rover",
-     "index": 1861,
-     "roof_index": 1857
+     "index": 1872,
+     "roof_index": 1868
     },
     {
      "module": "vision_rig",
-     "index": 1862,
-     "roof_index": 1858
+     "index": 1873,
+     "roof_index": 1869
     }
    ],
    "layouts": [
@@ -7010,18 +7010,18 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1866,
-     "roof_index": 1862
+     "index": 1877,
+     "roof_index": 1873
     },
     {
      "module": "vision_rig",
-     "index": 1867,
-     "roof_index": 1863
+     "index": 1878,
+     "roof_index": 1874
     },
     {
      "module": "lab_pair",
-     "index": 1868,
-     "roof_index": 1864
+     "index": 1879,
+     "roof_index": 1875
     }
    ],
    "layouts": [
@@ -7135,18 +7135,18 @@
    "items": [
     {
      "module": "project_table",
-     "index": 1875,
-     "roof_index": 1871
+     "index": 1886,
+     "roof_index": 1882
     },
     {
      "module": "research_rover",
-     "index": 1876,
-     "roof_index": 1872
+     "index": 1887,
+     "roof_index": 1883
     },
     {
      "module": "walk_tool_cart",
-     "index": 1877,
-     "roof_index": 1873
+     "index": 1888,
+     "roof_index": 1884
     }
    ],
    "layouts": [
@@ -7252,8 +7252,8 @@
    "items": [
     {
      "module": "vision_rig",
-     "index": 1870,
-     "roof_index": 1866
+     "index": 1881,
+     "roof_index": 1877
     }
    ],
    "layouts": [

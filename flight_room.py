@@ -30,7 +30,8 @@ def aperture():
 
 def boundaries(k):
     ground=Wing(k,1,'fly_lab_ground',*NORTH)
-    ground.run(NORTH,(231,631),glass=True)
+    import lab_partition
+    lab_partition.build(k,NORTH,(231,631))
     ground.run((231,631),(239,638))
     ground.run((239,638),END,(13.3,15.4),glass=True)
     ground.run((172.68,691.60),(158,705))

@@ -23,11 +23,11 @@
     "module": "research_tank",
     "group": "L1/furniture",
     "xyz_m": [
-     21.146928,
+     21.256158,
      29.38287,
      0.0
     ],
-    "hulls": 6
+    "hulls": 4
    },
    "pbr_materials": [
     "polished",
@@ -49,8 +49,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 579,
-   "furniture_triangles": 3277380
+   "furniture_placements": 582,
+   "furniture_triangles": 3315132
   },
   {
    "lod": 1,
@@ -74,11 +74,11 @@
     "module": "research_tank",
     "group": "L1/furniture",
     "xyz_m": [
-     21.146928,
+     21.256158,
      29.38287,
      0.0
     ],
-    "hulls": 6
+    "hulls": 4
    },
    "pbr_materials": [
     "polished",
@@ -98,8 +98,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 579,
-   "furniture_triangles": 401164
+   "furniture_placements": 582,
+   "furniture_triangles": 409374
   },
   {
    "lod": 2,
@@ -123,11 +123,11 @@
     "module": "research_tank",
     "group": "L1/furniture",
     "xyz_m": [
-     21.146928,
+     21.256158,
      29.38287,
      0.0
     ],
-    "hulls": 6
+    "hulls": 4
    },
    "pbr_materials": [
     "polished",
@@ -147,8 +147,8 @@
     "yard_gravel",
     "yard_sand"
    ],
-   "furniture_placements": 579,
-   "furniture_triangles": 218060
+   "furniture_placements": 582,
+   "furniture_triangles": 223112
   }
  ]
 }

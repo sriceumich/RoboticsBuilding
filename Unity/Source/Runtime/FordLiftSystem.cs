@@ -211,6 +211,7 @@ namespace FordRobotics
                     markup.Add(new NavMeshBuildMarkup { root = bank.car, overrideIgnore = true, ignoreFromBuild = true });
             NavMeshBuilder.CollectSources(transform, ~0, NavMeshCollectGeometry.PhysicsColliders, 0, markup, sources);
             if (TryGetComponent<FordSwingDoors>(out var doors)) doors.BlockThresholds(sources);
+            if (TryGetComponent<FordSlidingPartition>(out var partition)) partition.BlockThreshold(sources);
             // The ground slab continues across each pit. Block that slab and the other
             // shaft openings until the corresponding doors are completely open.
             foreach (var bank in banks)

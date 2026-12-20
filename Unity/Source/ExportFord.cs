@@ -55,7 +55,14 @@ public static class ExportFord
         public float openRadius, holdRadius, travelSeconds, holdSeconds;
         public SwingPair[] pairs;
     }
-    [Serializable] class Package { public DoorSettings doors; public Zone[] rooms; public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
+    [Serializable] class GlassPanel { public int plan, roof; public Vector3 closed, open; }
+    [Serializable] class Partition
+    {
+        public Vector3 center;
+        public float radius, travelSeconds, width, height, yaw;
+        public GlassPanel[] panels;
+    }
+    [Serializable] class Package { public Partition partition; public DoorSettings doors; public Zone[] rooms; public Source[] scenes; public Finish[] materials; public Hulls[] hulls; public Placement[] roof; }
 #pragma warning restore 0649
 
     static Texture2D Raw(string path)
@@ -287,7 +294,7 @@ public static class ExportFord
         finally { foreach (var stream in readers) stream.Dispose(); }
     }
 
-    static GameObject Assemble(Source src, bool site, Placement[] alternate = null, Zone[] rooms = null, DoorSettings doors = null)
+    static GameObject Assemble(Source src, bool site, Placement[] alternate = null, Zone[] rooms = null, DoorSettings doors = null, Partition partition = null)
     {
         Groups.Clear();
         var root = new GameObject(site ? "HaywardSite" : alternate == null ? "FordRobotics" : "FordRoboticsRoofHeight");
@@ -332,6 +339,7 @@ public static class ExportFord
         {
             WireLifts(root);
             WireSwingDoors(root, doors, objects, alternate != null);
+            WirePartition(root, partition, objects, alternate != null);
             root.AddComponent<FordRoomLayouts>().rooms = rooms.Select(r => new FordRoomLayouts.Room
             {
                 number = r.number, title = r.title, polygon = r.polygon, safe = r.safe, layouts = r.layouts,
@@ -339,6 +347,25 @@ public static class ExportFord
             }).ToArray();
         }
         return Save(root, root.name);
+    }
+
+    static void WirePartition(GameObject root, Partition settings, List<Transform> objects, bool taller)
+    {
+        var wall = root.AddComponent<FordSlidingPartition>();
+        wall.center = settings.center;
+        wall.yaw = settings.yaw;
+        wall.width = settings.width;
+        wall.height = settings.height;
+        wall.radius = settings.radius;
+        wall.travelSeconds = settings.travelSeconds;
+        wall.panels = settings.panels.Select(p =>
+        {
+            var pivot = objects[taller ? p.roof : p.plan];
+            var body = pivot.gameObject.AddComponent<Rigidbody>();
+            body.isKinematic = true;
+            body.useGravity = false;
+            return new FordSlidingPartition.Panel { pivot = pivot, closed = p.closed, open = p.open };
+        }).ToArray();
     }
 
     static void WireSwingDoors(GameObject root, DoorSettings settings, List<Transform> objects, bool taller)
@@ -419,9 +446,9 @@ public static class ExportFord
 
     static void Showcase(Package data)
     {
-        var building = Assemble(data.scenes[0],false,rooms:data.rooms,doors:data.doors);
+        var building = Assemble(data.scenes[0],false,rooms:data.rooms,doors:data.doors,partition:data.partition);
         var site = Assemble(data.scenes[4],true);
-        var taller = Assemble(data.scenes[0],false,data.roof,data.rooms,data.doors);
+        var taller = Assemble(data.scenes[0],false,data.roof,data.rooms,data.doors,data.partition);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var baseline = (GameObject)PrefabUtility.InstantiatePrefab(building);
         var walker = new GameObject("Walk and Ride");
@@ -437,6 +464,7 @@ public static class ExportFord
         {
             player.lifts = buildingObject.GetComponent<FordLiftSystem>();
             player.layouts = buildingObject.GetComponent<FordRoomLayouts>();
+            player.partition = buildingObject.GetComponent<FordSlidingPartition>();
             player.entrance = buildingObject.transform.Find("Entrance");
             player.transform.position = player.lifts.banks[0].Lobby(1);
         }
@@ -477,6 +505,11 @@ public static class ExportFord
         CameraView("RC Pair",new Vector3(2.234f,0.775f,1.197f),new Vector3(2.556f,0.138f,-0.218f),24.192589f,false);
         CameraView("Storage Doors",new Vector3(-8.03f,1.6f,-8.26f),new Vector3(-7.15f,1.33f,-12.71f),47.924978f,false);
         CameraView("Commons Stair",new Vector3(-34.57f,6.68f,-26.31f),new Vector3(-30.4f,7.41f,-23.55f),67.419332f,false);
+        CameraView("Glass Partition",new Vector3(7.934f,1.44f,7.6f),new Vector3(4.413f,1.51f,4.861f),57.411267f,false);
+        CameraView("Marsh",new Vector3(-18.37f,3.12f,-25.28f),new Vector3(-21.07f,1.22f,-29.56f),64.897848f,false);
+        CameraView("McNeil",new Vector3(-3.85f,1.36f,-1.32f),new Vector3(-0.13f,2.55f,-6.4f),62.608247f,false);
+        CameraView("Workshop",new Vector3(-0.46f,1.58f,-12.91f),new Vector3(1.4f,1.204f,-13.6f),47.057932f,false);
+        CameraView("Road Course",new Vector3(4.359f,4.71f,9.504f),new Vector3(5.026f,0.001f,8.68f),49.639870f,false);
         CameraView("Walk Lab",new Vector3(-4.56f,1.21f,1.84f),new Vector3(-.58f,.93f,-3.2f),51,false);
         CameraView("Fly Lab",new Vector3(3.46f,1.54f,8.71f),new Vector3(9.7f,1.41f,6.63f),59,false);
         CameraView("Fly Office",new Vector3(10.14f,1.57f,14f),new Vector3(11.03f,1.32f,7.56f),54,false);

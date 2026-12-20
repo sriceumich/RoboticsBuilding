@@ -4,26 +4,32 @@
   "passed": true,
   "flightCeilingMetres": 13.780000686645508,
   "mabelCaseDistanceMetres": 2.8234779834747314,
+  "slidingPanels": 4,
   "doorPairs": 4,
   "roomCount": 33,
   "layoutCount": 99,
   "movablePieces": 245,
-  "cameras": 28,
+  "cameras": 33,
+  "drivingCourseTriangles": [
+    14256,
+    9120,
+    5584
+  ],
   "sitePlacements": 1062,
   "siteTriangles": 6545808,
   "cutoutMaterials": 7,
-  "pieces": 323,
-  "instances": 2746,
-  "colliders": 1806,
-  "hulls": 8450,
+  "pieces": 338,
+  "instances": 2770,
+  "colliders": 1820,
+  "hulls": 8477,
   "materials": 66,
   "albedos": 37,
   "normalMaps": 33,
   "metallicSmoothnessMaps": 18,
   "triangles": [
-    4705688,
-    797776,
-    405044
+    4817392,
+    834522,
+    423328
   ],
   "walked": [
     "entrance_lobby",
@@ -64,6 +70,10 @@
   ],
   "playMode": {
     "scene": "Showcase",
+    "partitionChecks": 4,
+    "partitionCrossings": 2,
+    "partitionReversals": 1,
+    "partitionPauses": 1,
     "doorPairs": 4,
     "walkThroughs": 8,
     "thresholdChecks": 20,
@@ -183,11 +193,12 @@
     "maxHeightError": 0.015999913215637207,
     "passed": true
   },
-  "doors_sha256": "46eee55321147cbc747669c20b1103e4dc2c4b5f67f5ddbf17f9896ecb14de07",
-  "room_layouts_sha256": "57d2b167023033546bc6df2ec026bab83c5209ec3d3044746867bd0d5ec3b957",
+  "partition_sha256": "170cfc63921eca350dfc514a96db0213fb8cfa99f9484c35f626cc2c69919d1b",
+  "doors_sha256": "fae0025ba6dc6c16e0a2d2585688ac9150533f839d3d99e716afe30535912cb2",
+  "room_layouts_sha256": "b247aee848ffe1d599916c84cdc027d3064e8db42530e25eeb63ba831a44feca",
   "packaged_notices_sha256": {
     "LICENSE.txt": "ff664bdcf214def3ccf4a532a68aa5350c0c4af3e2dcac495bd9628eb16346f8",
-    "CITATION.txt": "529e44c733857733e70dfa03d69e155e88bad14313cb50ad87726ce0ced1ed4d",
+    "CITATION.txt": "1565e8800d42fb7074d2a907f445eb9eac6de2f9c5960fc9ec60c043bf84436d",
     "Textures/SOURCES.txt": "8ddee0c421af1c361b3655c2594cdca3d3bc1089d5f96a7586785814a7949d9e",
     "Textures/Sky.txt": "ecb834f223d7177ec631d81c586c38c198eedb873495bfc31c333e3bcf6ae41b",
     "Textures/DejaVu.txt": "e81d9dced49fea2a7d576cbea283873de58563c5d488f954deb282843c3ea79c",
@@ -201,26 +212,32 @@
     "passed": true,
     "flightCeilingMetres": 18.200000762939453,
     "mabelCaseDistanceMetres": 2.8234779834747314,
+    "slidingPanels": 4,
     "doorPairs": 4,
     "roomCount": 33,
     "layoutCount": 99,
     "movablePieces": 245,
-    "cameras": 28,
+    "cameras": 33,
+    "drivingCourseTriangles": [
+      14256,
+      9120,
+      5584
+    ],
     "sitePlacements": 1062,
     "siteTriangles": 6545808,
     "cutoutMaterials": 7,
-    "pieces": 323,
-    "instances": 2742,
-    "colliders": 1802,
-    "hulls": 8450,
+    "pieces": 338,
+    "instances": 2768,
+    "colliders": 1816,
+    "hulls": 8477,
     "materials": 66,
     "albedos": 37,
     "normalMaps": 33,
     "metallicSmoothnessMaps": 18,
     "triangles": [
-      4658316,
-      797120,
-      404952
+      4771084,
+      834930,
+      423452
     ],
     "walked": [
       "entrance_lobby",
@@ -261,6 +278,10 @@
     ],
     "playMode": {
       "scene": "RoofHeight",
+      "partitionChecks": 4,
+      "partitionCrossings": 2,
+      "partitionReversals": 1,
+      "partitionPauses": 1,
       "doorPairs": 4,
       "walkThroughs": 8,
       "thresholdChecks": 20,
@@ -380,14 +401,14 @@
       "maxHeightError": 0.015999913215637207,
       "passed": true
     },
-    "recipe_sha256": "f63105f0436ee9c241fd63dcc4d2689d9e244398cd1b1f2a12ad8230735311b0"
+    "recipe_sha256": "695c0746434e70fb01b2c74cd04620b77877883246b81c9742c3d9c2949fe39a"
   },
   "sha256": {
-    "LOD0.glb": "aae4e65848335aa70589ebb58dabc3c1a922a542eb95e3dd6004a928a827d89d",
-    "LOD1.glb": "b17025d738ed06e027eb00d03c048b343d931e605bb80ea62fe5c03f642740ed",
-    "LOD2.glb": "b83e89d478788e778e82a183e9d98686d8791cd3a98fc3dba2f24a5957e3f713",
-    "collision.glb": "5b5a4c5d833778dd9573e5d00684bc5f49bd3c09fef7a03c02fce87a944925b8",
+    "LOD0.glb": "d51f0c723ff1f6aed50eeef1c0a56119a66314ca27ca90a33d7e5b8fc39295f9",
+    "LOD1.glb": "6b1b60e91bc4033c2a9e3bc9e043b46b6937c556052d938e47ca8370673b3709",
+    "LOD2.glb": "54d0270938b7d6d7491dd32b9e3d07ea788afe48602aac25234b44a906c6e0ce",
+    "collision.glb": "43f68dc968ded71fa2ddd4f62209384945737260d78ffbe2cb7c2c8d223928d4",
     "site.glb": "59a7ead1e64ea4013b68807066ad0d24c4d128206cb94de9a0bfd592d9fd1ee9",
-    "FordRobotics.unitypackage": "b0032c96ec8c8b42fc3d2502bcec4ec791507bcbc355b9dabbf5da92258ffbe2"
+    "FordRobotics.unitypackage": "b2fca02bc5ee767931c1b1268ea706bde61e824e043dc3a1d439bacda70ebaf2"
   }
 }

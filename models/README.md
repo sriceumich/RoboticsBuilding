@@ -8,15 +8,15 @@ For a desk model, [download the visitor gift pack](https://github.com/sriceumich
 
 ## Full building
 
-These exports follow [version 1.3.0](https://github.com/sriceumich/RoboticsBuilding/tree/25d64cf0d5efbe9d19cfee05ed39534b5f91bab6) with the standard three-story Fly Lab, furnished interiors and outdoor test courses. They keep the published default arrangements. Terrain and landscaping from the optional [site](../site.glb) remain separate.
+These exports follow [version 1.4.0](../CITATION.cff) with the standard three-story Fly Lab, furnished interiors and outdoor test courses. They keep the published default arrangements. Terrain and landscaping from the optional [site](../site.glb) remain separate.
 
 | Detail | Triangles | Download |
 |---|---:|---|
-| Full, LOD0 | 4,705,688 | [STL](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics-STL.zip) · [OBJ with materials](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics-OBJ.zip) · [FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics.fbx) |
-| Medium, LOD1 | 797,776 | [STL, OBJ and FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics_LOD1.zip) |
-| Light, LOD2 | 405,044 | [STL, OBJ and FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics_LOD2.zip) |
+| Full, LOD0 | 4,817,392 | [STL](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics-STL.zip) · [OBJ with materials](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics-OBJ.zip) · [FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics.fbx) |
+| Medium, LOD1 | 834,522 | [STL, OBJ and FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics_LOD1.zip) |
+| Light, LOD2 | 423,328 | [STL, OBJ and FBX](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/building/Ford_Robotics_LOD2.zip) |
 
-**Choose FBX to edit a scene.** The main FBX preserves 2,746 objects that share 323 meshes. The models are static. The [Unity and Unreal projects](../README.md#open-the-building) include the interactive controls.
+**Choose FBX to edit a scene.** The main FBX preserves 2,770 objects that share 338 meshes. The models are static. The [Unity and Unreal projects](../README.md#open-the-building) include the interactive controls.
 
 ## Individual floors
 
@@ -26,7 +26,7 @@ Each ZIP contains all three formats at full detail. The floors keep their buildi
 
 ## Kit parts
 
-[323 STLs](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-STL.zip) · [323 OBJs with materials](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-OBJ.zip) · [323 FBXs](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-FBX.zip) · [Part index](kit/parts.csv)
+[338 STLs](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-STL.zip) · [338 OBJs with materials](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-OBJ.zip) · [338 FBXs](https://github.com/sriceumich/RoboticsBuilding/raw/refs/heads/main/models/kit/Kit-FBX.zip) · [Part index](kit/parts.csv)
 
 Each file uses its module name and local origin from [modules.json](../modules.json). To rebuild a placement, convert to meters, rotate around the original Z axis by the placement’s `rz` in degrees and translate by its `xyz`. Use the original pivot even if the visible part sits away from it. The index shows each module’s use count, dimensions and triangle count.
 

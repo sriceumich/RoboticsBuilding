@@ -1,0 +1,38 @@
+{
+ "classrooms": {
+  "seats": {
+   "1050": 70,
+   "1060": 128,
+   "2010": 32,
+   "2020": 32
+  },
+  "unchanged_placements": 169
+ },
+ "lods": [
+  {
+   "course_gap_m": {
+    "Flight demo": 2.64,
+    "Staging": 1.9345,
+    "Clear centre": 2.3045
+   },
+   "clear_opening_m": 5.6
+  },
+  {
+   "course_gap_m": {
+    "Flight demo": 2.6323,
+    "Staging": 1.9345,
+    "Clear centre": 2.3045
+   },
+   "clear_opening_m": 5.6
+  },
+  {
+   "course_gap_m": {
+    "Flight demo": 2.6323,
+    "Staging": 1.9345,
+    "Clear centre": 2.3045
+   },
+   "clear_opening_m": 5.6
+  }
+ ],
+ "passed": true
+}

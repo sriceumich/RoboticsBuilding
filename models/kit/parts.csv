@@ -12,6 +12,7 @@ class_pair,99,4408,1.34000,1.08403,0.85850,L1/rooms/1050/movable | L1/rooms/1060
 collaboration_bench,8,2680,2.24800,2.24800,4.16800,L2/furniture | L3/furniture
 commons_guard,1,504,8.83055,3.93119,1.09800,L3/rails
 commons_stair,1,4476,7.56987,1.37338,5.50537,L2/stairs
+control_soldering,1,13164,2.14000,0.84400,1.87700,L1/storage
 east_glass_return,1,12,3.16767,0.16700,4.94000,L1/entries
 east_inner_leaves,1,1016,2.18583,1.07320,4.94000,L1/entries
 east_turn_442,1,4528,3.36000,5.96400,5.75910,L2/stairs
@@ -26,6 +27,7 @@ eigen_storefront,1,5992,10.07600,3.86350,3.70800,L1/eigen
 eigen_window_chair,40,1600,0.46764,0.50103,0.85850,L1/eigen_windows
 eigen_window_study_set,6,1684,0.73320,0.28579,0.22132,L1/eigen_windows
 eigen_window_worktop,20,1004,1.71900,0.87950,0.77100,L1/eigen_windows
+ev_charger,2,3776,0.48848,0.35172,1.30349,L1/garage
 exhaust_cowl,8,252,1.44000,1.44000,1.31300,roof
 faculty_desk,103,8444,1.67300,1.33621,1.23262,L1/control_1002 | L1/furniture | L1/storage | L1/walk_lab | L2/furniture | L2/rooms/2150/fixed | L2/rooms/2160/fixed | L2/rooms/2170/fixed | L3/furniture | L3/rooms/3150/fixed | L3/rooms/3160/fixed | L3/rooms/3170/fixed | L3/rooms/3300/fixed | L4/flight_infill | L4/furniture
 field_submersible,2,3828,1.77102,0.83100,1.42300,L1/rooms/1250/movable | L2/rooms/2160/movable
@@ -38,9 +40,13 @@ fly_ceiling_rails,1,384,6.99600,7.93000,0.35050,L3/flight_lights
 fly_control_rack,1,684,0.64800,0.85600,2.01300,L1/control_1002
 fly_control_services,1,648,5.04000,9.41000,0.72250,L1/control_1002
 fly_demonstrator,4,7224,1.36000,0.91600,1.10800,L1/fly_lab | L3/rooms/3010/movable | L3/rooms/3020/movable | L3/rooms/3100/movable
+fly_driving_course,1,14256,4.80000,2.80000,0.00550,L1/fly_lab
+fly_gallery_leaf,4,532,1.28000,0.24400,2.21550,L2/flight_boundary | L3/flight_boundary
 fly_header,1,84,8.66000,9.44000,2.81050,L1/fly_lab
 fly_lining,1,9576,7.62456,8.70734,4.94000,L1/fly_lab
 fly_office_4020_deck,1,32,12.58800,13.91600,0.24000,L4/flight_infill
+fly_partition_track,1,996,12.64287,0.24900,4.94000,L1/partition_frame
+fly_sliding_glass,4,956,1.39800,0.04800,2.93500,L1/partition
 fly_stair_back,2,12,5.11437,4.16097,4.42000,L2/flight_boundary | L3/flight_boundary
 fly_tracking_base,1,2544,5.39820,8.76820,5.18000,L1/fly_lab
 fly_tracking_gallery,2,2904,8.74820,8.76820,4.42000,L2/flight_boundary | L3/flight_boundary
@@ -152,11 +158,14 @@ lobby_inlays,1,156,56.90666,20.86293,0.00253,L1/finishes
 lounge_pair,10,15740,1.76200,2.72384,0.87549,L1/furniture | L2/furniture | L3/furniture | L4/furniture
 mabel_biped,1,90736,0.89089,0.73200,1.69798,L1/exhibits
 mabel_vitrine,1,4820,1.70000,1.02100,2.19200,L1/exhibits
+mail_copier,2,3296,0.77300,0.81750,1.28800,L2/office_service | L3/office_service
 main_inner_leaves,1,2080,5.51043,1.15199,4.94000,L1/entries
 main_north_reveal,1,12,2.95123,0.16700,4.94000,L1/entries
 main_south_reveal,1,12,2.93908,0.16700,4.94000,L1/entries
 maker_electronics,16,6404,2.05600,0.91700,1.70550,L1/rooms/1141/fixed | L1/rooms/1150/fixed | L1/rooms/1180A/movable | L2/rooms/2140/fixed | L2/rooms/2284/fixed | L3/rooms/3140/fixed | L3/rooms/3284/fixed | L3/rooms/3290/fixed | L3/rooms/3300/fixed
 maker_hood,2,4248,1.94500,1.01350,2.47000,L1/rooms/1141/fixed | L3/rooms/3170/fixed
+maker_lasers,1,2936,1.56100,0.80600,1.22100,L1/rooms/1180/fixed
+maker_lathe,1,4612,1.83100,0.82300,1.49250,L1/rooms/1180A/fixed
 maker_mill,7,5724,1.90200,1.02100,2.11600,L1/rooms/1180/fixed | L1/rooms/1180A/fixed | L3/rooms/3140/movable | L4/rooms/4150/fixed
 maker_printers,5,5892,2.05600,0.91700,1.70500,L1/rooms/1180/fixed | L2/rooms/2284/fixed | L3/rooms/3150/movable | L3/rooms/3170/fixed
 maker_softbot,1,18984,2.05600,0.91700,1.64950,L3/rooms/3170/movable
@@ -172,7 +181,7 @@ partitions_east_return,2,492,7.37118,13.29783,4.18000,L2/partitions | L3/partiti
 partitions_east_return_top,1,780,10.75731,13.29783,4.18000,L4/partitions
 partitions_executive_return,1,24,0.16200,4.36920,4.18000,L4/partitions
 partitions_fly_galleries,2,408,12.70447,14.02114,4.42000,L2/flight_boundary | L3/flight_boundary
-partitions_fly_lab_ground,1,5952,12.75968,17.91159,4.94000,L1/partitions
+partitions_fly_lab_ground,1,2652,12.75968,13.44336,4.94000,L1/partitions
 partitions_ground_garages,1,1320,46.28529,15.81012,4.94000,L1/partitions
 partitions_ground_support,1,840,14.71782,25.16967,4.94000,L1/partitions
 partitions_ground_teaching,1,2508,66.24179,40.12964,4.94000,L1/partitions
@@ -210,6 +219,7 @@ portal_2567_4940,2,144,2.63491,0.20000,4.94000,L1/portals
 portal_crown,1,84,11.12324,1.35100,4.42000,L4/facade
 portal_return,2,72,11.12324,1.35100,4.42000,L2/facade | L3/facade
 project_table,32,9504,2.24400,2.24406,0.85850,L1/rooms/1150/movable | L2/furniture | L2/rooms/2100/movable | L2/rooms/2150/movable | L2/rooms/2160/movable | L2/rooms/2170/movable | L3/furniture | L3/rooms/3010/movable | L3/rooms/3020/movable | L3/rooms/3100/movable | L3/rooms/3150/movable | L3/rooms/3160/movable | L3/rooms/3170/movable | L4/rooms/4150/movable | L4/rooms/4160/movable | L4/rooms/4170/movable
+receiving_shelf,1,4576,1.82200,0.60350,1.95200,L1/receiving
 recess_east,1,588,2.07537,3.08000,3.57800,L1/entries
 recess_main,1,588,5.66418,3.08000,3.57800,L1/entries
 rehab_analysis,4,4208,2.08000,0.85200,2.71000,L1/rooms/1140/fixed
@@ -227,7 +237,7 @@ rehab_stock,2,5420,2.08000,0.85200,2.71000,L1/rooms/1140/fixed
 rehab_task_chair,6,4124,0.58803,0.62971,1.01250,L1/rooms/1140/fixed
 research_bench,71,3848,2.08300,0.92100,1.77850,L1/fly_lab | L1/furniture | L1/rooms/1150/fixed | L1/rooms/1180/movable | L1/rooms/1180A/fixed | L1/rooms/1250/fixed | L2/rooms/2100/fixed | L2/rooms/2140/fixed | L2/rooms/2150/fixed | L2/rooms/2160/fixed | L2/rooms/2170/fixed | L2/rooms/2284/fixed | L3/rooms/3010/fixed | L3/rooms/3020/fixed | L3/rooms/3100/fixed | L3/rooms/3140/fixed | L3/rooms/3150/fixed | L3/rooms/3160/fixed | L3/rooms/3170/fixed | L3/rooms/3284/fixed | L3/rooms/3290/fixed | L3/rooms/3300/fixed | L4/rooms/4150/fixed | L4/rooms/4160/fixed | L4/rooms/4170/fixed | L4/rooms/4170A/fixed
 research_rover,10,5412,1.01400,1.16300,0.86050,L1/rooms/1150/movable | L1/rooms/1250/movable | L2/rooms/2160/movable | L2/rooms/2170/movable | L3/rooms/3010/movable | L3/rooms/3300/movable | L4/rooms/4150/movable | L4/rooms/4170/movable
-research_tank,1,408,3.65400,5.04900,2.85750,L1/furniture
+research_tank,1,26780,4.18050,5.64551,3.43150,L1/furniture
 robot_parts_rack,4,1140,1.79900,0.58600,2.05000,L1/storage
 roof_deck,1,672,100.49160,59.64468,0.24000,roof
 seminar_table,12,11968,2.95200,2.24406,0.85850,L2/furniture | L3/furniture | L4/furniture
@@ -287,6 +297,7 @@ slab_1,1,392,80.28400,68.48800,0.24000,L1/plate
 slab_2,1,660,100.49100,59.64500,0.24000,L2/plate
 slab_3,1,696,100.49100,59.64500,0.24000,L3/plate
 slab_4,1,680,100.49100,59.64500,0.24000,L4/plate
+smt_bench,1,3832,2.05600,0.91700,1.58150,L1/rooms/1141/fixed
 soffit_east_link_g,7,144,3.15807,2.05352,1.85800,L1/ceiling
 soffit_east_link_u,21,144,3.15807,2.05352,1.35800,L2/ceiling | L3/ceiling | L4/ceiling
 soffit_executive_u,8,144,3.03713,2.33752,1.35800,L4/ceiling
@@ -310,11 +321,15 @@ vinyl_rosie,1,8732,1.32200,0.00850,0.77400,L1/graphics
 vinyl_spot,1,1692,1.32200,0.00850,0.77400,L1/graphics
 vision_rig,15,2944,1.14700,0.79800,1.33700,L1/rooms/1230/movable | L1/rooms/1250/movable | L2/rooms/2100/movable | L2/rooms/2150/movable | L2/rooms/2170/movable | L2/rooms/2284/movable | L3/rooms/3020/movable | L3/rooms/3160/movable | L3/rooms/3170/movable | L3/rooms/3284/movable | L3/rooms/3290/movable | L3/rooms/3300/movable | L4/rooms/4150/movable | L4/rooms/4160/movable | L4/rooms/4170A/movable
 walk_biped,1,14288,0.74200,0.66387,1.48200,L1/walk_lab
+walk_carriage,2,4048,1.29200,0.35300,0.42000,L1/walk_lab
+walk_hook,1,400,0.10293,0.04800,0.36693,L1/walk_lab
 walk_marker_board,12,4564,1.94600,0.64600,1.96300,L1/rooms/1150/movable | L1/walk_lab | L2/rooms/2140/movable | L2/rooms/2150/movable | L2/rooms/2160/movable | L2/rooms/2170/movable | L3/rooms/3140/movable | L3/rooms/3150/movable | L3/rooms/3160/movable | L3/rooms/3170/movable | L3/rooms/3300/movable
 walk_mobile_arm,4,15208,0.62420,0.61980,1.33000,L1/walk_lab | L2/rooms/2140/movable | L2/rooms/2150/movable | L3/rooms/3300/movable
+walk_mocap,1,12416,7.48358,9.74244,1.52975,L1/walk_lab
 walk_rc_pair,1,25368,0.85412,0.47800,0.35724,L1/walk_lab
-walk_recess,1,3456,3.45000,5.10000,4.99500,L1/walk_lab
-walk_services,1,7128,10.38250,11.26000,3.73390,L1/walk_lab
+walk_recess,1,3204,3.45000,4.05000,4.42400,L1/walk_lab
+walk_runway,1,3504,1.51350,10.00000,0.55941,L1/walk_lab
+walk_services,1,7128,10.38250,11.15000,3.73390,L1/walk_lab
 walk_teal,1,7956,0.46800,0.70487,0.60700,L1/walk_lab
 walk_tool_cart,23,2416,1.23100,0.67900,1.28600,L1/control_1002 | L1/fly_lab | L1/rooms/1141/movable | L1/rooms/1180/movable | L1/rooms/1180A/movable | L1/rooms/1230/movable | L1/rooms/1250/movable | L1/walk_lab | L2/rooms/2100/movable | L2/rooms/2150/movable | L2/rooms/2160/movable | L2/rooms/2170/movable | L2/rooms/2284/movable | L3/rooms/3020/movable | L3/rooms/3100/movable | L3/rooms/3150/movable | L3/rooms/3160/movable | L3/rooms/3170/movable | L3/rooms/3284/movable | L3/rooms/3290/movable | L3/rooms/3300/movable | L4/rooms/4170/movable
 walk_training_mats,1,120,3.64250,2.19200,0.02400,L1/walk_lab

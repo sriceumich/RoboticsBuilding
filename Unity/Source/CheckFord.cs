@@ -27,7 +27,7 @@ public static class CheckFord
     [Serializable] class Expected
     {
         public int[] triangles;
-        public int doorPairs, roomCount, layoutCount, movablePieces;
+        public int slidingPanels, doorPairs, roomCount, layoutCount, movablePieces;
         public int instances, pieces, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public float[] start;
         public Target[] targets;
@@ -42,8 +42,9 @@ public static class CheckFord
         public string scene;
         public bool passed;
         public float flightCeilingMetres, mabelCaseDistanceMetres;
-        public int doorPairs, roomCount, layoutCount, movablePieces;
+        public int slidingPanels, doorPairs, roomCount, layoutCount, movablePieces;
         public int cameras;
+        public int[] drivingCourseTriangles = new int[3];
         public int sitePlacements, siteTriangles, cutoutMaterials;
         public int pieces, instances, colliders, hulls, materials, albedos, normalMaps, metallicSmoothnessMaps;
         public int[] triangles = new int[3];
@@ -111,6 +112,11 @@ public static class CheckFord
             "RC Pair" => (1920, 1074),
             "Storage Doors" => (1920, 1186),
             "Commons Stair" => (1920, 1352),
+            "Glass Partition" => (1920, 1110),
+            "Marsh" => (1920, 1288),
+            "McNeil" => (1920, 1298),
+            "Workshop" => (1920, 1208),
+            "Road Course" => (1920, 1382),
             "MABEL" => (1740, 1200),
             "Robots" => (2100, 1200),
             "Flight Shaft" => (1440, 1440),
@@ -188,6 +194,19 @@ public static class CheckFord
         report.movablePieces = assigned.Count;
         Require(report.roomCount == e.roomCount && report.layoutCount == e.layoutCount &&
                 report.movablePieces == e.movablePieces, "Room presets lost during import");
+        var wall = b.GetComponent<FordSlidingPartition>();
+        Require(wall && GameObject.Find("Walk and Ride").GetComponent<FordWalk>().partition == wall,
+                "Player cannot operate partition");
+        foreach (var panel in wall.panels)
+        {
+            var t = panel.pivot;
+            Require(t && assigned.Add(t) && t.IsChildOf(b.transform) && t.GetComponent<MeshCollider>().enabled &&
+                    t.GetComponent<Rigidbody>().isKinematic && Vector3.Distance(t.position,panel.closed) < .001f &&
+                    Mathf.Abs(Vector3.Dot(panel.open - panel.closed,wall.Normal)) < .001f,
+                    "Missing or misaligned glass panel");
+            ++report.slidingPanels;
+        }
+        Require(report.slidingPanels == e.slidingPanels, "Partition panel count");
         var doors = b.GetComponent<FordSwingDoors>();
         Require(doors && doors.pairs.Length == e.doorPairs, "Missing swing door assemblies");
         foreach (var pair in doors.pairs)
@@ -221,6 +240,10 @@ public static class CheckFord
             Require(Vector3.Distance(group.transform.position, Point(placement.xyz)) < .0002f
                 && Mathf.Abs(Quaternion.Dot(rotation, group.transform.rotation)) > .999999f
                 && group.transform.lossyScale == Vector3.one, "Wrong world transform " + group.name);
+            bool course = placement.module == "fly_driving_course";
+            if (course)
+                Require(placement.group == "L1/fly_lab" && !group.GetComponentInChildren<Collider>(true),
+                        "Driving course needs the unobstructed Fly Lab slab");
             var levels = group.GetLODs();
             Require(levels.Length == 3,"Wrong LOD count");
             for (int i = 0; i < levels.Length; ++i)
@@ -231,9 +254,18 @@ public static class CheckFord
                 Require(renderer.sharedMaterials.Length == mesh.subMeshCount,"Material count mismatch");
                 foreach (var mat in renderer.sharedMaterials) mats.Add(mat);
                 for (int j = 0; j < mesh.subMeshCount; ++j)
-                    report.triangles[i] += (int)(mesh.GetIndexCount(j) / 3);
+                {
+                    int count = (int)(mesh.GetIndexCount(j) / 3);
+                    report.triangles[i] += count;
+                    if (course) report.drivingCourseTriangles[i] += count;
+                }
+                if (course)
+                    Require(Mathf.Abs(mesh.bounds.size.x - 4.8f) < .01f &&
+                            Mathf.Abs(mesh.bounds.size.z - 2.8f) < .01f,
+                            "Driving course footprint changed at LOD " + i);
             }
         }
+        Require(report.drivingCourseTriangles.All(n => n > 0), "Missing Quanser driving course");
         Require(report.instances == e.instances && report.triangles.SequenceEqual(e.triangles),"Incomplete LOD geometry");
         var cutouts = e.cutouts.ToDictionary(c => c.name);
         foreach (var renderer in GameObject.Find("HaywardSite").GetComponentsInChildren<MeshRenderer>())
@@ -281,8 +313,9 @@ public static class CheckFord
         Require(Camera.main && Camera.main.name == primary,"Wrong opening camera");
         Render(Camera.main, Input(taller ? "roof_height.png" : "showcase.png"));
         foreach (var name in new[] {"South", "Atrium", "Portal", "Eigen", "Eigen Market", "Window Study Counter",
-                                    "MABEL", "Robots", "Room 1060", "Walk Entry", "Walk Lab", "Fly Lab", "Fly Office",
+                                    "MABEL", "Robots", "Room 1060", "Walk Entry", "Glass Partition", "Walk Lab", "Fly Lab", "Fly Office",
                                     "Robot Glass", "Blinds", "Tracks", "RC Pair", "Storage Doors", "Commons Stair",
+                                    "Marsh", "McNeil", "Workshop", "Road Course",
                                     "Flight Shaft", "Treadmill", "Robot Garden", "West Facade", "Mars Yard", "Front",
                                     "East Doors", "Coffee Station", "Forum"})
         {
@@ -298,6 +331,7 @@ public static class CheckFord
             }
             ++report.cameras;
             if (!taller && (name == "Atrium" || name == "Portal" || name == "Eigen" || name == "Eigen Market"
+                || name == "Marsh" || name == "McNeil" || name == "Workshop" || name == "Road Course"
                 || name == "MABEL" || name == "Robots" || name == "Robot Glass" || name == "Blinds"
                 || name == "Tracks" || name == "RC Pair" || name == "Storage Doors" || name == "Commons Stair"
                 || name == "Window Study Counter" || name == "Coffee Station" || name == "Walk Lab" || name == "Robot Garden"

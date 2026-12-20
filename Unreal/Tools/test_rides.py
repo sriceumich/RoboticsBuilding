@@ -48,11 +48,17 @@ def test(exe, tmp):
                              stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
         print(name)
         for line in run.stdout.splitlines():
-            if 'FRBSTAIR' in line or 'FRBDOOR' in line or 'FRBROOM' in line or 'FRBTEST' in line or 'FRBNAV' in line or 'Error:' in line:
+            if 'FRBGLASS' in line or 'FRBSTAIR' in line or 'FRBDOOR' in line or 'FRBROOM' in line or 'FRBTEST' in line or 'FRBNAV' in line or 'Error:' in line:
                 print(line)
-        if (run.returncode or 'FRBTEST PASS' not in run.stdout or 'FRBNAV initial PASS' not in run.stdout
+        probes = [line for line in run.stdout.splitlines() if 'FRBNAV phase=' in line]
+        if (len(probes)<24 or any('lobby=1 cabin=0 route=0' not in line for line in probes)):
+            raise SystemExit(f'Lobby or shaft navigation failed for {name}.')
+        if (run.returncode or 'Error:' in run.stdout or 'FRBTEST PASS' not in run.stdout
+                    or 'FRBNAV initial PASS' not in run.stdout
+                    or 'FRBGLASS pause=' not in run.stdout or 'resumed=1' not in run.stdout
                     or 'FRBROOM PASS' not in run.stdout or 'FRBROOM FAIL' in run.stdout
                     or 'FRBSTAIR L2 PASS' not in run.stdout or 'FRBSTAIR L3 PASS' not in run.stdout
+                    or 'FRBGLASS PASS' not in run.stdout or 'FRBGLASS FAIL' in run.stdout
                     or 'FRBDOOR PASS' not in run.stdout or 'FRBDOOR FAIL' in run.stdout):
             raise SystemExit(f'Visitor test failed for {name}.')
 

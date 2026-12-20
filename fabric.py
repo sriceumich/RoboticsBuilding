@@ -494,4 +494,8 @@ def assemble(lod=0):
     commons.build(k)
     doors.build(k)
     glazing.build(k)
+    import driving_course
+    driving_course.build(k)
+    import support_equipment
+    support_equipment.build(k)
     return k

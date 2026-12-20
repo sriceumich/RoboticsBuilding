@@ -173,7 +173,17 @@ lamp('West lab','AREA',(-3.6,.94,3.95),(-2.65,.21,.05),169,(.96,.98,1),3,True)
 lamp('Commons stair','AREA',(32.2,25.5,9.17),(31.34,23.19,6.3),486,(1,.96,.9),3.1,True)
 lamp('Commons wash','AREA',(29.73,20.3,12.7),(31.1,23.41,7.6),930,(1,.98,.93),5.,True)
 swings={l['index']:l for d in json.loads((ROOT/'doors/doors.json').read_text())['doors'] for l in d['leaves']}
+sliders={p['index']:p for p in json.loads((ROOT/'doors/partition.json').read_text())['panels']}
+lamp('Workshop task','AREA',(-1.0,13.7,3.25),(-1.4,13.6,1.14),178,(1,.965,.885),2.6,True)
+lamp('Tank fill','AREA',(19.42,26.84,4.55),(21.4,29.1,1.3),287,(.914,.968,1.),3.95,True)
+lamp('Flight threshold','AREA',(-3.05,-3.47,4.2),(-5.2,-6.55,1.2),231,(.965,.97,1.),3.5,True)
 views={
+ 'road_course':((-4.359,-9.504,4.71),(-5.026,-8.68,.001),28,0,1.39),
+ 'partition_closed':((-7.934,-7.60,1.44),(-4.413,-4.861,1.51),19,0,1.73),
+ 'partition_open':((-7.934,-7.60,1.44),(-4.413,-4.861,1.51),19,0,1.73),
+ 'marsh':((18.37,25.28,3.12),(21.07,29.56,1.22),19,0,1.49),
+ 'mcneil':((3.85,1.32,1.36),(.13,6.4,2.55),20,0,1.48),
+ 'workshop':((.46,12.91,1.58),(-1.4,13.6,1.204),26,0,1.59),
  'walk_doors':((12.97,-3.34,1.53),(9.13,-1.94,1.34),29,0,1.57),
  'robot_glass':((6.07,-8.66,1.42),(5.22,-6.94,1.25),43,0,1.59),
  'blinds':((25.39,30.99,6.7),(25.91,33.92,6.8),25,0,1.5),
@@ -253,10 +263,13 @@ def compose(name):
     sc.camera=cams[name]
     w=980 if fast else 2160
     sc.render.resolution_x=w;sc.render.resolution_y=round(w/views[name][-1])
-    inside=name in ('walk_doors','robot_glass','blinds','tracks','rc_pair','storage_doors','commons_stair','rehab','gait','classroom','seminar','instruction','electronics','fabrication','roahm','manipulation','underwater','zoetic','insect','quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
+    inside=name in ('road_course','partition_closed','partition_open','marsh','mcneil','workshop','walk_doors','robot_glass','blinds','tracks','rc_pair','storage_doors','commons_stair','rehab','gait','classroom','seminar','instruction','electronics','fabrication','roahm','manipulation','underwater','zoetic','insect','quadruped','manipulator','biped','robots','mabel','atrium','stair','elevator','cafe','lounge','office','forum','walk_lab','fly_lab','fly_office','fly_shaft','fly_gallery','airframe','eigen','coolers','eigen_market','window_counter','treadmill','concrete','walk_view','atrium_wide')
     cut=name.startswith('level_') or name=='fly_plan'
     for o in objects:
         label=o.get('group','')
+        if label=='L1/partition':
+            panel=sliders[int(o.name.split('_')[1])]
+            o.location=panel['open' if name=='partition_open' else 'closed']
         if label=='L1/swing':
             leaf=swings[int(o.name.split('_')[1])]
             o.rotation_mode='XYZ'
@@ -348,7 +361,7 @@ if not fast:
     # Internal text blocks survive sending the blend file on its own.
     for filename in ['LICENSE','CITATION.cff','textures/SOURCES.md',
                      'textures/Sky.txt','textures/DejaVu.txt','textures/Metal024.txt',
-                     'textures/Plaster007.txt','rooms/arrange.py','rooms/layouts.json','doors/doors.json']:
+                     'textures/Plaster007.txt','rooms/arrange.py','rooms/layouts.json','doors/doors.json','doors/partition.json']:
         notice=bpy.data.texts.new(Path(filename).name)
         notice.use_fake_user=True
         notice.write((ROOT/filename).read_text(encoding='utf-8'))
